@@ -409,7 +409,20 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
 def main() -> int:
     try:
         report = run_collection()
-    except (ValueError, OddsAPIError) as exc:
+    except Exception as exc:
+        generated = datetime.now(UTC)
+        stamp = generated.strftime("%H%M%SZ")
+        day = generated.strftime("%Y-%m-%d")
+        report_path = PROCESSED_DIR / day / f"collection-report-{stamp}.json"
+        write_json(report_path, {
+            "provider": "Odds-API.io",
+            "generated_at_utc": generated.isoformat(),
+            "status": "FAILED",
+            "summary": {"requests_attempted": 0, "request_budget": int(os.getenv("ODDS_MAX_REQUESTS_PER_RUN", str(MAX_REQUESTS_DEFAULT)))},
+            "errors": [{"stage": "collection", "error": str(exc)}],
+            "raw_response_files": [],
+            "snapshot_file": None,
+        })
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(json.dumps({"status": report["status"], **report["summary"]}, ensure_ascii=False, indent=2))
