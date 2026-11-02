@@ -6,11 +6,50 @@ Cette page décrit les automatisations réellement présentes dans le dépôt. E
 
 | Workflow | Fichier | Déclenchement | Fonction |
 |---|---|---|---|
+| Audit catalogue PitchAPI | `.github/workflows/pitchapi-catalogue-audit.yml` | Manuel (`workflow_dispatch`) | Exporter le catalogue des ligues et des pistes de correspondance |
 | Collecte historique PitchAPI | `.github/workflows/pitchapi-historical.yml` | Manuel (`workflow_dispatch`) | Récupérer les matchs terminés des saisons configurées |
 
 Aucun déclenchement planifié quotidien n'est actuellement configuré.
 
-## 1. Collecte historique PitchAPI
+## 1. Audit catalogue PitchAPI
+
+### Objectif
+
+Cet audit permet d'examiner le catalogue réel fourni par PitchAPI avant de modifier les correspondances des 11 compétitions du projet. Il ne télécharge aucun historique de matchs, ne modifie pas la configuration et n'écrit aucune donnée sur `main`.
+
+Le programme :
+
+1. lit les compétitions de `config/competitions.json` ;
+2. appelle uniquement `GET /v1/leagues` ;
+3. conserve la réponse fournisseur complète ;
+4. extrait pour chaque ligue son ID, son nom, son `country_code` et ses saisons ;
+5. calcule des suggestions de similarité de noms pour chaque compétition configurée ;
+6. publie les fichiers sous forme d'artifact GitHub Actions.
+
+Les suggestions sont des pistes de vérification, pas des correspondances validées. Aucun ID fournisseur n'est automatiquement attribué. Les noms, pays et saisons doivent être contrôlés avant de modifier `competitions.json`.
+
+### Déclencher manuellement
+
+1. Ouvrir [Actions du dépôt](https://github.com/SamSEILLER/PronoFoot-AI-V2/actions/workflows/pitchapi-catalogue-audit.yml).
+2. Sélectionner **Audit catalogue PitchAPI**.
+3. Cliquer sur **Run workflow**.
+4. Choisir la branche `main`.
+5. Confirmer avec **Run workflow**.
+
+### Secret requis
+
+Le workflow utilise le secret GitHub Actions `PITCHAPI_KEY`. Sa valeur ne doit jamais être copiée dans le dépôt, les logs ou une conversation.
+
+### Résultats
+
+L'artifact **pitchapi-catalogue-audit** contient :
+
+- `data/raw/pitchapi/league_catalogue.json` : réponse brute complète de `GET /v1/leagues` ;
+- `data/processed/league_catalogue_audit.json` : catalogue structuré et cinq suggestions de nom au maximum par compétition, avec score indicatif.
+
+La rétention de l'artifact est de 30 jours. Les fichiers ne sont pas automatiquement ajoutés à `main`.
+
+## 2. Collecte historique PitchAPI
 
 ### Objectif et périmètre
 
@@ -92,7 +131,7 @@ Un run en échec ne signifie pas nécessairement qu'aucune donnée n'a été ré
 | Artifact absent ou incomplet | Vérifier les logs de l'étape de publication et les chemins réellement produits. L'étape utilise `if-no-files-found: warn`. |
 | Collecte partielle | Examiner `collection_report.json` et les logs ; les compétitions déjà traitées peuvent avoir produit des fichiers. |
 
-## 2. Workflow quotidien futur — non implémenté
+## 3. Workflow quotidien futur — non implémenté
 
 Une automatisation quotidienne a été envisagée, mais elle ne fait pas partie du dépôt à ce jour. Elle ne doit pas être considérée comme active.
 
@@ -105,10 +144,10 @@ Le besoin envisagé est :
 
 Avant de l'activer, il faudra concevoir un workflow séparé de la collecte historique, confirmer les endpoints et paramètres de dates réellement supportés par PitchAPI, définir la déduplication et les mises à jour de matchs, puis tester le comportement sur un périmètre limité. Aucun cron n'est configuré actuellement.
 
-## 3. Règles de maintenance
+## 4. Règles de maintenance
 
-- Conserver la collecte historique manuelle tant que son fonctionnement réel n'a pas été validé.
+- Conserver les audits et collectes manuels tant que leur fonctionnement réel n'a pas été validé.
 - Ne pas ajouter de cron sans validation explicite.
 - Ne jamais exposer `PITCHAPI_KEY`.
-- Vérifier les logs et le rapport avant de déclarer une collecte complète.
+- Vérifier les logs et les rapports avant de déclarer un audit ou une collecte complet.
 - Documenter ici chaque nouveau workflow : fichier, déclencheur, secret requis, étapes, sorties, rétention et procédure de diagnostic.
