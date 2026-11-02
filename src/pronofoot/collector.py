@@ -82,7 +82,10 @@ def resolve_competition_catalogue(configured_competitions: list[dict[str, Any]],
 
 
 def _season_sort_key(item: str | int | dict[str, Any]) -> tuple[int, str]:
-    value = item.get("start_date") or item.get("year") or item.get("season") or "" if isinstance(item, dict) else item
+    if isinstance(item, dict):
+        value = item.get("start_date") or item.get("year") or item.get("season") or ""
+    else:
+        value = item
     text = str(value)
     match = re.search(r"(19|20)\d{2}", text)
     return (int(match.group(0)) if match else -1, text)
