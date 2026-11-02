@@ -62,6 +62,10 @@ jobs:
       - name: Collecter les marchés Unibet des matchs à 48 heures
         run: python -m pronofoot.odds_collector
 
+      - name: Régénérer le statut global
+        if: always()
+        run: python -m pronofoot.status
+
       - name: Résumé de collecte
         if: always()
         run: |
@@ -94,7 +98,7 @@ jobs:
             echo "Aucune réponse brute Odds API à versionner."
           fi
           if [ -d data/processed/odds ]; then
-            git add -A -- data/processed/odds
+            git add -A -- data/processed/odds data/processed/site-status.json
           else
             echo "Aucun snapshot normalisé Odds API à versionner."
           fi
