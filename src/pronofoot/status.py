@@ -66,6 +66,12 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
         "competitions_total": pitch.get("competitions_total", len(pitch.get("competitions", []))),
         "competitions_collected": pitch.get("competitions_collected"),
         "competitions_failed": pitch.get("competitions_failed"),
+        "records": pitch.get("past_matches", 0) + pitch.get("future_matches", 0),
+        "failed_seasons": 0,
+        "errors": len(pitch.get("errors", [])) if isinstance(pitch.get("errors"), list) else int(pitch.get("errors", 0) or 0),
+        "matched_events": summary.get("uniquely_matched_events", 0),
+        "events_with_odds": summary.get("events_with_unibet_markets", 0),
+        "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0),
         "last_attempt_at_utc": pitch.get("generated_at_utc") or pitch.get("started_at_utc")})
 
     reports = _latest_odds_reports(root)
