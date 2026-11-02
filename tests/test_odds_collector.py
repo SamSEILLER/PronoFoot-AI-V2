@@ -6,6 +6,7 @@ from pronofoot.odds_collector import (
     load_pitch_fixtures,
     market_line_count,
     match_events,
+    normalize_name,
     parse_datetime,
     run_collection,
 )
@@ -20,6 +21,28 @@ def test_competition_mapping_uses_odds_league_slug():
     assert competition_for_event({"league": {"slug": "england-premier-league"}}) == "gb-premier-league"
     assert competition_for_event({"league": {"name": "France - Ligue 1"}}) == "fr-ligue-1"
     assert competition_for_event({"league": {"name": "Unknown League", "slug": "unknown"}}) is None
+
+
+def test_verified_odds_provider_team_aliases_normalize_to_pitchapi_names():
+    aliases = {
+        "CA Osasuna": "osasuna",
+        "Stade Reims": "reims",
+        "Sochaux-Montbeliard": "sochaux",
+        "Nancy-Lorraine": "nancy",
+        "ACF Fiorentina": "fiorentina",
+        "Atalanta BC": "atalanta",
+        "Gil Vicente Barcelos": "gil vicente",
+        "Galatasaray Istanbul": "galatasaray",
+        "LASK Linz": "lask",
+        "Feyenoord Rotterdam": "feyenoord",
+        "Bodoe/Glimt": "bodo glimt",
+        "Lille OSC": "lille",
+        "RC Deportivo de A Coruna": "deportivo a coruna",
+        "Sassuolo Calcio": "sassuolo",
+        "Vitoria SC Guimaraes": "vitoria guimaraes",
+        "SK Slovan Bratislava": "slovan bratislava",
+    }
+    assert {name: normalize_name(name) for name in aliases} == aliases
 
 
 def test_market_line_count_keeps_every_market_line():
