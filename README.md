@@ -36,9 +36,9 @@ La clé ne doit jamais être écrite dans le dépôt, dans un fichier suivi par 
 
 ## Exécution et déploiement
 
-Le projet est conçu pour être exécuté depuis un environnement distant (par exemple un workflow GitHub Actions ou un service d'exécution hébergé), avec les dépendances et secrets configurés dans cet environnement.
+Une collecte historique manuelle est disponible via GitHub Actions. Elle récupère jusqu'aux trois dernières saisons disponibles des compétitions configurées. Elle ne s'exécute pas automatiquement.
 
-**Aucun workflow d'exécution distant n'est encore configuré dans ce dépôt.** Il n'existe donc pas encore de procédure de lancement opérationnelle. La mise en place de cet environnement fera l'objet d'une étape séparée, après validation du code et des tests.
+Consulter [la documentation des workflows](docs/workflows.md) pour les étapes de lancement, les secrets requis, les artifacts, la vérification d'une exécution et le diagnostic.
 
 ## Structure du dépôt
 
@@ -54,8 +54,9 @@ Le projet est conçu pour être exécuté depuis un environnement distant (par e
 
 ## Documentation
 
-Lire [l'explication de l'architecture et du code](docs/architecture-et-code.md) pour comprendre le rôle de chaque fichier, le cheminement des données et les limites actuelles.
+- [Workflows GitHub Actions](docs/workflows.md)
+- [Architecture et explication du code](docs/architecture-et-code.md)
 
 ## État et précautions
 
-Le socle technique est présent, mais la connexion réelle, la couverture effective du catalogue, les tests et le déploiement distant restent à valider. Aucune collecte historique ne doit être lancée avant validation explicite de la couverture des 11 compétitions et des saisons disponibles.
+Le socle technique et le workflow de collecte historique sont présents. La connexion réelle à PitchAPI, la couverture effective du catalogue, les tests et le résultat de la première collecte restent à valider. Ne pas considérer la collecte comme réussie avant vérification du run et de son rapport.
