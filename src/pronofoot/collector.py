@@ -16,14 +16,15 @@ from .normalizer import normalize_matches
 
 def _catalogue_name(value: str) -> str:
     normalized = unicodedata.normalize("NFKD", value)
-    return "".join(char for char in normalized if not unicodedata.combining(char)).casefold().strip()
+    normalized = "".join(char for char in normalized if not unicodedata.combining(char))
+    return re.sub(r"[^a-z0-9]+", " ", normalized.casefold()).strip()
 
 
 def resolve_competition_catalogue(
     configured_competitions: list[dict[str, Any]],
     catalogue_payload: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Associe les compétitions par nom exact/alias ; ne devine jamais un ID fournisseur."""
+    """Valide les IDs configurés ; le repli nom/alias est filtré par pays."""
     data = catalogue_payload.get("data")
     leagues = data.get("leagues") if isinstance(data, dict) else None
     if not isinstance(leagues, list):
@@ -34,26 +35,72 @@ def resolve_competition_catalogue(
     resolved: list[dict[str, Any]] = []
     for competition in configured_competitions:
         names = [competition.get("name", ""), *competition.get("aliases", [])]
-        accepted = {_catalogue_name(name) for name in names if isinstance(name, str) and name}
-        matches = [
-            league for league in leagues
-            if isinstance(league.get("name"), str)
-            and _catalogue_name(league["name"]) in accepted
-        ]
-        if len(matches) == 1:
-            league = matches[0]
+        accepted = {
+            _catalogue_name(name)
+            for name in names
+            if isinstance(name, str) and name
+        }
+        expected_country = competition.get("provider_country_code")
+        configured_id = competition.get("provider_id")
+
+        if configured_id:
+            matches = [league for league in leagues if league.get("id") == configured_id]
+            if not matches:
+                status, league = "provider_id_not_found", None
+            elif len(matches) > 1:
+                status, league = "ambiguous_provider_id", None
+            else:
+                league = matches[0]
+                actual_country = league.get("country_code")
+                actual_name = _catalogue_name(str(league.get("name") or ""))
+                if expected_country and actual_country != expected_country:
+                    status = "provider_country_mismatch"
+                    league = None
+                elif accepted and actual_name not in accepted:
+                    status = "provider_name_mismatch"
+                    league = None
+                elif not league.get("id"):
+                    status = "missing_provider_id"
+                    league = None
+                else:
+                    status = "matched"
+        else:
+            matches = [
+                league for league in leagues
+                if isinstance(league.get("name"), str)
+                and _catalogue_name(league["name"]) in accepted
+                and (
+                    not expected_country
+                    or league.get("country_code") == expected_country
+                )
+            ]
+            if len(matches) == 1 and matches[0].get("id"):
+                league = matches[0]
+                status = "matched"
+            else:
+                league = None
+                status = (
+                    "not_found" if not matches
+                    else "missing_provider_id" if len(matches) == 1
+                    else "ambiguous"
+                )
+
+        if league is not None:
             resolved.append({
                 **competition,
                 "provider_id": league.get("id"),
+                "provider_name": league.get("name"),
+                "provider_country_code": league.get("country_code"),
                 "available_seasons": league.get("seasons", []),
-                "mapping_status": "matched" if league.get("id") else "missing_provider_id",
+                "mapping_status": status,
             })
         else:
             resolved.append({
                 **competition,
                 "provider_id": None,
+                "provider_name": None,
                 "available_seasons": [],
-                "mapping_status": "not_found" if not matches else "ambiguous",
+                "mapping_status": status,
             })
     return resolved
 

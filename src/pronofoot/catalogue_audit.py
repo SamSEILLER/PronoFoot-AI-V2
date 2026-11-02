@@ -9,6 +9,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
+from .collector import resolve_competition_catalogue
 from .pitchapi import PitchAPIClient
 
 
@@ -27,46 +28,67 @@ def build_catalogue_audit(
     if not isinstance(leagues, list) or not all(isinstance(item, dict) for item in leagues):
         raise ValueError("Catalogue PitchAPI invalide : data.leagues doit être une liste d'objets.")
 
-    catalogue = []
-    for league in leagues:
-        catalogue.append({
+    catalogue = [
+        {
             "id": league.get("id"),
             "name": league.get("name"),
             "country_code": league.get("country_code"),
             "seasons": league.get("seasons", []),
+        }
+        for league in leagues
+    ]
+
+    resolved = resolve_competition_catalogue(configured_competitions, catalogue_payload)
+    mappings = []
+    for configured, item in zip(configured_competitions, resolved):
+        mappings.append({
+            "configured_name": item.get("name"),
+            "configured_provider_id": configured.get("provider_id"),
+            "mapping_status": item.get("mapping_status"),
+            "resolved_provider_id": item.get("provider_id"),
+            "resolved_provider_name": item.get("provider_name"),
+            "resolved_country_code": item.get("provider_country_code"),
+            "available_seasons": item.get("available_seasons", []),
         })
 
     suggestions = []
     for competition in configured_competitions:
-        local_name = str(competition.get("name", ""))
-        normalized_local = normalize_name(local_name)
+        local_names = [competition.get("name", ""), *competition.get("aliases", [])]
+        normalized_local = [normalize_name(str(name)) for name in local_names if name]
         scored = []
         for league in catalogue:
             provider_name = str(league.get("name") or "")
-            score = SequenceMatcher(None, normalized_local, normalize_name(provider_name)).ratio()
-            # Le score sert uniquement à ordonner des pistes ; il ne crée aucun mapping.
-            scored.append({
-                **league,
-                "name_similarity": round(score * 100, 1),
-            })
+            score = max(
+                (
+                    SequenceMatcher(None, local_name, normalize_name(provider_name)).ratio()
+                    for local_name in normalized_local
+                ),
+                default=0.0,
+            )
+            scored.append({**league, "name_similarity": round(score * 100, 1)})
         scored.sort(key=lambda item: (-item["name_similarity"], str(item.get("name") or "")))
         suggestions.append({
-            "configured_name": local_name,
+            "configured_name": competition.get("name"),
             "configured_country": competition.get("country"),
             "configured_slug": competition.get("slug"),
+            "configured_provider_id": competition.get("provider_id"),
+            "configured_provider_country_code": competition.get("provider_country_code"),
             "candidates": scored[:5],
         })
 
+    matched_count = sum(item["mapping_status"] == "matched" for item in mappings)
     return {
         "provider": "pitchapi",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "catalogue_count": len(catalogue),
         "configured_competitions_count": len(configured_competitions),
+        "matched_competitions_count": matched_count,
+        "mappings": mappings,
         "catalogue": catalogue,
         "suggestions": suggestions,
         "warning": (
-            "Les suggestions de similarité sont indicatives. Aucun identifiant fournisseur "
-            "n'est automatiquement attribué ; vérifier le nom et country_code avant toute modification."
+            "Les suggestions de similarité sont indicatives. Les correspondances validées "
+            "utilisent l'ID configuré et contrôlent le nom ainsi que country_code."
         ),
     }
 
@@ -92,6 +114,7 @@ def run_catalogue_audit(
     print(json.dumps({
         "catalogue_count": audit["catalogue_count"],
         "configured_competitions_count": audit["configured_competitions_count"],
+        "matched_competitions_count": audit["matched_competitions_count"],
         "raw_catalogue": str(raw_path),
         "audit_report": str(report_path),
     }, ensure_ascii=False, indent=2))

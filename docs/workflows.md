@@ -6,7 +6,7 @@ Cette page décrit les automatisations réellement présentes dans le dépôt. E
 
 | Workflow | Fichier | Déclenchement | Fonction |
 |---|---|---|---|
-| Audit catalogue PitchAPI | `.github/workflows/pitchapi-catalogue-audit.yml` | Manuel (`workflow_dispatch`) | Exporter le catalogue des ligues et des pistes de correspondance |
+| Audit catalogue PitchAPI | `.github/workflows/pitchapi-catalogue-audit.yml` | Manuel (`workflow_dispatch`) | Exporter le catalogue des ligues et contrôler les correspondances configurées |
 | Collecte historique PitchAPI | `.github/workflows/pitchapi-historical.yml` | Manuel (`workflow_dispatch`) | Récupérer les matchs terminés des saisons configurées |
 
 Aucun déclenchement planifié quotidien n'est actuellement configuré.
@@ -15,7 +15,7 @@ Aucun déclenchement planifié quotidien n'est actuellement configuré.
 
 ### Objectif
 
-Cet audit permet d'examiner le catalogue réel fourni par PitchAPI avant de modifier les correspondances des 11 compétitions du projet. Il ne télécharge aucun historique de matchs, ne modifie pas la configuration et n'écrit aucune donnée sur `main`.
+Cet audit examine le catalogue réel fourni par PitchAPI avant et après la configuration des correspondances des 11 compétitions. Il ne télécharge aucun historique de matchs, ne modifie pas la configuration et n'écrit aucune donnée sur `main`.
 
 Le programme :
 
@@ -23,10 +23,31 @@ Le programme :
 2. appelle uniquement `GET /v1/leagues` ;
 3. conserve la réponse fournisseur complète ;
 4. extrait pour chaque ligue son ID, son nom, son `country_code` et ses saisons ;
-5. calcule des suggestions de similarité de noms pour chaque compétition configurée ;
-6. publie les fichiers sous forme d'artifact GitHub Actions.
+5. valide chaque correspondance configurée en contrôlant l'ID fournisseur, le nom (ou un alias explicite) et le code pays ;
+6. calcule des suggestions indicatives de similarité pour faciliter les diagnostics ;
+7. publie les fichiers sous forme d'artifact GitHub Actions.
 
-Les suggestions sont des pistes de vérification, pas des correspondances validées. Aucun ID fournisseur n'est automatiquement attribué. Les noms, pays et saisons doivent être contrôlés avant de modifier `competitions.json`.
+Les suggestions de similarité ne déterminent jamais un ID. Lorsqu'un `provider_id` est configuré, il est utilisé uniquement si l'ID existe et si le nom et le code pays concordent. Un désaccord entraîne un statut explicite et la compétition n'est pas collectée.
+
+### Correspondances configurées
+
+Les 11 IDs ont été relevés dans le catalogue brut PitchAPI de l'audit du 2 novembre 2026. Les alias couvrent les différences de libellé entre le projet et le fournisseur.
+
+| Compétition | ID PitchAPI | Code pays |
+|---|---|---|
+| Premier League | `l_4WFCIZ` | `ENG` |
+| Bundesliga | `l_1Isor4` | `GER` |
+| La Liga | `l_0ErfuF` | `ESP` |
+| Serie A | `l_0ALvwF` | `ITA` |
+| Ligue 1 | `l_3FJFUl` | `FRA` |
+| Ligue 2 | `l_0275VP` | `FRA` |
+| Belgian Pro League | `l_2L6d1F` | `BEL` |
+| Primeira Liga | `l_4QexZg` | `POR` |
+| MLS | `l_0eg6C9` | `USA` |
+| Ligue des champions UEFA | `l_0bfbkO` | `INT` |
+| Ligue Europa UEFA | `l_38d9HA` | `INT-2` |
+
+Les saisons disponibles sont relues à chaque appel du catalogue. La configuration demande au maximum les trois plus récentes ; si le fournisseur en propose moins, seules celles disponibles sont demandées.
 
 ### Déclencher manuellement
 
@@ -45,7 +66,7 @@ Le workflow utilise le secret GitHub Actions `PITCHAPI_KEY`. Sa valeur ne doit j
 L'artifact **pitchapi-catalogue-audit** contient :
 
 - `data/raw/pitchapi/league_catalogue.json` : réponse brute complète de `GET /v1/leagues` ;
-- `data/processed/league_catalogue_audit.json` : catalogue structuré et cinq suggestions de nom au maximum par compétition, avec score indicatif.
+- `data/processed/league_catalogue_audit.json` : catalogue structuré, correspondances validées et suggestions indicatives.
 
 La rétention de l'artifact est de 30 jours. Les fichiers ne sont pas automatiquement ajoutés à `main`.
 
@@ -57,13 +78,13 @@ Le workflow lance `python -m pronofoot.cli`. Le programme :
 
 1. lit `config/competitions.json` ;
 2. récupère le catalogue des ligues PitchAPI ;
-3. rapproche les compétitions configurées avec le catalogue fournisseur ;
+3. valide les IDs configurés avec le nom, les alias et le code pays ;
 4. sélectionne jusqu'aux **3 dernières saisons disponibles** par compétition, selon `seasons_per_competition` ;
 5. demande les matchs avec le statut `played` ;
 6. sauvegarde les réponses brutes et les matchs normalisés ;
 7. écrit un rapport de collecte.
 
-La configuration actuelle contient 11 compétitions. Si une compétition propose moins de trois saisons disponibles, seules les saisons trouvées peuvent être collectées. Une compétition non résolue ou non collectée fait échouer le programme à la fin, même si les autres ont pu être traitées.
+La configuration actuelle contient 11 compétitions. Si une compétition propose moins de trois saisons disponibles, seules les saisons trouvées peuvent être collectées. Une correspondance invalide ou une compétition non collectée fait échouer le programme à la fin, même si les autres ont pu être traitées.
 
 Ce workflow est une collecte historique. Il ne récupère pas les prochains matchs et ne réalise pas de mise à jour quotidienne incrémentale.
 
@@ -125,7 +146,8 @@ Un run en échec ne signifie pas nécessairement qu'aucune donnée n'a été ré
 | Symptôme | Vérifications |
 |---|---|
 | Erreur d'authentification | Vérifier la présence et la validité du secret `PITCHAPI_KEY` dans les secrets Actions, sans divulguer sa valeur. |
-| Compétition non résolue | Comparer le nom retourné par le catalogue PitchAPI avec le nom configuré ; ajouter un alias explicite si le code/configuration le permet. Ne pas inventer l'ID fournisseur. |
+| ID fournisseur absent du catalogue | Vérifier si PitchAPI a modifié son catalogue ou ses identifiants ; ne pas substituer un ID par similarité. |
+| Nom ou code pays différent | Vérifier le libellé et le code retournés ; corriger la configuration seulement après vérification du catalogue réel. |
 | Aucune saison disponible | Vérifier le catalogue retourné par PitchAPI et le format de ses saisons. |
 | Erreur lors de la récupération d'une saison | Lire les logs de l'étape de collecte et vérifier le contrat réel de l'endpoint, la réponse et les limites du fournisseur. |
 | Artifact absent ou incomplet | Vérifier les logs de l'étape de publication et les chemins réellement produits. L'étape utilise `if-no-files-found: warn`. |

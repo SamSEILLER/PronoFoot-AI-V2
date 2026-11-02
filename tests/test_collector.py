@@ -3,6 +3,7 @@ import json
 from pronofoot.collector import (
     extract_match_records,
     merge_normalized_records,
+    resolve_competition_catalogue,
     save_season_payload,
     select_latest_seasons,
 )
@@ -42,8 +43,6 @@ def test_merge_keeps_records_without_ids():
 
 
 def test_resolve_competitions_only_by_explicit_name_match():
-    from pronofoot.collector import resolve_competition_catalogue
-
     configured = [
         {"name": "Premier League", "slug": "gb-premier-league"},
         {"name": "Ligue des champions UEFA", "slug": "uefa-champions-league"},
@@ -65,9 +64,55 @@ def test_resolve_competitions_only_by_explicit_name_match():
 
 
 def test_resolve_competitions_supports_declared_aliases():
-    from pronofoot.collector import resolve_competition_catalogue
-
     configured = [{"name": "Ligue des champions UEFA", "aliases": ["UEFA Champions League"]}]
     catalogue = {"data": {"leagues": [{"id": "l_DEF456", "name": "UEFA Champions League", "seasons": []}]}}
     result = resolve_competition_catalogue(configured, catalogue)
     assert result[0]["provider_id"] == "l_DEF456"
+
+
+def test_explicit_provider_id_is_validated_with_name_and_country():
+    configured = [{
+        "name": "Belgian Pro League",
+        "aliases": ["First Division A"],
+        "provider_id": "l_2L6d1F",
+        "provider_country_code": "BEL",
+    }]
+    catalogue = {"data": {"leagues": [{
+        "id": "l_2L6d1F",
+        "name": "First Division A",
+        "country_code": "BEL",
+        "seasons": ["2024/2025", "2025/2026", "2026/2027"],
+    }]}}
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["mapping_status"] == "matched"
+    assert result[0]["provider_id"] == "l_2L6d1F"
+    assert result[0]["provider_name"] == "First Division A"
+    assert len(result[0]["available_seasons"]) == 3
+
+
+def test_explicit_provider_id_rejects_country_mismatch():
+    configured = [{
+        "name": "Premier League",
+        "provider_id": "l_4WFCIZ",
+        "provider_country_code": "ENG",
+    }]
+    catalogue = {"data": {"leagues": [{
+        "id": "l_4WFCIZ", "name": "Premier League", "country_code": "SCO",
+    }]}}
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["provider_id"] is None
+    assert result[0]["mapping_status"] == "provider_country_mismatch"
+
+
+def test_explicit_provider_id_rejects_name_mismatch():
+    configured = [{
+        "name": "Premier League",
+        "provider_id": "l_4WFCIZ",
+        "provider_country_code": "ENG",
+    }]
+    catalogue = {"data": {"leagues": [{
+        "id": "l_4WFCIZ", "name": "Championship", "country_code": "ENG",
+    }]}}
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["provider_id"] is None
+    assert result[0]["mapping_status"] == "provider_name_mismatch"
