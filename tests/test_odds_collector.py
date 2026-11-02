@@ -36,6 +36,7 @@ def test_verified_odds_provider_team_aliases_normalize_to_pitchapi_names():
         "LASK Linz": "lask",
         "Feyenoord Rotterdam": "feyenoord",
         "Bodoe/Glimt": "bodo glimt",
+        "Bodø/Glimt": "bodo glimt",
         "Lille OSC": "lille",
         "RC Deportivo de A Coruna": "deportivo a coruna",
         "Sassuolo Calcio": "sassuolo",
