@@ -1,0 +1,53 @@
+name: Publication du statut vers le site public
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/processed/site-status.json"
+      - ".github/workflows/publish-site-status.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le secret de publication
+        env:
+          PUBLIC_SITE_TOKEN: ${{ secrets.PUBLIC_SITE_TOKEN }}
+        run: |
+          test -n "$PUBLIC_SITE_TOKEN" || {
+            echo "::error::Le secret PUBLIC_SITE_TOKEN est absent. Ajouter un fine-grained PAT avec Contents: Read and write sur SamSEILLER/PronoFoot-AI-Site."
+            exit 1
+          }
+
+      - name: Checkout du moteur
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Checkout du site public
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-Site
+          ref: main
+          path: public-site
+          token: ${{ secrets.PUBLIC_SITE_TOKEN }}
+
+      - name: Copier le statut public
+        run: |
+          mkdir -p public-site/data
+          cp data/processed/site-status.json public-site/data/site-status.json
+          cd public-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site-status.json
+          if git diff --cached --quiet; then
+            echo "Le statut public est déjà à jour."
+          else
+            git commit -m "data: publish source health status"
+            git push origin HEAD:main
+          fi
