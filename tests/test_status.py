@@ -1,0 +1,61 @@
+from datetime import UTC, datetime
+import json
+
+from pronofoot.status import build_site_status
+
+
+def test_status_is_green_when_both_sources_are_fresh_and_clean(tmp_path):
+    now = datetime(2026, 11, 2, 16, tzinfo=UTC)
+    stamp = now.isoformat()
+    (tmp_path / "data/processed").mkdir(parents=True)
+    (tmp_path / "data/processed/collection_report.json").write_text(json.dumps({
+        "status": "COMPLETE", "last_successful_collection_at_utc": stamp,
+        "generated_at_utc": stamp, "competitions": [], "competitions_total": 0,
+    }))
+    odds_dir = tmp_path / "data/processed/odds/unibet/2026-11-02"
+    odds_dir.mkdir(parents=True)
+    (odds_dir / "collection-report-160000Z.json").write_text(json.dumps({
+        "generated_at_utc": stamp, "status": "COMPLETE", "summary": {}, "errors": [],
+    }))
+    result = build_site_status(tmp_path, now)
+    assert result["status"] == "ok"
+    assert result["history"]["status"] == "ok"
+    assert result["odds"]["status"] == "ok"
+
+
+def test_status_is_red_only_when_both_sources_failed_and_are_stale(tmp_path):
+    now = datetime(2026, 11, 2, 16, tzinfo=UTC)
+    old = "2026-10-31T10:00:00+00:00"
+    (tmp_path / "data/processed").mkdir(parents=True)
+    (tmp_path / "data/processed/collection_report.json").write_text(json.dumps({
+        "status": "FAILED", "last_successful_collection_at_utc": old,
+        "generated_at_utc": now.isoformat(), "competitions": [],
+    }))
+    odds_dir = tmp_path / "data/processed/odds/unibet/2026-11-02"
+    odds_dir.mkdir(parents=True)
+    (odds_dir / "collection-report-160000Z.json").write_text(json.dumps({
+        "generated_at_utc": now.isoformat(), "status": "FAILED", "summary": {},
+        "errors": [{"error": "provider unavailable"}],
+    }))
+    result = build_site_status(tmp_path, now)
+    assert result["history"]["status"] == "error"
+    assert result["odds"]["status"] == "error"
+    assert result["status"] == "error"
+
+
+def test_unmatched_odds_are_warning_not_error_when_collection_is_recent(tmp_path):
+    now = datetime(2026, 11, 2, 16, tzinfo=UTC)
+    stamp = now.isoformat()
+    (tmp_path / "data/processed").mkdir(parents=True)
+    (tmp_path / "data/processed/collection_report.json").write_text(json.dumps({
+        "status": "COMPLETE", "last_successful_collection_at_utc": stamp, "competitions": [],
+    }))
+    odds_dir = tmp_path / "data/processed/odds/unibet/2026-11-02"
+    odds_dir.mkdir(parents=True)
+    (odds_dir / "collection-report-160000Z.json").write_text(json.dumps({
+        "generated_at_utc": stamp, "status": "PARTIAL",
+        "summary": {"unmatched_or_ambiguous_fixtures": 1}, "errors": [],
+    }))
+    result = build_site_status(tmp_path, now)
+    assert result["odds"]["status"] == "warning"
+    assert result["status"] == "warning"
