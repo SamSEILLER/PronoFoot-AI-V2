@@ -74,7 +74,9 @@ def parse_datetime(value: Any) -> datetime | None:
 
 
 def normalize_name(value: Any) -> str:
-    text = str(value or "").casefold().replace("ø", "o").replace("ł", "l").replace("ß", "ss")
+    text = unicodedata.normalize("NFKD", str(value or "").casefold())
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.replace("ø", "o").replace("ł", "l").replace("ß", "ss")
     text = text.replace("æ", "ae").replace("œ", "oe").replace("’", "'").replace("'", "")
     text = unicodedata.normalize("NFKD", text)
     text = "".join(char for char in text if not unicodedata.combining(char))
