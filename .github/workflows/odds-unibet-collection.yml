@@ -25,6 +25,7 @@ jobs:
     env:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       ODDS_MAX_REQUESTS_PER_RUN: "20"
+      PRONOFOOT_PROJECT_ROOT: ${{ github.workspace }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -41,6 +42,18 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install .
+
+      - name: Diagnostiquer le checkout et les fichiers PitchAPI futurs
+        run: |
+          echo "Checkout SHA: $(git rev-parse HEAD)"
+          echo "Workspace: $GITHUB_WORKSPACE"
+          echo "Dossier attendu: $GITHUB_WORKSPACE/data/processed/matches_future"
+          if [ -d data/processed/matches_future ]; then
+            find data/processed/matches_future -maxdepth 1 -type f -name "*.json" -printf "%f\\n" | sort
+            echo "Nombre de fichiers JSON: $(find data/processed/matches_future -maxdepth 1 -type f -name "*.json" | wc -l)"
+          else
+            echo "::warning::Le dossier matches_future est absent du checkout."
+          fi
 
       - name: Vérifier le secret Odds API
         run: |
