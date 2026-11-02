@@ -12,7 +12,9 @@ from typing import Any
 
 from .odds_api import OddsAPIClient, OddsAPIError
 
-ROOT = Path(__file__).resolve().parents[2]
+# Le module est installé dans site-packages par le workflow : __file__ ne pointe
+# alors plus vers le checkout. Le workflow fournit explicitement ce chemin.
+ROOT = Path(os.getenv("PRONOFOOT_PROJECT_ROOT") or Path.cwd()).resolve()
 FUTURE_DIR = ROOT / "data" / "processed" / "matches_future"
 RAW_DIR = ROOT / "data" / "raw" / "odds-api"
 PROCESSED_DIR = ROOT / "data" / "processed" / "odds" / "unibet"
@@ -103,10 +105,10 @@ def extract_items(payload: Any, key: str) -> list[dict[str, Any]]:
     raise ValueError(f"Réponse Odds-API.io inattendue : liste {key} absente.")
 
 
-def load_pitch_fixtures(now: datetime, deadline: datetime) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def load_pitch_fixtures(now: datetime, deadline: datetime, paths: list[Path] | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     fixtures: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
-    for path in sorted(FUTURE_DIR.glob("*.json")):
+    for path in (paths if paths is not None else sorted(FUTURE_DIR.glob("*.json"))):
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(records, list):
@@ -215,7 +217,8 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
     headers_seen: list[dict[str, str]] = []
     rate_limited = False
 
-    fixtures, local_errors = load_pitch_fixtures(generated, deadline)
+    future_files = sorted(FUTURE_DIR.glob("*.json")) if FUTURE_DIR.is_dir() else []
+    fixtures, local_errors = load_pitch_fixtures(generated, deadline, paths=future_files)
     errors.extend(local_errors)
     event_params = {
         "sport": "football", "status": "pending", "bookmaker": BOOKMAKER,
@@ -224,20 +227,23 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
     }
     events: list[dict[str, Any]] = []
     requests_attempted = 0
-    try:
-        payload, headers = client.get_json("/events", event_params)
-        requests_attempted += 1
-        headers_seen.append(headers)
-        raw_responses.append({"endpoint": "/events", "params": event_params, "response": payload, "rate_limit_headers": headers})
-        events = extract_items(payload, "events")
-        if len(events) >= EVENTS_LIMIT:
-            errors.append({"stage": "events", "error": "La réponse atteint la limite de 5000 événements ; couverture potentiellement tronquée."})
-    except OddsAPIError as exc:
-        requests_attempted += 1
-        errors.append({"stage": "events", "error": str(exc), "http_status": exc.status_code, "retry_after": exc.retry_after})
-        rate_limited = exc.status_code == 429
-    except ValueError as exc:
-        errors.append({"stage": "events", "error": str(exc)})
+    # Ne pas consommer de quota Odds-API.io si PitchAPI ne fournit aucun
+    # match éligible dans la fenêtre. Le rapport NO_FIXTURES reste versionné.
+    if fixtures:
+        try:
+            payload, headers = client.get_json("/events", event_params)
+            requests_attempted += 1
+            headers_seen.append(headers)
+            raw_responses.append({"endpoint": "/events", "params": event_params, "response": payload, "rate_limit_headers": headers})
+            events = extract_items(payload, "events")
+            if len(events) >= EVENTS_LIMIT:
+                errors.append({"stage": "events", "error": "La réponse atteint la limite de 5000 événements ; couverture potentiellement tronquée."})
+        except OddsAPIError as exc:
+            requests_attempted += 1
+            errors.append({"stage": "events", "error": str(exc), "http_status": exc.status_code, "retry_after": exc.retry_after})
+            rate_limited = exc.status_code == 429
+        except ValueError as exc:
+            errors.append({"stage": "events", "error": str(exc)})
 
     # Le filtre date de l'API est doublé par un contrôle local strict.
     bounded_events = []
@@ -321,7 +327,17 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
         {"odds_api_event_id": event_id, "decision": "skipped_request_budget"}
         for event_id in skipped_ids
     ]
+    fixtures_by_competition: dict[str, int] = {}
+    for fixture in fixtures:
+        slug = fixture["competition_slug"]
+        fixtures_by_competition[slug] = fixtures_by_competition.get(slug, 0) + 1
     summary = {
+        "project_root": str(ROOT),
+        "future_data_directory": str(FUTURE_DIR),
+        "future_files_found": len(future_files),
+        "future_files": [path.name for path in future_files],
+        "future_files_with_errors": len(local_errors),
+        "fixtures_by_competition": fixtures_by_competition,
         "pitchapi_fixtures_in_window": len(fixtures),
         "odds_api_events_in_window": len(bounded_events),
         "uniquely_matched_events": len(matched),
@@ -337,7 +353,9 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
         "rate_limit_reached": rate_limited,
         "bookmaker_requested": BOOKMAKER,
     }
-    if rate_limited:
+    if not fixtures:
+        status = "NO_FIXTURES"
+    elif rate_limited:
         status = "PARTIAL_RATE_LIMITED"
     elif errors or skipped or exclusions or any(item["odds_status"] != "available" for item in normalized_events):
         status = "PARTIAL"
@@ -384,7 +402,7 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(json.dumps({"status": report["status"], **report["summary"]}, ensure_ascii=False, indent=2))
-    return 1 if report["status"] == "PARTIAL_RATE_LIMITED" or report["errors"] else 0
+    return 1 if report["status"] in {"NO_FIXTURES", "PARTIAL_RATE_LIMITED"} or report["errors"] else 0
 
 
 if __name__ == "__main__":
