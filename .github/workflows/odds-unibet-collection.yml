@@ -49,7 +49,7 @@ jobs:
           echo "Workspace: $GITHUB_WORKSPACE"
           echo "Dossier attendu: $GITHUB_WORKSPACE/data/processed/matches_future"
           if [ -d data/processed/matches_future ]; then
-            find data/processed/matches_future -maxdepth 1 -type f -name "*.json" -printf "%f\\n" | sort
+            find data/processed/matches_future -maxdepth 1 -type f -name "*.json" -print | sort
             echo "Nombre de fichiers JSON: $(find data/processed/matches_future -maxdepth 1 -type f -name "*.json" | wc -l)"
           else
             echo "::warning::Le dossier matches_future est absent du checkout."
