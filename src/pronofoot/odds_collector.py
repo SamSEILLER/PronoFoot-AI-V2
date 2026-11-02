@@ -384,7 +384,7 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(json.dumps({"status": report["status"], **report["summary"]}, ensure_ascii=False, indent=2))
-    return 1 if report["status"] == "PARTIAL_RATE_LIMITED" else 0
+    return 1 if report["status"] == "PARTIAL_RATE_LIMITED" or report["errors"] else 0
 
 
 if __name__ == "__main__":
