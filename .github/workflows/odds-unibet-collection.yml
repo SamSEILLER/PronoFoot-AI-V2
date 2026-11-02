@@ -1,10 +1,10 @@
-name: Collecte des cotes Unibet — matchs des prochaines 48 heures
+name: Collecte des cotes - matchs prochaines 48H
 
 on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Synchronisation quotidienne des matchs PitchAPI
+      - Synchronisation des matchs PitchAPI
     types:
       - completed
     branches:
