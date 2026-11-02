@@ -58,6 +58,8 @@ TEAM_ALIASES = {
     "gil vicente barcelos": "gil vicente",
     "galatasaray istanbul": "galatasaray", "lask linz": "lask",
     "feyenoord rotterdam": "feyenoord",
+    # Odds-API.io écrit Bodoe là où PitchAPI utilise Bodø.
+    "bodoe glimt": "bodo glimt",
 }
 
 
