@@ -39,3 +39,35 @@ def test_merge_keeps_records_without_ids():
     assert merged[0]["v"] == "updated"
     assert merged[1]["v"] == "old"
     assert merged[2]["v"] == "new"
+
+
+def test_resolve_competitions_only_by_explicit_name_match():
+    from pronofoot.collector import resolve_competition_catalogue
+
+    configured = [
+        {"name": "Premier League", "slug": "gb-premier-league"},
+        {"name": "Ligue des champions UEFA", "slug": "uefa-champions-league"},
+    ]
+    catalogue = {
+        "data": {
+            "leagues": [
+                {"id": "l_ABC123", "name": "Premier League", "seasons": ["2025/2026"]},
+                {"id": "l_DEF456", "name": "UEFA Champions League", "seasons": ["2025/2026"]},
+            ]
+        }
+    }
+
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["provider_id"] == "l_ABC123"
+    assert result[0]["available_seasons"] == ["2025/2026"]
+    assert result[1]["provider_id"] is None
+    assert result[1]["mapping_status"] == "not_found"
+
+
+def test_resolve_competitions_supports_declared_aliases():
+    from pronofoot.collector import resolve_competition_catalogue
+
+    configured = [{"name": "Ligue des champions UEFA", "aliases": ["UEFA Champions League"]}]
+    catalogue = {"data": {"leagues": [{"id": "l_DEF456", "name": "UEFA Champions League", "seasons": []}]}}
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["provider_id"] == "l_DEF456"

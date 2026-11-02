@@ -22,7 +22,7 @@ def normalize_match(
         "provider_match_id": record.get("id"),
         "competition": competition.get("name"),
         "competition_slug": competition.get("slug"),
-        "provider_competition_id": league.get("id"),
+        "provider_competition_id": competition.get("provider_id") or league.get("id"),
         "season": str(season),
         "date": record.get("date"),
         "kickoff_utc": record.get("time_utc"),

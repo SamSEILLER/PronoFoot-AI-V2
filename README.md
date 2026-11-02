@@ -38,7 +38,7 @@ pytest
 
 ## Compétitions et saisons
 
-Les 11 compétitions figurent dans `config/competitions.json`. Les slugs sont des identifiants locaux hérités de l'ancien projet ; ils ne sont pas les IDs PitchAPI. Le mapping doit être résolu par comparaison avec le catalogue retourné par `/v1/leagues`. Les saisons PitchAPI sont des chaînes comme `2025/2026` ou des années calendaires. Le collecteur sélectionne les saisons récentes disponibles par compétition.
+Les 11 compétitions figurent dans `config/competitions.json`. Les slugs sont des identifiants locaux hérités de l'ancien projet ; ils ne sont pas les IDs PitchAPI. Le mapping est résolu par nom exact (ou alias explicitement déclaré) avec le catalogue retourné par `/v1/leagues`. Les entrées sans correspondance ou ambiguës restent sans ID : aucun identifiant n’est deviné. Les saisons PitchAPI sont des chaînes comme `2025/2026` ou des années calendaires. Le collecteur sélectionne les saisons récentes disponibles par compétition.
 
 ## Stockage
 

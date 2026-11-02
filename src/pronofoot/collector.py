@@ -6,11 +6,56 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from .normalizer import normalize_matches
+
+
+def _catalogue_name(value: str) -> str:
+    normalized = unicodedata.normalize("NFKD", value)
+    return "".join(char for char in normalized if not unicodedata.combining(char)).casefold().strip()
+
+
+def resolve_competition_catalogue(
+    configured_competitions: list[dict[str, Any]],
+    catalogue_payload: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Associe les compétitions par nom exact/alias ; ne devine jamais un ID fournisseur."""
+    data = catalogue_payload.get("data")
+    leagues = data.get("leagues") if isinstance(data, dict) else None
+    if not isinstance(leagues, list):
+        raise ValueError("Catalogue PitchAPI invalide : data.leagues est absent.")
+    if not all(isinstance(league, dict) for league in leagues):
+        raise ValueError("Catalogue PitchAPI invalide : une entrée n'est pas un objet.")
+
+    resolved: list[dict[str, Any]] = []
+    for competition in configured_competitions:
+        names = [competition.get("name", ""), *competition.get("aliases", [])]
+        accepted = {_catalogue_name(name) for name in names if isinstance(name, str) and name}
+        matches = [
+            league for league in leagues
+            if isinstance(league.get("name"), str)
+            and _catalogue_name(league["name"]) in accepted
+        ]
+        if len(matches) == 1:
+            league = matches[0]
+            resolved.append({
+                **competition,
+                "provider_id": league.get("id"),
+                "available_seasons": league.get("seasons", []),
+                "mapping_status": "matched" if league.get("id") else "missing_provider_id",
+            })
+        else:
+            resolved.append({
+                **competition,
+                "provider_id": None,
+                "available_seasons": [],
+                "mapping_status": "not_found" if not matches else "ambiguous",
+            })
+    return resolved
 
 
 def _season_sort_key(item: str | int | dict[str, Any]) -> tuple[int, str]:
