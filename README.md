@@ -1,52 +1,61 @@
 # PronoFoot-AI-V2
 
-Socle de collecte et de normalisation des historiques de matchs via PitchAPI.
+Socle de collecte et de normalisation des historiques de matchs de football via PitchAPI.
 
-## Périmètre V1
+## Objectif et périmètre actuel
 
-- 11 compétitions configurées.
+- 11 compétitions configurées dans `config/competitions.json`.
 - Jusqu'aux trois dernières saisons réellement disponibles par compétition.
-- Niveau 1 uniquement : historiques de matchs.
-- Conservation du JSON de réponse PitchAPI complet et normalisation des matchs.
-- Aucun appel aux endpoints de statistiques détaillées, compositions ou événements.
+- Niveau 1 : historique des matchs uniquement.
+- Conservation des réponses PitchAPI brutes et normalisation des matchs.
+- Aucun endpoint de statistiques détaillées, compositions ou événements n'est utilisé à ce stade.
+- Aucune collecte ne se déclenche automatiquement.
+
+## Fonctionnement général
+
+1. La configuration définit les compétitions suivies et le nombre de saisons souhaité.
+2. Le client communique avec PitchAPI en utilisant la clé secrète configurée dans l'environnement d'exécution.
+3. Le catalogue fournisseur est rapproché des compétitions configurées par nom exact ou alias explicite. Aucun ID fournisseur n'est deviné.
+4. Les saisons disponibles sont triées et les plus récentes sont sélectionnées.
+5. Les réponses complètes sont destinées à être archivées dans `data/raw/pitchapi/`.
+6. Les matchs sont transformés en structure commune et destinés à être stockés dans `data/processed/matches/`. Le champ `provider_record` conserve l'objet source.
 
 ## Connexion PitchAPI
 
-La documentation officielle indique :
+Paramètres prévus par le client :
+
 - Base URL : `https://api.pitchapi.dev`
 - Catalogue : `GET /v1/leagues`
 - Matchs d'une ligue/saison : `GET /v1/leagues/{id}/matches?season=...&status=played`
-- Authentification : en-tête `X-API-KEY`
-- Réponses enveloppées dans `data` (ou `error` en cas d'échec).
+- En-tête d'authentification par défaut : `X-API-KEY`
+- Variable secrète : `PITCHAPI_KEY`
 
-Référence : https://pitchapi.dev/
+La référence fournisseur est disponible sur https://pitchapi.dev/.
 
-Le client utilise `PITCHAPI_KEY`. En local, copier `.env.example` vers `.env` et renseigner la clé. Dans GitHub Actions, le secret doit être référencé explicitement dans l'environnement du workflow sous le nom `PITCHAPI_KEY`. Le dépôt ne contient aucune clé. Ne jamais la committer ni la communiquer dans une conversation.
+La clé ne doit jamais être écrite dans le dépôt, dans un fichier suivi par Git, ni partagée dans une conversation. Elle doit être fournie au futur environnement d'exécution comme secret. Aucun environnement local n'est requis ni documenté pour ce projet.
 
-## Installation
+## Exécution et déploiement
 
-Python 3.11 ou supérieur.
+Le projet est conçu pour être exécuté depuis un environnement distant (par exemple un workflow GitHub Actions ou un service d'exécution hébergé), avec les dépendances et secrets configurés dans cet environnement.
 
-```bash
-python -m venv .venv
-# Linux/macOS
-source .venv/bin/activate
-# Windows PowerShell : .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-pytest
-```
+**Aucun workflow d'exécution distant n'est encore configuré dans ce dépôt.** Il n'existe donc pas encore de procédure de lancement opérationnelle. La mise en place de cet environnement fera l'objet d'une étape séparée, après validation du code et des tests.
 
-## Compétitions et saisons
+## Structure du dépôt
 
-Les 11 compétitions figurent dans `config/competitions.json`. Les slugs sont des identifiants locaux hérités de l'ancien projet ; ils ne sont pas les IDs PitchAPI. Le mapping est résolu par nom exact (ou alias explicitement déclaré) avec le catalogue retourné par `/v1/leagues`. Les entrées sans correspondance ou ambiguës restent sans ID : aucun identifiant n’est deviné. Les saisons PitchAPI sont des chaînes comme `2025/2026` ou des années calendaires. Le collecteur sélectionne les saisons récentes disponibles par compétition.
+- `config/competitions.json` : liste des compétitions et limite de saisons.
+- `src/pronofoot/pitchapi.py` : client HTTP PitchAPI.
+- `src/pronofoot/collector.py` : rapprochement du catalogue, sélection des saisons et fonctions de persistance.
+- `src/pronofoot/normalizer.py` : conversion des objets match vers un format commun.
+- `src/pronofoot/errors.py` : exception dédiée aux erreurs PitchAPI.
+- `data/raw/pitchapi/` : emplacement prévu pour les réponses brutes.
+- `data/processed/` : emplacement prévu pour les données normalisées.
+- `tests/` : tests automatisés.
+- `docs/` : documentation technique et explications du code.
 
-## Stockage
+## Documentation
 
-- `data/raw/pitchapi/{competition_slug}/{season}.json` : enveloppe de réponse complète, plus métadonnées de collecte.
-- `data/processed/matches/{competition_slug}.json` : matchs normalisés, avec l'objet source complet dans `provider_record`.
+Lire [l'explication de l'architecture et du code](docs/architecture-et-code.md) pour comprendre le rôle de chaque fichier, le cheminement des données et les limites actuelles.
 
-Les données générées sont ignorées par Git. Les saisons avec slash sont enregistrées avec un tiret dans le nom de fichier.
+## État et précautions
 
-## État et sécurité d'exécution
-
-Le client sait interroger le catalogue et les matchs d'une saison, mais aucun script ne lance de collecte automatiquement. Aucun appel réseau n'a été lancé pendant cet audit. La première vérification réelle devra se limiter à une seule requête catalogue, puis à la validation du mapping des 11 compétitions. La collecte historique ne sera lancée qu'après validation explicite de la couverture.
+Le socle technique est présent, mais la connexion réelle, la couverture effective du catalogue, les tests et le déploiement distant restent à valider. Aucune collecte historique ne doit être lancée avant validation explicite de la couverture des 11 compétitions et des saisons disponibles.
