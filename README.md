@@ -32,11 +32,12 @@ Chaque match normalisé porte `match_category` (`past` ou `future`) et son ident
 
 Le flux PitchAPI `played` confirme qu'un match doit être classé dans l'historique. La synchronisation actualise alors son entrée historique et retire son identifiant du fichier futur. La date seule ne suffit pas : un match reporté ou dont le statut est incertain n'est pas supprimé uniquement parce que son horaire initial est passé. Les matchs absents du flux `upcoming` sont conservés jusqu'à confirmation dans `played`.
 
-## Automatisation
+## Workflows GitHub Actions
 
-Le workflow **Synchronisation quotidienne des matchs PitchAPI** s'exécute chaque jour à 02:00 heure de Paris et peut aussi être déclenché manuellement. Il utilise le secret GitHub Actions `PITCHAPI_KEY`. GitHub planifie les événements en UTC ; le workflow contrôle le fuseau `Europe/Paris` pour couvrir les changements heure d'été / heure d'hiver.
+- **Synchronisation quotidienne des matchs PitchAPI** : exécution automatique chaque jour à 02:00, heure de Paris, et lancement manuel possible. Elle met à jour les matchs passés et, si `match_futur=true`, les matchs à venir ; les JSON modifiés sont versionnés sur `main`.
+- **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
 
-Consulter [la documentation des workflows](docs/workflows.md).
+Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md) pour les étapes de lancement, les contrôles et les détails de planification.
 
 ## Architecture
 
