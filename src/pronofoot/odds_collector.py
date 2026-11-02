@@ -51,6 +51,13 @@ TEAM_ALIASES = {
     "ogc nice": "nice", "stade brest 29": "brest", "aj auxerre": "auxerre",
     "angers sco": "angers", "sevilla fc": "sevilla", "sl benfica": "benfica",
     "benfica lisbon": "benfica", "sporting cp": "sporting",
+    # Variantes constatées dans les événements Odds-API.io du 2026-11-02.
+    "ca osasuna": "osasuna", "stade reims": "reims",
+    "sochaux montbeliard": "sochaux", "nancy lorraine": "nancy",
+    "acf fiorentina": "fiorentina", "atalanta bc": "atalanta",
+    "gil vicente barcelos": "gil vicente",
+    "galatasaray istanbul": "galatasaray", "lask linz": "lask",
+    "feyenoord rotterdam": "feyenoord",
 }
 
 
