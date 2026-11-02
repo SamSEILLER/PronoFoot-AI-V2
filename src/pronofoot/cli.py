@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +50,7 @@ def run_historical_collection(
     report: dict[str, Any] = {
         "provider": "pitchapi",
         "mode": "daily_match_sync",
+        "started_at_utc": datetime.now(UTC).isoformat(),
         "match_futur": match_futur,
         "seasons_limit": limit,
         "seasons_policy": "all_available" if limit is None else "latest_limited",
@@ -127,6 +129,15 @@ def run_historical_collection(
 
     summary_path = processed_root.parent / "collection_report.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
+    report["completed_at_utc"] = datetime.now(UTC).isoformat()
+    report["generated_at_utc"] = report["completed_at_utc"]
+    report["competitions_total"] = len(report["competitions"])
+    report["competitions_collected"] = sum(item.get("status") == "collected" for item in report["competitions"])
+    report["competitions_failed"] = report["competitions_total"] - report["competitions_collected"]
+    report["past_matches"] = sum(season.get("played_matches", 0) for item in report["competitions"] for season in item.get("seasons", []))
+    report["future_matches"] = sum(season.get("future_matches") or 0 for item in report["competitions"] for season in item.get("seasons", []))
+    report["status"] = "COMPLETE" if report["competitions_failed"] == 0 else "PARTIAL"
+    report["last_successful_collection_at_utc"] = report["completed_at_utc"] if report["status"] == "COMPLETE" else None
     summary_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
 
