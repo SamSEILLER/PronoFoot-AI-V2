@@ -1,0 +1,98 @@
+"""Build a public, provider-neutral health summary for the frontend."""
+from __future__ import annotations
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+MAX_AGE_HOURS = 24
+
+def _read(path: Path) -> dict[str, Any] | None:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else None
+    except (OSError, ValueError):
+        return None
+
+def _date(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.astimezone(UTC) if parsed.tzinfo else None
+    except ValueError:
+        return None
+
+def _iso(value: datetime | None) -> str | None:
+    return value.isoformat().replace("+00:00", "Z") if value else None
+
+def _latest_pitch_success(root: Path) -> datetime | None:
+    dates = []
+    for folder in (root / "data/raw/pitchapi", root / "data/raw/pitchapi_future"):
+        if folder.exists():
+            for path in folder.glob("*/*.json"):
+                payload = _read(path)
+                stamp = _date(payload.get("collected_at")) if payload else None
+                if stamp:
+                    dates.append(stamp)
+    return max(dates) if dates else None
+
+def _latest_odds_reports(root: Path) -> list[dict[str, Any]]:
+    reports = []
+    base = root / "data/processed/odds/unibet"
+    if base.exists():
+        for path in base.glob("*/collection-report-*.json"):
+            report = _read(path)
+            if report and _date(report.get("generated_at_utc")):
+                reports.append(report)
+    return sorted(reports, key=lambda x: _date(x.get("generated_at_utc")) or datetime.min.replace(tzinfo=UTC))
+
+def _source_status(last_success: datetime | None, now: datetime, failed: bool, warning: bool) -> dict[str, Any]:
+    age = round(max(0.0, (now - last_success).total_seconds() / 3600), 2) if last_success else None
+    fresh = age is not None and age <= MAX_AGE_HOURS
+    state = "error" if failed and not fresh else "warning" if not fresh or warning or failed else "ok"
+    return {"status": state, "last_success_at_utc": _iso(last_success), "age_hours": age,
+            "fresh_within_24h": fresh, "threshold_hours": MAX_AGE_HOURS}
+
+def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    pitch = _read(root / "data/processed/collection_report.json") or {}
+    pstatus = str(pitch.get("status", "UNKNOWN")).upper()
+    psuccess = _date(pitch.get("last_successful_collection_at_utc")) or _latest_pitch_success(root)
+    history = _source_status(psuccess, current, pstatus in {"FAILED", "ERROR"},
+        pstatus in {"PARTIAL", "RUNNING", "UNKNOWN"} or bool(pitch.get("competitions_failed")))
+    history.update({"provider": "PitchAPI", "collection_status": pstatus,
+        "competitions_total": pitch.get("competitions_total", len(pitch.get("competitions", []))),
+        "competitions_collected": pitch.get("competitions_collected"),
+        "competitions_failed": pitch.get("competitions_failed"),
+        "last_attempt_at_utc": pitch.get("generated_at_utc") or pitch.get("started_at_utc")})
+
+    reports = _latest_odds_reports(root)
+    latest = reports[-1] if reports else {}
+    good = [x for x in reports if str(x.get("status", "")).upper() in {"COMPLETE", "NO_FIXTURES"} and not x.get("errors")]
+    osuccess = _date(good[-1].get("generated_at_utc")) if good else None
+    ostatus = str(latest.get("status", "UNKNOWN")).upper()
+    summary = latest.get("summary") if isinstance(latest.get("summary"), dict) else {}
+    anomalies = sum(int(summary.get(k, 0) or 0) for k in (
+        "future_files_with_errors", "unmatched_or_ambiguous_fixtures", "events_without_unibet_markets",
+        "events_not_returned_by_multi", "events_skipped_request_budget"))
+    odds = _source_status(osuccess, current, ostatus in {"FAILED", "ERROR", "PARTIAL_RATE_LIMITED"},
+        ostatus in {"PARTIAL", "PARTIAL_RATE_LIMITED", "UNKNOWN"} or anomalies > 0 or bool(latest.get("errors")))
+    odds.update({"provider": "Odds-API.io / Unibet", "collection_status": ostatus,
+        "last_attempt_at_utc": latest.get("generated_at_utc"), "anomalies": anomalies,
+        "summary": summary, "errors": latest.get("errors", [])})
+    states = {history["status"], odds["status"]}
+    overall = "error" if states == {"error"} else "warning" if states != {"ok"} else "ok"
+    return {"schema_version": 1, "generated_at_utc": _iso(current), "status": overall,
+        "label": {"ok": "Opérationnel", "warning": "Vigilance", "error": "Indisponible"}[overall],
+        "threshold_hours": MAX_AGE_HOURS, "history": history, "odds": odds}
+
+def main() -> None:
+    output = ROOT / "data/processed/site-status.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(build_site_status(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(output)
+
+if __name__ == "__main__":
+    main()
