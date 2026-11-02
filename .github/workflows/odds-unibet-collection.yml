@@ -1,0 +1,95 @@
+name: Collecte des cotes Unibet — matchs des prochaines 48 heures
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Synchronisation quotidienne des matchs PitchAPI
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: odds-unibet-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.run_attempt == 1) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      ODDS_MAX_REQUESTS_PER_RUN: "20"
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Vérifier le secret Odds API
+        run: |
+          test -n "$ODDS_API_KEY" || { echo "::error::Le secret ODDS_API_KEY est absent."; exit 1; }
+
+      - name: Collecter les marchés Unibet des matchs à 48 heures
+        run: python -m pronofoot.odds_collector
+
+      - name: Résumé de collecte
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = sorted(Path("data/processed/odds/unibet").glob("*/collection-report-*.json"))
+          if files:
+              report = json.loads(files[-1].read_text(encoding="utf-8"))
+              summary = report.get("summary", {})
+              with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+                  out.write("## Collecte Odds API / Unibet\n\n")
+                  out.write(f"- Statut : **{report.get('status')}**\n")
+                  for key, value in summary.items():
+                      out.write(f"- {key} : {value}\n")
+          PY
+
+      - name: Vérifier les changements
+        if: always()
+        run: git diff --check
+
+      - name: Versionner les snapshots dans main
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/odds-api data/processed/odds
+          if git diff --cached --quiet; then
+            echo "Aucune donnée Odds API modifiée."
+          else
+            git commit -m "data: collect Unibet odds for next 48 hours"
+            git push origin HEAD:main
+          fi
+
+      - name: Artifact de diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unibet-odds-snapshot
+          path: |
+            data/raw/odds-api/
+            data/processed/odds/
+          if-no-files-found: warn
+          retention-days: 30

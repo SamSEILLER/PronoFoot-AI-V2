@@ -1,128 +1,109 @@
 # Architecture et explication du code
 
-Ce document décrit le flux des matchs passés et futurs depuis PitchAPI jusqu'au dépôt Git.
+Ce document décrit la chaîne de collecte des matchs PitchAPI et des cotes Unibet via Odds-API.io.
 
 ## 1. Vue d'ensemble
 
-```text
-config/competitions.json (match_futur)
-        |
-        v
-Catalogue PitchAPI et validation des IDs
-        |
-        v
-Sélection des 3 saisons récentes
-        |
-        +------------------------------+
-        |                              |
-        v                              v
-status=played                    status=upcoming
-        |                              |
-        v                              v
-data/raw/pitchapi/               data/raw/pitchapi_future/
-        |                              |
-        v                              v
-data/processed/matches/          data/processed/matches_future/
-        |                              |
-        +--------------+---------------+
-                       |
-                       v
-         commit des JSON dans main
-```
+PitchAPI
+   |
+   +--> data/raw/pitchapi/ ---------> data/processed/matches/
+   |
+   +--> data/raw/pitchapi_future/ --> data/processed/matches_future/
+                                           |
+                                           v
+                                Filtre strict 48 heures
+                                           |
+                                           v
+Odds-API.io /events (Unibet, pending, from/to)
+                                           |
+                                           v
+                          Rapprochement compétition,
+                          équipes et coup d'envoi
+                                           |
+                                           v
+                           /odds/multi par lots de 10
+                                           |
+                            +--------------+--------------+
+                            |                             |
+                            v                             v
+                 data/raw/odds-api/          data/processed/odds/unibet/
+                            |                             |
+                            +--------------+--------------+
+                                           |
+                                           v
+                                  commit dans main
 
-La synchronisation est lancée manuellement ou automatiquement chaque jour à 02:00, heure de Paris.
+## 2. Matchs PitchAPI
 
-## 2. Configuration
+Fichier de configuration : config/competitions.json.
 
-Fichier : `config/competitions.json`
-
-Il contient les 11 compétitions suivies, leurs slugs internes, les IDs PitchAPI validés et la limite de saisons. Le booléen `match_futur` active ou désactive les appels `status=upcoming`. Il vaut actuellement `true`.
-
-Le slug est un identifiant interne. Il ne doit jamais être utilisé comme ID PitchAPI. L'ID fournisseur est contrôlé à partir du catalogue réel.
+Le dépôt suit 11 compétitions. Les matchs passés et futurs sont récupérés par le client PitchAPI existant, puis stockés dans des fichiers distincts. Le flux played confirme le passage vers l'historique ; la date seule ne déclenche pas ce transfert.
 
 ## 3. Client PitchAPI
 
-Fichier : `src/pronofoot/pitchapi.py`
+Fichier : src/pronofoot/pitchapi.py.
 
-`PitchAPIClient` centralise les échanges HTTP :
-- `list_leagues()` récupère le catalogue ;
-- `get_league_matches()` récupère les matchs d'une ligue, d'une saison et d'un statut (`played` ou `upcoming`) ;
-- `get_json()` gère la requête, l'authentification, le délai maximal et la validation de la réponse.
+PitchAPIClient centralise l'authentification, les requêtes HTTPS, les délais d'attente et la validation des réponses PitchAPI. Le collecteur Odds API ne réinterroge pas ce client : il réutilise les matchs futurs déjà versionnés dans le dépôt.
 
-Aucun nouveau fournisseur ni endpoint n'a été ajouté : les deux catégories utilisent la route de matchs existante avec un statut différent.
+## 4. Collecte des cotes Unibet
 
-## 4. Classement et transfert des matchs
+### Client API
 
-Le flux `played` est la source d'autorité pour l'historique. Un match est classé `past` lorsqu'il est renvoyé par ce flux, et non simplement parce que son heure de coup d'envoi initial est passée. Cela évite de classer prématurément une rencontre reportée ou encore en cours.
+Fichier : src/pronofoot/odds_api.py.
 
-Le flux `upcoming` actualise le calendrier futur. Lorsqu'un identifiant `provider_match_id` apparaît dans `played`, l'entrée est mise à jour dans l'historique puis retirée du fichier futur.
+OddsAPIClient :
+- utilise la base https://api.odds-api.io/v3 ;
+- transmet la clé ODDS_API_KEY comme paramètre d'authentification, sans la journaliser ni l'enregistrer dans les fichiers ;
+- expose une méthode GET JSON ;
+- remonte HTTP 429 comme une erreur spécifique avec le délai Retry-After, sans relancer automatiquement la requête.
 
-Un match absent du flux `upcoming` n'est pas supprimé automatiquement : il peut avoir été reporté, suspendu ou temporairement omis par le fournisseur. Il reste conservé jusqu'à confirmation dans `played`.
+### Collecteur
 
-## 5. Collecte et persistance
+Fichier : src/pronofoot/odds_collector.py.
 
-Fichier : `src/pronofoot/collector.py`
+- load_pitch_fixtures() lit les matchs futurs locaux et applique la fenêtre glissante de 48 heures.
+- competition_for_event() associe un événement Odds API à une compétition configurée uniquement par alias exact.
+- match_events() exige la compétition, l'ordre domicile/extérieur et un coup d'envoi distant de dix minutes maximum. Les associations ambiguës sont rejetées.
+- market_line_count() compte les lignes sans transformer leur contenu.
+- run_collection() fait une requête de découverte des événements, puis des appels /odds/multi par lots de dix.
+- Les réponses brutes et les snapshots traités sont écrits dans des dossiers distincts.
 
-- `resolve_competition_catalogue()` valide les correspondances ;
-- `select_latest_seasons()` sélectionne les saisons les plus récentes ;
-- `extract_match_records()` extrait les objets match ;
-- `save_season_payload()` écrit les réponses brutes ;
-- `save_normalized_matches()` fusionne les matchs passés ;
-- `sync_future_matches()` actualise les matchs futurs et retire ceux confirmés dans `played` ;
-- `merge_normalized_records()` déduplique par identifiant fournisseur.
+Aucun paramètre markets n'est envoyé à /odds/multi : le collecteur demande tous les marchés renvoyés pour Unibet. Les objets de marché sont conservés tels quels, y compris leurs lignes, sélections, prix, updatedAt et champs supplémentaires.
 
-Les matchs normalisés sans identifiant fournisseur restent distincts car ils ne peuvent pas être dédupliqués de façon fiable.
+## 5. Budget et couverture
 
-## 6. Normalisation
+Le budget ODDS_MAX_REQUESTS_PER_RUN vaut 20 par défaut et comprend la découverte /events. Les appels de prix sont regroupés par dix événements. Les événements non traités à cause du budget sont explicitement signalés. Après HTTP 429, aucun autre appel n'est envoyé.
 
-Fichier : `src/pronofoot/normalizer.py`
+Ce budget est une limite interne par exécution, pas une mesure du quota contractuel du compte. Une collecte partielle n'est jamais présentée comme complète. Une cote absente n'est ni inventée ni remplacée par un snapshot ancien.
 
-Chaque match normalisé contient notamment :
-- `provider_match_id` et `match_id` ;
-- `match_category` (`past` ou `future`) ;
-- la compétition, la saison et les équipes ;
-- la date, l'heure UTC, le score et le statut fournis ;
-- `raw_file`, le chemin vers la réponse brute ;
-- `provider_record`, l'objet fournisseur original.
+## 6. Arborescence
 
-Les valeurs absentes ne sont pas inventées : elles restent nulles.
-
-## 7. Arborescence des données
-
-```text
 data/
 ├── raw/
-│   ├── pitchapi/                 # Réponses des matchs passés
-│   └── pitchapi_future/          # Réponses des matchs à venir
+│   ├── pitchapi/
+│   ├── pitchapi_future/
+│   └── odds-api/YYYY-MM-DD/
 └── processed/
-    ├── matches/                  # Un JSON historique par compétition
-    ├── matches_future/           # Un JSON futur par compétition
-    └── collection_report.json
-```
+    ├── matches/
+    ├── matches_future/
+    ├── collection_report.json
+    └── odds/unibet/YYYY-MM-DD/
 
-Les fichiers bruts et normalisés sont séparés, de même que les catégories passées et futures. Les données sont versionnées directement dans Git sur `main`, sans archive ZIP.
+Les réponses Odds-API.io brutes sont conservées dans data/raw/odds-api/. Les snapshots normalisés et les rapports sont conservés dans data/processed/odds/unibet/.
 
-## 8. Automatisation GitHub Actions
+## 7. Workflows GitHub Actions
 
-Le workflow `.github/workflows/pitchapi-historical.yml` :
-1. est déclenchable manuellement ;
-2. est planifié à 00:00 et 01:00 UTC, puis contrôle le fuseau `Europe/Paris` pour ne lancer la collecte qu'à 02:00 heure locale ;
-3. récupère les fichiers déjà versionnés dans `main` ;
-4. collecte les statuts `played` et, si `match_futur=true`, `upcoming` ;
-5. met à jour les fichiers et le rapport ;
-6. commit les JSON modifiés sur `main` ;
-7. publie un artifact de diagnostic conservé 30 jours.
+- .github/workflows/pitchapi-historical.yml : collecte quotidienne des matchs passés et futurs.
+- .github/workflows/odds-unibet-collection.yml : s'exécute après le succès de la collecte PitchAPI planifiée ou manuellement. Il ne se déclenche pas après une collecte PitchAPI manuelle.
+- Les deux workflows commitent les données sur main.
+- Le secret PITCHAPI_KEY est utilisé par le premier ; ODDS_API_KEY par le second.
 
-GitHub Actions peut retarder un événement planifié : l'horaire cible est 02:00, sans garantie de démarrage à la minute exacte. Le workflow utilise le secret `PITCHAPI_KEY` et la permission `contents: write`.
+## 8. Tests et limites
 
-## 9. Tests et limites
+Les tests unitaires couvrent la fenêtre temporelle, le rapprochement strict, le comptage des lignes, le regroupement des événements et la conservation des marchés Unibet. Leur présence ne prouve pas qu'ils ont été exécutés sur GitHub Actions. Une première exécution réelle est nécessaire pour valider les paramètres acceptés par le compte, la couverture Unibet et les quotas effectifs.
 
-Le dossier `tests/` contient des tests unitaires pour la normalisation, la sélection des saisons, la persistance et le transfert des matchs futurs. Le commit du code ne prouve pas que les tests ont été exécutés : leur statut devra être confirmé par une exécution GitHub Actions.
+## 9. Sécurité
 
-La source PitchAPI reste la référence du statut. La date seule ne déclenche pas un transfert. La cohérence interne des fichiers ne prouve pas l'exhaustivité absolue des données fournisseur.
-
-## 10. Sécurité
-
-- Ne jamais committer la clé PitchAPI.
-- Fournir `PITCHAPI_KEY` uniquement comme secret GitHub Actions.
-- Ne jamais afficher la valeur du secret dans les logs.
+- Ne jamais committer PITCHAPI_KEY ou ODDS_API_KEY.
+- Ne jamais afficher une clé dans les logs.
+- Les paramètres bruts sauvegardés excluent la clé API.

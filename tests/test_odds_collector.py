@@ -1,0 +1,114 @@
+import json
+from datetime import UTC, datetime, timedelta
+
+from pronofoot.odds_collector import (
+    competition_for_event,
+    load_pitch_fixtures,
+    market_line_count,
+    match_events,
+    parse_datetime,
+    run_collection,
+)
+
+
+def test_parse_datetime_requires_timezone():
+    assert parse_datetime("2026-11-02T12:00:00Z") == datetime(2026, 11, 2, 12, tzinfo=UTC)
+    assert parse_datetime("2026-11-02T12:00:00") is None
+
+
+def test_competition_mapping_uses_odds_league_slug():
+    assert competition_for_event({"league": {"slug": "england-premier-league"}}) == "gb-premier-league"
+    assert competition_for_event({"league": {"name": "France - Ligue 1"}}) == "fr-ligue-1"
+    assert competition_for_event({"league": {"name": "Unknown League", "slug": "unknown"}}) is None
+
+
+def test_market_line_count_keeps_every_market_line():
+    markets = [
+        {"name": "ML", "odds": [{"home": "2.0", "draw": "3.0", "away": "4.0"}]},
+        {"name": "Totals", "odds": [{"hdp": 1.5}, {"hdp": 2.5}, {"hdp": 3.5}]},
+    ]
+    assert market_line_count(markets) == 4
+
+
+def test_matching_requires_unique_competition_teams_and_kickoff():
+    kickoff = datetime(2026, 11, 2, 18, tzinfo=UTC)
+    fixtures = [{
+        "competition_slug": "fr-ligue-1", "pitchapi_match_id": "p1",
+        "home_team": "Paris Saint-Germain", "away_team": "Lorient", "kickoff": kickoff,
+    }]
+    events = [{
+        "id": 42, "home": "Paris Saint-Germain FC", "away": "Lorient",
+        "date": kickoff.isoformat(), "league": {"slug": "france-ligue-1"},
+    }]
+    matched, excluded = match_events(fixtures, events)
+    assert len(matched) == 1
+    assert matched[0]["odds_api_event_id"] == "42"
+    assert excluded == []
+
+
+def test_load_pitch_fixtures_filters_strict_48h_window(tmp_path, monkeypatch):
+    import pronofoot.odds_collector as collector
+
+    now = datetime(2026, 11, 2, 12, tzinfo=UTC)
+    monkeypatch.setattr(collector, "FUTURE_DIR", tmp_path)
+    (tmp_path / "fr-ligue-1.json").write_text(json.dumps([
+        {"match_category": "future", "provider_match_id": "inside", "competition_slug": "fr-ligue-1",
+         "home_team": "A", "away_team": "B", "kickoff_utc": (now + timedelta(hours=12)).isoformat()},
+        {"match_category": "future", "provider_match_id": "outside", "competition_slug": "fr-ligue-1",
+         "home_team": "C", "away_team": "D", "kickoff_utc": (now + timedelta(hours=49)).isoformat()},
+    ]), encoding="utf-8")
+    fixtures, errors = load_pitch_fixtures(now, now + timedelta(hours=48))
+    assert [item["pitchapi_match_id"] for item in fixtures] == ["inside"]
+    assert errors == []
+
+
+class FakeOddsClient:
+    def __init__(self, payloads):
+        self.payloads = iter(payloads)
+        self.calls = []
+
+    def get_json(self, path, params):
+        self.calls.append((path, params))
+        return next(self.payloads), {"X-RateLimit-Remaining": "99"}
+
+
+def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path, monkeypatch):
+    import pronofoot.odds_collector as collector
+
+    now = datetime(2026, 11, 2, 12, tzinfo=UTC)
+    future_dir = tmp_path / "future"
+    future_dir.mkdir()
+    (future_dir / "fr-ligue-1.json").write_text(json.dumps([
+        {"match_category": "future", "provider_match_id": f"p{i}", "competition_slug": "fr-ligue-1",
+         "home_team": f"Home {i}", "away_team": f"Away {i}",
+         "kickoff_utc": (now + timedelta(hours=5)).isoformat()}
+        for i in range(12)
+    ]), encoding="utf-8")
+    monkeypatch.setattr(collector, "ROOT", tmp_path)
+    monkeypatch.setattr(collector, "FUTURE_DIR", future_dir)
+    monkeypatch.setattr(collector, "RAW_DIR", tmp_path / "raw")
+    monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
+    events = [
+        {"id": i, "home": f"Home {i}", "away": f"Away {i}",
+         "date": (now + timedelta(hours=5)).isoformat(),
+         "league": {"slug": "france-ligue-1"}}
+        for i in range(12)
+    ]
+    markets = [
+        {"name": "ML", "updatedAt": "2026-11-02T11:59:00Z",
+         "odds": [{"home": "2.1", "draw": "3.2", "away": "3.8"}]},
+        {"name": "Totals", "updatedAt": "2026-11-02T11:59:00Z",
+         "odds": [{"hdp": 1.5, "over": "1.2", "under": "4.5"},
+                  {"hdp": 2.5, "over": "1.9", "under": "1.9"}]},
+    ]
+    client = FakeOddsClient([events, [{"id": i, "bookmakers": {"Unibet": markets}} for i in range(10)],
+                            [{"id": i, "bookmakers": {"Unibet": markets}} for i in range(10, 12)]])
+    report = run_collection(now=now, client=client, max_requests=5)
+    assert [call[0] for call in client.calls] == ["/events", "/odds/multi", "/odds/multi"]
+    assert all(call[1].get("bookmaker") == "Unibet" for call in client.calls[:1])
+    assert all(call[1].get("bookmakers") == "Unibet" and "markets" not in call[1] for call in client.calls[1:])
+    assert report["summary"]["requests_attempted"] == 3
+    assert report["summary"]["price_line_count"] == 36
+    assert report["status"] == "COMPLETE"
+    assert report["events"][0]["markets"] == markets
+    assert report["events"][0]["raw_response_file"].startswith("data/raw/odds-api/")

@@ -1,30 +1,26 @@
 # Workflows GitHub Actions
 
-Ce document décrit les workflows réellement présents dans `.github/workflows/` et la manière de les utiliser.
+Ce document décrit les workflows réellement présents dans .github/workflows/ et la manière de les utiliser.
 
 ## 1. Vue d'ensemble
 
 | Workflow GitHub Actions | Déclenchement | Effet |
 |---|---|---|
-| **Synchronisation quotidienne des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et, si activé, les matchs à venir ; met à jour les JSON et les commit sur `main` |
-| **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier `main` |
+| **Synchronisation quotidienne des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
+| **Collecte des cotes Unibet — matchs des prochaines 48 heures** | Après le succès de la collecte PitchAPI planifiée, ou manuel | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
+| **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
 
-Le stockage historique est déjà initialisé dans `main`. Le workflow de bootstrap ponctuel n'est donc plus nécessaire.
+Le stockage historique est déjà initialisé dans main. Le workflow de bootstrap ponctuel n'est donc plus nécessaire.
 
 ## 2. Synchronisation quotidienne des matchs PitchAPI
 
-Fichier : `.github/workflows/pitchapi-historical.yml`
+Fichier : .github/workflows/pitchapi-historical.yml
 
 ### Déclenchement manuel
 
-Pour lancer une synchronisation sans attendre l'horaire quotidien :
-
-1. Ouvrir l'onglet **Actions** du dépôt GitHub.
+1. Ouvrir l'onglet Actions du dépôt GitHub.
 2. Sélectionner **Synchronisation quotidienne des matchs PitchAPI**.
-3. Cliquer sur **Run workflow**.
-4. Choisir la branche `main`.
-5. Confirmer avec **Run workflow**.
-6. Ouvrir l'exécution créée et attendre la fin du job.
+3. Cliquer sur Run workflow, choisir main, puis confirmer.
 
 Le lancement manuel exécute immédiatement la synchronisation, sans contrôle de l'horaire.
 
@@ -35,97 +31,102 @@ Le workflow vise **02:00, heure de Paris**, tous les jours. GitHub Actions utili
 - 00:00 UTC lorsque Paris est à l'heure d'été (UTC+2) ;
 - 01:00 UTC lorsque Paris est à l'heure d'hiver (UTC+1).
 
-Un contrôle dans le workflow vérifie le fuseau `Europe/Paris` et ne laisse passer que l'exécution correspondant à 02:00 locale. L'autre exécution planifiée s'arrête sans appeler PitchAPI.
-
-GitHub peut retarder les événements planifiés en période de forte charge : 02:00 est l'horaire cible, pas une garantie de démarrage à la minute exacte.
+Un contrôle dans le workflow vérifie le fuseau Europe/Paris et ne laisse passer que l'exécution correspondant à 02:00 locale. L'autre exécution planifiée s'arrête sans appeler PitchAPI. GitHub peut retarder les événements planifiés.
 
 ### Ce que fait la synchronisation
 
-1. Récupère la branche `main`, avec les JSON déjà versionnés.
-2. Lit `config/competitions.json` et vérifie les correspondances avec le catalogue PitchAPI.
-3. Sélectionne jusqu'aux trois saisons les plus récentes disponibles pour chaque compétition.
-4. Récupère les rencontres `status=played`, met à jour les réponses brutes et fusionne les matchs normalisés dans l'historique.
-5. Si `match_futur=true`, récupère également `status=upcoming` et actualise les fichiers du calendrier futur.
-6. Écrit le rapport, contrôle les changements puis commit et push les JSON modifiés sur `main`.
+1. Récupère la branche main, avec les JSON déjà versionnés.
+2. Lit config/competitions.json et vérifie les correspondances avec le catalogue PitchAPI.
+3. Sélectionne jusqu'aux trois saisons les plus récentes disponibles.
+4. Récupère les rencontres status=played, met à jour les réponses brutes et fusionne les matchs normalisés dans l'historique.
+5. Si match_futur=true, récupère également status=upcoming et actualise les fichiers du calendrier futur.
+6. Écrit le rapport, puis commit et push les JSON modifiés sur main.
 7. Publie un artifact de diagnostic conservé 30 jours.
 
-La fusion se fait avec `provider_match_id` : une rencontre déjà connue est actualisée, une nouvelle rencontre est ajoutée. Les saisons et matchs existants qui ne sont pas renvoyés lors d'une collecte ne sont pas supprimés.
+La fusion se fait avec provider_match_id. Les saisons et matchs existants qui ne sont pas renvoyés lors d'une collecte ne sont pas supprimés.
 
-### Activer ou désactiver les matchs futurs
+### Classement et stockage des rencontres
 
-Dans `config/competitions.json` :
+- Matchs passés bruts : data/raw/pitchapi/{slug}/{season}.json.
+- Matchs passés normalisés : data/processed/matches/{slug}.json.
+- Matchs futurs bruts : data/raw/pitchapi_future/{slug}/{season}.json.
+- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.
 
-- `"match_futur": true` : collecte les statuts `played` et `upcoming` ;
-- `"match_futur": false` : collecte uniquement `played`.
+Le flux PitchAPI played est la référence pour le passage vers l'historique. La date initiale seule ne suffit pas à classer un match comme passé.
 
-Désactiver ce paramètre ne supprime pas les fichiers futurs déjà enregistrés. La collecte future reprendra si le paramètre repasse à `true`.
+## 3. Collecte des cotes Unibet — matchs des prochaines 48 heures
 
-### Classement des rencontres
+Fichier : .github/workflows/odds-unibet-collection.yml
 
-Les fichiers sont séparés selon leur catégorie :
+### Déclenchement automatique
 
-- Matchs passés bruts : `data/raw/pitchapi/{slug}/{season}.json`.
-- Matchs passés normalisés : `data/processed/matches/{slug}.json`.
-- Matchs futurs bruts : `data/raw/pitchapi_future/{slug}/{season}.json`.
-- Matchs futurs normalisés : `data/processed/matches_future/{slug}.json`.
+Le workflow est déclenché par la fin de **Synchronisation quotidienne des matchs PitchAPI**, uniquement lorsque :
+- la collecte PitchAPI a été déclenchée par le cron schedule ;
+- elle s'est terminée avec le résultat success ;
+- il s'agit de la première tentative.
 
-Le flux PitchAPI `played` est la référence pour le passage vers l'historique. Lorsqu'un ID est présent dans `played`, la rencontre est actualisée dans l'historique et retirée du fichier futur. La date de coup d'envoi initiale ne suffit pas à elle seule : un match reporté ou retardé reste futur tant que PitchAPI ne le confirme pas dans `played`.
+Une collecte PitchAPI lancée manuellement ne déclenche donc pas une collecte de cotes supplémentaire. Le workflow Unibet n'a pas de cron séparé.
 
-Une rencontre absente du flux `upcoming` n'est pas supprimée sur ce seul motif. Elle est conservée jusqu'à confirmation dans `played`, afin de limiter les pertes en cas de report ou d'omission temporaire du fournisseur.
+### Déclenchement manuel
 
-Chaque objet normalisé porte `match_category` (`past` ou `future`) et `provider_match_id`.
+1. Ouvrir l'onglet Actions du dépôt V2.
+2. Sélectionner **Collecte des cotes Unibet — matchs des prochaines 48 heures**.
+3. Cliquer sur Run workflow.
+4. Choisir main, puis confirmer.
+5. Consulter le statut et le rapport de collecte.
 
-### Rapport et vérifications après exécution
+### Fonctionnement et limite de requêtes
 
-Le rapport principal est `data/processed/collection_report.json`. Pour chaque compétition et saison, consulter notamment :
+Le collecteur src/pronofoot/odds_collector.py :
+1. lit les fichiers data/processed/matches_future/ sans appeler PitchAPI ;
+2. conserve les matchs dont le coup d'envoi se situe dans les 48 heures suivant l'exécution ;
+3. effectue une découverte Odds-API.io par /v3/events, filtrée sur football, statut pending, bookmaker Unibet et fenêtre temporelle ;
+4. rapproche les événements par compétition, équipes dans le même ordre et horaire à dix minutes maximum ;
+5. refuse les correspondances absentes ou ambiguës ;
+6. demande les prix avec /v3/odds/multi, par lots de dix événements, sans paramètre markets afin de récupérer tous les marchés et lignes retournés ;
+7. écrit les réponses brutes, les snapshots normalisés et un rapport ;
+8. commit les fichiers modifiés sur main et publie un artifact de diagnostic de 30 jours.
 
-- `mapping_status` et `status` : résultat de la résolution et de la collecte ;
-- `played_matches` : nombre de matchs renvoyés par le flux historique ;
-- `future_matches` : nombre de matchs renvoyés par le flux futur, ou `null` si la collecte future est désactivée ;
-- `moved_from_future` : nombre d'IDs retirés du fichier futur parce qu'ils ont été confirmés dans `played`.
+Le budget par exécution est fixé à **20 requêtes au total**, découverte comprise, via ODDS_MAX_REQUESTS_PER_RUN. Cela permet jusqu'à 19 appels groupés de prix, soit 190 événements au maximum si tous sont rapprochés. Ce plafond est un garde-fou interne et ne représente pas le quota contractuel de ton compte. En cas de HTTP 429, le collecteur arrête immédiatement les appels restants, sans retry agressif.
 
-Après le job, vérifier :
-1. que le job est terminé avec le statut **Success** ;
-2. que les 11 compétitions ont été collectées, sans statut `skipped` ;
-3. que le rapport et les fichiers attendus sont présents ;
-4. qu'un commit de données a été créé sur `main`, si des fichiers ont changé.
+### Statuts du rapport
 
-Si aucun fichier n'a changé, le workflow peut réussir sans créer de commit.
+- COMPLETE : tous les matchs locaux de la fenêtre ont été rapprochés et les réponses Unibet sont présentes.
+- PARTIAL : couverture incomplète, match non rapproché/ambigu, erreur, absence de marché ou budget atteint.
+- PARTIAL_RATE_LIMITED : HTTP 429 ; les appels suivants ont été arrêtés.
 
-## 3. Audit catalogue PitchAPI
+Un marché absent reste absent. Aucune cote n'est inventée et aucune observation historique n'est utilisée pour combler une absence.
 
-Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`
+### Emplacement des fichiers
 
-Ce workflow est **manuel uniquement** et ne modifie pas les fichiers versionnés dans `main`.
+- Réponses brutes : data/raw/odds-api/YYYY-MM-DD/.
+- Snapshots : data/processed/odds/unibet/YYYY-MM-DD/snapshot-HHMMSSZ.json.
+- Rapports : data/processed/odds/unibet/YYYY-MM-DD/collection-report-HHMMSSZ.json.
 
-Pour le lancer :
+Les marchés sont conservés tels que renvoyés par le fournisseur, avec les noms, lignes, sélections, prix, horodatages et champs supplémentaires. Voir [Collecte des cotes Unibet](odds-unibet.md).
 
-1. Ouvrir l'onglet **Actions**.
+## 4. Audit catalogue PitchAPI
+
+Fichier : .github/workflows/pitchapi-catalogue-audit.yml
+
+Ce workflow est **manuel uniquement** et ne modifie pas les fichiers versionnés dans main.
+
+1. Ouvrir l'onglet Actions.
 2. Sélectionner **Audit catalogue PitchAPI**.
-3. Cliquer sur **Run workflow**, choisir `main`, puis confirmer.
-4. Attendre la fin du job.
-5. Télécharger l'artifact `pitchapi-catalogue-audit` depuis la page de l'exécution.
+3. Cliquer sur Run workflow, choisir main, puis confirmer.
+4. Télécharger l'artifact pitchapi-catalogue-audit.
 
-L'artifact contient, lorsqu'ils ont été produits :
+L'artifact contient le catalogue PitchAPI brut et le rapport de comparaison.
 
-- `league_catalogue.json` : réponse brute du catalogue PitchAPI ;
-- `league_catalogue_audit.json` : rapport de comparaison avec les compétitions configurées.
+## 5. Secrets et permissions
 
-L'artifact est conservé 30 jours. Cet audit sert à contrôler les IDs, noms, pays et compétitions disponibles ; il ne lance pas la collecte des matchs.
+Configurer les secrets dans Settings → Secrets and variables → Actions du dépôt privé :
 
-## 4. Secret et permissions
+- PITCHAPI_KEY : synchronisation des matchs PitchAPI ;
+- ODDS_API_KEY : collecte des événements et marchés Odds-API.io / Unibet.
 
-Les deux workflows utilisent le secret GitHub Actions `PITCHAPI_KEY`. Il doit être configuré dans **Settings → Secrets and variables → Actions**.
+Ne jamais écrire les valeurs des secrets dans un fichier du dépôt, les paramètres enregistrés ou les logs. Le workflow PitchAPI et le workflow Unibet utilisent contents: write pour versionner les données dans main.
 
-- Ne jamais écrire la clé dans un fichier du dépôt.
-- Ne jamais la transmettre dans une conversation ou l'afficher dans les logs.
-- La synchronisation possède la permission `contents: write` pour committer les données.
-- L'audit catalogue utilise uniquement `contents: read` et publie ses résultats comme artifact.
+## 6. Stockage permanent et artifacts
 
-La synchronisation utilise un groupe de concurrence pour éviter que deux exécutions de collecte se chevauchent.
-
-## 5. Stockage permanent et artifacts
-
-Les fichiers JSON dans `data/` versionnés sur `main` constituent le stockage permanent. Les artifacts GitHub Actions sont uniquement des copies de diagnostic temporaires, conservées 30 jours.
-
-Aucun ZIP d'historique n'est à importer : les fichiers historiques existants sont déjà présents directement dans l'arborescence du dépôt.
+Les fichiers JSON dans data/ versionnés sur main constituent le stockage permanent. Les artifacts GitHub Actions sont uniquement des copies de diagnostic temporaires, conservées 30 jours.
