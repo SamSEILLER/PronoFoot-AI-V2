@@ -1,18 +1,29 @@
 # PronoFoot-AI-V2
 
-Socle initial de collecte et de normalisation des historiques de matchs de football via Pitch API.
+Socle de collecte et de normalisation des historiques de matchs via PitchAPI.
 
 ## Périmètre V1
 
 - 11 compétitions configurées.
 - Jusqu'aux trois dernières saisons réellement disponibles par compétition.
 - Niveau 1 uniquement : historiques de matchs.
-- Conservation intégrale des réponses brutes et production de données normalisées.
-- Pas de statistiques détaillées, compositions, événements ni appels à d'autres fournisseurs.
+- Conservation du JSON de réponse PitchAPI complet et normalisation des matchs.
+- Aucun appel aux endpoints de statistiques détaillées, compositions ou événements.
 
-La disponibilité des saisons et les identifiants fournisseur doivent être vérifiés dans le catalogue Pitch API. Une absence de données ne doit jamais être interprétée comme une saison vide ou une couverture complète.
+## Connexion PitchAPI
 
-## Prérequis et installation
+La documentation officielle indique :
+- Base URL : `https://api.pitchapi.dev`
+- Catalogue : `GET /v1/leagues`
+- Matchs d'une ligue/saison : `GET /v1/leagues/{id}/matches?season=...&status=played`
+- Authentification : en-tête `X-API-KEY`
+- Réponses enveloppées dans `data` (ou `error` en cas d'échec).
+
+Référence : https://pitchapi.dev/
+
+Le client utilise `PITCHAPI_KEY`. En local, copier `.env.example` vers `.env` et renseigner la clé. Dans GitHub Actions, le secret doit être référencé explicitement dans l'environnement du workflow sous le nom `PITCHAPI_KEY`. Le dépôt ne contient aucune clé. Ne jamais la committer ni la communiquer dans une conversation.
+
+## Installation
 
 Python 3.11 ou supérieur.
 
@@ -22,27 +33,20 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell : .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-```
-
-Copier `.env.example` vers `.env`, puis renseigner les paramètres Pitch API après confirmation de son mode d'authentification et de son URL. Ne jamais committer `.env` ni partager la clé dans le code.
-
-## Configuration
-
-Les 11 compétitions sont listées dans `config/competitions.json`. Les slugs sont des identifiants de configuration issus de l'ancien projet ; ils ne sont pas présumés être les identifiants internes Pitch API. Le mapping réel devra être résolu à partir du catalogue fournisseur.
-
-## Données
-
-- `data/raw/pitchapi/{competition_id}/{season}.json` : réponse brute intégrale du fournisseur, avec métadonnées de collecte.
-- `data/processed/matches/{competition_id}.json` : matchs normalisés et référence au fichier brut.
-
-Les données générées sont ignorées par Git. Les répertoires contiennent uniquement des fichiers `.gitkeep` dans le dépôt.
-
-## État technique
-
-Le socle de code est initialisé, mais aucune collecte réelle n'est lancée automatiquement. Avant activation, il faut confirmer l'URL de base, l'authentification, le schéma du catalogue et les routes actuellement documentées par Pitch API. Les routes historiques observées dans l'ancien projet sont des pistes, pas une validation du contrat actuel.
-
-## Tests
-
-```bash
 pytest
 ```
+
+## Compétitions et saisons
+
+Les 11 compétitions figurent dans `config/competitions.json`. Les slugs sont des identifiants locaux hérités de l'ancien projet ; ils ne sont pas les IDs PitchAPI. Le mapping doit être résolu par comparaison avec le catalogue retourné par `/v1/leagues`. Les saisons PitchAPI sont des chaînes comme `2025/2026` ou des années calendaires. Le collecteur sélectionne les saisons récentes disponibles par compétition.
+
+## Stockage
+
+- `data/raw/pitchapi/{competition_slug}/{season}.json` : enveloppe de réponse complète, plus métadonnées de collecte.
+- `data/processed/matches/{competition_slug}.json` : matchs normalisés, avec l'objet source complet dans `provider_record`.
+
+Les données générées sont ignorées par Git. Les saisons avec slash sont enregistrées avec un tiret dans le nom de fichier.
+
+## État et sécurité d'exécution
+
+Le client sait interroger le catalogue et les matchs d'une saison, mais aucun script ne lance de collecte automatiquement. Aucun appel réseau n'a été lancé pendant cet audit. La première vérification réelle devra se limiter à une seule requête catalogue, puis à la validation du mapping des 11 compétitions. La collecte historique ne sera lancée qu'après validation explicite de la couverture.
