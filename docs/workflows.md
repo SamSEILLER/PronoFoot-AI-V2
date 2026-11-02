@@ -12,14 +12,14 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 
 Le stockage historique est déjà initialisé dans main. Le workflow de bootstrap ponctuel n'est donc plus nécessaire.
 
-## 2. Synchronisation quotidienne des matchs PitchAPI
+## 2. Synchronisation des matchs PitchAPI
 
 Fichier : .github/workflows/pitchapi-historical.yml
 
 ### Déclenchement manuel
 
 1. Ouvrir l'onglet Actions du dépôt GitHub.
-2. Sélectionner **Synchronisation quotidienne des matchs PitchAPI**.
+2. Sélectionner **Synchronisation des matchs PitchAPI**.
 3. Cliquer sur Run workflow, choisir main, puis confirmer.
 
 Le lancement manuel exécute immédiatement la synchronisation, sans contrôle de l'horaire.
@@ -54,13 +54,13 @@ La fusion se fait avec provider_match_id. Les saisons et matchs existants qui ne
 
 Le flux PitchAPI played est la référence pour le passage vers l'historique. La date initiale seule ne suffit pas à classer un match comme passé.
 
-## 3. Collecte des cotes Unibet — matchs des prochaines 48 heures
+## 3. Collecte des cotes - matchs prochaines 48H
 
 Fichier : .github/workflows/odds-unibet-collection.yml
 
 ### Déclenchement automatique
 
-Le workflow est déclenché par la fin de **Synchronisation quotidienne des matchs PitchAPI**, uniquement lorsque :
+Le workflow est déclenché par la fin de **Synchronisation des matchs PitchAPI**, uniquement lorsque :
 - la collecte PitchAPI a été déclenchée par le cron schedule ;
 - elle s'est terminée avec le résultat success ;
 - il s'agit de la première tentative.
@@ -70,7 +70,7 @@ Une collecte PitchAPI lancée manuellement ne déclenche donc pas une collecte d
 ### Déclenchement manuel
 
 1. Ouvrir l'onglet Actions du dépôt V2.
-2. Sélectionner **Collecte des cotes Unibet — matchs des prochaines 48 heures**.
+2. Sélectionner **Collecte des cotes - matchs prochaines 48H**.
 3. Cliquer sur Run workflow.
 4. Choisir main, puis confirmer.
 5. Consulter le statut et le rapport de collecte.
