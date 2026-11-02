@@ -69,9 +69,6 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
         "records": pitch.get("past_matches", 0) + pitch.get("future_matches", 0),
         "failed_seasons": 0,
         "errors": len(pitch.get("errors", [])) if isinstance(pitch.get("errors"), list) else int(pitch.get("errors", 0) or 0),
-        "matched_events": summary.get("uniquely_matched_events", 0),
-        "events_with_odds": summary.get("events_with_unibet_markets", 0),
-        "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0),
         "last_attempt_at_utc": pitch.get("generated_at_utc") or pitch.get("started_at_utc")})
 
     reports = _latest_odds_reports(root)
@@ -87,7 +84,10 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
         ostatus in {"PARTIAL", "PARTIAL_RATE_LIMITED", "UNKNOWN"} or anomalies > 0 or bool(latest.get("errors")))
     odds.update({"provider": "Odds-API.io / Unibet", "collection_status": ostatus,
         "last_attempt_at_utc": latest.get("generated_at_utc"), "anomalies": anomalies,
-        "summary": summary, "errors": latest.get("errors", [])})
+        "summary": summary, "errors": latest.get("errors", []),
+        "matched_events": summary.get("uniquely_matched_events", 0),
+        "events_with_odds": summary.get("events_with_unibet_markets", 0),
+        "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0)})
     states = {history["status"], odds["status"]}
     overall = "error" if states == {"error"} else "warning" if states != {"ok"} else "ok"
     return {"schema_version": 1, "generated_at_utc": _iso(current), "status": overall,
