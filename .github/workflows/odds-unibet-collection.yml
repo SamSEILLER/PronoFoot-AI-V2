@@ -98,9 +98,12 @@ jobs:
             echo "Aucune réponse brute Odds API à versionner."
           fi
           if [ -d data/processed/odds ]; then
-            git add -A -- data/processed/odds data/processed/site-status.json
+            git add -A -- data/processed/odds
           else
             echo "Aucun snapshot normalisé Odds API à versionner."
+          fi
+          if [ -f data/processed/site-status.json ]; then
+            git add data/processed/site-status.json
           fi
           if git diff --cached --quiet; then
             echo "Aucune donnée Odds API modifiée."
