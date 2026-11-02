@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pitchapi-historical-collection
@@ -15,8 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Récupérer le dépôt
+      - name: Récupérer le dépôt et l'historique existant
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -29,12 +31,27 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install .
 
-      - name: Collecter l'historique uniquement
+      - name: Collecter et fusionner l'historique
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: python -m pronofoot.cli
 
-      - name: Publier les fichiers collectés
+      - name: Vérifier les changements
+        run: git diff --check
+
+      - name: Enregistrer les données dans main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/pitchapi data/processed/matches data/processed/collection_report.json
+          if git diff --cached --quiet; then
+            echo "Aucune donnée modifiée."
+          else
+            git commit -m "data: update PitchAPI match history"
+            git push origin HEAD:main
+          fi
+
+      - name: Publier une copie de diagnostic
         if: always()
         uses: actions/upload-artifact@v4
         with:

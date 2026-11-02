@@ -1,124 +1,120 @@
 # Architecture et explication du code
 
-Ce document décrit le fonctionnement du code présent dans le dépôt. Il explique ce qui est déjà implémenté et distingue ces fonctions de la collecte réelle, qui n'est pas encore automatisée.
+Ce document décrit l'architecture actuelle de PronoFoot-AI-V2 et le parcours des données depuis PitchAPI jusqu'au dépôt Git.
 
 ## 1. Vue d'ensemble
-
-Le projet suit une chaîne en plusieurs étapes :
 
 ```text
 config/competitions.json
         |
         v
-Catalogue PitchAPI
-        |
-        v
-Rapprochement des compétitions et IDs fournisseur
+Catalogue PitchAPI et validation des IDs
         |
         v
 Sélection des saisons disponibles
         |
         v
-Réponses brutes JSON
+data/raw/pitchapi/{slug}/{season}.json
         |
         v
 Extraction et normalisation des matchs
         |
         v
-JSON normalisés
+Fusion par provider_match_id
+        |
+        v
+data/processed/matches/{slug}.json
+        |
+        v
+Commit des données dans main
 ```
 
-Les fonctions de sélection, de transformation et de sauvegarde sont présentes. En revanche, aucun programme ne lance actuellement toute cette chaîne automatiquement.
+La collecte est déclenchée manuellement par GitHub Actions. Aucun cron n'est configuré.
 
 ## 2. Configuration des compétitions
 
 Fichier : `config/competitions.json`
 
-Il contient :
-- le fournisseur de données (`pitchapi`) ;
-- les 11 compétitions suivies ;
-- leur nom, pays et slug interne ;
-- le nombre maximal de saisons souhaitées (3).
+Il contient le fournisseur, les 11 compétitions suivies, leurs slugs internes, les IDs PitchAPI validés et le nombre maximal de saisons demandées (3).
 
-Le slug est un identifiant interne au projet. Il ne doit pas être utilisé comme ID PitchAPI. L'ID fournisseur doit être récupéré depuis le catalogue.
+Le slug est un identifiant interne. Il ne doit jamais être utilisé comme ID PitchAPI. L'ID fournisseur est contrôlé à partir du catalogue réel.
 
 ## 3. Client PitchAPI
 
 Fichier : `src/pronofoot/pitchapi.py`
 
-La classe `PitchAPIClient` centralise les échanges HTTP :
+`PitchAPIClient` centralise les échanges HTTP :
+- `list_leagues()` récupère le catalogue ;
+- `get_league_matches()` récupère les matchs d'une ligue et d'une saison ;
+- `get_json()` gère la requête, l'authentification, le délai maximal et la validation de la réponse.
 
-- `list_leagues()` demande le catalogue des compétitions ;
-- `get_league_matches(league_id, season, status)` demande les matchs d'une ligue pour une saison ;
-- `get_json()` construit la requête, applique l'authentification, vérifie le statut HTTP et valide la forme générale de la réponse.
+La clé est lue dans la variable d'environnement `PITCHAPI_KEY`. Aucune requête n'est déclenchée à l'import du module.
 
-La clé est lue depuis la variable d'environnement `PITCHAPI_KEY`. Le client utilise HTTPS et un délai maximal configurable. Les réponses doivent être des objets JSON contenant `data`, ou une erreur fournisseur.
-
-Le client ne déclenche aucune requête à son importation : une requête n'est envoyée que lorsqu'une de ses méthodes est appelée.
-
-## 4. Gestion des erreurs
-
-Fichier : `src/pronofoot/errors.py`
-
-La classe `PitchAPIError` représente les erreurs liées à la communication ou aux réponses de PitchAPI. Elle permet de distinguer ces erreurs des erreurs de validation ou de programmation ordinaires.
-
-## 5. Collecte et préparation des données
+## 4. Collecte et persistance
 
 Fichier : `src/pronofoot/collector.py`
 
-Ce module contient des fonctions réutilisables :
+- `resolve_competition_catalogue()` valide la correspondance entre la configuration et le catalogue.
+- `select_latest_seasons()` sélectionne les saisons les plus récentes.
+- `extract_match_records()` extrait les objets match.
+- `save_season_payload()` écrit la réponse fournisseur complète.
+- `save_normalized_matches()` normalise puis fusionne les matchs existants.
+- `merge_normalized_records()` déduplique par `provider_match_id`, en remplaçant l'enregistrement existant par la version reçue lors de la collecte.
 
-- `resolve_competition_catalogue()` associe une compétition configurée à une entrée du catalogue à partir du nom ou d'un alias déclaré. Les correspondances absentes ou ambiguës ne reçoivent aucun ID.
-- `select_latest_seasons()` trie les saisons et sélectionne les plus récentes dans la limite demandée.
-- `extract_match_records()` extrait les matchs de la réponse et refuse les listes contenant des éléments inattendus au lieu de les ignorer silencieusement.
-- `save_season_payload()` archive la réponse fournisseur complète avec la compétition, la saison et la date de collecte.
-- `save_normalized_matches()` normalise les matchs puis fusionne les données existantes.
-- `merge_normalized_records()` remplace une entrée existante lorsqu'un ID fournisseur identique est retrouvé ; les éléments sans ID sont conservés séparément.
+Les réponses brutes sont stockées dans `data/raw/pitchapi/{slug}/{season}.json`. Les saisons sont des fichiers distincts. Une nouvelle collecte remplace le fichier brut de la saison correspondante par la réponse la plus récente, sans supprimer les autres saisons.
 
-Les réponses brutes sont prévues dans `data/raw/pitchapi/{slug}/{season}.json`. Le caractère slash des saisons est remplacé dans le nom du fichier pour éviter de créer des sous-dossiers involontaires.
+Les données normalisées sont stockées dans `data/processed/matches/{slug}.json`, avec un fichier par compétition. Les matchs déjà présents sont conservés s'ils ne sont pas renvoyés dans la collecte. Les matchs sans identifiant fournisseur ne peuvent pas être dédupliqués et restent distincts.
 
-Les données normalisées sont prévues dans `data/processed/matches/{slug}.json`.
-
-## 6. Normalisation des matchs
+## 5. Normalisation
 
 Fichier : `src/pronofoot/normalizer.py`
 
-`normalize_match()` construit un objet commun contenant notamment :
+Chaque match normalisé contient notamment les identifiants du match et de la compétition, les équipes, la date et l'heure UTC, le score, le statut, la saison et le chemin de la réponse brute. Le champ `provider_record` conserve l'objet fournisseur original.
 
-- identifiants du match et de la compétition ;
-- nom et identifiant des équipes ;
-- date et heure UTC ;
-- score ;
-- statut du match ;
-- saison et chemin du fichier brut.
+Les valeurs absentes ne doivent pas être inventées : elles restent nulles.
 
-Le champ `provider_record` conserve l'objet d'origine intégral. Cette précaution évite de perdre des champs fournisseur qui ne sont pas encore exploités par le modèle.
+## 6. Arborescence des données
 
-La normalisation ne doit pas inventer les valeurs absentes : les champs indisponibles restent à `null` (ou `None` côté Python).
+```text
+data/
+├── raw/
+│   └── pitchapi/
+│       ├── gb-premier-league/
+│       │   ├── 2024-2025.json
+│       │   └── ...
+│       └── ...
+└── processed/
+    ├── matches/
+    │   ├── gb-premier-league.json
+    │   └── ...
+    └── collection_report.json
+```
 
-## 7. Tests
+Les données brutes et normalisées sont séparées. Elles sont versionnées dans Git, directement dans l'arborescence du dépôt. Aucun fichier ZIP ou archive de données n'est utilisé.
 
-Le dossier `tests/` contient des tests unitaires pour vérifier les transformations, la sélection des saisons, l'extraction et la persistance.
+## 7. Workflows et conservation
 
-Ces tests ne remplacent pas une validation de l'API réelle. Ils doivent être exécutés dans l'environnement distant de test qui sera défini pour le projet. À ce stade, leur exécution n'est pas attestée.
+Le workflow de bootstrap importe une fois les fichiers de l'artifact validé du 2 novembre 2026. Il vérifie les 32 fichiers bruts, les 11 fichiers normalisés, le rapport de 11 compétitions et le total de 8 172 matchs avant de committer.
 
-## 8. Sécurité et environnement d'exécution
+Le workflow de collecte ordinaire :
+1. récupère la branche `main`, donc les données déjà versionnées ;
+2. exécute la collecte PitchAPI ;
+3. met à jour les fichiers bruts des saisons collectées ;
+4. fusionne les matchs normalisés avec les fichiers existants ;
+5. commit les JSON modifiés sur `main` ;
+6. publie également un artifact de diagnostic conservé 30 jours.
 
-- Ne jamais committer une vraie clé API.
-- Fournir `PITCHAPI_KEY` comme secret à l'environnement distant.
-- Ne pas placer de données brutes sensibles ou volumineuses dans Git.
-- Les fichiers de données générés sont ignorés par les règles de `.gitignore`.
-- Aucun workflow GitHub Actions ni autre service distant de lancement n'est encore configuré.
+Le workflow utilise `contents: write`. La concurrence est contrôlée afin d'éviter deux collectes ou un bootstrap simultanés.
 
-## 9. Ce qui reste à valider
+## 8. Tests et limites
 
-Avant une collecte réelle :
+Le dossier `tests/` contient des tests unitaires sur la normalisation, la sélection des saisons et la persistance. La modification des workflows ne prouve pas que ces tests ont été exécutés. Leur statut doit être vérifié dans GitHub Actions après le commit.
 
-1. vérifier le contrat actuel de l'API et son authentification ;
-2. tester une requête limitée au catalogue ;
-3. vérifier le mapping exact des 11 compétitions ;
-4. comparer les saisons retournées avec le périmètre demandé ;
-5. exécuter les tests automatisés ;
-6. seulement ensuite, demander une validation explicite avant la collecte historique.
+La collecte du 2 novembre 2026 a produit 8 172 matchs sur 11 compétitions. L'audit indépendant a confirmé la cohérence interne des fichiers et la correspondance brute/normalisée, mais pas l'exhaustivité absolue de PitchAPI. Quatre rencontres portent le statut `awarded` et doivent rester distinguées des résultats sportifs ordinaires dans les analyses futures.
 
-**État actuel :** socle de code présent ; collecte complète automatisée et exécution distante non configurées.
+## 9. Sécurité
+
+- Ne jamais committer la clé PitchAPI.
+- Fournir `PITCHAPI_KEY` uniquement comme secret GitHub Actions.
+- Ne jamais afficher la valeur du secret dans les logs.
+- Ne pas ajouter de collecte planifiée sans validation explicite.
