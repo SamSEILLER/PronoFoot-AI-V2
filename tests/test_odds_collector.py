@@ -46,6 +46,34 @@ def test_verified_odds_provider_team_aliases_normalize_to_pitchapi_names():
     assert {name: normalize_name(name) for name in aliases} == aliases
 
 
+def test_matching_bodoe_glimt_to_bodo_pitchapi_fixture():
+    kickoff = datetime(2026, 11, 3, 20, tzinfo=UTC)
+    fixtures = [{
+        "competition_slug": "uefa-champions-league",
+        "pitchapi_match_id": "m_0VlPJS",
+        "home_team": "Bodø/Glimt",
+        "away_team": "Lille",
+        "kickoff": kickoff,
+    }]
+    events = [{
+        "id": 74165988,
+        "home": "Bodoe/Glimt",
+        "away": "Lille OSC",
+        "date": "2026-11-03T20:00:00Z",
+        "league": {
+            "name": "International Clubs - UEFA Champions League",
+            "slug": "international-clubs-uefa-champions-league",
+        },
+    }]
+
+    matched, excluded = match_events(fixtures, events)
+
+    assert len(matched) == 1
+    assert matched[0]["odds_api_event_id"] == "74165988"
+    assert matched[0]["kickoff_delta_seconds"] == 0
+    assert excluded == []
+
+
 def test_market_line_count_keeps_every_market_line():
     markets = [
         {"name": "ML", "odds": [{"home": "2.0", "draw": "3.0", "away": "4.0"}]},
