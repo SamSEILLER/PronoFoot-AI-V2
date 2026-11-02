@@ -38,12 +38,14 @@ def run_historical_collection(
     client = PitchAPIClient()
     catalogue = client.list_leagues()
     resolved = resolve_competition_catalogue(competitions, catalogue)
-    limit = int(config.get("seasons_per_competition", 3))
+    seasons_setting = config.get("seasons_per_competition", "all")
+    limit = None if seasons_setting == "all" else int(seasons_setting)
 
     report: dict[str, Any] = {
         "provider": "pitchapi",
         "mode": "historical_only",
         "seasons_limit": limit,
+        "seasons_policy": "all_available" if limit is None else "latest_limited",
         "competitions": [],
     }
 
@@ -60,7 +62,8 @@ def run_historical_collection(
             item_report["status"] = "skipped_unresolved_competition"
             continue
 
-        seasons = select_latest_seasons(competition.get("available_seasons", []), limit)
+        available = competition.get("available_seasons", [])
+        seasons = select_latest_seasons(available, len(available) or 1) if limit is None else select_latest_seasons(available, limit)
         if not seasons:
             item_report["status"] = "skipped_no_season"
             continue
