@@ -6,8 +6,8 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 
 | Workflow GitHub Actions | Déclenchement | Effet |
 |---|---|---|
-| **Synchronisation quotidienne des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
-| **Collecte des cotes Unibet — matchs des prochaines 48 heures** | Après le succès de la collecte PitchAPI planifiée, ou manuel | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
+| **Synchronisation des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
+| **Collecte des cotes - matchs prochaines 48H** | Après le succès de la collecte PitchAPI planifiée, ou manuel | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
 | **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
 
 Le stockage historique est déjà initialisé dans main. Le workflow de bootstrap ponctuel n'est donc plus nécessaire.
@@ -94,6 +94,7 @@ Le budget par exécution est fixé à **20 requêtes au total**, découverte com
 - COMPLETE : tous les matchs locaux de la fenêtre ont été rapprochés et les réponses Unibet sont présentes.
 - PARTIAL : couverture incomplète, match non rapproché/ambigu, erreur, absence de marché ou budget atteint.
 - PARTIAL_RATE_LIMITED : HTTP 429 ; les appels suivants ont été arrêtés.
+- NO_FIXTURES : aucun fichier de matchs futurs n'a été trouvé dans le checkout ; le collecteur s'arrête avant tout appel Odds-API.io et retourne une erreur pour rendre le problème visible.
 
 Un marché absent reste absent. Aucune cote n'est inventée et aucune observation historique n'est utilisée pour combler une absence.
 
