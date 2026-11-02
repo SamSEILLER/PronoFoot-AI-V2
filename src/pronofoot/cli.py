@@ -143,12 +143,38 @@ def run_historical_collection(
 
 
 def main() -> None:
-    report = run_historical_collection()
+    try:
+        report = run_historical_collection()
+    except Exception as exc:
+        summary_path = Path("data/processed/collection_report.json")
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+        previous = {}
+        if summary_path.exists():
+            try:
+                previous = json.loads(summary_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                previous = {}
+        failed_at = datetime.now(UTC).isoformat()
+        failure_report = {
+            "provider": "pitchapi",
+            "mode": "daily_match_sync",
+            "status": "FAILED",
+            "started_at_utc": failed_at,
+            "generated_at_utc": failed_at,
+            "completed_at_utc": failed_at,
+            "last_successful_collection_at_utc": previous.get("last_successful_collection_at_utc"),
+            "competitions": previous.get("competitions", []),
+            "competitions_total": previous.get("competitions_total", len(previous.get("competitions", []))),
+            "competitions_collected": previous.get("competitions_collected", 0),
+            "competitions_failed": previous.get("competitions_failed", 0),
+            "errors": [{"stage": "collection", "error": str(exc)}],
+        }
+        summary_path.write_text(json.dumps(failure_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(failure_report, ensure_ascii=False, indent=2))
+        raise SystemExit(1) from exc
+
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    unresolved = [
-        item for item in report["competitions"]
-        if item.get("status") != "collected"
-    ]
+    unresolved = [item for item in report["competitions"] if item.get("status") != "collected"]
     if unresolved:
         raise SystemExit(
             f"Synchronisation terminée avec {len(unresolved)} compétition(s) non collectée(s). "
