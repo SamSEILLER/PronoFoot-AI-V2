@@ -112,3 +112,26 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
     assert report["status"] == "COMPLETE"
     assert report["events"][0]["markets"] == markets
     assert report["events"][0]["raw_response_file"].startswith("data/raw/odds-api/")
+
+
+def test_run_collection_reports_no_fixtures_without_spending_odds_quota(tmp_path, monkeypatch):
+    import pronofoot.odds_collector as collector
+
+    now = datetime(2026, 11, 2, 12, tzinfo=UTC)
+    future_dir = tmp_path / "data" / "processed" / "matches_future"
+    future_dir.mkdir(parents=True)
+    monkeypatch.setattr(collector, "ROOT", tmp_path)
+    monkeypatch.setattr(collector, "FUTURE_DIR", future_dir)
+    monkeypatch.setattr(collector, "RAW_DIR", tmp_path / "raw")
+    monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
+
+    class NoCallClient:
+        def get_json(self, path, params):
+            raise AssertionError("Odds-API.io ne doit pas être appelé sans fixture PitchAPI.")
+
+    report = run_collection(now=now, client=NoCallClient(), max_requests=20)
+    assert report["status"] == "NO_FIXTURES"
+    assert report["summary"]["future_files_found"] == 0
+    assert report["summary"]["pitchapi_fixtures_in_window"] == 0
+    assert report["summary"]["requests_attempted"] == 0
+    assert report["errors"] == []
