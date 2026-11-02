@@ -6,6 +6,7 @@ from pronofoot.collector import (
     resolve_competition_catalogue,
     save_season_payload,
     select_latest_seasons,
+    sync_future_matches,
 )
 
 
@@ -42,6 +43,31 @@ def test_merge_keeps_records_without_ids():
     assert merged[2]["v"] == "new"
 
 
+def test_future_sync_moves_only_ids_confirmed_as_played(tmp_path):
+    competition = {"name": "Premier League", "slug": "gb-premier-league"}
+    raw_file = tmp_path / "future.json"
+    future_root = tmp_path / "matches_future"
+    future_root.mkdir()
+    (future_root / "gb-premier-league.json").write_text(json.dumps([
+        {"provider_match_id": "m_done", "match_category": "future"},
+        {"provider_match_id": "m_postponed", "match_category": "future"},
+    ]), encoding="utf-8")
+
+    path, moved = sync_future_matches(
+        [{"id": "m_new", "status": "scheduled"}],
+        competition,
+        "2026",
+        raw_file,
+        played_match_ids={"m_done"},
+        output_root=future_root,
+    )
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    ids = {item["provider_match_id"] for item in saved}
+    assert moved == 1
+    assert ids == {"m_postponed", "m_new"}
+    assert all(item["match_category"] == "future" for item in saved)
+
+
 def test_resolve_competitions_only_by_explicit_name_match():
     configured = [
         {"name": "Premier League", "slug": "gb-premier-league"},
@@ -55,7 +81,6 @@ def test_resolve_competitions_only_by_explicit_name_match():
             ]
         }
     }
-
     result = resolve_competition_catalogue(configured, catalogue)
     assert result[0]["provider_id"] == "l_ABC123"
     assert result[0]["available_seasons"] == ["2025/2026"]

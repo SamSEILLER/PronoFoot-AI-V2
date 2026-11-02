@@ -9,7 +9,10 @@ def normalize_match(
     competition: dict[str, Any],
     season: str | int,
     raw_file: str,
+    match_category: str = "past",
 ) -> dict[str, Any]:
+    if match_category not in {"past", "future"}:
+        raise ValueError("match_category doit être 'past' ou 'future'.")
     home = record.get("home_team")
     away = record.get("away_team")
     league = record.get("league")
@@ -20,6 +23,7 @@ def normalize_match(
     return {
         "match_id": record.get("id"),
         "provider_match_id": record.get("id"),
+        "match_category": match_category,
         "competition": competition.get("name"),
         "competition_slug": competition.get("slug"),
         "provider_competition_id": competition.get("provider_id") or league.get("id"),
@@ -43,8 +47,9 @@ def normalize_matches(
     competition: dict[str, Any],
     season: str | int,
     raw_file: str,
+    match_category: str = "past",
 ) -> list[dict[str, Any]]:
     return [
-        normalize_match(record, competition, season, raw_file)
+        normalize_match(record, competition, season, raw_file, match_category)
         for record in records
     ]

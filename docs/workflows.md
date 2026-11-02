@@ -1,96 +1,60 @@
 # Workflows GitHub Actions
 
-Les workflows de collecte sont déclenchés manuellement. Aucun cron quotidien n'est configuré.
+La synchronisation des matchs peut être lancée manuellement ou automatiquement chaque jour à 02:00, heure de Paris.
 
 ## Vue d'ensemble
 
 | Workflow | Déclenchement | Fonction |
 |---|---|---|
 | Audit catalogue PitchAPI | Manuel | Vérifie le catalogue et les correspondances des compétitions |
-| Initialiser le stockage historique PitchAPI | Manuel, une seule fois | Importe la collecte validée du 2 novembre 2026 dans les dossiers versionnés |
-| Collecte historique PitchAPI | Manuel | Met à jour les historiques existants et commit les JSON sur `main` |
+| Synchronisation quotidienne des matchs PitchAPI | Manuel et quotidien | Met à jour les matchs passés et, si `match_futur` est activé, les matchs à venir |
 
-## 1. Initialisation du stockage permanent
+## 1. Configuration
 
-### Pourquoi cette étape ?
+Dans `config/competitions.json` :
 
-La collecte du 2 novembre 2026 a réussi pour les 11 compétitions et produit 8 172 matchs normalisés, 32 fichiers bruts, 11 fichiers normalisés et un rapport. Ces fichiers sont encore dans l'artifact GitHub Actions `pitchapi-historical-data` du run `41427858403`. Le workflow de bootstrap les importe directement dans l'arborescence du dépôt, sans ZIP versionné.
+- `match_futur: true` active la récupération des rencontres à venir.
+- `match_futur: false` désactive les appels PitchAPI `upcoming`. Les fichiers futurs existants sont conservés, pas supprimés.
 
-### Lancement
+Aucun nouveau fournisseur ni endpoint n'est ajouté. Le client PitchAPI existant utilise les statuts `played` et `upcoming`.
 
-1. Ouvrir [le workflow d'initialisation](https://github.com/SamSEILLER/PronoFoot-AI-V2/actions/workflows/pitchapi-history-bootstrap.yml).
-2. Cliquer sur **Run workflow**.
-3. Choisir la branche `main`.
-4. Confirmer avec **Run workflow**.
-5. Attendre la fin du job et vérifier qu'il est réussi.
-6. Vérifier dans `main` la présence des dossiers `data/raw/pitchapi/`, `data/processed/matches/` et du rapport.
+## 2. Classement et stockage
 
-Le workflow télécharge l'artifact de la collecte existante. Il contrôle les 32 fichiers bruts, les 11 fichiers normalisés, les 11 compétitions au statut `collected` et le total de 8 172 matchs avant d'effectuer un commit. Si les contrôles échouent, aucun commit n'est effectué.
+- Matchs passés : `data/raw/pitchapi/{slug}/{season}.json` et `data/processed/matches/{slug}.json`.
+- Matchs futurs bruts : `data/raw/pitchapi_future/{slug}/{season}.json`.
+- Matchs futurs normalisés : `data/processed/matches_future/{slug}.json`.
+- Rapport : `data/processed/collection_report.json`.
 
-Cette initialisation est à exécuter avant la prochaine collecte ordinaire. Elle peut être relancée sans créer un commit vide si les données sont déjà présentes.
+Chaque match normalisé porte `match_category` avec la valeur `past` ou `future`. Les identifiants fournisseur `provider_match_id` servent à dédupliquer les rencontres.
 
-## 2. Collecte historique PitchAPI
+Le flux PitchAPI `played` est la source d'autorité pour le transfert vers l'historique. Lorsqu'un identifiant apparaît dans ce flux, le match est actualisé dans le fichier passé et retiré du fichier futur. Un match futur absent du flux `upcoming` n'est pas supprimé automatiquement : il peut avoir été reporté, suspendu ou temporairement omis par le fournisseur. Cela évite de le perdre sur la seule base de sa date.
 
-### Périmètre
+## 3. Planification quotidienne à 02:00 Europe/Paris
 
-Le workflow exécute `python -m pronofoot.cli`. Le programme :
-1. lit `config/competitions.json` ;
-2. récupère le catalogue PitchAPI et valide les IDs configurés ;
-3. sélectionne jusqu'aux trois saisons les plus récentes disponibles ;
-4. demande les matchs avec le statut `played` ;
-5. écrit les réponses brutes dans `data/raw/pitchapi/{slug}/{season}.json` ;
-6. normalise les matchs et les fusionne dans `data/processed/matches/{slug}.json` par `provider_match_id` ;
-7. écrit `data/processed/collection_report.json`.
+GitHub Actions planifie ses événements en UTC. Le workflow est donc déclenché à 00:00 et 01:00 UTC, puis vérifie le fuseau `Europe/Paris`. Une seule exécution passe le contrôle à 02:00 heure locale, été comme hiver.
 
-Le workflow commence par récupérer `main`, ce qui restaure les JSON déjà versionnés. Les saisons non collectées ne sont pas supprimées. Le fichier brut d'une saison collectée est actualisé avec la réponse la plus récente. Les matchs normalisés existants sont conservés ou actualisés par identifiant.
+GitHub peut retarder le démarrage des événements planifiés en période de forte charge ; 02:00 est l'horaire demandé, sans garantie d'exécution à la minute exacte. Le workflow reste également lançable manuellement depuis l'onglet Actions.
 
-### Lancement
+## 4. Étapes de synchronisation
 
-1. Ouvrir [le workflow de collecte](https://github.com/SamSEILLER/PronoFoot-AI-V2/actions/workflows/pitchapi-historical.yml).
-2. Cliquer sur **Run workflow**.
-3. Choisir la branche `main`.
-4. Confirmer avec **Run workflow**.
-5. Vérifier que le job est réussi et que le rapport indique `collected` pour les 11 compétitions.
+1. Lire `config/competitions.json` et valider les 11 compétitions.
+2. Sélectionner les trois saisons les plus récentes disponibles.
+3. Pour chaque saison, récupérer `status=played`, mettre à jour les fichiers historiques et collecter les IDs confirmés.
+4. Si `match_futur=true`, récupérer `status=upcoming`, actualiser les fichiers futurs et retirer uniquement les IDs également confirmés dans le flux `played`.
+5. Écrire le rapport, vérifier les changements et versionner les JSON sur `main`.
 
-Après une collecte réussie, les changements de données sont commités automatiquement sur `main`. Un artifact de diagnostic est également publié avec une rétention de 30 jours ; il ne remplace pas le stockage versionné.
+## 5. Secret et permissions
 
-### Secret requis
+Le workflow utilise le secret GitHub Actions `PITCHAPI_KEY`. Sa valeur doit rester dans **Settings → Secrets and variables → Actions**. Ne jamais la copier dans le code, les logs ou une conversation.
 
-Le workflow utilise le secret GitHub Actions `PITCHAPI_KEY`. Sa valeur doit rester dans les paramètres du dépôt, dans **Settings → Secrets and variables → Actions**. Ne jamais la copier dans le code, les logs ou une conversation.
+Le workflow dispose de `contents: write` pour versionner les JSON. Le groupe de concurrence empêche deux synchronisations de se chevaucher.
 
-### Permissions et concurrence
+## 6. Contrôles après exécution
 
-Le workflow utilise `contents: write` pour committer les fichiers de données sur `main`. Le groupe de concurrence empêche deux collectes historiques ou un bootstrap de s'exécuter simultanément. Le commit est poussé avec le compte `github-actions[bot]`.
+- Vérifier le statut du job.
+- Consulter `data/processed/collection_report.json`.
+- Vérifier les nombres `played_matches`, `future_matches` et `moved_from_future`.
+- Vérifier le commit créé sur `main`.
+- Si une compétition est ignorée ou en échec, consulter les logs avant de considérer la synchronisation complète.
 
-## 3. Audit catalogue PitchAPI
-
-L'audit catalogue reste manuel et indépendant de la collecte historique. Il récupère le catalogue, vérifie les correspondances configurées et publie ses résultats comme artifact GitHub Actions. Il ne modifie pas les données historiques ni la configuration.
-
-Le secret `PITCHAPI_KEY` est également requis.
-
-## 4. Vérification et diagnostic
-
-Après une collecte :
-- vérifier le statut du job ;
-- examiner les logs de l'étape de collecte ;
-- consulter `data/processed/collection_report.json` ;
-- confirmer que chaque compétition a le statut `collected` ;
-- vérifier le commit de données dans l'historique de `main`.
-
-Un rapport peut contenir une collecte partielle si une compétition échoue après le traitement des précédentes. Un job en échec ne doit donc pas être présenté comme une collecte complète.
-
-| Symptôme | Vérification |
-|---|---|
-| Erreur d'authentification | Vérifier la présence du secret `PITCHAPI_KEY`, sans divulguer sa valeur |
-| ID absent du catalogue | Vérifier le catalogue réel ; ne pas inventer ou substituer un ID |
-| Collecte partielle | Lire le rapport et les logs pour identifier les compétitions non collectées |
-| Échec du push | Vérifier les permissions `contents: write` et la protection de la branche `main` |
-| Bootstrap impossible | Vérifier que l'artifact du run `41427858403` est encore disponible |
-
-## 5. Règles de maintenance
-
-- Conserver les workflows manuels tant qu'un besoin de planification n'a pas été validé.
-- Ne jamais exposer `PITCHAPI_KEY`.
-- Ne pas supprimer automatiquement les anciennes saisons.
-- Garder les réponses brutes et les données normalisées dans des dossiers distincts.
-- Vérifier le rapport et le commit avant de déclarer une collecte complète.
+GitHub Actions conserve aussi un artifact de diagnostic pendant 30 jours ; le stockage permanent reste constitué des fichiers JSON versionnés dans `main`.

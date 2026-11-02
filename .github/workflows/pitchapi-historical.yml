@@ -1,7 +1,12 @@
-name: Collecte historique PitchAPI
+name: Synchronisation quotidienne des matchs PitchAPI
 
 on:
   workflow_dispatch:
+  schedule:
+    # GitHub Actions utilise UTC : ces deux horaires couvrent 02:00 Europe/Paris
+    # en hiver (01:00 UTC) et en été (00:00 UTC). Le garde-fou ci-dessous
+    # ignore l'exécution qui ne tombe pas à 02:00 heure de Paris.
+    - cron: "0 0,1 * * *"
 
 permissions:
   contents: write
@@ -15,50 +20,72 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Récupérer le dépôt et l'historique existant
+      - name: Vérifier l'horaire Europe/Paris
+        id: schedule_gate
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          HOUR="$(TZ=Europe/Paris date +%H)"
+          if [ "$HOUR" = "02" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Lancement autorisé : 02:00 Europe/Paris."
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Exécution ignorée : il n'est pas 02:00 Europe/Paris."
+          fi
+
+      - name: Récupérer le dépôt et les données existantes
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         uses: actions/checkout@v4
         with:
           ref: main
 
       - name: Installer Python
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
 
       - name: Installer le projet
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         run: |
           python -m pip install --upgrade pip
           python -m pip install .
 
-      - name: Collecter et fusionner l'historique
+      - name: Récupérer les matchs passés et futurs
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: python -m pronofoot.cli
 
       - name: Vérifier les changements
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         run: git diff --check
 
       - name: Enregistrer les données dans main
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/pitchapi data/processed/matches data/processed/collection_report.json
+          git add data/raw/pitchapi data/raw/pitchapi_future data/processed/matches data/processed/matches_future data/processed/collection_report.json
           if git diff --cached --quiet; then
             echo "Aucune donnée modifiée."
           else
-            git commit -m "data: update PitchAPI match history"
+            git commit -m "data: synchronize PitchAPI past and future matches"
             git push origin HEAD:main
           fi
 
       - name: Publier une copie de diagnostic
-        if: always()
+        if: always() && (github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true')
         uses: actions/upload-artifact@v4
         with:
-          name: pitchapi-historical-data
+          name: pitchapi-match-sync
           path: |
             data/raw/pitchapi/
+            data/raw/pitchapi_future/
             data/processed/matches/
+            data/processed/matches_future/
             data/processed/collection_report.json
           if-no-files-found: warn
           retention-days: 30

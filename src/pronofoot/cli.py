@@ -1,4 +1,4 @@
-"""Point d'entrée de la collecte historique PitchAPI."""
+"""Point d'entrée de synchronisation quotidienne des matchs PitchAPI."""
 from __future__ import annotations
 
 import json
@@ -11,6 +11,7 @@ from .collector import (
     save_normalized_matches,
     save_season_payload,
     select_latest_seasons,
+    sync_future_matches,
 )
 from .pitchapi import PitchAPIClient
 
@@ -28,29 +29,34 @@ def run_historical_collection(
     config_path: Path = Path("config/competitions.json"),
     raw_root: Path = Path("data/raw/pitchapi"),
     processed_root: Path = Path("data/processed/matches"),
+    future_raw_root: Path = Path("data/raw/pitchapi_future"),
+    future_processed_root: Path = Path("data/processed/matches_future"),
 ) -> dict[str, Any]:
-    """Collecte les saisons historiques configurées ; aucune donnée future n'est demandée."""
+    """Collecte les matchs joués et, si activé, les matchs à venir."""
     config = json.loads(config_path.read_text(encoding="utf-8"))
     competitions = config.get("competitions")
     if not isinstance(competitions, list) or not competitions:
         raise ValueError("Aucune compétition configurée.")
+    match_futur = config.get("match_futur", False)
+    if not isinstance(match_futur, bool):
+        raise ValueError("Le paramètre match_futur doit être un booléen.")
 
     client = PitchAPIClient()
-    catalogue = client.list_leagues()
-    resolved = resolve_competition_catalogue(competitions, catalogue)
+    resolved = resolve_competition_catalogue(competitions, client.list_leagues())
     seasons_setting = config.get("seasons_per_competition", "all")
     limit = None if seasons_setting == "all" else int(seasons_setting)
 
     report: dict[str, Any] = {
         "provider": "pitchapi",
-        "mode": "historical_only",
+        "mode": "daily_match_sync",
+        "match_futur": match_futur,
         "seasons_limit": limit,
         "seasons_policy": "all_available" if limit is None else "latest_limited",
         "competitions": [],
     }
 
     for competition in resolved:
-        item_report = {
+        item_report: dict[str, Any] = {
             "name": competition.get("name"),
             "slug": competition.get("slug"),
             "mapping_status": competition.get("mapping_status"),
@@ -63,28 +69,61 @@ def run_historical_collection(
             continue
 
         available = competition.get("available_seasons", [])
-        seasons = select_latest_seasons(available, len(available) or 1) if limit is None else select_latest_seasons(available, limit)
+        seasons = (
+            select_latest_seasons(available, len(available) or 1)
+            if limit is None else select_latest_seasons(available, limit)
+        )
         if not seasons:
             item_report["status"] = "skipped_no_season"
             continue
 
+        item_report["status"] = "collected"
         for season_item in seasons:
             season = _season_value(season_item)
-            payload = client.get_league_matches(
+
+            # Le flux played est la source d'autorité pour le passage en historique.
+            played_payload = client.get_league_matches(
                 str(competition["provider_id"]), season=season, status="played"
             )
-            raw_file = save_season_payload(payload, competition, season, raw_root=raw_root)
-            records = extract_match_records(payload)
-            normalized_file = save_normalized_matches(
-                records, competition, season, raw_file, output_root=processed_root
+            played_raw = save_season_payload(
+                played_payload, competition, season, raw_root=raw_root
             )
-            item_report["seasons"].append({
+            played_records = extract_match_records(played_payload)
+            past_file = save_normalized_matches(
+                played_records, competition, season, played_raw, output_root=processed_root,
+                match_category="past",
+            )
+            played_ids = {
+                str(record["id"]) for record in played_records if record.get("id") is not None
+            }
+
+            season_report: dict[str, Any] = {
                 "season": season,
-                "matches": len(records),
-                "raw_file": str(raw_file),
-                "normalized_file": str(normalized_file),
-            })
-        item_report["status"] = "collected"
+                "played_matches": len(played_records),
+                "past_file": str(past_file),
+                "future_matches": None,
+                "moved_from_future": 0,
+            }
+
+            if match_futur:
+                future_payload = client.get_league_matches(
+                    str(competition["provider_id"]), season=season, status="upcoming"
+                )
+                future_raw = save_season_payload(
+                    future_payload, competition, season, raw_root=future_raw_root
+                )
+                future_records = extract_match_records(future_payload)
+                future_file, moved = sync_future_matches(
+                    future_records, competition, season, future_raw, played_ids,
+                    output_root=future_processed_root,
+                )
+                season_report.update({
+                    "future_matches": len(future_records),
+                    "future_file": str(future_file),
+                    "moved_from_future": moved,
+                })
+
+            item_report["seasons"].append(season_report)
 
     summary_path = processed_root.parent / "collection_report.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
@@ -101,7 +140,7 @@ def main() -> None:
     ]
     if unresolved:
         raise SystemExit(
-            f"Collecte terminée avec {len(unresolved)} compétition(s) non collectée(s). "
+            f"Synchronisation terminée avec {len(unresolved)} compétition(s) non collectée(s). "
             "Consulter collection_report.json."
         )
 

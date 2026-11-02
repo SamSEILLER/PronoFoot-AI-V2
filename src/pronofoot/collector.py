@@ -1,7 +1,4 @@
-"""Fonctions de sélection et de persistance des historiques PitchAPI.
-
-Aucune collecte automatique n'est lancée par ce module.
-"""
+"""Sélection, normalisation et persistance des matchs PitchAPI."""
 from __future__ import annotations
 
 import json
@@ -20,10 +17,7 @@ def _catalogue_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", normalized.casefold()).strip()
 
 
-def resolve_competition_catalogue(
-    configured_competitions: list[dict[str, Any]],
-    catalogue_payload: dict[str, Any],
-) -> list[dict[str, Any]]:
+def resolve_competition_catalogue(configured_competitions: list[dict[str, Any]], catalogue_payload: dict[str, Any]) -> list[dict[str, Any]]:
     """Valide les IDs configurés ; le repli nom/alias est filtré par pays."""
     data = catalogue_payload.get("data")
     leagues = data.get("leagues") if isinstance(data, dict) else None
@@ -35,11 +29,7 @@ def resolve_competition_catalogue(
     resolved: list[dict[str, Any]] = []
     for competition in configured_competitions:
         names = [competition.get("name", ""), *competition.get("aliases", [])]
-        accepted = {
-            _catalogue_name(name)
-            for name in names
-            if isinstance(name, str) and name
-        }
+        accepted = {_catalogue_name(name) for name in names if isinstance(name, str) and name}
         expected_country = competition.get("provider_country_code")
         configured_id = competition.get("provider_id")
 
@@ -54,14 +44,11 @@ def resolve_competition_catalogue(
                 actual_country = league.get("country_code")
                 actual_name = _catalogue_name(str(league.get("name") or ""))
                 if expected_country and actual_country != expected_country:
-                    status = "provider_country_mismatch"
-                    league = None
+                    status, league = "provider_country_mismatch", None
                 elif accepted and actual_name not in accepted:
-                    status = "provider_name_mismatch"
-                    league = None
+                    status, league = "provider_name_mismatch", None
                 elif not league.get("id"):
-                    status = "missing_provider_id"
-                    league = None
+                    status, league = "missing_provider_id", None
                 else:
                     status = "matched"
         else:
@@ -69,21 +56,13 @@ def resolve_competition_catalogue(
                 league for league in leagues
                 if isinstance(league.get("name"), str)
                 and _catalogue_name(league["name"]) in accepted
-                and (
-                    not expected_country
-                    or league.get("country_code") == expected_country
-                )
+                and (not expected_country or league.get("country_code") == expected_country)
             ]
             if len(matches) == 1 and matches[0].get("id"):
-                league = matches[0]
-                status = "matched"
+                league, status = matches[0], "matched"
             else:
                 league = None
-                status = (
-                    "not_found" if not matches
-                    else "missing_provider_id" if len(matches) == 1
-                    else "ambiguous"
-                )
+                status = "not_found" if not matches else "missing_provider_id" if len(matches) == 1 else "ambiguous"
 
         if league is not None:
             resolved.append({
@@ -96,38 +75,28 @@ def resolve_competition_catalogue(
             })
         else:
             resolved.append({
-                **competition,
-                "provider_id": None,
-                "provider_name": None,
-                "available_seasons": [],
-                "mapping_status": status,
+                **competition, "provider_id": None, "provider_name": None,
+                "available_seasons": [], "mapping_status": status,
             })
     return resolved
 
 
 def _season_sort_key(item: str | int | dict[str, Any]) -> tuple[int, str]:
-    if isinstance(item, dict):
-        value = item.get("start_date") or item.get("year") or item.get("season") or ""
-    else:
-        value = item
+    value = item.get("start_date") or item.get("year") or item.get("season") or "" if isinstance(item, dict) else item
     text = str(value)
     match = re.search(r"(19|20)\d{2}", text)
-    year = int(match.group(0)) if match else -1
-    return year, text
+    return (int(match.group(0)) if match else -1, text)
 
 
-def select_latest_seasons(
-    available_seasons: list[str | int | dict[str, Any]],
-    limit: int = 3,
-) -> list[str | int | dict[str, Any]]:
-    """Sélectionne les saisons les plus récentes, y compris le format '2025/2026'."""
+def select_latest_seasons(available_seasons: list[str | int | dict[str, Any]], limit: int = 3) -> list[str | int | dict[str, Any]]:
+    """Sélectionne les saisons les plus récentes."""
     if limit < 1:
         raise ValueError("limit doit être supérieur ou égal à 1.")
     return sorted(available_seasons, key=_season_sort_key, reverse=True)[:limit]
 
 
 def extract_match_records(payload: Any) -> list[dict[str, Any]]:
-    """Extrait data.matches selon l'enveloppe officielle PitchAPI, sans filtrage silencieux."""
+    """Extrait data.matches sans filtrage silencieux."""
     if isinstance(payload, dict):
         data = payload.get("data", payload)
         if isinstance(data, dict):
@@ -144,42 +113,28 @@ def extract_match_records(payload: Any) -> list[dict[str, Any]]:
         if not all(isinstance(item, dict) for item in payload):
             raise ValueError("La liste de matchs contient des éléments non objets.")
         return payload
-    raise ValueError("Format de réponse historique PitchAPI non reconnu.")
+    raise ValueError("Format de réponse PitchAPI non reconnu.")
 
 
 def _safe_season_filename(season: str | int) -> str:
-    # Les saisons européennes contiennent '/', qui ne doit pas devenir un séparateur de dossier.
     return re.sub(r"[^A-Za-z0-9._-]+", "-", str(season)).strip("-")
 
 
-def save_season_payload(
-    payload: Any,
-    competition: dict[str, Any],
-    season: str | int,
-    raw_root: Path = Path("data/raw/pitchapi"),
-) -> Path:
-    slug = str(competition["slug"])
-    destination = raw_root / slug / f"{_safe_season_filename(season)}.json"
+def save_season_payload(payload: Any, competition: dict[str, Any], season: str | int, raw_root: Path = Path("data/raw/pitchapi")) -> Path:
+    destination = raw_root / str(competition["slug"]) / f"{_safe_season_filename(season)}.json"
     destination.parent.mkdir(parents=True, exist_ok=True)
     document = {
-        "provider": "pitchapi",
-        "competition": competition,
-        "season": str(season),
-        "collected_at": datetime.now(timezone.utc).isoformat(),
-        "response": payload,
+        "provider": "pitchapi", "competition": competition, "season": str(season),
+        "collected_at": datetime.now(timezone.utc).isoformat(), "response": payload,
     }
     destination.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
     return destination
 
 
-def merge_normalized_records(
-    existing: list[dict[str, Any]],
-    incoming: list[dict[str, Any]],
-) -> list[dict[str, Any]]:
-    """Déduplique par ID fournisseur sans perdre les matchs dépourvus d'ID."""
+def merge_normalized_records(existing: list[dict[str, Any]], incoming: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Déduplique par ID fournisseur ; les entrées sans ID restent traçables."""
     merged: list[dict[str, Any]] = []
     positions: dict[str, int] = {}
-
     for item in [*existing, *incoming]:
         match_id = item.get("provider_match_id")
         if match_id is None:
@@ -194,23 +149,51 @@ def merge_normalized_records(
     return merged
 
 
-def save_normalized_matches(
-    records: list[dict[str, Any]],
-    competition: dict[str, Any],
-    season: str | int,
-    raw_file: Path,
-    output_root: Path = Path("data/processed/matches"),
-) -> Path:
-    output_root.mkdir(parents=True, exist_ok=True)
-    destination = output_root / f"{competition['slug']}.json"
-    existing: list[dict[str, Any]] = []
-    if destination.exists():
-        loaded = json.loads(destination.read_text(encoding="utf-8"))
-        if not isinstance(loaded, list) or not all(isinstance(item, dict) for item in loaded):
-            raise ValueError(f"Fichier normalisé invalide : {destination}")
-        existing = loaded
+def _load_match_file(destination: Path) -> list[dict[str, Any]]:
+    if not destination.exists():
+        return []
+    loaded = json.loads(destination.read_text(encoding="utf-8"))
+    if not isinstance(loaded, list) or not all(isinstance(item, dict) for item in loaded):
+        raise ValueError(f"Fichier normalisé invalide : {destination}")
+    return loaded
 
-    normalized = normalize_matches(records, competition, season, str(raw_file))
-    merged = merge_normalized_records(existing, normalized)
-    destination.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def _write_match_file(destination: Path, matches: list[dict[str, Any]]) -> Path:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(matches, ensure_ascii=False, indent=2), encoding="utf-8")
     return destination
+
+
+def save_normalized_matches(
+    records: list[dict[str, Any]], competition: dict[str, Any], season: str | int,
+    raw_file: Path, output_root: Path = Path("data/processed/matches"),
+    match_category: str = "past",
+) -> Path:
+    destination = output_root / f"{competition['slug']}.json"
+    existing = _load_match_file(destination)
+    # Migration douce des historiques déjà versionnés : ils sont tous classés "past".
+    for item in existing:
+        item["match_category"] = "past"
+    normalized = normalize_matches(records, competition, season, str(raw_file), match_category=match_category)
+    return _write_match_file(destination, merge_normalized_records(existing, normalized))
+
+
+def sync_future_matches(
+    records: list[dict[str, Any]], competition: dict[str, Any], season: str | int,
+    raw_file: Path, played_match_ids: set[str],
+    output_root: Path = Path("data/processed/matches_future"),
+) -> tuple[Path, int]:
+    """Actualise upcoming et ne retire que les IDs confirmés dans le flux played."""
+    destination = output_root / f"{competition['slug']}.json"
+    existing = _load_match_file(destination)
+    for item in existing:
+        item["match_category"] = "future"
+    incoming = normalize_matches(records, competition, season, str(raw_file), match_category="future")
+    merged = merge_normalized_records(existing, incoming)
+    remaining = [
+        item for item in merged
+        if item.get("provider_match_id") is None
+        or str(item.get("provider_match_id")) not in played_match_ids
+    ]
+    moved = len(merged) - len(remaining)
+    return _write_match_file(destination, remaining), moved
