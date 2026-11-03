@@ -9,6 +9,7 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 | **Synchronisation des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
 | **Collecte des cotes - matchs prochaines 48H** | Après toute collecte PitchAPI réussie (planifiée ou manuelle), ou lancement manuel direct | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
 | **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
+| **Publication du statut vers le site public** | Automatique après modification du statut sur main, ou manuel | Copie `site-status.json` vers le dépôt public `PronoFoot-AI-interface` et le publie sur main |
 
 Le stockage historique est déjà initialisé dans main. Le workflow de bootstrap ponctuel n'est donc plus nécessaire.
 
