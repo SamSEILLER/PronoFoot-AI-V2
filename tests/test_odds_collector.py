@@ -74,6 +74,48 @@ def test_matching_bodoe_glimt_to_bodo_pitchapi_fixture():
     assert excluded == []
 
 
+
+def test_verified_november_3_odds_names_match_all_six_previously_unmatched_fixtures():
+    kickoff = datetime(2026, 11, 4, 20, tzinfo=UTC)
+    cases = [
+        ("be-first-division-a", "Kortrijk", "KV Mechelen", "KV Kortrijk", "Yellow-Red KV Mechelen", "2026-11-04T19:30:00Z"),
+        ("uefa-champions-league", "Fenerbahçe", "Liverpool", "Fenerbahce Istanbul", "Liverpool FC", "2026-11-04T17:45:00Z"),
+        ("uefa-champions-league", "Borussia Dortmund", "Real Betis", "Borussia Dortmund", "Real Betis Seville", "2026-11-04T20:00:00Z"),
+        ("uefa-champions-league", "Lens", "Como", "Racing Club De Lens", "Como 1907", "2026-11-04T20:00:00Z"),
+        ("uefa-champions-league", "Viking", "Sabah FK", "Viking FK", "Sabah Masazir", "2026-11-04T20:00:00Z"),
+        ("uefa-europa-league", "Rennes", "Olympiacos", "Stade Rennais FC", "Olympiacos Piraeus", "2026-11-04T15:30:00Z"),
+    ]
+    fixtures = []
+    events = []
+    for index, (competition, home, away, odds_home, odds_away, date) in enumerate(cases):
+        fixtures.append({
+            "competition_slug": competition,
+            "pitchapi_match_id": f"pitch-{index}",
+            "home_team": home,
+            "away_team": away,
+            "kickoff": parse_datetime(date),
+        })
+        league_slug = {
+            "be-first-division-a": "belgium-first-division-a",
+            "uefa-champions-league": "international-clubs-uefa-champions-league",
+            "uefa-europa-league": "international-clubs-uefa-europa-league",
+        }[competition]
+        events.append({
+            "id": 1000 + index,
+            "home": odds_home,
+            "away": odds_away,
+            "date": date,
+            "league": {"slug": league_slug},
+        })
+
+    matched, excluded = match_events(fixtures, events)
+
+    assert len(matched) == 6
+    assert {item["pitchapi_match_id"] for item in matched} == {
+        f"pitch-{index}" for index in range(6)
+    }
+    assert excluded == []
+
 def test_market_line_count_keeps_every_market_line():
     markets = [
         {"name": "ML", "odds": [{"home": "2.0", "draw": "3.0", "away": "4.0"}]},
