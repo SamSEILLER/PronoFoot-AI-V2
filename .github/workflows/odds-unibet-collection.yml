@@ -64,7 +64,11 @@ jobs:
 
       - name: Régénérer le statut global
         if: always()
-        run: python -m pronofoot.status
+        env:
+          PRONOFOOT_PROJECT_ROOT: ${{ github.workspace }}
+        run: |
+          python -m pronofoot.status
+          test -s data/processed/site-status.json || { echo "::error::site-status.json absent du workspace après génération."; exit 1; }
 
       - name: Résumé de collecte
         if: always()
