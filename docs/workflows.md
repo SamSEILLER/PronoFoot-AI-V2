@@ -7,7 +7,7 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 | Workflow GitHub Actions | Déclenchement | Effet |
 |---|---|---|
 | **Synchronisation des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
-| **Collecte des cotes - matchs prochaines 48H** | Après le succès de la collecte PitchAPI planifiée, ou manuel | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
+| **Collecte des cotes - matchs prochaines 48H** | Après toute collecte PitchAPI réussie (planifiée ou manuelle), ou lancement manuel direct | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
 | **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
 
 Le stockage historique est déjà initialisé dans main. Le workflow de bootstrap ponctuel n'est donc plus nécessaire.
@@ -65,7 +65,7 @@ Le workflow est déclenché par la fin de **Synchronisation des matchs PitchAPI*
 - elle s'est terminée avec le résultat success ;
 - il s'agit de la première tentative.
 
-Une collecte PitchAPI lancée manuellement ne déclenche donc pas une collecte de cotes supplémentaire. Le workflow Unibet n'a pas de cron séparé.
+Une collecte PitchAPI lancée manuellement déclenche également Odds si elle se termine avec le résultat `success` (première tentative uniquement). Une collecte PitchAPI échouée ou annulée ne déclenche pas Odds. Le workflow Unibet n'a pas de cron séparé.
 
 ### Déclenchement manuel
 
@@ -119,15 +119,44 @@ Ce workflow est **manuel uniquement** et ne modifie pas les fichiers versionnés
 
 L'artifact contient le catalogue PitchAPI brut et le rapport de comparaison.
 
-## 5. Secrets et permissions
+
+## 5. Publication du statut vers le site public
+
+Fichier : `.github/workflows/publish-site-status.yml`
+
+Ce workflow publie le statut consolidé généré par PitchAPI ou Odds-API.io vers le dépôt public `SamSEILLER/PronoFoot-AI-interface`.
+
+### Déclenchement
+
+- Automatique lorsqu'un push sur `main` modifie `data/processed/site-status.json` ou le workflow de publication.
+- Manuel depuis Actions → **Publication du statut vers le site public** → Run workflow.
+
+### Fonctionnement
+
+1. Vérifie la présence du secret `PUBLIC_INTERFACE_TOKEN`.
+2. Récupère le dépôt moteur sur `main`.
+3. Clone `SamSEILLER/PronoFoot-AI-interface` sur `main` dans `public-site`.
+4. Copie `data/processed/site-status.json` vers `public-site/data/site-status.json`.
+5. Commit et push le fichier uniquement si son contenu a changé.
+
+Le site public lit ce fichier depuis son propre dépôt. La publication ne lance aucune collecte de données et ne consomme pas de quota PitchAPI/Odds.
+
+### Secret et droits requis
+
+Créer dans le dépôt privé V2 le secret Actions nommé exactement `PUBLIC_INTERFACE_TOKEN`. Il doit contenir un fine-grained personal access token limité au dépôt `SamSEILLER/PronoFoot-AI-interface`, avec la permission **Contents: Read and write** (Metadata: read-only est accordé automatiquement). Ne jamais communiquer ni versionner ce token.
+
+Si le fichier source `data/processed/site-status.json` n'existe pas encore dans `main`, la publication ne peut pas réussir : exécuter d'abord la synchronisation PitchAPI pour le générer et le versionner.
+
+## 6. Secrets et permissions
 
 Configurer les secrets dans Settings → Secrets and variables → Actions du dépôt privé :
 
-- PITCHAPI_KEY : synchronisation des matchs PitchAPI ;
-- ODDS_API_KEY : collecte des événements et marchés Odds-API.io / Unibet.
+- PITCHAPI_KEY : synchronisation des matchs PitchAPI et audit catalogue ;
+- ODDS_API_KEY : collecte des événements et marchés Odds-API.io / Unibet ;
+- PUBLIC_INTERFACE_TOKEN : publication de `site-status.json` vers le dépôt public `SamSEILLER/PronoFoot-AI-interface` (Contents: Read and write sur ce dépôt uniquement).
 
 Ne jamais écrire les valeurs des secrets dans un fichier du dépôt, les paramètres enregistrés ou les logs. Le workflow PitchAPI et le workflow Unibet utilisent contents: write pour versionner les données dans main.
 
-## 6. Stockage permanent et artifacts
+## 7. Stockage permanent et artifacts
 
 Les fichiers JSON dans data/ versionnés sur main constituent le stockage permanent. Les artifacts GitHub Actions sont uniquement des copies de diagnostic temporaires, conservées 30 jours.
