@@ -72,7 +72,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/pitchapi data/raw/pitchapi_future data/processed/matches data/processed/matches_future data/processed/collection_report.json data/processed/site-status.json
+          # Stage uniquement les chemins présents : certains runs/checkout historiques
+          # ne contiennent pas encore tous les dossiers ou rapports.
+          for path in \\
+            data/raw/pitchapi \\
+            data/raw/pitchapi_future \\
+            data/processed/matches \\
+            data/processed/matches_future \\
+            data/processed/collection_report.json \\
+            data/processed/site-status.json; do
+            if [ -e "$path" ]; then
+              git add -A -- "$path"
+            else
+              echo "Chemin absent, ignoré : $path"
+            fi
+          done
           if git diff --cached --quiet; then
             echo "Aucune donnée modifiée."
           else
