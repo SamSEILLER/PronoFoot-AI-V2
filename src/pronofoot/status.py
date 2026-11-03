@@ -5,7 +5,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
+def _project_root() -> Path:
+    """Resolve the checkout root both from source and an installed package."""
+    import os
+
+    configured = os.environ.get("PRONOFOOT_PROJECT_ROOT")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    cwd = Path.cwd().resolve()
+    # GitHub Actions and local CLI runs execute from the repository root.
+    if (cwd / ".git").exists() or (cwd / "pyproject.toml").exists():
+        return cwd
+    # Source-tree fallback for tests and direct module execution.
+    source_root = Path(__file__).resolve().parents[2]
+    return source_root
+
+ROOT = _project_root()
 MAX_AGE_HOURS = 24
 
 def _read(path: Path) -> dict[str, Any] | None:
