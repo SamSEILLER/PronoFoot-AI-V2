@@ -60,6 +60,15 @@ TEAM_ALIASES = {
     "feyenoord rotterdam": "feyenoord",
     # Odds-API.io écrit Bodoe là où PitchAPI utilise Bodø.
     "bodoe glimt": "bodo glimt",
+    # Variantes Odds-API.io vérifiées dans le flux brut du 2026-11-03.
+    "fenerbahce istanbul": "fenerbahce",
+    "borussia dortmund": "dortmund",
+    "real betis seville": "real betis",
+    "racing club de lens": "lens",
+    "como 1907": "como",
+    "yellow red mechelen": "mechelen",
+    "sabah masazir": "sabah",
+    "olympiacos piraeus": "olympiacos",
 }
 
 
