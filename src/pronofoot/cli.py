@@ -128,7 +128,7 @@ def run_historical_collection(
                 )
                 season_report.update({
                     "future_source_matches": len(future_records),
-                    "future_matches": len(json.loads(future_file.read_text(encoding="utf-8"))),
+                    "future_matches": len([item for item in json.loads(future_file.read_text(encoding="utf-8")) if item.get("season") == season]),
                     "future_file": str(future_file),
                     "moved_from_future": moved,
                 })
