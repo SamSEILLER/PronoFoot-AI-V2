@@ -229,3 +229,47 @@ def test_run_collection_reports_no_fixtures_without_spending_odds_quota(tmp_path
     assert report["summary"]["pitchapi_fixtures_in_window"] == 0
     assert report["summary"]["requests_attempted"] == 0
     assert report["errors"] == []
+
+
+def test_matching_four_unmatched_fixtures_from_november_3_collection():
+    """Protège les associations exactes observées dans le flux réel du 03/11."""
+    cases = [
+        ("uefa-champions-league", "Lens", "Como",
+         "Racing Club De Lens", "Como 1907", "2026-11-04T20:00:00Z", 73700001),
+        ("uefa-europa-league", "Lillestrøm", "Viktoria Plzeň",
+         "Lillestroem SK", "FC Viktoria Plzen", "2026-11-05T17:45:00Z", 73700002),
+        ("uefa-europa-league", "Milan", "Ferencváros",
+         "AC Milan", "Ferencvarosi Budapest", "2026-11-05T17:45:00Z", 73700003),
+        ("uefa-europa-league", "Real Sociedad", "Lyon",
+         "Real Sociedad San Sebastian", "Olympique Lyon", "2026-11-05T17:45:00Z", 73700004),
+    ]
+    fixtures = []
+    events = []
+    for index, (competition, home, away, odds_home, odds_away, kickoff, event_id) in enumerate(cases):
+        fixtures.append({
+            "competition_slug": competition,
+            "pitchapi_match_id": f"nov3-{index}",
+            "home_team": home,
+            "away_team": away,
+            "kickoff": parse_datetime(kickoff),
+        })
+        league_slug = (
+            "international-clubs-uefa-champions-league"
+            if competition == "uefa-champions-league"
+            else "international-clubs-uefa-europa-league"
+        )
+        events.append({
+            "id": event_id,
+            "home": odds_home,
+            "away": odds_away,
+            "date": kickoff,
+            "league": {"slug": league_slug},
+        })
+
+    matched, excluded = match_events(fixtures, events)
+
+    assert len(matched) == 4
+    assert {item["pitchapi_match_id"] for item in matched} == {
+        f"nov3-{index}" for index in range(4)
+    }
+    assert excluded == []
