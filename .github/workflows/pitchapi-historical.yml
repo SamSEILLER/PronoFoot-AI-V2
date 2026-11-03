@@ -61,7 +61,11 @@ jobs:
 
       - name: Générer le statut des sources
         if: always() && (github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true')
-        run: python -m pronofoot.status
+        env:
+          PRONOFOOT_PROJECT_ROOT: ${{ github.workspace }}
+        run: |
+          python -m pronofoot.status
+          test -s data/processed/site-status.json || { echo "::error::site-status.json absent du workspace après génération."; exit 1; }
 
       - name: Vérifier les changements
         if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
@@ -78,7 +82,8 @@ jobs:
           [ ! -e data/processed/matches ] || git add -A -- data/processed/matches
           [ ! -e data/processed/matches_future ] || git add -A -- data/processed/matches_future
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
-          [ ! -e data/processed/site-status.json ] || git add -A -- data/processed/site-status.json
+          test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
+          git add -A -- data/processed/site-status.json
           if git diff --cached --quiet; then
             echo "Aucune donnée modifiée."
           else
