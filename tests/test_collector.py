@@ -1,4 +1,5 @@
 import json
+from datetime import date
 
 from pronofoot.collector import (
     extract_match_records,
@@ -60,7 +61,7 @@ def test_future_sync_moves_only_ids_confirmed_as_played(tmp_path):
         raw_file,
         played_match_ids={"m_done"},
         output_root=future_root,
-        collection_date=__import__("datetime").date(2026, 11, 3),
+        collection_date=date(2026, 11, 3),
     )
     saved = json.loads(path.read_text(encoding="utf-8"))
     ids = {item["provider_match_id"] for item in saved}
