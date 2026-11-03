@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -181,22 +181,46 @@ def save_normalized_matches(
     return _write_match_file(destination, merge_normalized_records(existing, normalized))
 
 
+def _kickoff_date_utc(value: Any) -> date | None:
+    """Retourne la date UTC d'un kickoff ISO-8601 ; None si absent/invalide."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).date()
+
+
 def sync_future_matches(
     records: list[dict[str, Any]], competition: dict[str, Any], season: str | int,
     raw_file: Path, played_match_ids: set[str],
     output_root: Path = Path("data/processed/matches_future"),
+    collection_date: date | None = None,
 ) -> tuple[Path, int]:
-    """Actualise upcoming et ne retire que les IDs confirmés dans le flux played."""
+    """Synchronise les futurs dans la fenêtre UTC du jour de collecte à J+7 inclus.
+
+    Les payloads bruts restent complets pour la traçabilité. Les enregistrements
+    sans kickoff exploitable ou hors fenêtre ne sont pas publiés comme futurs.
+    """
     destination = output_root / f"{competition['slug']}.json"
     existing = _load_match_file(destination)
     for item in existing:
         item["match_category"] = "future"
     incoming = normalize_matches(records, competition, season, str(raw_file), match_category="future")
     merged = merge_normalized_records(existing, incoming)
+    reference_date = collection_date or datetime.now(timezone.utc).date()
+    end_date = reference_date + timedelta(days=7)
     remaining = [
         item for item in merged
-        if item.get("provider_match_id") is None
-        or str(item.get("provider_match_id")) not in played_match_ids
+        if (
+            (item.get("provider_match_id") is None
+             or str(item.get("provider_match_id")) not in played_match_ids)
+            and (kickoff_date := _kickoff_date_utc(item.get("kickoff_utc"))) is not None
+            and reference_date <= kickoff_date <= end_date
+        )
     ]
     moved = len(merged) - len(remaining)
     return _write_match_file(destination, remaining), moved
