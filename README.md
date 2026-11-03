@@ -30,7 +30,7 @@ Pour limiter le quota, il effectue une découverte d'événements, puis regroupe
 - data/processed/matches/{slug}.json : matchs passés normalisés.
 - data/raw/pitchapi_future/{slug}/{season}.json : réponses brutes des matchs futurs.
 - data/processed/matches_future/{slug}.json : matchs futurs normalisés.
-- data/processed/collection_report.json : rapport de synchronisation PitchAPI.
+- data/processed/collection_report.json : rapport de synchronisation PitchAPI.\n- data/processed/site-status.json : statut de fraîcheur et de qualité PitchAPI / Odds-API.
 - data/raw/odds-api/{date}/ : réponses brutes Odds-API.io.
 - data/processed/odds/unibet/{date}/ : snapshots et rapports de cotes Unibet.
 
@@ -44,7 +44,7 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 
 - **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 02:00, heure de Paris, et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
 - **Collecte des cotes - matchs prochaines 48H** : s'exécute après le succès de la collecte PitchAPI planifiée ou manuellement. Elle utilise ODDS_API_KEY et commit les snapshots bruts et traités sur main.
-- **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier main.
+- **Publication du statut vers le site public** : copie automatiquement `data/processed/site-status.json` vers `SamSEILLER/PronoFoot-AI-interface/data/site-status.json`. Requiert le secret `PUBLIC_INTERFACE_TOKEN` dans V2, avec droit Contents: Read and write sur le dépôt public.\n- **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier main.
 
 Le stockage historique est déjà initialisé dans main. Consulter [la documentation des workflows](docs/workflows.md) et [la collecte Unibet](docs/odds-unibet.md).
 
