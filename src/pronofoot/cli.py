@@ -47,8 +47,14 @@ def run_historical_collection(
     seasons_setting = config.get("seasons_per_competition", "all")
     limit = None if seasons_setting == "all" else int(seasons_setting)
 
+    collection_date_utc = datetime.now(UTC).date()
     report: dict[str, Any] = {
         "provider": "pitchapi",
+        "future_window": {
+            "timezone": "UTC",
+            "start_date": collection_date_utc.isoformat(),
+            "end_date_inclusive": (collection_date_utc + __import__("datetime").timedelta(days=7)).isoformat(),
+        },
         "mode": "daily_match_sync",
         "started_at_utc": datetime.now(UTC).isoformat(),
         "match_futur": match_futur,
@@ -118,9 +124,11 @@ def run_historical_collection(
                 future_file, moved = sync_future_matches(
                     future_records, competition, season, future_raw, played_ids,
                     output_root=future_processed_root,
+                    collection_date=collection_date_utc,
                 )
                 season_report.update({
-                    "future_matches": len(future_records),
+                    "future_source_matches": len(future_records),
+                    "future_matches": len(json.loads(future_file.read_text(encoding="utf-8"))),
                     "future_file": str(future_file),
                     "moved_from_future": moved,
                 })
