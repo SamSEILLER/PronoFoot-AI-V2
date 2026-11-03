@@ -49,17 +49,18 @@ def test_future_sync_moves_only_ids_confirmed_as_played(tmp_path):
     future_root = tmp_path / "matches_future"
     future_root.mkdir()
     (future_root / "gb-premier-league.json").write_text(json.dumps([
-        {"provider_match_id": "m_done", "match_category": "future"},
-        {"provider_match_id": "m_postponed", "match_category": "future"},
+        {"provider_match_id": "m_done", "match_category": "future", "kickoff_utc": "2026-11-04T18:00:00Z"},
+        {"provider_match_id": "m_postponed", "match_category": "future", "kickoff_utc": "2026-11-05T18:00:00Z"},
     ]), encoding="utf-8")
 
     path, moved = sync_future_matches(
-        [{"id": "m_new", "status": "scheduled"}],
+        [{"id": "m_new", "status": "scheduled", "time_utc": "2026-11-06T18:00:00Z"}],
         competition,
         "2026",
         raw_file,
         played_match_ids={"m_done"},
         output_root=future_root,
+        collection_date=__import__("datetime").date(2026, 11, 3),
     )
     saved = json.loads(path.read_text(encoding="utf-8"))
     ids = {item["provider_match_id"] for item in saved}
