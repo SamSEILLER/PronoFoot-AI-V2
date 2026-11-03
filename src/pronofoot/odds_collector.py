@@ -64,11 +64,15 @@ TEAM_ALIASES = {
     "fenerbahce istanbul": "fenerbahce",
     "borussia dortmund": "dortmund",
     "real betis seville": "real betis",
-    "racing club de lens": "lens",
+    "racing club lens": "lens",
     "como 1907": "como",
     "yellow red mechelen": "mechelen",
     "sabah masazir": "sabah",
     "olympiacos piraeus": "olympiacos",
+    # Variantes vérifiées dans la collecte du 2026-11-03 à 18:47 UTC.
+    "lillestroem": "lillestrom",
+    "ferencvarosi budapest": "ferencvaros",
+    "real sociedad san sebastian": "real sociedad",
 }
 
 
