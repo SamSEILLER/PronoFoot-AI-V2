@@ -186,3 +186,41 @@ def test_future_sync_removes_stale_existing_matches_outside_window(tmp_path):
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert moved == 0
     assert {item["provider_match_id"] for item in saved} == {"m_inside"}
+
+def test_uefa_competitions_match_current_pitchapi_catalogue_codes():
+    """Protège les IDs UEFA réels et leur code pays commun INT-2."""
+    configured = [
+        {
+            "name": "Ligue des champions UEFA",
+            "aliases": ["Champions League"],
+            "provider_id": "l_0bfbkO",
+            "provider_country_code": "INT-2",
+        },
+        {
+            "name": "Ligue Europa UEFA",
+            "aliases": ["Europa League"],
+            "provider_id": "l_38d9HA",
+            "provider_country_code": "INT-2",
+        },
+    ]
+    catalogue = {"data": {"leagues": [
+        {
+            "id": "l_0bfbkO",
+            "name": "Champions League",
+            "country_code": "INT-2",
+            "seasons": ["2025/2026", "2026/2027"],
+        },
+        {
+            "id": "l_38d9HA",
+            "name": "Europa League",
+            "country_code": "INT-2",
+            "seasons": ["2025/2026", "2026/2027"],
+        },
+    ]}}
+
+    result = resolve_competition_catalogue(configured, catalogue)
+
+    assert [item["mapping_status"] for item in result] == ["matched", "matched"]
+    assert [item["provider_id"] for item in result] == ["l_0bfbkO", "l_38d9HA"]
+    assert [item["provider_country_code"] for item in result] == ["INT-2", "INT-2"]
+
