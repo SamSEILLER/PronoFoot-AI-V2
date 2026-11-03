@@ -124,6 +124,8 @@ L'artifact contient le catalogue PitchAPI brut et le rapport de comparaison.
 
 Fichier : `.github/workflows/publish-site-status.yml`
 
+Lien direct : [Publication du statut vers le site public](https://github.com/SamSEILLER/PronoFoot-AI-V2/actions/workflows/publish-site-status.yml)
+
 Ce workflow publie le statut consolidé généré par PitchAPI ou Odds-API.io vers le dépôt public `SamSEILLER/PronoFoot-AI-interface`.
 
 ### Déclenchement
