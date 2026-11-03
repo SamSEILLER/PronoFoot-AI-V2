@@ -46,3 +46,15 @@ def test_skips_invalid_scores_and_unknown_competitions(tmp_path):
     ]), encoding="utf-8")
     result = build_standings(tmp_path)
     assert result["competitions"] == []
+
+
+def test_generated_at_is_also_exposed_as_updated_at(tmp_path):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data/processed/matches").mkdir(parents=True)
+    (tmp_path / "config/competitions.json").write_text(
+        json.dumps({"competitions": []}), encoding="utf-8"
+    )
+    now = datetime(2026, 11, 3, 19, 22, tzinfo=UTC)
+    result = build_standings(tmp_path, now)
+    assert result["generated_at"] == "2026-11-03T19:22:00Z"
+    assert result["updated_at"] == result["generated_at"]
