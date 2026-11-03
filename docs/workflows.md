@@ -146,7 +146,7 @@ Le site public lit ce fichier depuis son propre dépôt. La publication ne lance
 
 ### Secret et droits requis
 
-Créer dans le dépôt privé V2 le secret Actions nommé exactement `PUBLIC_INTERFACE_TOKEN`. Il doit contenir un fine-grained personal access token limité au dépôt `SamSEILLER/PronoFoot-AI-interface`, avec la permission **Contents: Read and write** (Metadata: read-only est accordé automatiquement). Ne jamais communiquer ni versionner ce token.
+Créer dans le dépôt privé V2 le secret Actions nommé exactement `PUBLIC_INTERFACE_TOKEN`. Il doit contenir un fine-grained personal access token limité au dépôt `SamSEILLER/PronoFoot-AI-interface`, avec la permission **Contents: Read and write** (Metadata: read-only est accordé automatiquement). Ne jamais communiquer ni versionner ce token. Le compte propriétaire du token doit également disposer d'un droit d'écriture (`Write` ou supérieur) sur le dépôt cible. Si le checkout du dépôt public réussit mais que `git push` renvoie HTTP 403 (« Permission denied »), vérifier que le token appartient au bon compte, que `PronoFoot-AI-interface` est sélectionné dans **Repository access**, que **Contents: Read and write** est bien accordé, puis régénérer le token si nécessaire et remplacer le secret `PUBLIC_INTERFACE_TOKEN` dans le dépôt V2. Vérifier aussi les éventuelles politiques d'organisation ou règles de protection de `main`.
 
 Si le fichier source `data/processed/site-status.json` n'existe pas encore dans `main`, la publication ne peut pas réussir : exécuter d'abord la synchronisation PitchAPI pour le générer et le versionner.
 
