@@ -59,3 +59,21 @@ def test_unmatched_odds_are_warning_not_error_when_collection_is_recent(tmp_path
     result = build_site_status(tmp_path, now)
     assert result["odds"]["status"] == "warning"
     assert result["status"] == "warning"
+
+
+def test_project_root_prefers_checkout_when_package_is_installed(monkeypatch, tmp_path):
+    from pronofoot import status
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".git").mkdir()
+    monkeypatch.delenv("PRONOFOOT_PROJECT_ROOT", raising=False)
+    assert status._project_root() == tmp_path.resolve()
+
+
+def test_project_root_honors_explicit_environment_override(monkeypatch, tmp_path):
+    from pronofoot import status
+
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    monkeypatch.setenv("PRONOFOOT_PROJECT_ROOT", str(checkout))
+    assert status._project_root() == checkout.resolve()
