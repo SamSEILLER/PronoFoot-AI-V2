@@ -139,6 +139,7 @@ def build_standings(root: Path = ROOT, now: datetime | None = None) -> dict[str,
     return {
         "schema_version": 1,
         "generated_at": current.isoformat().replace("+00:00", "Z"),
+        "updated_at": current.isoformat().replace("+00:00", "Z"),
         "season": None,
         "competitions": competitions,
         "notes": [
