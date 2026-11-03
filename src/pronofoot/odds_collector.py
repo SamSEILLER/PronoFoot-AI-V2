@@ -73,6 +73,12 @@ TEAM_ALIASES = {
     "lillestroem": "lillestrom",
     "ferencvarosi budapest": "ferencvaros",
     "real sociedad san sebastian": "real sociedad",
+    # Variantes vérifiées dans la collecte Unibet du 2026-11-03 à 20:16 UTC.
+    # L'apostrophe inversée de Be`er est séparée en deux tokens par normalize_name.
+    "hapoel be er sheva": "hapoel beer sheva",
+    "celtic glasgow": "celtic",
+    "besiktas istanbul": "besiktas",
+    "scu torreense": "torreense",
 }
 
 
