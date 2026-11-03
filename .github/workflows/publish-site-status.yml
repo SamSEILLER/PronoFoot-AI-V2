@@ -6,6 +6,7 @@ on:
     paths:
       - "data/processed/site-status.json"
       - "data/processed/matches/*.json"
+      - "data/processed/matches_future/*.json"
       - "src/pronofoot/standings.py"
       - ".github/workflows/publish-site-status.yml"
   workflow_dispatch:
@@ -50,26 +51,48 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
+
           status = json.loads(Path("data/processed/site-status.json").read_text())
           standings = json.loads(Path("data/processed/standings.json").read_text())
+          future_dir = Path("data/processed/matches_future")
+          future_files = sorted(future_dir.glob("*.json"))
+          if not future_files:
+              raise SystemExit("Aucun fichier de matchs futurs trouvé.")
+
+          future_matches = []
+          for path in future_files:
+              payload = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(payload, list):
+                  raise SystemExit(f"Format inattendu dans {path}: une liste JSON était attendue.")
+              future_matches.extend(payload)
+
+          Path("data/processed/matches_future.json").write_text(
+              json.dumps(future_matches, ensure_ascii=False, separators=(",", ":")),
+              encoding="utf-8",
+          )
+
           print("Statut :", status.get("status"))
           print("Compétitions avec classement :", len(standings.get("competitions", [])))
           for competition in standings.get("competitions", []):
               print("-", competition["name"], competition["season"], len(competition["standings"]), "équipes")
+          print("Fichiers de matchs futurs :", len(future_files))
+          print("Matchs futurs agrégés :", len(future_matches))
           PY
+          test -s data/processed/matches_future.json
 
       - name: Publier les données sur le site
         run: |
           mkdir -p public-site/data
           cp data/processed/site-status.json public-site/data/site-status.json
           cp data/processed/standings.json public-site/data/standings.json
+          cp data/processed/matches_future.json public-site/data/matches_future.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json
+          git add data/site-status.json data/standings.json data/matches_future.json
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
-            git commit -m "data: publish source status and league standings"
+            git commit -m "data: publish future matches for homepage"
             git push origin HEAD:main
           fi
