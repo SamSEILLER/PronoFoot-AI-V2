@@ -1,10 +1,12 @@
-name: Publication du statut vers le site public
+name: Publication des données du site public
 
 on:
   push:
     branches: [main]
     paths:
       - "data/processed/site-status.json"
+      - "data/processed/matches/*.json"
+      - "src/pronofoot/standings.py"
       - ".github/workflows/publish-site-status.yml"
   workflow_dispatch:
 
@@ -37,26 +39,37 @@ jobs:
           path: public-site
           token: ${{ secrets.PUBLIC_INTERFACE_TOKEN }}
 
-      - name: Installer Python et générer le statut depuis les données locales
+      - name: Installer et générer les fichiers publics depuis les données locales
         run: |
           python -m pip install --upgrade pip
           python -m pip install .
           python -m pronofoot.status
-          test -s data/processed/site-status.json || { echo "::error::Impossible de générer data/processed/site-status.json depuis les données versionnées."; exit 1; }
-          echo "Statut généré :"
-          python -c "import json; p=json.load(open('data/processed/site-status.json')); print(p.get('status'), p.get('generated_at_utc'))"
+          python -m pronofoot.standings
+          test -s data/processed/site-status.json
+          test -s data/processed/standings.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          status = json.loads(Path("data/processed/site-status.json").read_text())
+          standings = json.loads(Path("data/processed/standings.json").read_text())
+          print("Statut :", status.get("status"))
+          print("Compétitions avec classement :", len(standings.get("competitions", [])))
+          for competition in standings.get("competitions", []):
+              print("-", competition["name"], competition["season"], len(competition["standings"]), "équipes")
+          PY
 
-      - name: Copier le statut public
+      - name: Publier les données sur le site
         run: |
           mkdir -p public-site/data
           cp data/processed/site-status.json public-site/data/site-status.json
+          cp data/processed/standings.json public-site/data/standings.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json
+          git add data/site-status.json data/standings.json
           if git diff --cached --quiet; then
-            echo "Le statut public est déjà à jour."
+            echo "Les données publiques sont déjà à jour."
           else
-            git commit -m "data: publish source health status"
+            git commit -m "data: publish source status and league standings"
             git push origin HEAD:main
           fi
