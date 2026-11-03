@@ -37,6 +37,15 @@ jobs:
           path: public-site
           token: ${{ secrets.PUBLIC_INTERFACE_TOKEN }}
 
+      - name: Installer Python et générer le statut depuis les données locales
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+          python -m pronofoot.status
+          test -s data/processed/site-status.json || { echo "::error::Impossible de générer data/processed/site-status.json depuis les données versionnées."; exit 1; }
+          echo "Statut généré :"
+          python -c "import json; p=json.load(open('data/processed/site-status.json')); print(p.get('status'), p.get('generated_at_utc'))"
+
       - name: Copier le statut public
         run: |
           mkdir -p public-site/data
