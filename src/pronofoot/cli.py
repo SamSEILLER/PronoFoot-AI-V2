@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -53,7 +53,7 @@ def run_historical_collection(
         "future_window": {
             "timezone": "UTC",
             "start_date": collection_date_utc.isoformat(),
-            "end_date_inclusive": (collection_date_utc + __import__("datetime").timedelta(days=7)).isoformat(),
+            "end_date_inclusive": (collection_date_utc + timedelta(days=7)).isoformat(),
         },
         "mode": "daily_match_sync",
         "started_at_utc": datetime.now(UTC).isoformat(),
