@@ -64,8 +64,26 @@ jobs:
         env:
           PRONOFOOT_PROJECT_ROOT: ${{ github.workspace }}
         run: |
-          python -m pronofoot.status
-          test -s data/processed/site-status.json || { echo "::error::site-status.json absent du workspace après génération."; exit 1; }
+          mkdir -p data/processed
+          python -m pronofoot.status || echo "::warning::La génération du statut a rencontré une erreur."
+          if [ ! -s data/processed/site-status.json ]; then
+            echo "::warning::Le générateur n'a pas produit de statut exploitable; création d'un statut d'échec explicite."
+            python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path = Path("data/processed/site-status.json")
+          payload = {
+              "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "status": "error",
+              "history": {"status": "warning", "collection_status": "UNKNOWN",
+                          "message": "Statut PitchAPI non disponible lors de la collecte des cotes."},
+              "odds": {"status": "error", "collection_status": "FAILED", "errors": 1,
+                       "message": "La collecte Odds API ou la génération du statut a échoué."}
+          }
+          path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          PY
+          fi
 
       - name: Résumé de collecte
         if: always()
