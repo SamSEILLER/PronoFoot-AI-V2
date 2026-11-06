@@ -79,6 +79,24 @@ TEAM_ALIASES = {
     "celtic glasgow": "celtic",
     "besiktas istanbul": "besiktas",
     "scu torreense": "torreense",
+    # Variantes vérifiées dans la collecte Unibet du 2026-11-06.
+    "royal charleroi": "sporting charleroi",
+    "mainz 05": "mainz",
+    "paderborn 07": "paderborn",
+    "espanyol barcelona": "espanyol",
+    "rc deportivo a coruna": "deportivo a coruna",
+    "estac troyes": "troyes",
+    "grenoble foot": "grenoble",
+    "us boulogne": "boulogne",
+    "ea guingamp": "guingamp",
+    "clermont foot 63": "clermont foot",
+    "rodez aveyron football": "rodez",
+    "stade lavallois mfc": "laval",
+    "us lecce": "lecce",
+    "lazio rome": "lazio",
+    "casa pia lisbon": "casa pia",
+    "red bull new york": "new york red bulls",
+    "los angeles galaxy": "la galaxy",
 }
 
 
@@ -182,20 +200,31 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
         })
 
     candidates: dict[str, list[tuple[dict[str, Any], int]]] = {}
+    diagnostics: dict[str, dict[str, int]] = {}
     reverse: dict[str, list[str]] = {}
     for fixture in fixtures:
         found: list[tuple[dict[str, Any], int]] = []
-        for odds in odds_fixtures:
-            if odds["competition_slug"] != fixture["competition_slug"]:
-                continue
-            if normalize_name(odds["home"]) != normalize_name(fixture["home_team"]):
-                continue
-            if normalize_name(odds["away"]) != normalize_name(fixture["away_team"]):
-                continue
+        same_competition = [
+            odds for odds in odds_fixtures
+            if odds["competition_slug"] == fixture["competition_slug"]
+        ]
+        same_teams = [
+            odds for odds in same_competition
+            if normalize_name(odds["home"]) == normalize_name(fixture["home_team"])
+            and normalize_name(odds["away"]) == normalize_name(fixture["away_team"])
+        ]
+        within_tolerance = 0
+        for odds in same_teams:
             delta = abs(int((odds["kickoff"] - fixture["kickoff"]).total_seconds()))
             if delta <= MATCH_TOLERANCE_SECONDS:
                 found.append((odds, delta))
+                within_tolerance += 1
                 reverse.setdefault(odds["id"], []).append(fixture["pitchapi_match_id"])
+        diagnostics[fixture["pitchapi_match_id"]] = {
+            "same_competition_candidates": len(same_competition),
+            "same_team_candidates": len(same_teams),
+            "within_time_tolerance_candidates": within_tolerance,
+        }
         candidates[fixture["pitchapi_match_id"]] = found
 
     matched: list[dict[str, Any]] = []
@@ -210,12 +239,23 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
                 "odds_event": odds["event"], "kickoff_delta_seconds": delta,
             })
         else:
+            diagnostic = diagnostics[fixture["pitchapi_match_id"]]
+            if found:
+                reason = "ambiguous_candidates"
+            elif diagnostic["same_competition_candidates"] == 0:
+                reason = "competition_not_found"
+            elif diagnostic["same_team_candidates"] == 0:
+                reason = "team_names_mismatch"
+            else:
+                reason = "kickoff_outside_tolerance"
             exclusions.append({
                 "pitchapi_match_id": fixture["pitchapi_match_id"],
                 "competition_slug": fixture["competition_slug"],
                 "home_team": fixture["home_team"], "away_team": fixture["away_team"],
                 "kickoff_utc": fixture["kickoff"].isoformat(),
                 "decision": "unmatched" if not found else "ambiguous",
+                "diagnostic_reason": reason,
+                **diagnostic,
                 "candidate_count": len(found),
             })
     return matched, exclusions
