@@ -273,3 +273,87 @@ def test_matching_four_unmatched_fixtures_from_november_3_collection():
         f"nov3-{index}" for index in range(4)
     }
     assert excluded == []
+
+
+def test_matching_verified_november_6_team_name_variants():
+    """Protège les variantes observées dans le flux brut Odds-API du 06/11."""
+    cases = [
+        ("be-first-division-a", "Westerlo", "Sporting Charleroi", "KVC Westerlo", "Royal Charleroi SC", "2026-11-07T15:00:00Z"),
+        ("be-first-division-a", "OH Leuven", "KV Mechelen", "Oud-Heverlee Leuven", "Yellow-Red KV Mechelen", "2026-11-07T17:15:00Z"),
+        ("de-bundesliga", "Mainz 05", "Bayern München", "FSV Mainz", "Bayern Munich", "2026-11-07T14:30:00Z"),
+        ("de-bundesliga", "Borussia Dortmund", "Elversberg", "Borussia Dortmund", "SV 07 Elversberg", "2026-11-07T14:30:00Z"),
+        ("de-bundesliga", "Paderborn", "Eintracht Frankfurt", "SC Paderborn 07", "Eintracht Frankfurt", "2026-11-07T14:30:00Z"),
+        ("es-la-liga", "Espanyol", "Deportivo A Coruña", "Espanyol Barcelona", "RC Deportivo de A Coruna", "2026-11-07T15:15:00Z"),
+        ("fr-ligue-1", "Paris Saint-Germain", "Troyes", "Paris Saint-Germain", "ESTAC Troyes", "2026-11-07T20:05:00Z"),
+        ("fr-ligue-2", "Grenoble", "Reims", "Grenoble Foot", "Stade Reims", "2026-11-06T19:00:00Z"),
+        ("fr-ligue-2", "Boulogne", "Annecy FC", "US Boulogne", "FC Annecy", "2026-11-06T19:00:00Z"),
+        ("fr-ligue-2", "Dunkerque", "Guingamp", "USL Dunkerque", "EA Guingamp", "2026-11-06T19:00:00Z"),
+        ("fr-ligue-2", "Clermont Foot", "Rodez", "Clermont Foot 63", "Rodez Aveyron Football", "2026-11-07T13:00:00Z"),
+        ("fr-ligue-2", "Saint-Étienne", "Laval", "AS Saint-Etienne", "Stade Lavallois MFC", "2026-11-07T19:00:00Z"),
+        ("it-serie-a", "Torino", "Lecce", "Torino FC", "US Lecce", "2026-11-07T14:00:00Z"),
+        ("it-serie-a", "Napoli", "Lazio", "SSC Napoli", "Lazio Rome", "2026-11-08T11:30:00Z"),
+        ("pt-primeira-liga", "Alverca", "Casa Pia AC", "FC Alverca SAD", "Casa Pia Lisbon", "2026-11-07T18:00:00Z"),
+        ("us-mls", "Red Bull New York", "Atlanta United", "New York Red Bulls", "Atlanta United FC", "2026-11-07T21:00:00Z"),
+        ("us-mls", "Real Salt Lake", "LA Galaxy", "Real Salt Lake", "Los Angeles Galaxy", "2026-11-08T00:00:00Z"),
+    ]
+    league_slugs = {
+        "be-first-division-a": "belgium-first-division-a",
+        "de-bundesliga": "germany-bundesliga",
+        "es-la-liga": "spain-laliga",
+        "fr-ligue-1": "france-ligue-1",
+        "fr-ligue-2": "france-ligue-2",
+        "it-serie-a": "italy-serie-a",
+        "pt-primeira-liga": "portugal-liga-portugal",
+        "us-mls": "usa-mls",
+    }
+    fixtures = []
+    events = []
+    for index, (competition, home, away, odds_home, odds_away, kickoff) in enumerate(cases):
+        fixtures.append({
+            "competition_slug": competition, "pitchapi_match_id": f"nov6-{index}",
+            "home_team": home, "away_team": away, "kickoff": parse_datetime(kickoff),
+        })
+        events.append({
+            "id": 8000 + index, "home": odds_home, "away": odds_away, "date": kickoff,
+            "league": {"slug": league_slugs[competition]},
+        })
+
+    matched, excluded = match_events(fixtures, events)
+
+    assert len(matched) == len(cases)
+    assert excluded == []
+
+
+def test_unmatched_diagnostic_identifies_team_name_mismatch():
+    kickoff = datetime(2026, 11, 7, 15, tzinfo=UTC)
+    fixtures = [{
+        "competition_slug": "be-first-division-a", "pitchapi_match_id": "missing",
+        "home_team": "Westerlo", "away_team": "Sporting Charleroi", "kickoff": kickoff,
+    }]
+    events = [{
+        "id": 99, "home": "KVC Westerlo", "away": "Royal Charleroi SC",
+        "date": kickoff.isoformat(), "league": {"slug": "belgium-first-division-a"},
+    }]
+    matched, excluded = match_events(fixtures, events)
+    assert matched == []
+    assert excluded[0]["diagnostic_reason"] == "team_names_mismatch"
+    assert excluded[0]["same_competition_candidates"] == 1
+    assert excluded[0]["same_team_candidates"] == 0
+
+
+def test_unmatched_diagnostic_does_not_relax_kickoff_tolerance():
+    kickoff = datetime(2026, 11, 7, 15, tzinfo=UTC)
+    fixtures = [{
+        "competition_slug": "be-first-division-a", "pitchapi_match_id": "late",
+        "home_team": "Westerlo", "away_team": "Sporting Charleroi", "kickoff": kickoff,
+    }]
+    events = [{
+        "id": 100, "home": "Westerlo", "away": "Sporting Charleroi",
+        "date": (kickoff + timedelta(minutes=11)).isoformat(),
+        "league": {"slug": "belgium-first-division-a"},
+    }]
+    matched, excluded = match_events(fixtures, events)
+    assert matched == []
+    assert excluded[0]["diagnostic_reason"] == "kickoff_outside_tolerance"
+    assert excluded[0]["same_team_candidates"] == 1
+    assert excluded[0]["within_time_tolerance_candidates"] == 0
