@@ -9,6 +9,14 @@ on:
       - "data/processed/matches_future/*.json"
       - "src/pronofoot/standings.py"
       - ".github/workflows/publish-site-status.yml"
+  workflow_run:
+    workflows:
+      - Synchronisation des matchs PitchAPI
+      - Collecte des cotes - matchs prochaines 48H
+    types:
+      - completed
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
