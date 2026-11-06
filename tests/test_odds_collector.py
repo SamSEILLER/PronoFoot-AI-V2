@@ -339,6 +339,29 @@ def test_unmatched_diagnostic_identifies_team_name_mismatch():
     assert excluded[0]["diagnostic_reason"] == "team_names_mismatch"
     assert excluded[0]["same_competition_candidates"] == 1
     assert excluded[0]["same_team_candidates"] == 0
+    assert excluded[0]["same_competition_time_candidates"] == 1
+
+
+def test_unmatched_diagnostic_identifies_event_absent_from_provider_feed():
+    kickoff = datetime(2026, 11, 7, 15, 30, tzinfo=UTC)
+    fixtures = [{
+        "competition_slug": "pt-primeira-liga", "pitchapi_match_id": "nacional-viseu",
+        "home_team": "Nacional", "away_team": "Académico Viseu", "kickoff": kickoff,
+    }]
+    events = [{
+        "id": 101, "home": "FC Alverca SAD", "away": "Casa Pia Lisbon",
+        "date": "2026-11-07T18:00:00Z",
+        "league": {"slug": "portugal-liga-portugal"},
+    }, {
+        "id": 102, "home": "Sporting CP", "away": "Moreirense FC",
+        "date": "2026-11-07T20:30:00Z",
+        "league": {"slug": "portugal-liga-portugal"},
+    }]
+    matched, excluded = match_events(fixtures, events)
+    assert matched == []
+    assert excluded[0]["diagnostic_reason"] == "event_not_found_in_provider_feed"
+    assert excluded[0]["same_competition_candidates"] == 2
+    assert excluded[0]["same_competition_time_candidates"] == 0
 
 
 def test_unmatched_diagnostic_does_not_relax_kickoff_tolerance():
@@ -356,4 +379,5 @@ def test_unmatched_diagnostic_does_not_relax_kickoff_tolerance():
     assert matched == []
     assert excluded[0]["diagnostic_reason"] == "kickoff_outside_tolerance"
     assert excluded[0]["same_team_candidates"] == 1
+    assert excluded[0]["same_competition_time_candidates"] == 0
     assert excluded[0]["within_time_tolerance_candidates"] == 0
