@@ -81,6 +81,8 @@ TEAM_ALIASES = {
     "scu torreense": "torreense",
     # Variantes vérifiées dans la collecte Unibet du 2026-11-06.
     "royal charleroi": "sporting charleroi",
+    "oud heverlee leuven": "oh leuven",
+    "07 elversberg": "elversberg",
     "mainz 05": "mainz",
     "paderborn 07": "paderborn",
     "espanyol barcelona": "espanyol",
