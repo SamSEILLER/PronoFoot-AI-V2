@@ -26,12 +26,14 @@ jobs:
         shell: bash
         run: |
           HOUR="$(TZ=Europe/Paris date +%H)"
+          MINUTE="$(TZ=Europe/Paris date +%M)"
+          # GitHub cron ne garantit pas la minute exacte : accepter toute la fenêtre 02:00–02:59.
           if [ "$HOUR" = "02" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Lancement autorisé : 02:00 Europe/Paris."
+            echo "Lancement autorisé : fenêtre 02:00–02:59 Europe/Paris (minute $MINUTE)."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Exécution ignorée : il n'est pas 02:00 Europe/Paris."
+            echo "Exécution ignorée : hors fenêtre 02:00–02:59 Europe/Paris."
           fi
 
       - name: Récupérer le dépôt et les données existantes
