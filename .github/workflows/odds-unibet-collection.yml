@@ -2,13 +2,10 @@ name: Collecte des cotes - matchs prochaines 48H
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows:
-      - Synchronisation des matchs PitchAPI
-    types:
-      - completed
-    branches:
-      - main
+  schedule:
+    # 01:30 UTC = 02:30 Paris en hiver / 03:30 Paris en été.
+    # PitchAPI est planifié à 02:00 Paris : la collecte des cotes démarre après.
+    - cron: "30 1 * * *"
 
 permissions:
   contents: write
@@ -19,7 +16,7 @@ concurrency:
 
 jobs:
   collect:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.run_attempt == 1) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
