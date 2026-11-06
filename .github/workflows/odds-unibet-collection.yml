@@ -174,11 +174,27 @@ jobs:
               matches.extend(payload)
           Path("data/processed/matches_future.json").write_text(
               json.dumps(matches, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          odds_root = Path("data/processed/odds/unibet")
+          snapshots = sorted(odds_root.glob("*/snapshot-*.json")) if odds_root.exists() else []
+          odds_payload = {"provider":"Odds-API.io","bookmaker":"Unibet","generated_at_utc":None,"status":"UNAVAILABLE","events":[]}
+          if snapshots:
+              latest = snapshots[-1]
+              snapshot = json.loads(latest.read_text(encoding="utf-8"))
+              odds_payload = {
+                  "provider": snapshot.get("provider", "Odds-API.io"),
+                  "bookmaker": snapshot.get("bookmaker", "Unibet"),
+                  "generated_at_utc": snapshot.get("generated_at_utc"),
+                  "status": snapshot.get("status", "UNKNOWN"),
+                  "events": snapshot.get("events", [])
+              }
+          Path("data/processed/odds_latest.json").write_text(
+              json.dumps(odds_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
           PY
           git clone --depth 1 https://x-access-token:$PUBLIC_INTERFACE_TOKEN@github.com/SamSEILLER/PronoFoot-AI-interface.git public-site
           cp data/processed/site-status.json public-site/data/site-status.json
           cp data/processed/standings.json public-site/data/standings.json
           cp data/processed/matches_future.json public-site/data/matches_future.json
+          cp data/processed/odds_latest.json public-site/data/odds_latest.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
