@@ -91,6 +91,42 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Publier les données sur le site public
+        if: always() && (github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true')
+        env:
+          PUBLIC_INTERFACE_TOKEN: ${{ secrets.PUBLIC_INTERFACE_TOKEN }}
+        run: |
+          test -n "$PUBLIC_INTERFACE_TOKEN" || { echo "::error::Secret PUBLIC_INTERFACE_TOKEN absent."; exit 1; }
+          python -m pronofoot.standings
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          future_dir = Path("data/processed/matches_future")
+          files = sorted(future_dir.glob("*.json"))
+          if not files:
+              raise SystemExit("Aucun fichier matches_future à publier.")
+          matches = []
+          for path in files:
+              payload = json.loads(path.read_text(encoding="utf-8"))
+              if not isinstance(payload, list):
+                  raise SystemExit(f"Format inattendu : {path}")
+              matches.extend(payload)
+          Path("data/processed/matches_future.json").write_text(
+              json.dumps(matches, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+          PY
+          git clone --depth 1 https://x-access-token:$PUBLIC_INTERFACE_TOKEN@github.com/SamSEILLER/PronoFoot-AI-interface.git public-site
+          cp data/processed/site-status.json public-site/data/site-status.json
+          cp data/processed/standings.json public-site/data/standings.json
+          cp data/processed/matches_future.json public-site/data/matches_future.json
+          cd public-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site-status.json data/standings.json data/matches_future.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: publish PitchAPI daily refresh"
+            git push origin HEAD:main
+          fi
+
       - name: Publier une copie de diagnostic
         if: always() && (github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true')
         uses: actions/upload-artifact@v4
