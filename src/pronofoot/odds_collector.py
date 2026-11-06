@@ -216,6 +216,11 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
             and normalize_name(odds["away"]) == normalize_name(fixture["away_team"])
         ]
         within_tolerance = 0
+        same_competition_time = 0
+        for odds in same_competition:
+            delta = abs(int((odds["kickoff"] - fixture["kickoff"]).total_seconds()))
+            if delta <= MATCH_TOLERANCE_SECONDS:
+                same_competition_time += 1
         for odds in same_teams:
             delta = abs(int((odds["kickoff"] - fixture["kickoff"]).total_seconds()))
             if delta <= MATCH_TOLERANCE_SECONDS:
@@ -224,6 +229,7 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
                 reverse.setdefault(odds["id"], []).append(fixture["pitchapi_match_id"])
         diagnostics[fixture["pitchapi_match_id"]] = {
             "same_competition_candidates": len(same_competition),
+            "same_competition_time_candidates": same_competition_time,
             "same_team_candidates": len(same_teams),
             "within_time_tolerance_candidates": within_tolerance,
         }
@@ -246,6 +252,8 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
                 reason = "ambiguous_candidates"
             elif diagnostic["same_competition_candidates"] == 0:
                 reason = "competition_not_found"
+            elif diagnostic["same_team_candidates"] == 0 and diagnostic["same_competition_time_candidates"] == 0:
+                reason = "event_not_found_in_provider_feed"
             elif diagnostic["same_team_candidates"] == 0:
                 reason = "team_names_mismatch"
             else:
