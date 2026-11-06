@@ -331,7 +331,7 @@ def test_unmatched_diagnostic_identifies_team_name_mismatch():
         "home_team": "Westerlo", "away_team": "Sporting Charleroi", "kickoff": kickoff,
     }]
     events = [{
-        "id": 99, "home": "KVC Westerlo", "away": "Royal Charleroi SC",
+        "id": 99, "home": "KVC Westerlo", "away": "Royal Antwerp",
         "date": kickoff.isoformat(), "league": {"slug": "belgium-first-division-a"},
     }]
     matched, excluded = match_events(fixtures, events)
