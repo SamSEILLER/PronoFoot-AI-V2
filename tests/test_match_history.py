@@ -70,3 +70,34 @@ def test_recent_form_is_limited_to_latest_five_and_ascending(tmp_path):
     assert len(values) == 5
     assert values[0]["date"] == "2026-09-03"
     assert values[-1]["date"] == "2026-09-07"
+
+
+
+def test_public_history_is_restricted_to_teams_and_pairs_in_future_matches(tmp_path):
+    source = tmp_path / "matches"
+    future = tmp_path / "future"
+    output = tmp_path / "output"
+    source.mkdir()
+    future.mkdir()
+    history = [
+        {"provider_match_id":"h1","match_category":"past","status":"finished","date":"2026-09-01",
+         "home_team":"Team A","away_team":"Team B","home_score":1,"away_score":0,
+         "competition":"League","competition_slug":"league"},
+        {"provider_match_id":"h2","match_category":"past","status":"finished","date":"2026-09-02",
+         "home_team":"Team C","away_team":"Team D","home_score":2,"away_score":1,
+         "competition":"League","competition_slug":"league"},
+    ]
+    upcoming = [{
+        "match_category":"future","home_team":"Team A","away_team":"Team B"
+    }]
+    (source / "league.json").write_text(json.dumps(history), encoding="utf-8")
+    (future / "league.json").write_text(json.dumps(upcoming), encoding="utf-8")
+
+    summary = build_match_history(source, output, future_root=future)
+
+    recent = json.loads((output / "recent-form.json").read_text(encoding="utf-8"))
+    h2h = json.loads((output / "head-to-head.json").read_text(encoding="utf-8"))
+    assert set(recent["teams"]) == {"team a", "team b"}
+    assert len(h2h["pairs"]) == 1
+    assert summary["upcoming_teams"] == 2
+    assert summary["upcoming_pairs"] == 1
