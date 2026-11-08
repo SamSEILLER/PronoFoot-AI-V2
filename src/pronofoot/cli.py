@@ -152,7 +152,9 @@ def run_historical_collection(
     report["future_matches"] = sum(season.get("future_matches") or 0 for item in report["competitions"] for season in item.get("seasons", []))
     report["status"] = "COMPLETE" if report["competitions_failed"] == 0 else "PARTIAL"
     report["last_successful_collection_at_utc"] = report["completed_at_utc"] if report["status"] == "COMPLETE" else None
-    report["match_history"] = build_match_history(matches_root=processed_root)
+    report["match_history"] = build_match_history(
+        matches_root=processed_root, future_root=future_processed_root
+    )
     summary_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
 
