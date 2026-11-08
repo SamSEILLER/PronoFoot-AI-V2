@@ -337,6 +337,7 @@ def test_unmatched_diagnostic_identifies_team_name_mismatch():
     matched, excluded = match_events(fixtures, events)
     assert matched == []
     assert excluded[0]["diagnostic_reason"] == "team_names_mismatch"
+    assert excluded[0]["classification"] == "unmatched"
     assert excluded[0]["same_competition_candidates"] == 1
     assert excluded[0]["same_team_candidates"] == 0
     assert excluded[0]["same_competition_time_candidates"] == 1
@@ -360,6 +361,7 @@ def test_unmatched_diagnostic_identifies_event_absent_from_provider_feed():
     matched, excluded = match_events(fixtures, events)
     assert matched == []
     assert excluded[0]["diagnostic_reason"] == "event_not_found_in_provider_feed"
+    assert excluded[0]["classification"] == "absent_from_odds_api_feed"
     assert excluded[0]["same_competition_candidates"] == 2
     assert excluded[0]["same_competition_time_candidates"] == 0
 
