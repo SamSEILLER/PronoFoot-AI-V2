@@ -54,10 +54,17 @@ def test_unmatched_odds_are_informational_when_collection_is_recent(tmp_path):
     odds_dir.mkdir(parents=True)
     (odds_dir / "collection-report-160000Z.json").write_text(json.dumps({
         "generated_at_utc": stamp, "status": "COMPLETE",
-        "summary": {"unmatched_or_ambiguous_fixtures": 1, "events_without_unibet_markets": 1}, "errors": [],
+        "summary": {
+            "unmatched_or_ambiguous_fixtures": 3,
+            "fixtures_not_matched": 1,
+            "fixtures_absent_from_odds_api_feed": 2,
+            "events_without_unibet_markets": 1,
+        }, "errors": [],
     }))
     result = build_site_status(tmp_path, now)
     assert result["odds"]["status"] == "ok"
+    assert result["odds"]["fixtures_not_matched"] == 1
+    assert result["odds"]["fixtures_absent_from_odds_api_feed"] == 2
     assert result["status"] == "ok"
 
 
