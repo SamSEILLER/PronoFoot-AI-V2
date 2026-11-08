@@ -112,8 +112,7 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
     ostatus = str(latest.get("status", "UNKNOWN")).upper()
     summary = latest.get("summary") if isinstance(latest.get("summary"), dict) else {}
     anomalies = sum(int(summary.get(k, 0) or 0) for k in (
-        "future_files_with_errors", "unmatched_or_ambiguous_fixtures", "events_without_unibet_markets",
-        "events_not_returned_by_multi", "events_skipped_request_budget"))
+        "future_files_with_errors", "events_skipped_request_budget"))
     odds = _source_status(osuccess, current, ostatus in {"FAILED", "ERROR", "PARTIAL_RATE_LIMITED"},
         ostatus in {"PARTIAL", "PARTIAL_RATE_LIMITED", "UNKNOWN"} or anomalies > 0 or bool(latest.get("errors")))
     odds.update({"provider": "Odds-API.io / Unibet", "collection_status": ostatus,
