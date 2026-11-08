@@ -34,6 +34,7 @@ LEAGUE_ALIASES = {
     "be-first-division-a": ["belgium first division a", "belgian pro league", "jupiler pro league", "first division a", "pro league"],
     "pt-primeira-liga": ["portugal liga portugal", "primeira liga", "liga portugal"],
     "us-mls": ["usa mls", "united states mls", "major league soccer"],
+    "jp-j1-league": ["japan j1 league", "j1 league", "j. league", "japan j league", "j league"],
     "jp-j1-league": ["japan j1 league", "j1 league", "japan j league", "j league"],
     "uefa-champions-league": ["international clubs uefa champions league", "uefa champions league", "champions league"],
     "uefa-europa-league": ["international clubs uefa europa league", "uefa europa league", "europa league"],
