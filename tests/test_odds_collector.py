@@ -381,3 +381,60 @@ def test_unmatched_diagnostic_does_not_relax_kickoff_tolerance():
     assert excluded[0]["same_team_candidates"] == 1
     assert excluded[0]["same_competition_time_candidates"] == 0
     assert excluded[0]["within_time_tolerance_candidates"] == 0
+
+
+
+def test_verified_november_7_odds_aliases_recover_seven_fixtures_only():
+    """Protège les sept rapprochements récupérables du flux réel du 07/11."""
+    cases = [
+        ("be-first-division-a", "Gent", "Kortrijk", "KAA Gent", "KV Kortrijk", "2026-11-08T15:00:00Z"),
+        ("be-first-division-a", "Union St.Gilloise", "Genk", "Union Saint-Gilloise", "KRC Genk", "2026-11-08T17:30:00Z"),
+        ("be-first-division-a", "St.Truiden", "Zulte Waregem", "St. Truidense VV", "SV Zulte Waregem", "2026-11-08T18:15:00Z"),
+        ("de-bundesliga", "1. FC Köln", "Bayer Leverkusen", "1. FC Cologne", "Bayer Leverkusen", "2026-11-08T14:30:00Z"),
+        ("it-serie-a", "Genoa", "Milan", "Genoa CFC", "AC Milan", "2026-11-08T14:00:00Z"),
+        ("pt-primeira-liga", "Estoril", "Marítimo", "Estoril Praia", "Maritimo Madeira", "2026-11-08T15:30:00Z"),
+        ("pt-primeira-liga", "Santa Clara", "Gil Vicente", "Santa Clara Azores", "Gil Vicente Barcelos", "2026-11-08T15:30:00Z"),
+    ]
+    league_slugs = {
+        "be-first-division-a": "belgium-first-division-a",
+        "de-bundesliga": "germany-bundesliga",
+        "it-serie-a": "italy-serie-a",
+        "pt-primeira-liga": "portugal-liga-portugal",
+    }
+    fixtures = []
+    events = []
+    for index, (competition, home, away, odds_home, odds_away, kickoff) in enumerate(cases):
+        fixtures.append({
+            "competition_slug": competition,
+            "pitchapi_match_id": f"nov7-{index}",
+            "home_team": home,
+            "away_team": away,
+            "kickoff": parse_datetime(kickoff),
+        })
+        events.append({
+            "id": 9000 + index,
+            "home": odds_home,
+            "away": odds_away,
+            "date": kickoff,
+            "league": {"slug": league_slugs[competition]},
+        })
+
+    # Cette rencontre était absente du flux : aucun alias ne doit la fabriquer.
+    missing_kickoff = "2026-11-07T15:30:00Z"
+    fixtures.append({
+        "competition_slug": "pt-primeira-liga",
+        "pitchapi_match_id": "nov7-nacional-viseu",
+        "home_team": "Nacional",
+        "away_team": "Académico Viseu",
+        "kickoff": parse_datetime(missing_kickoff),
+    })
+
+    matched, excluded = match_events(fixtures, events)
+
+    assert len(matched) == 7
+    assert {item["pitchapi_match_id"] for item in matched} == {
+        f"nov7-{index}" for index in range(7)
+    }
+    assert len(excluded) == 1
+    assert excluded[0]["pitchapi_match_id"] == "nov7-nacional-viseu"
+    assert excluded[0]["diagnostic_reason"] == "event_not_found_in_provider_feed"
