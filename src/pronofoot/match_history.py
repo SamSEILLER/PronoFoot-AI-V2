@@ -157,8 +157,16 @@ def build_match_history(
         teams = {key: item for key, item in teams.items() if key in upcoming_teams}
 
     for key, item in teams.items():
-        chronological = team_matches[key]
-        item["matches"] = chronological[-recent_limit:]
+        # Conserver les derniers matchs par compétition : l'interface pourra
+        # sélectionner les 5 du championnat de la rencontre, puis 2 autres.
+        by_competition: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for historical_match in team_matches[key]:
+            competition_key = str(historical_match.get("competition_id") or "")
+            by_competition[competition_key].append(historical_match)
+        selected: list[dict[str, Any]] = []
+        for competition_matches in by_competition.values():
+            selected.extend(competition_matches[-recent_limit:])
+        item["matches"] = sorted(selected, key=lambda historical_match: historical_match.get("date") or "")
 
     for pair in pairs.values():
         pair["matches"].sort(key=lambda item: item["date"], reverse=True)
@@ -168,7 +176,7 @@ def build_match_history(
     recent_payload = {
         "provider": "pitchapi_processed_history",
         "generated_at_utc": generated_at,
-        "recent_limit": recent_limit,
+        "recent_limit_per_competition": recent_limit,
         "matches_considered": len(matches),
         "teams": teams,
     }
