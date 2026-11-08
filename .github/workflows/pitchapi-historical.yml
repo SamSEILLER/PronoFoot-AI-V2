@@ -162,10 +162,12 @@ jobs:
           cp data/processed/site-status.json public-site/data/site-status.json
           cp data/processed/standings.json public-site/data/standings.json
           cp data/processed/matches_future.json public-site/data/matches_future.json
+          cp data/processed/recent-form.json public-site/data/recent-form.json
+          cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json
           if ! git diff --cached --quiet; then
             git commit -m "data: publish PitchAPI daily refresh"
             git push origin HEAD:main
