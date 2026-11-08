@@ -7,6 +7,9 @@ on:
       - "data/processed/site-status.json"
       - "data/processed/matches/*.json"
       - "data/processed/matches_future/*.json"
+      - "data/processed/recent-form.json"
+      - "data/processed/head-to-head.json"
+      - "src/pronofoot/match_history.py"
       - "src/pronofoot/standings.py"
       - "src/pronofoot/status.py"
       - ".github/workflows/publish-site-status.yml"
@@ -56,6 +59,7 @@ jobs:
           python -m pip install .
           python -m pronofoot.status
           python -m pronofoot.standings
+          python -m pronofoot.match_history
           test -s data/processed/site-status.json
           test -s data/processed/standings.json
           python - <<'PY'
@@ -89,6 +93,8 @@ jobs:
           print("Matchs futurs agrégés :", len(future_matches))
           PY
           test -s data/processed/matches_future.json
+          test -s data/processed/recent-form.json
+          test -s data/processed/head-to-head.json
 
       - name: Publier les données sur le site
         run: |
@@ -96,10 +102,12 @@ jobs:
           cp data/processed/site-status.json public-site/data/site-status.json
           cp data/processed/standings.json public-site/data/standings.json
           cp data/processed/matches_future.json public-site/data/matches_future.json
+          cp data/processed/recent-form.json public-site/data/recent-form.json
+          cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
