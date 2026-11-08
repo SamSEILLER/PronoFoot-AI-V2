@@ -43,7 +43,7 @@ def test_status_is_red_only_when_both_sources_failed_and_are_stale(tmp_path):
     assert result["status"] == "error"
 
 
-def test_unmatched_odds_are_warning_not_error_when_collection_is_recent(tmp_path):
+def test_unmatched_odds_are_informational_when_collection_is_recent(tmp_path):
     now = datetime(2026, 11, 2, 16, tzinfo=UTC)
     stamp = now.isoformat()
     (tmp_path / "data/processed").mkdir(parents=True)
@@ -53,12 +53,12 @@ def test_unmatched_odds_are_warning_not_error_when_collection_is_recent(tmp_path
     odds_dir = tmp_path / "data/processed/odds/unibet/2026-11-02"
     odds_dir.mkdir(parents=True)
     (odds_dir / "collection-report-160000Z.json").write_text(json.dumps({
-        "generated_at_utc": stamp, "status": "PARTIAL",
-        "summary": {"unmatched_or_ambiguous_fixtures": 1}, "errors": [],
+        "generated_at_utc": stamp, "status": "COMPLETE",
+        "summary": {"unmatched_or_ambiguous_fixtures": 1, "events_without_unibet_markets": 1}, "errors": [],
     }))
     result = build_site_status(tmp_path, now)
-    assert result["odds"]["status"] == "warning"
-    assert result["status"] == "warning"
+    assert result["odds"]["status"] == "ok"
+    assert result["status"] == "ok"
 
 
 def test_project_root_prefers_checkout_when_package_is_installed(monkeypatch, tmp_path):
