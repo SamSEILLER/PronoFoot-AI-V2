@@ -52,11 +52,18 @@ def resolve_competition_catalogue(configured_competitions: list[dict[str, Any]],
                 else:
                     status = "matched"
         else:
-            matches = [
+            # Le catalogue PitchAPI peut exposer un nom officiel différent
+            # du libellé commercial configuré. Pour éviter un faux match,
+            # conserver le matching exact, mais tracer les candidats du pays
+            # dans le rapport lorsque le nom/alias exact échoue.
+            country_candidates = [
                 league for league in leagues
                 if isinstance(league.get("name"), str)
-                and _catalogue_name(league["name"]) in accepted
                 and (not expected_country or league.get("country_code") == expected_country)
+            ]
+            matches = [
+                league for league in country_candidates
+                if _catalogue_name(league["name"]) in accepted
             ]
             if len(matches) == 1 and matches[0].get("id"):
                 league, status = matches[0], "matched"
@@ -77,6 +84,14 @@ def resolve_competition_catalogue(configured_competitions: list[dict[str, Any]],
             resolved.append({
                 **competition, "provider_id": None, "provider_name": None,
                 "available_seasons": [], "mapping_status": status,
+                "catalogue_candidates": [
+                    {"id": league.get("id"), "name": league.get("name"),
+                     "country_code": league.get("country_code"),
+                     "seasons": league.get("seasons", [])}
+                    for league in (
+                        country_candidates if not configured_id and 'country_candidates' in locals() else []
+                    )
+                ],
             })
     return resolved
 
