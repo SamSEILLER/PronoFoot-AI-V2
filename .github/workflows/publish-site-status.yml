@@ -112,5 +112,6 @@ jobs:
             echo "Les données publiques sont déjà à jour."
           else
             git commit -m "data: publish future matches for homepage"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
