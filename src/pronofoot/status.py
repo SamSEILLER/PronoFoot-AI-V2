@@ -123,7 +123,9 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
         "anomalies": anomalies, "summary": summary, "errors": latest.get("errors", []),
         "matched_events": summary.get("uniquely_matched_events", 0),
         "events_with_odds": summary.get("events_with_unibet_markets", 0),
-        "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0)})
+        "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0),
+        "fixtures_not_matched": summary.get("fixtures_not_matched", 0),
+        "fixtures_absent_from_odds_api_feed": summary.get("fixtures_absent_from_odds_api_feed", 0)})
     states = {history["status"], odds["status"]}
     overall = "error" if states == {"error"} else "warning" if states != {"ok"} else "ok"
     return {"schema_version": 1, "generated_at_utc": _iso(current), "status": overall,
