@@ -65,11 +65,11 @@ def generate_test_data(matches_root: Path = Path("data/processed/matches"),
         history_root.mkdir(); future_root.mkdir()
         (history_root/"history.json").write_text(json.dumps(pre_cutoff,ensure_ascii=False),encoding="utf-8")
         (future_root/"fixtures.json").write_text(json.dumps(fixtures,ensure_ascii=False),encoding="utf-8")
-        build_match_history(matches_root=history_root,output_root=output_root,future_root=future_root)
-    for source_name, target_name in (("recent-form.json","recent-form_test.json"),
-                                     ("head-to-head.json","head-to-head_test.json")):
-        (output_root/target_name).write_text((output_root/source_name).read_text(encoding="utf-8"),encoding="utf-8")
-        (output_root/source_name).unlink(missing_ok=True)
+        generated_root = root/"generated"
+        build_match_history(matches_root=history_root,output_root=generated_root,future_root=future_root)
+        for source_name, target_name in (("recent-form.json","recent-form_test.json"),
+                                         ("head-to-head.json","head-to-head_test.json")):
+            (output_root/target_name).write_text((generated_root/source_name).read_text(encoding="utf-8"),encoding="utf-8")
     return metadata
 
 def main() -> None:
