@@ -101,3 +101,33 @@ def test_public_history_is_restricted_to_teams_and_pairs_in_future_matches(tmp_p
     assert len(h2h["pairs"]) == 1
     assert summary["upcoming_teams"] == 2
     assert summary["upcoming_pairs"] == 1
+
+
+def test_recent_form_keeps_five_per_competition_for_interface_selection(tmp_path):
+    source = tmp_path / "matches"
+    output = tmp_path / "output"
+    source.mkdir()
+    records = []
+    for day in range(1, 8):
+        records.append({
+            "provider_match_id": f"league-{day}", "match_category": "past", "status": "finished",
+            "date": f"2026-09-{day:02d}", "home_team": "Team A", "away_team": f"League Opponent {day}",
+            "home_score": 1, "away_score": 0, "competition": "League",
+            "competition_slug": "league",
+        })
+    for day in range(1, 5):
+        records.append({
+            "provider_match_id": f"cup-{day}", "match_category": "past", "status": "finished",
+            "date": f"2026-09-{day + 7:02d}", "home_team": "Team A", "away_team": f"Cup Opponent {day}",
+            "home_score": 0, "away_score": 1, "competition": "Cup",
+            "competition_slug": "cup",
+        })
+    (source / "matches.json").write_text(json.dumps(records), encoding="utf-8")
+
+    build_match_history(source, output)
+
+    recent = json.loads((output / "recent-form.json").read_text(encoding="utf-8"))
+    values = recent["teams"]["team a"]["matches"]
+    assert sum(item["competition_id"] == "league" for item in values) == 5
+    assert sum(item["competition_id"] == "cup" for item in values) == 4
+    assert values == sorted(values, key=lambda item: item["date"])
