@@ -101,6 +101,15 @@ TEAM_ALIASES = {
     "casa pia lisbon": "casa pia",
     "red bull new york": "new york red bulls",
     "los angeles galaxy": "la galaxy",
+    # Variantes vérifiées dans le flux Odds-API.io du 2026-11-07.
+    "kaa gent": "gent",
+    "krc genk": "genk",
+    "saint truidense": "saint truiden",
+    "1 fc cologne": "1 fc koln",
+    "genoa cfc": "genoa",
+    "estoril praia": "estoril",
+    "maritimo madeira": "maritimo",
+    "santa clara azores": "santa clara",
 }
 
 
