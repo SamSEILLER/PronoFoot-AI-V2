@@ -73,7 +73,7 @@ def build_match_history(
     matches_root: Path = Path("data/processed/matches"),
     output_root: Path = Path("data/processed"),
     recent_limit: int = 5,
-    future_root: Path = Path("data/processed/matches_future"),
+    future_root: Path | None = None,
 ) -> dict[str, Any]:
     """Écrit recent-form.json et head-to-head.json et retourne les compteurs."""
     if recent_limit < 1:
@@ -86,19 +86,20 @@ def build_match_history(
     # Cela évite de transférer tout l'historique de toutes les compétitions.
     upcoming_teams: set[str] = set()
     upcoming_pairs: set[str] = set()
-    for path in sorted(future_root.glob("*.json")):
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(payload, list):
-            raise ValueError(f"Fichier de matchs futurs invalide (liste attendue) : {path}")
-        for item in payload:
-            if not isinstance(item, dict):
-                continue
-            home_key = normalize_team_name(item.get("home_team"))
-            away_key = normalize_team_name(item.get("away_team"))
-            if home_key and away_key:
-                upcoming_teams.update((home_key, away_key))
-                if home_key != away_key:
-                    upcoming_pairs.add("|".join(sorted((home_key, away_key))))
+    if future_root is not None and future_root.exists():
+        for path in sorted(future_root.glob("*.json")):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(payload, list):
+                raise ValueError(f"Fichier de matchs futurs invalide (liste attendue) : {path}")
+            for item in payload:
+                if not isinstance(item, dict):
+                    continue
+                home_key = normalize_team_name(item.get("home_team"))
+                away_key = normalize_team_name(item.get("away_team"))
+                if home_key and away_key:
+                    upcoming_teams.update((home_key, away_key))
+                    if home_key != away_key:
+                        upcoming_pairs.add("|".join(sorted((home_key, away_key))))
 
     teams: dict[str, dict[str, Any]] = {}
     team_matches: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -195,7 +196,7 @@ def build_match_history(
 
 
 def main() -> None:
-    print(json.dumps(build_match_history(), ensure_ascii=False, indent=2))
+    print(json.dumps(build_match_history(future_root=Path("data/processed/matches_future")), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
