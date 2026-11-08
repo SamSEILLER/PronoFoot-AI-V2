@@ -113,7 +113,7 @@ jobs:
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/matches_test.json data/recent-form_test.json data/head-to-head_test.json
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
