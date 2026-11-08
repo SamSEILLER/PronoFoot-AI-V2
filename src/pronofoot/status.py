@@ -110,7 +110,21 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
     ]
     last_odds_received = _date(odds_contribution[-1].get("generated_at_utc")) if odds_contribution else None
     ostatus = str(latest.get("status", "UNKNOWN")).upper()
-    summary = latest.get("summary") if isinstance(latest.get("summary"), dict) else {}
+    summary = dict(latest.get("summary")) if isinstance(latest.get("summary"), dict) else {}
+    # Backfill the split for snapshots collected before the new counters existed.
+    snapshot_path = latest.get("snapshot_file")
+    snapshot = _read(root / snapshot_path) if isinstance(snapshot_path, str) else None
+    exclusions = snapshot.get("unmatched_fixtures", []) if isinstance(snapshot, dict) else []
+    if isinstance(exclusions, list):
+        absent_reasons = {"competition_not_found", "event_not_found_in_provider_feed"}
+        summary.setdefault("fixtures_not_matched", sum(
+            isinstance(item, dict) and item.get("diagnostic_reason") not in absent_reasons
+            for item in exclusions
+        ))
+        summary.setdefault("fixtures_absent_from_odds_api_feed", sum(
+            isinstance(item, dict) and item.get("diagnostic_reason") in absent_reasons
+            for item in exclusions
+        ))
     anomalies = sum(int(summary.get(k, 0) or 0) for k in (
         "future_files_with_errors", "events_skipped_request_budget"))
     odds = _source_status(osuccess, current, ostatus in {"FAILED", "ERROR", "PARTIAL_RATE_LIMITED"},
