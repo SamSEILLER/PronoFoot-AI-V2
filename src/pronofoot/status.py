@@ -88,8 +88,27 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
 
     reports = _latest_odds_reports(root)
     latest = reports[-1] if reports else {}
+    # A PARTIAL run is a useful data success when it actually returned odds.
+    # Keep complete-success and partial-contribution timestamps distinct so the
+    # public status does not confuse a partial refresh with a fully clean run.
     good = [x for x in reports if str(x.get("status", "")).upper() in {"COMPLETE", "NO_FIXTURES"} and not x.get("errors")]
-    osuccess = _date(good[-1].get("generated_at_utc")) if good else None
+    partial_with_odds = [
+        x for x in reports
+        if str(x.get("status", "")).upper() in {"PARTIAL", "PARTIAL_RATE_LIMITED"}
+        and isinstance(x.get("summary"), dict)
+        and int(x["summary"].get("events_with_unibet_markets", 0) or 0) > 0
+    ]
+    successful = sorted(good + partial_with_odds,
+        key=lambda x: _date(x.get("generated_at_utc")) or datetime.min.replace(tzinfo=UTC))
+    osuccess = _date(successful[-1].get("generated_at_utc")) if successful else None
+    last_complete_success = _date(good[-1].get("generated_at_utc")) if good else None
+    last_partial_with_odds = _date(partial_with_odds[-1].get("generated_at_utc")) if partial_with_odds else None
+    odds_contribution = [
+        x for x in reports
+        if isinstance(x.get("summary"), dict)
+        and int(x["summary"].get("events_with_unibet_markets", 0) or 0) > 0
+    ]
+    last_odds_received = _date(odds_contribution[-1].get("generated_at_utc")) if odds_contribution else None
     ostatus = str(latest.get("status", "UNKNOWN")).upper()
     summary = latest.get("summary") if isinstance(latest.get("summary"), dict) else {}
     anomalies = sum(int(summary.get(k, 0) or 0) for k in (
@@ -98,8 +117,11 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
     odds = _source_status(osuccess, current, ostatus in {"FAILED", "ERROR", "PARTIAL_RATE_LIMITED"},
         ostatus in {"PARTIAL", "PARTIAL_RATE_LIMITED", "UNKNOWN"} or anomalies > 0 or bool(latest.get("errors")))
     odds.update({"provider": "Odds-API.io / Unibet", "collection_status": ostatus,
-        "last_attempt_at_utc": latest.get("generated_at_utc"), "anomalies": anomalies,
-        "summary": summary, "errors": latest.get("errors", []),
+        "last_attempt_at_utc": latest.get("generated_at_utc"),
+        "last_complete_success_at_utc": _iso(last_complete_success),
+        "last_partial_with_odds_at_utc": _iso(last_partial_with_odds),
+        "last_odds_received_at_utc": _iso(last_odds_received),
+        "anomalies": anomalies, "summary": summary, "errors": latest.get("errors", []),
         "matched_events": summary.get("uniquely_matched_events", 0),
         "events_with_odds": summary.get("events_with_unibet_markets", 0),
         "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0)})
