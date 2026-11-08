@@ -224,3 +224,23 @@ def test_uefa_competitions_match_current_pitchapi_catalogue_codes():
     assert [item["provider_id"] for item in result] == ["l_0bfbkO", "l_38d9HA"]
     assert [item["provider_country_code"] for item in result] == ["INT-2", "INT-2"]
 
+
+
+def test_unresolved_competition_reports_same_country_candidates():
+    configured = [{
+        "name": "J1 League", "aliases": ["Japan J1 League"],
+        "provider_country_code": "JPN",
+    }]
+    catalogue = {"data": {"leagues": [
+        {"id": "l_JPN123", "name": "J.League", "country_code": "JPN",
+         "seasons": ["2026"]},
+        {"id": "l_KOR123", "name": "K League 1", "country_code": "KOR",
+         "seasons": ["2026"]},
+    ]}}
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["mapping_status"] == "not_found"
+    assert result[0]["provider_id"] is None
+    assert result[0]["catalogue_candidates"] == [
+        {"id": "l_JPN123", "name": "J.League", "country_code": "JPN",
+         "seasons": ["2026"]}
+    ]
