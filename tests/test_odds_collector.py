@@ -438,3 +438,58 @@ def test_verified_november_7_odds_aliases_recover_seven_fixtures_only():
     assert len(excluded) == 1
     assert excluded[0]["pitchapi_match_id"] == "nov7-nacional-viseu"
     assert excluded[0]["diagnostic_reason"] == "event_not_found_in_provider_feed"
+
+
+def test_missing_provider_event_is_informational_not_collection_error(tmp_path, monkeypatch):
+    import pronofoot.odds_collector as collector
+
+    now = datetime(2026, 11, 8, 12, tzinfo=UTC)
+    future_dir = tmp_path / "future"
+    future_dir.mkdir()
+    (future_dir / "fr-ligue-1.json").write_text(json.dumps([{
+        "match_category": "future", "provider_match_id": "p-missing",
+        "competition_slug": "fr-ligue-1", "home_team": "Home", "away_team": "Away",
+        "kickoff_utc": (now + timedelta(hours=2)).isoformat(),
+    }]), encoding="utf-8")
+    monkeypatch.setattr(collector, "ROOT", tmp_path)
+    monkeypatch.setattr(collector, "FUTURE_DIR", future_dir)
+    monkeypatch.setattr(collector, "RAW_DIR", tmp_path / "raw")
+    monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
+
+    report = run_collection(now=now, client=FakeOddsClient([[]]), max_requests=5)
+
+    assert report["status"] == "COMPLETE"
+    assert report["errors"] == []
+    assert report["summary"]["unmatched_or_ambiguous_fixtures"] == 1
+    assert report["unmatched_fixtures"][0]["diagnostic_reason"] == "event_not_found_in_provider_feed"
+
+
+def test_event_without_unibet_markets_is_informational_not_collection_error(tmp_path, monkeypatch):
+    import pronofoot.odds_collector as collector
+
+    now = datetime(2026, 11, 8, 12, tzinfo=UTC)
+    future_dir = tmp_path / "future"
+    future_dir.mkdir()
+    (future_dir / "fr-ligue-1.json").write_text(json.dumps([{
+        "match_category": "future", "provider_match_id": "p-no-markets",
+        "competition_slug": "fr-ligue-1", "home_team": "Home", "away_team": "Away",
+        "kickoff_utc": (now + timedelta(hours=2)).isoformat(),
+    }]), encoding="utf-8")
+    monkeypatch.setattr(collector, "ROOT", tmp_path)
+    monkeypatch.setattr(collector, "FUTURE_DIR", future_dir)
+    monkeypatch.setattr(collector, "RAW_DIR", tmp_path / "raw")
+    monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
+    event = {
+        "id": 123, "home": "Home", "away": "Away",
+        "date": (now + timedelta(hours=2)).isoformat(),
+        "league": {"slug": "france-ligue-1"},
+    }
+    report = run_collection(
+        now=now, client=FakeOddsClient([[event], [{"id": 123, "bookmakers": {}}]]),
+        max_requests=5,
+    )
+
+    assert report["status"] == "COMPLETE"
+    assert report["errors"] == []
+    assert report["summary"]["events_without_unibet_markets"] == 1
+    assert report["events"][0]["odds_status"] == "no_unibet_markets"
