@@ -269,12 +269,18 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
                 reason = "team_names_mismatch"
             else:
                 reason = "kickoff_outside_tolerance"
+            classification = (
+                "absent_from_odds_api_feed"
+                if reason in {"competition_not_found", "event_not_found_in_provider_feed"}
+                else "unmatched"
+            )
             exclusions.append({
                 "pitchapi_match_id": fixture["pitchapi_match_id"],
                 "competition_slug": fixture["competition_slug"],
                 "home_team": fixture["home_team"], "away_team": fixture["away_team"],
                 "kickoff_utc": fixture["kickoff"].isoformat(),
                 "decision": "unmatched" if not found else "ambiguous",
+                "classification": classification,
                 "diagnostic_reason": reason,
                 **diagnostic,
                 "candidate_count": len(found),
@@ -433,6 +439,10 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
         "odds_api_events_in_window": len(bounded_events),
         "uniquely_matched_events": len(matched),
         "unmatched_or_ambiguous_fixtures": len(exclusions),
+        "fixtures_not_matched": sum(item["classification"] == "unmatched" for item in exclusions),
+        "fixtures_absent_from_odds_api_feed": sum(
+            item["classification"] == "absent_from_odds_api_feed" for item in exclusions
+        ),
         "events_with_unibet_markets": sum(item["odds_status"] == "available" for item in normalized_events),
         "events_without_unibet_markets": sum(item["odds_status"] == "no_unibet_markets" for item in normalized_events),
         "events_not_returned_by_multi": sum(item["odds_status"] == "not_returned" for item in normalized_events),
@@ -470,7 +480,15 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
         "window_start_utc": generated.isoformat(), "window_end_utc": deadline.isoformat(),
         "window_hours": 48, "status": status,
         "summary": summary, "events": normalized_events,
-        "unmatched_fixtures": exclusions, "request_budget_skips": skipped,
+        # Keep the legacy combined list; expose the two causes separately too.
+        "unmatched_fixtures": exclusions,
+        "matchmaking_failures": [
+            item for item in exclusions if item["classification"] == "unmatched"
+        ],
+        "fixtures_absent_from_odds_api_feed": [
+            item for item in exclusions if item["classification"] == "absent_from_odds_api_feed"
+        ],
+        "request_budget_skips": skipped,
         "errors": errors, "rate_limit_headers": headers_seen,
         "raw_response_files": raw_paths,
         "note": "Les marchés et lignes sont conservés tels que renvoyés par Unibet via Odds-API.io. Une absence d’événement ou de marché dans le flux est une information de couverture, pas une erreur de collecte. Aucun prix historique n'est substitué.",
