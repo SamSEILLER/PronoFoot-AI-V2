@@ -20,27 +20,49 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Vérifier l'horaire Europe/Paris
+      - name: Récupérer le dépôt et les données existantes
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Vérifier si la collecte quotidienne a déjà réussi
         id: schedule_gate
         if: github.event_name == 'schedule'
         shell: bash
         run: |
-          HOUR="$(TZ=Europe/Paris date +%H)"
-          MINUTE="$(TZ=Europe/Paris date +%M)"
-          # GitHub cron ne garantit pas la minute exacte : accepter toute la fenêtre 02:00–02:59.
-          if [ "$HOUR" = "02" ]; then
+          TODAY="$(TZ=Europe/Paris date +%F)"
+          LAST_SUCCESS="$(python - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          path = Path("data/processed/site-status.json")
+          if not path.is_file():
+              print("")
+          else:
+              try:
+                  payload = json.loads(path.read_text(encoding="utf-8"))
+                  value = (payload.get("history") or {}).get("last_success_at_utc")
+                  if not value:
+                      print("")
+                  else:
+                      stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                      if stamp.tzinfo is None:
+                          print("")
+                      else:
+                          print(stamp.astimezone(ZoneInfo("Europe/Paris")).date().isoformat())
+              except Exception:
+                  print("")
+          PY
+          )"
+          if [ "$LAST_SUCCESS" != "$TODAY" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Lancement autorisé : fenêtre 02:00–02:59 Europe/Paris (minute $MINUTE)."
+            echo "Collecte autorisée : dernière réussite Paris=$LAST_SUCCESS ; aujourd'hui=$TODAY."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Exécution ignorée : hors fenêtre 02:00–02:59 Europe/Paris."
+            echo "Collecte déjà réussie aujourd'hui ($TODAY) : exécution ignorée."
           fi
-
-      - name: Récupérer le dépôt et les données existantes
-        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
-        uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Installer Python
         if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
