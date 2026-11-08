@@ -123,6 +123,8 @@ jobs:
           [ ! -e data/raw/pitchapi_future ] || git add -A -- data/raw/pitchapi_future
           [ ! -e data/processed/matches ] || git add -A -- data/processed/matches
           [ ! -e data/processed/matches_future ] || git add -A -- data/processed/matches_future
+          [ ! -e data/processed/recent-form.json ] || git add -A -- data/processed/recent-form.json
+          [ ! -e data/processed/head-to-head.json ] || git add -A -- data/processed/head-to-head.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
           git add -A -- data/processed/site-status.json
@@ -179,6 +181,8 @@ jobs:
             data/raw/pitchapi_future/
             data/processed/matches/
             data/processed/matches_future/
+            data/processed/recent-form.json
+            data/processed/head-to-head.json
             data/processed/collection_report.json
             data/processed/site-status.json
           if-no-files-found: warn
