@@ -68,6 +68,7 @@ def run_historical_collection(
             "name": competition.get("name"),
             "slug": competition.get("slug"),
             "mapping_status": competition.get("mapping_status"),
+            "catalogue_candidates": competition.get("catalogue_candidates", []),
             "seasons": [],
         }
         report["competitions"].append(item_report)
