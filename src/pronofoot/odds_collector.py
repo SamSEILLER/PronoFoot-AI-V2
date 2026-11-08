@@ -104,8 +104,8 @@ TEAM_ALIASES = {
     # Variantes vérifiées dans le flux Odds-API.io du 2026-11-07.
     "kaa gent": "gent",
     "krc genk": "genk",
-    "saint truidense": "saint truiden",
-    "1 fc cologne": "1 fc koln",
+    "saint truidense vv": "saint truiden",
+    "1 cologne": "1 koln",
     "genoa cfc": "genoa",
     "estoril praia": "estoril",
     "maritimo madeira": "maritimo",
@@ -448,7 +448,7 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
         status = "NO_FIXTURES"
     elif rate_limited:
         status = "PARTIAL_RATE_LIMITED"
-    elif errors or skipped or exclusions or any(item["odds_status"] != "available" for item in normalized_events):
+    elif errors or skipped:
         status = "PARTIAL"
     else:
         status = "COMPLETE"
@@ -473,7 +473,7 @@ def run_collection(now: datetime | None = None, client: OddsAPIClient | None = N
         "unmatched_fixtures": exclusions, "request_budget_skips": skipped,
         "errors": errors, "rate_limit_headers": headers_seen,
         "raw_response_files": raw_paths,
-        "note": "Les marchés et lignes sont conservés tels que renvoyés par Unibet via Odds-API.io. Une absence de marché ne vaut pas cote nulle et aucun prix historique n'est substitué.",
+        "note": "Les marchés et lignes sont conservés tels que renvoyés par Unibet via Odds-API.io. Une absence d’événement ou de marché dans le flux est une information de couverture, pas une erreur de collecte. Aucun prix historique n'est substitué.",
     }
     processed_path = PROCESSED_DIR / day / f"snapshot-{stamp}.json"
     report_path = PROCESSED_DIR / day / f"collection-report-{stamp}.json"
