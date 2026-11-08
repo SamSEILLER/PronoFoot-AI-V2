@@ -84,3 +84,31 @@ def test_project_root_honors_explicit_environment_override(monkeypatch, tmp_path
     checkout.mkdir()
     monkeypatch.setenv("PRONOFOOT_PROJECT_ROOT", str(checkout))
     assert status._project_root() == checkout.resolve()
+
+def test_status_backfills_split_from_legacy_snapshot_diagnostics(tmp_path):
+    now = datetime(2026, 11, 2, 16, tzinfo=UTC)
+    stamp = now.isoformat()
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "collection_report.json").write_text(json.dumps({
+        "status": "COMPLETE", "last_successful_collection_at_utc": stamp, "competitions": [],
+    }))
+    snapshot_dir = processed / "odds/unibet/2026-11-02"
+    snapshot_dir.mkdir(parents=True)
+    (snapshot_dir / "snapshot-160000Z.json").write_text(json.dumps({
+        "unmatched_fixtures": [
+            {"diagnostic_reason": "team_names_mismatch"},
+            {"diagnostic_reason": "event_not_found_in_provider_feed"},
+            {"diagnostic_reason": "competition_not_found"},
+        ],
+    }))
+    (snapshot_dir / "collection-report-160000Z.json").write_text(json.dumps({
+        "generated_at_utc": stamp, "status": "COMPLETE",
+        "snapshot_file": "data/processed/odds/unibet/2026-11-02/snapshot-160000Z.json",
+        "summary": {"unmatched_or_ambiguous_fixtures": 3}, "errors": [],
+    }))
+
+    result = build_site_status(tmp_path, now)
+
+    assert result["odds"]["fixtures_not_matched"] == 1
+    assert result["odds"]["fixtures_absent_from_odds_api_feed"] == 2
