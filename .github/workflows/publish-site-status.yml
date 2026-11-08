@@ -10,6 +10,7 @@ on:
       - "data/processed/recent-form.json"
       - "data/processed/head-to-head.json"
       - "src/pronofoot/match_history.py"
+      - "src/pronofoot/test_fixtures.py"
       - "src/pronofoot/standings.py"
       - "src/pronofoot/status.py"
       - ".github/workflows/publish-site-status.yml"
@@ -61,6 +62,7 @@ jobs:
           python -m pronofoot.status
           python -m pronofoot.standings
           python -m pronofoot.match_history
+          python -m pronofoot.test_fixtures
           test -s data/processed/site-status.json
           test -s data/processed/standings.json
           python - <<'PY'
@@ -105,6 +107,9 @@ jobs:
           cp data/processed/matches_future.json public-site/data/matches_future.json
           cp data/processed/recent-form.json public-site/data/recent-form.json
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
+          cp data/processed/matches_test.json public-site/data/matches_test.json
+          cp data/processed/recent-form_test.json public-site/data/recent-form_test.json
+          cp data/processed/head-to-head_test.json public-site/data/head-to-head_test.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
