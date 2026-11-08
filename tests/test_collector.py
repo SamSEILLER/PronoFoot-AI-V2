@@ -244,3 +244,23 @@ def test_unresolved_competition_reports_same_country_candidates():
         {"id": "l_JPN123", "name": "J.League", "country_code": "JPN",
          "seasons": ["2026"]}
     ]
+
+
+def test_j1_league_matches_verified_pitchapi_catalogue_entry():
+    configured = [{
+        "name": "J1 League",
+        "aliases": ["Japan J1 League", "J. League"],
+        "provider_id": "l_2ApGa4",
+        "provider_country_code": "JPN",
+    }]
+    catalogue = {"data": {"leagues": [{
+        "id": "l_2ApGa4",
+        "name": "J. League",
+        "country_code": "JPN",
+        "seasons": ["2022", "2023", "2024", "2025", "2026"],
+    }]}}
+    result = resolve_competition_catalogue(configured, catalogue)
+    assert result[0]["mapping_status"] == "matched"
+    assert result[0]["provider_id"] == "l_2ApGa4"
+    assert result[0]["provider_name"] == "J. League"
+    assert result[0]["available_seasons"] == ["2022", "2023", "2024", "2025", "2026"]
