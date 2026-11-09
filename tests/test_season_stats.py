@@ -86,3 +86,49 @@ def test_missing_team_identity_is_excluded(tmp_path):
     result = build_season_goal_stats(_root(tmp_path, [_match(away_team_id=None)]))
     assert result["quality"]["excluded"]["missing_team_identity"] == 1
     assert result["quality"]["matches_counted"] == 0
+
+
+
+def test_missing_match_source_file_is_reported(tmp_path):
+    root = _root(tmp_path, [_match()])
+    (root / "data/processed/matches/test.json").unlink()
+
+    result = build_season_goal_stats(root)
+
+    assert result["quality"]["source_files_missing"] == [
+        "data/processed/matches/test.json"
+    ]
+    assert result["quality"]["matches_scanned"] == 0
+    assert result["quality"]["matches_counted"] == 0
+
+
+def test_invalid_match_source_json_is_reported(tmp_path):
+    root = _root(tmp_path, [_match()])
+    (root / "data/processed/matches/test.json").write_text("{invalid", encoding="utf-8")
+
+    result = build_season_goal_stats(root)
+
+    assert result["quality"]["source_files_invalid"] == [
+        "data/processed/matches/test.json"
+    ]
+    assert result["quality"]["matches_scanned"] == 0
+
+
+def test_matches_without_id_are_reported_but_still_counted(tmp_path):
+    result = build_season_goal_stats(_root(tmp_path, [
+        _match(match_id=None, provider_match_id=None)
+    ]))
+
+    assert result["quality"]["matches_missing_id"] == 1
+    assert result["quality"]["matches_counted"] == 1
+
+
+def test_missing_competition_config_is_reported(tmp_path):
+    root = _root(tmp_path, [_match()])
+    (root / "config/competitions.json").unlink()
+
+    result = build_season_goal_stats(root)
+
+    assert result["quality"]["source_files_missing"] == ["config/competitions.json"]
+    assert result["quality"]["competitions_configured"] == 0
+    assert result["competitions"] == []
