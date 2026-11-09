@@ -12,10 +12,22 @@ FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time"}
 THRESHOLDS = (0, 1, 2, 3)
 
 
-def _read_json(path: Path, default: Any) -> Any:
+def _read_json(
+    path: Path,
+    default: Any,
+    quality: dict[str, Any] | None = None,
+    source_label: str = "",
+) -> Any:
+    """Read a JSON source and report missing or unreadable files when requested."""
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except FileNotFoundError:
+        if quality is not None:
+            quality["source_files_missing"].append(source_label or str(path))
+        return default
+    except (OSError, UnicodeError, ValueError):
+        if quality is not None:
+            quality["source_files_invalid"].append(source_label or str(path))
         return default
 
 
@@ -62,12 +74,13 @@ def _finalize_team(team: dict[str, Any]) -> dict[str, Any]:
 
 def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     """Build per-team frequencies from finished matches of each competition's latest season."""
-    config = _read_json(root / "config/competitions.json", {})
-    configured = config.get("competitions", []) if isinstance(config, dict) else []
     base = root / "data/processed/matches"
     competitions: list[dict[str, Any]] = []
     quality: dict[str, Any] = {
-        "competitions_configured": len(configured),
+        "source_files_missing": [],
+        "source_files_invalid": [],
+        "matches_missing_id": 0,
+        "competitions_configured": 0,
         "competitions_with_data": 0,
         "matches_scanned": 0,
         "matches_counted": 0,
@@ -83,12 +96,26 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
         },
     }
 
+    config = _read_json(
+        root / "config/competitions.json", {}, quality, "config/competitions.json"
+    )
+    if not isinstance(config, dict) or not isinstance(config.get("competitions"), list):
+        if "config/competitions.json" not in quality["source_files_invalid"]:
+            quality["source_files_invalid"].append("config/competitions.json")
+        configured = []
+    else:
+        configured = config["competitions"]
+    quality["competitions_configured"] = len(configured)
+
     for item in configured:
         if not isinstance(item, dict) or not isinstance(item.get("slug"), str):
             continue
         slug = item["slug"]
-        payload = _read_json(base / f"{slug}.json", [])
+        source_label = f"data/processed/matches/{slug}.json"
+        payload = _read_json(base / f"{slug}.json", [], quality, source_label)
         if not isinstance(payload, list):
+            if source_label not in quality["source_files_invalid"]:
+                quality["source_files_invalid"].append(source_label)
             payload = []
         records = [row for row in payload if isinstance(row, dict)]
         quality["matches_scanned"] += len(payload)
@@ -138,7 +165,10 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
                 continue
 
             match_id = match.get("match_id") or match.get("provider_match_id")
-            if match_id is not None:
+            if match_id is None or not str(match_id).strip():
+                # The match remains usable, but cannot participate in reliable deduplication.
+                quality["matches_missing_id"] += 1
+            else:
                 match_key = str(match_id)
                 if match_key in seen_ids:
                     quality["excluded"]["duplicate_match_id"] += 1
