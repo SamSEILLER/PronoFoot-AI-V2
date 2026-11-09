@@ -184,7 +184,7 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
     monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
     events = [
         {"id": i, "home": f"Home {i}", "away": f"Away {i}",
-         "date": (now + timedelta(hours=5)).isoformat(),
+         "date": (now + timedelta(hours=5, minutes=i)).isoformat(),
          "league": {"slug": "france-ligue-1"}}
         for i in range(12)
     ]
