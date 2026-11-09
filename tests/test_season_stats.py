@@ -1,11 +1,10 @@
 import json
 from datetime import UTC, datetime
-from pathlib import Path
 
 from pronofoot.season_stats import build_season_goal_stats
 
 
-def _root(tmp_path: Path, matches: list, competitions=None):
+def _root(tmp_path, matches: list, competitions=None):
     (tmp_path / "config").mkdir()
     (tmp_path / "data/processed/matches").mkdir(parents=True)
     (tmp_path / "config/competitions.json").write_text(json.dumps({
@@ -24,8 +23,8 @@ def _match(**overrides):
     return {**row, **overrides}
 
 
-def test_counts_goal_markets_for_both_teams():
-    result = build_season_goal_stats(_root(Path(__import__("tempfile").mkdtemp()), [_match()]),
+def test_counts_goal_markets_for_both_teams(tmp_path):
+    result = build_season_goal_stats(_root(tmp_path, [_match()]),
         datetime(2026, 11, 9, tzinfo=UTC))
     alpha, beta = result["competitions"][0]["teams"]
     assert alpha["team_id"] == "a"
