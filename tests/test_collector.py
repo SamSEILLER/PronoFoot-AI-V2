@@ -163,7 +163,7 @@ def test_future_sync_keeps_only_utc_collection_date_through_day_plus_seven(tmp_p
         collection_date=date(2026, 11, 3),
     )
     saved = json.loads(path.read_text(encoding="utf-8"))
-    assert moved == 0
+    assert moved == 4  # 4 enregistrements retirés : hors fenêtre ou kickoff invalide
     assert {item["provider_match_id"] for item in saved} == {"m_today", "m_day7"}
 
 
@@ -184,7 +184,7 @@ def test_future_sync_removes_stale_existing_matches_outside_window(tmp_path):
         output_root=root, collection_date=date(2026, 11, 3),
     )
     saved = json.loads(path.read_text(encoding="utf-8"))
-    assert moved == 0
+    assert moved == 2  # le match expiré et celui au-delà de J+7 sont retirés
     assert {item["provider_match_id"] for item in saved} == {"m_inside"}
 
 def test_uefa_competitions_match_current_pitchapi_catalogue_codes():
