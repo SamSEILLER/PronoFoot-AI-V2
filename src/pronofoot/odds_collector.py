@@ -260,16 +260,10 @@ def match_events(fixtures: list[dict[str, Any]], events: list[dict[str, Any]]) -
             diagnostic = diagnostics[fixture["pitchapi_match_id"]]
             if found:
                 reason = "ambiguous_candidates"
+            elif fixture["competition_slug"] not in LEAGUE_ALIASES:
+                reason = "competition_not_found"
             elif diagnostic["same_competition_candidates"] == 0:
-                # Les événements du flux ont déjà été filtrés par compétition.
-                # Si aucun événement n'a été reçu dans cette compétition, le
-                # constat est celui d'un événement absent du flux, sauf si le
-                # slug demandé n'est lui-même pas connu dans notre référentiel.
-                reason = (
-                    "event_not_found_in_provider_feed"
-                    if fixture["competition_slug"] in LEAGUE_ALIASES
-                    else "competition_not_found"
-                )
+                reason = "event_not_found_in_provider_feed"
             elif diagnostic["same_team_candidates"] == 0 and diagnostic["same_competition_time_candidates"] == 0:
                 reason = "event_not_found_in_provider_feed"
             elif diagnostic["same_team_candidates"] == 0:
