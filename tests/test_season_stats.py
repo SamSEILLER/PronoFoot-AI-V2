@@ -1,0 +1,89 @@
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+from pronofoot.season_stats import build_season_goal_stats
+
+
+def _root(tmp_path: Path, matches: list, competitions=None):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data/processed/matches").mkdir(parents=True)
+    (tmp_path / "config/competitions.json").write_text(json.dumps({
+        "competitions": competitions or [{"name": "Ligue test", "country": "France", "slug": "test"}]
+    }), encoding="utf-8")
+    (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(matches), encoding="utf-8")
+    return tmp_path
+
+
+def _match(**overrides):
+    row = {
+        "match_id": "m1", "competition_slug": "test", "season": "2026/2027",
+        "status": "finished", "home_team": "Alpha", "home_team_id": "a",
+        "away_team": "Beta", "away_team_id": "b", "home_score": 2, "away_score": 1,
+    }
+    return {**row, **overrides}
+
+
+def test_counts_goal_markets_for_both_teams():
+    result = build_season_goal_stats(_root(Path(__import__("tempfile").mkdtemp()), [_match()]),
+        datetime(2026, 11, 9, tzinfo=UTC))
+    alpha, beta = result["competitions"][0]["teams"]
+    assert alpha["team_id"] == "a"
+    assert alpha["played"] == beta["played"] == 1
+    assert alpha["markets"]["over_2_5"] == {"count": 1, "played": 1, "percentage": 100.0}
+    assert beta["markets"]["under_2_5"]["count"] == 0
+
+
+def test_only_same_competition_and_latest_season_are_counted(tmp_path):
+    matches = [
+        _match(match_id="new"),
+        _match(match_id="old", season="2025/2026", home_score=0, away_score=0),
+        _match(match_id="other", competition_slug="other", home_score=5, away_score=0),
+    ]
+    result = build_season_goal_stats(_root(tmp_path, matches))
+    competition = result["competitions"][0]
+    assert competition["season"] == "2026/2027"
+    assert competition["matches_counted"] == 1
+    assert result["quality"]["excluded"]["outside_selected_season"] == 1
+    assert result["quality"]["excluded"]["wrong_competition"] == 1
+
+
+def test_excludes_unfinished_and_invalid_scores(tmp_path):
+    matches = [
+        _match(match_id="scheduled", status="scheduled", home_score=None, away_score=None),
+        _match(match_id="bad-score", home_score=True),
+        _match(match_id="negative", away_score=-1),
+    ]
+    result = build_season_goal_stats(_root(tmp_path, matches))
+    assert result["quality"]["matches_counted"] == 0
+    assert result["quality"]["excluded"]["not_finished"] == 1
+    assert result["quality"]["excluded"]["invalid_score"] == 2
+
+
+def test_duplicate_match_ids_are_counted_once(tmp_path):
+    result = build_season_goal_stats(_root(tmp_path, [_match(), _match(home_score=4)]))
+    assert result["quality"]["matches_counted"] == 1
+    assert result["quality"]["excluded"]["duplicate_match_id"] == 1
+
+
+def test_percentages_and_thresholds_are_exact(tmp_path):
+    matches = [
+        _match(match_id="a", home_score=0, away_score=0),
+        _match(match_id="b", home_score=1, away_score=1),
+        _match(match_id="c", home_score=2, away_score=1),
+        _match(match_id="d", home_score=2, away_score=2),
+    ]
+    result = build_season_goal_stats(_root(tmp_path, matches))
+    alpha = next(team for team in result["competitions"][0]["teams"] if team["team_id"] == "a")
+    assert alpha["markets"]["over_0_5"]["count"] == 3
+    assert alpha["markets"]["over_1_5"]["count"] == 3
+    assert alpha["markets"]["over_2_5"]["count"] == 2
+    assert alpha["markets"]["over_3_5"]["count"] == 1
+    assert alpha["markets"]["under_2_5"]["count"] == 2
+    assert alpha["markets"]["under_2_5"]["percentage"] == 50.0
+
+
+def test_missing_team_identity_is_excluded(tmp_path):
+    result = build_season_goal_stats(_root(tmp_path, [_match(away_team_id=None)]))
+    assert result["quality"]["excluded"]["missing_team_identity"] == 1
+    assert result["quality"]["matches_counted"] == 0
