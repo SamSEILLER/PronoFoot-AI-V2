@@ -100,7 +100,10 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
         root / "config/competitions.json", {}, quality, "config/competitions.json"
     )
     if not isinstance(config, dict) or not isinstance(config.get("competitions"), list):
-        if "config/competitions.json" not in quality["source_files_invalid"]:
+        if (
+            "config/competitions.json" not in quality["source_files_missing"]
+            and "config/competitions.json" not in quality["source_files_invalid"]
+        ):
             quality["source_files_invalid"].append("config/competitions.json")
         configured = []
     else:
