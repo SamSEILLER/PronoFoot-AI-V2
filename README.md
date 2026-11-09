@@ -47,7 +47,7 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 - **Publication du statut vers le site public** : publie automatiquement `data/processed/site-status.json` vers `SamSEILLER/PronoFoot-AI-interface/data/site-status.json` après modification du fichier sur `main`. Requiert le secret `PUBLIC_INTERFACE_TOKEN` dans V2, avec droit `Contents: Read and write` sur le dépôt public.
 - **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
 
-Le statut consolidé des sources est généré dans `data/processed/site-status.json`, puis publié sur le dépôt du site public. La publication ne déclenche aucune collecte. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md) et [la collecte Unibet](docs/odds-unibet.md).
+Le statut consolidé des sources est généré dans `data/processed/site-status.json`, puis publié sur le dépôt du site public. La publication ne déclenche aucune collecte. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
 
 ## Architecture
 
