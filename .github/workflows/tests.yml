@@ -36,3 +36,6 @@ jobs:
 
       - name: Exécuter les tests
         run: python -m pytest -q
+
+      - name: Vérifier les changements
+        run: git diff --check
