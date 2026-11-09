@@ -1,0 +1,200 @@
+"""Season goal-frequency statistics, isolated by competition and season."""
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from pronofoot.status import ROOT
+
+FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time"}
+THRESHOLDS = (0, 1, 2, 3)
+
+
+def _read_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _season_key(value: str) -> tuple[int, str]:
+    digits = "".join(char for char in value if char.isdigit())
+    return (int(digits[:4]) if len(digits) >= 4 else 0, value)
+
+
+def _valid_score(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _percentage(count: int, total: int) -> float | None:
+    return round(count * 100 / total, 2) if total else None
+
+
+def _team_stats(name: str, team_id: str) -> dict[str, Any]:
+    return {
+        "team_id": team_id,
+        "team_name": name,
+        "played": 0,
+        "goals_for": 0,
+        "goals_against": 0,
+        "over_0_5": 0,
+        "over_1_5": 0,
+        "over_2_5": 0,
+        "over_3_5": 0,
+        "under_2_5": 0,
+    }
+
+
+def _finalize_team(team: dict[str, Any]) -> dict[str, Any]:
+    played = team["played"]
+    team["average_total_goals"] = (
+        round((team["goals_for"] + team["goals_against"]) / played, 2)
+        if played else None
+    )
+    team["markets"] = {
+        key: {"count": team[key], "played": played, "percentage": _percentage(team[key], played)}
+        for key in ("over_0_5", "over_1_5", "over_2_5", "over_3_5", "under_2_5")
+    }
+    return team
+
+
+def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
+    """Build per-team frequencies from finished matches of each competition's latest season."""
+    config = _read_json(root / "config/competitions.json", {})
+    configured = config.get("competitions", []) if isinstance(config, dict) else []
+    base = root / "data/processed/matches"
+    competitions: list[dict[str, Any]] = []
+    quality: dict[str, Any] = {
+        "competitions_configured": len(configured),
+        "competitions_with_data": 0,
+        "matches_scanned": 0,
+        "matches_counted": 0,
+        "excluded": {
+            "invalid_record": 0,
+            "wrong_competition": 0,
+            "missing_season": 0,
+            "outside_selected_season": 0,
+            "not_finished": 0,
+            "missing_team_identity": 0,
+            "invalid_score": 0,
+            "duplicate_match_id": 0,
+        },
+    }
+
+    for item in configured:
+        if not isinstance(item, dict) or not isinstance(item.get("slug"), str):
+            continue
+        slug = item["slug"]
+        payload = _read_json(base / f"{slug}.json", [])
+        if not isinstance(payload, list):
+            payload = []
+        records = [row for row in payload if isinstance(row, dict)]
+        quality["matches_scanned"] += len(payload)
+        if not records:
+            continue
+
+        seasons = [
+            str(row["season"]).strip()
+            for row in records
+            if isinstance(row.get("season"), str) and row["season"].strip()
+            and row.get("competition_slug") == slug
+        ]
+        if not seasons:
+            continue
+        selected_season = max(set(seasons), key=_season_key)
+        teams: dict[str, dict[str, Any]] = {}
+        seen_ids: set[str] = set()
+        counted = 0
+
+        for match in payload:
+            if not isinstance(match, dict):
+                quality["excluded"]["invalid_record"] += 1
+                continue
+            if match.get("competition_slug") != slug:
+                quality["excluded"]["wrong_competition"] += 1
+                continue
+            season = match.get("season")
+            if not isinstance(season, str) or not season.strip():
+                quality["excluded"]["missing_season"] += 1
+                continue
+            if season.strip() != selected_season:
+                quality["excluded"]["outside_selected_season"] += 1
+                continue
+            if str(match.get("status", "")).strip().lower() not in FINISHED_STATUSES:
+                quality["excluded"]["not_finished"] += 1
+                continue
+
+            home_id, away_id = match.get("home_team_id"), match.get("away_team_id")
+            home_name, away_name = match.get("home_team"), match.get("away_team")
+            if not all(isinstance(value, str) and value.strip()
+                       for value in (home_id, away_id, home_name, away_name)):
+                quality["excluded"]["missing_team_identity"] += 1
+                continue
+            home_score, away_score = match.get("home_score"), match.get("away_score")
+            if not _valid_score(home_score) or not _valid_score(away_score):
+                quality["excluded"]["invalid_score"] += 1
+                continue
+
+            match_id = match.get("match_id") or match.get("provider_match_id")
+            if match_id is not None:
+                match_key = str(match_id)
+                if match_key in seen_ids:
+                    quality["excluded"]["duplicate_match_id"] += 1
+                    continue
+                seen_ids.add(match_key)
+
+            home = teams.setdefault(home_id, _team_stats(home_name.strip(), home_id))
+            away = teams.setdefault(away_id, _team_stats(away_name.strip(), away_id))
+            total_goals = home_score + away_score
+            for team, goals_for, goals_against in (
+                (home, home_score, away_score), (away, away_score, home_score)
+            ):
+                team["played"] += 1
+                team["goals_for"] += goals_for
+                team["goals_against"] += goals_against
+                for threshold in THRESHOLDS:
+                    if total_goals > threshold:
+                        team[f"over_{threshold}_5"] += 1
+                if total_goals < 3:
+                    team["under_2_5"] += 1
+            counted += 1
+
+        if counted:
+            quality["competitions_with_data"] += 1
+        quality["matches_counted"] += counted
+        competitions.append({
+            "id": slug,
+            "name": str(item.get("name") or slug),
+            "country": str(item.get("country") or ""),
+            "season": selected_season,
+            "matches_counted": counted,
+            "teams": [_finalize_team(team) for team in sorted(
+                teams.values(), key=lambda row: row["team_name"].casefold()
+            )],
+        })
+
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    return {
+        "schema_version": 1,
+        "provider": "pitchapi_processed_history",
+        "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "scope": "same_competition_same_latest_season",
+        "markets": ["over_0_5", "over_1_5", "over_2_5", "over_3_5", "under_2_5"],
+        "competitions": competitions,
+        "quality": quality,
+    }
+
+
+def main() -> None:
+    output = ROOT / "data/processed/season-goals.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    payload = build_season_goal_stats()
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{output}: {payload['quality']['competitions_with_data']} compétitions, "
+          f"{payload['quality']['matches_counted']} matchs comptabilisés")
+
+
+if __name__ == "__main__":
+    main()
