@@ -29,6 +29,12 @@ def test_counts_goal_markets_for_both_teams(tmp_path):
     alpha, beta = result["competitions"][0]["teams"]
     assert alpha["team_id"] == "a"
     assert alpha["played"] == beta["played"] == 1
+    assert alpha["scored_0_count"] == 0
+    assert alpha["scored_2plus_count"] == 1
+    assert alpha["scored_0_percentage"] == 0.0
+    assert alpha["scored_2plus_percentage"] == 100.0
+    assert beta["scored_0_count"] == 0
+    assert beta["scored_2plus_count"] == 0
     assert alpha["markets"]["over_2_5"] == {"count": 1, "played": 1, "percentage": 100.0}
     assert beta["markets"]["under_2_5"]["count"] == 0
 
@@ -132,3 +138,25 @@ def test_missing_competition_config_is_reported(tmp_path):
     assert result["quality"]["source_files_missing"] == ["config/competitions.json"]
     assert result["quality"]["competitions_configured"] == 0
     assert result["competitions"] == []
+
+
+def test_team_scoring_frequencies_use_team_goals_not_match_total(tmp_path):
+    matches = [
+        _match(match_id="zero", home_score=0, away_score=3),
+        _match(match_id="one", home_score=1, away_score=0),
+        _match(match_id="two", home_score=2, away_score=1),
+        _match(match_id="three", home_score=4, away_score=0),
+    ]
+    result = build_season_goal_stats(_root(tmp_path, matches))
+    alpha = next(team for team in result["competitions"][0]["teams"] if team["team_id"] == "a")
+    beta = next(team for team in result["competitions"][0]["teams"] if team["team_id"] == "b")
+
+    assert alpha["played"] == beta["played"] == 4
+    assert alpha["scored_0_count"] == 1
+    assert alpha["scored_0_percentage"] == 25.0
+    assert alpha["scored_2plus_count"] == 2
+    assert alpha["scored_2plus_percentage"] == 50.0
+    assert beta["scored_0_count"] == 2
+    assert beta["scored_0_percentage"] == 50.0
+    assert beta["scored_2plus_count"] == 1
+    assert beta["scored_2plus_percentage"] == 25.0
