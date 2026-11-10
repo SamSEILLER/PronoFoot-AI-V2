@@ -215,7 +215,7 @@ def sync_future_matches(
     output_root: Path = Path("data/processed/matches_future"),
     collection_date: date | None = None,
 ) -> tuple[Path, int]:
-    """Synchronise les futurs dans la fenêtre UTC du jour de collecte à J+7 inclus.
+    """Synchronise les futurs dans la fenêtre UTC du jour de collecte à J+13 inclus.
 
     Les payloads bruts restent complets pour la traçabilité. Les enregistrements
     sans kickoff exploitable ou hors fenêtre ne sont pas publiés comme futurs.
@@ -227,7 +227,7 @@ def sync_future_matches(
     incoming = normalize_matches(records, competition, season, str(raw_file), match_category="future")
     merged = merge_normalized_records(existing, incoming)
     reference_date = collection_date or datetime.now(timezone.utc).date()
-    end_date = reference_date + timedelta(days=7)
+    end_date = reference_date + timedelta(days=13)
     remaining = [
         item for item in merged
         if (
