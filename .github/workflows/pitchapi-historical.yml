@@ -113,6 +113,10 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         run: python -m pronofoot.season_stats
 
+      - name: Générer les buts attendus des matchs à venir
+        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
+        run: python -m pronofoot.goal_model
+
       - name: Vérifier les changements
         if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
         run: git diff --check
@@ -130,6 +134,7 @@ jobs:
           [ ! -e data/processed/recent-form.json ] || git add -A -- data/processed/recent-form.json
           [ ! -e data/processed/head-to-head.json ] || git add -A -- data/processed/head-to-head.json
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
+          [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
           git add -A -- data/processed/site-status.json
@@ -170,10 +175,11 @@ jobs:
           cp data/processed/recent-form.json public-site/data/recent-form.json
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cp data/processed/season-goals.json public-site/data/season-goals.json
+          cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/season-goals.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/season-goals.json data/goal-predictions.json
           if ! git diff --cached --quiet; then
             git commit -m "data: publish PitchAPI daily refresh"
             git push origin HEAD:main
@@ -192,6 +198,7 @@ jobs:
             data/processed/recent-form.json
             data/processed/head-to-head.json
             data/processed/season-goals.json
+            data/processed/goal-predictions.json
             data/processed/collection_report.json
             data/processed/site-status.json
           if-no-files-found: warn
