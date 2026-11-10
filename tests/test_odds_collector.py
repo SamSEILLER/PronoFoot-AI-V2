@@ -188,6 +188,7 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
          "league": {"slug": "france-ligue-1"}}
         for i in range(12)
     ]
+    # These distinct kickoffs make each simulated Odds event uniquely match one fixture.
     markets = [
         {"name": "ML", "updatedAt": "2026-11-02T11:59:00Z",
          "odds": [{"home": "2.1", "draw": "3.2", "away": "3.8"}]},
