@@ -217,3 +217,17 @@ def write_goal_predictions(root=None, now=None) -> dict[str, Any]:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     return payload
+
+
+def main() -> None:
+    payload = write_goal_predictions()
+    quality = payload["quality"]
+    print(
+        "Prévisions buts attendus : "
+        f"{quality['fixtures_with_predictions']}/{quality['fixtures_loaded']} matchs couverts "
+        f"({quality['fixtures_without_features']} sans données suffisantes)."
+    )
+
+
+if __name__ == "__main__":
+    main()
