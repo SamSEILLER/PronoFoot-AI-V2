@@ -54,7 +54,7 @@ def run_historical_collection(
         "future_window": {
             "timezone": "UTC",
             "start_date": collection_date_utc.isoformat(),
-            "end_date_inclusive": (collection_date_utc + timedelta(days=7)).isoformat(),
+            "end_date_inclusive": (collection_date_utc + timedelta(days=13)).isoformat(),
         },
         "mode": "daily_match_sync",
         "started_at_utc": datetime.now(UTC).isoformat(),
