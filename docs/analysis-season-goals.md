@@ -187,3 +187,23 @@ Constats vérifiés dans le dépôt :
 - `data/processed/season-goals.json`
 - Workflow PitchAPI : génération, commit et publication de `season-goals.json`
 - Interface : `SamSEILLER/PronoFoot-AI-interface/index.html`
+
+## Journal de suivi — 10 novembre 2026
+
+### Clarification des libellés des marchés
+
+**Dépôt modifié :** `SamSEILLER/PronoFoot-AI-interface`  
+**Fichier :** `scripts/display/matches.js`
+
+Modifications appliquées :
+- Les marchés Over 0.5, 1.5, 2.5 et 3.5 affichent désormais le suffixe « — Buts du match ».
+- Under 2.5 affiche également « — Buts du match ».
+- Ajout de « Under 3.5 — Buts du match » dans les statistiques affichées.
+- Les statistiques individuelles sont explicitement préfixées par le nom de l'équipe : « {équipe} : matchs sans but marqué » et « {équipe} : matchs avec 2 buts ou plus ».
+- Under 3.5 est calculé côté interface par complément de Over 3.5 : matchs joués moins matchs Over 3.5. Le calcul n'est effectué que si le compteur Over 3.5 est entier, compris entre zéro et le nombre de matchs joués, et possède le même dénominateur.
+- Aucun changement du générateur Python, du JSON historique, des formules existantes ou de la maquette.
+
+**Commit interface :** `4833dffb84c926d6bb2d78154097cefd5cf18824`
+
+**Tests :** modification enregistrée sur `main`. Le contrôle automatisé et le rendu navigateur desktop/mobile restent à effectuer. La validation visuelle n'est donc pas encore déclarée terminée.
+
