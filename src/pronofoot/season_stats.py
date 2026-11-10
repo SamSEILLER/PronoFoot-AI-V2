@@ -51,6 +51,8 @@ def _team_stats(name: str, team_id: str) -> dict[str, Any]:
         "played": 0,
         "goals_for": 0,
         "goals_against": 0,
+        "scored_0_count": 0,
+        "scored_2plus_count": 0,
         "over_0_5": 0,
         "over_1_5": 0,
         "over_2_5": 0,
@@ -65,6 +67,8 @@ def _finalize_team(team: dict[str, Any]) -> dict[str, Any]:
         round((team["goals_for"] + team["goals_against"]) / played, 2)
         if played else None
     )
+    team["scored_0_percentage"] = _percentage(team["scored_0_count"], played)
+    team["scored_2plus_percentage"] = _percentage(team["scored_2plus_count"], played)
     team["markets"] = {
         key: {"count": team[key], "played": played, "percentage": _percentage(team[key], played)}
         for key in ("over_0_5", "over_1_5", "over_2_5", "over_3_5", "under_2_5")
@@ -187,6 +191,10 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
                 team["played"] += 1
                 team["goals_for"] += goals_for
                 team["goals_against"] += goals_against
+                if goals_for == 0:
+                    team["scored_0_count"] += 1
+                if goals_for >= 2:
+                    team["scored_2plus_count"] += 1
                 for threshold in THRESHOLDS:
                     if total_goals > threshold:
                         team[f"over_{threshold}_5"] += 1
