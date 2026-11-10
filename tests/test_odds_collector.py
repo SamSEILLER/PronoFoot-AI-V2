@@ -183,7 +183,7 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
     monkeypatch.setattr(collector, "RAW_DIR", tmp_path / "raw")
     monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
     events = [
-        {"id": i, "home": f"Home {i}", "away": f"Away {i}",
+        {"id": i + 1, "home": f"Home {i}", "away": f"Away {i}",
          "date": (now + timedelta(hours=5, minutes=i * 20)).isoformat(),
          "league": {"slug": "france-ligue-1"}}
         for i in range(12)
@@ -196,8 +196,8 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
          "odds": [{"hdp": 1.5, "over": "1.2", "under": "4.5"},
                   {"hdp": 2.5, "over": "1.9", "under": "1.9"}]},
     ]
-    client = FakeOddsClient([events, [{"id": i, "bookmakers": {"Unibet": markets}} for i in range(10)],
-                            [{"id": i, "bookmakers": {"Unibet": markets}} for i in range(10, 12)]])
+    client = FakeOddsClient([events, [{"id": i, "bookmakers": {"Unibet": markets}} for i in range(1, 11)],
+                            [{"id": i, "bookmakers": {"Unibet": markets}} for i in range(11, 13)]])
     report = run_collection(now=now, client=client, max_requests=5)
     assert [call[0] for call in client.calls] == ["/events", "/odds/multi", "/odds/multi"]
     assert all(call[1].get("bookmaker") == "Unibet" for call in client.calls[:1])
