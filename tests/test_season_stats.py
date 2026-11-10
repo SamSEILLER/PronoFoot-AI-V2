@@ -160,3 +160,82 @@ def test_team_scoring_frequencies_use_team_goals_not_match_total(tmp_path):
     assert beta["scored_0_percentage"] == 50.0
     assert beta["scored_2plus_count"] == 1
     assert beta["scored_2plus_percentage"] == 25.0
+
+def _pre_match(match_id, kickoff, home="a", away="b", hs=2, aws=1, **extra):
+    row = {
+        "match_id": match_id, "competition_slug": "test", "season": "2026/2027",
+        "status": "finished", "kickoff_utc": kickoff,
+        "home_team_id": home, "away_team_id": away,
+        "home_score": hs, "away_score": aws,
+    }
+    return {**row, **extra}
+
+
+def test_pre_match_features_use_only_strictly_earlier_matches():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("m1", "2026-08-01T12:00:00Z", hs=3, aws=0),
+        _pre_match("m2", "2026-08-08T12:00:00Z", home="a", away="c", hs=1, aws=1),
+    ]
+    result = build_pre_match_features(rows)["matches"]["m2"]
+    assert result["home"]["venue"]["played"] == 1
+    assert result["home"]["selected"]["goals_for_per_match"] == 3
+    assert result["away"]["venue"]["played"] == 0
+    assert result["away"]["selected_source"] == "competition_fallback"
+    assert result["away"]["selected"]["goals_for_per_match"] == 3
+
+
+def test_pre_match_same_kickoff_results_do_not_leak():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("m1", "2026-08-01T12:00:00Z", home="a", away="b"),
+        _pre_match("m2", "2026-08-01T12:00:00Z", home="b", away="c"),
+        _pre_match("m3", "2026-08-08T12:00:00Z", home="a", away="c"),
+    ]
+    result = build_pre_match_features(rows)["matches"]
+    assert result["m1"]["home"]["selected"]["played"] == 0
+    assert result["m2"]["home"]["selected"]["played"] == 0
+    assert result["m3"]["home"]["selected"]["played"] == 1
+
+
+def test_pre_match_isolates_competition_and_season():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("m1", "2026-08-01T12:00:00Z"),
+        _pre_match("m2", "2026-08-08T12:00:00Z", competition_slug="other"),
+        _pre_match("m3", "2026-08-08T12:00:00Z", season="2025/2026"),
+    ]
+    result = build_pre_match_features(rows)["matches"]
+    assert result["m2"]["home"]["selected_source"] == "unavailable"
+    assert result["m3"]["home"]["selected_source"] == "unavailable"
+
+
+def test_pre_match_rejects_unzoned_dates_and_unfinished_matches():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("bad-date", "not-a-date"),
+        _pre_match("no-zone", "2026-08-01T12:00:00"),
+        _pre_match("scheduled", "2026-08-01T12:00:00Z", status="scheduled"),
+    ]
+    result = build_pre_match_features(rows)
+    assert result["matches"] == {}
+    assert result["quality"]["matches_skipped"] == 3
+
+
+def test_pre_match_fallback_uses_venue_then_overall_then_competition():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("m1", "2026-08-01T12:00:00Z", home="a", away="b", hs=2, aws=0),
+        _pre_match("m2", "2026-08-08T12:00:00Z", home="c", away="a", hs=1, aws=1),
+        _pre_match("m3", "2026-08-15T12:00:00Z", home="a", away="d"),
+    ]
+    result = build_pre_match_features(rows)["matches"]["m3"]
+    assert result["home"]["selected_source"] == "venue"
+    assert result["home"]["selected"]["played"] == 1
+    assert result["away"]["selected_source"] == "competition_fallback"
+    assert result["away"]["selected"]["played"] == 2
