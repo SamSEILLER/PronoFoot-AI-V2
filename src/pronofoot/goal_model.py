@@ -119,3 +119,101 @@ def predict_expected_goals(
         "formula": "competition_venue_average × shrunk_attack_ratio × shrunk_opponent_defence_ratio",
         "calibration_status": "not_calibrated",
     }
+
+
+def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
+    """Build expected-goals estimates for upcoming fixtures from processed JSON sources."""
+    import json
+    from datetime import UTC, datetime
+    from pathlib import Path
+
+    from pronofoot.season_stats import _read_json, build_pre_match_features
+    from pronofoot.status import ROOT
+
+    base = Path(root) if root is not None else ROOT
+    config = _read_json(base / "config/competitions.json", {})
+    if not isinstance(config, dict) or not isinstance(config.get("competitions"), list):
+        raise ValueError("config/competitions.json invalide ou absent.")
+
+    history = []
+    fixtures = []
+    source_files_missing = []
+    source_files_invalid = []
+    for item in config["competitions"]:
+        if not isinstance(item, dict) or not isinstance(item.get("slug"), str):
+            continue
+        slug = item["slug"]
+        for folder, target, label in (
+            ("matches", history, "history"),
+            ("matches_future", fixtures, "fixtures"),
+        ):
+            path = base / "data/processed" / folder / f"{slug}.json"
+            rows = _read_json(path, [], source_label=f"data/processed/{folder}/{slug}.json")
+            if not path.exists():
+                source_files_missing.append(f"data/processed/{folder}/{slug}.json")
+                continue
+            if not isinstance(rows, list):
+                source_files_invalid.append(f"data/processed/{folder}/{slug}.json")
+                continue
+            target.extend(row for row in rows if isinstance(row, dict))
+
+    feature_payload = build_pre_match_features([*history, *fixtures])
+    predictions = {}
+    missing_features = 0
+    for fixture in fixtures:
+        match_id = fixture.get("match_id") or fixture.get("provider_match_id")
+        if match_id is None:
+            missing_features += 1
+            continue
+        key = str(match_id)
+        feature = feature_payload["matches"].get(key)
+        if feature is None:
+            missing_features += 1
+            continue
+        prediction = predict_expected_goals(feature)
+        predictions[key] = {
+            "match_id": key,
+            "competition_slug": fixture.get("competition_slug"),
+            "season": fixture.get("season"),
+            "kickoff_utc": fixture.get("kickoff_utc"),
+            "home_team": fixture.get("home_team"),
+            "home_team_id": fixture.get("home_team_id"),
+            "away_team": fixture.get("away_team"),
+            "away_team_id": fixture.get("away_team_id"),
+            "history_cutoff_exclusive_utc": feature["history_cutoff_exclusive_utc"],
+            "features": feature,
+            "expected_goals": prediction,
+        }
+
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    return {
+        "schema_version": 1,
+        "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "provider": "pitchapi_processed_history",
+        "scope": "same_competition_same_season_strictly_prior_matches",
+        "model": "venue_attack_defence_poisson_baseline_v1",
+        "matches": predictions,
+        "quality": {
+            "history_matches_loaded": len(history),
+            "fixtures_loaded": len(fixtures),
+            "fixtures_with_predictions": len(predictions),
+            "fixtures_without_features": missing_features,
+            "feature_builder": feature_payload["quality"],
+            "source_files_missing": source_files_missing,
+            "source_files_invalid": source_files_invalid,
+        },
+    }
+
+
+def write_goal_predictions(root=None, now=None) -> dict[str, Any]:
+    import json
+    from pathlib import Path
+
+    from pronofoot.status import ROOT
+
+    base = Path(root) if root is not None else ROOT
+    payload = build_goal_predictions(root=base, now=now)
+    output = base / "data/processed/goal-predictions.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return payload
