@@ -47,7 +47,7 @@ Rendre les statistiques disponibles dans l'onglet Analyse sans modifier la maque
 - [x] Confirmer les états d'indisponibilité et l'interception des erreurs de chargement dans le code.
 - [ ] Tester le rendu en production sur un vrai match futur : la liste publiée est actuellement vide.
 - [ ] Vérifier/afficher la fraîcheur du JSON (`generated_at_utc`).
-- [ ] Décider si le mode test doit charger aussi les statistiques saisonnières (il les ignore actuellement).
+- [x] Mode test : chargement des statistiques saisonnières activé pour consultation, en lecture seule ; aucun résultat passé ni fichier source n'est modifié.
 - [ ] Tester ordinateur et mobile en préservant la maquette.
 
 ### Étape 3 — Analyse offensive et défensive
