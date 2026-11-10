@@ -79,6 +79,10 @@ Le dépôt d'interface est séparé : `SamSEILLER/PronoFoot-AI-interface`.
 
 **Conclusion provisoire :** le JSON est généré et publié par le workflow moteur ; son raccordement effectif au rendu de l'interface n'est pas démontré. La présence de CSS seule ne prouve pas que les données sont chargées ou affichées. Il faut vérifier les autres fichiers/points d'entrée éventuels du site et, si nécessaire, ajouter le chargement et le rendu dans une intervention distincte après validation de cet audit.
 
+## Contrôle automatisé du moteur
+
+Le workflow GitHub Actions **Tests Python** exécute la suite pytest sur les pushes vers `main`, les pull requests ciblant `main` et sur lancement manuel. Il utilise Python 3.11, installe `.[dev]`, exécute `python -m pytest -q` puis `git diff --check`. Ce contrôle valide les tests automatisés présents, mais ne prouve ni l'exactitude des données externes ni l'intégration complète à l'interface. Le détail, les limites et la lecture des résultats sont documentés dans [Workflow GitHub Actions — Tests Python](workflow-tests-python.md).
+
 ## Checklist d'avancement
 
 ### Étape 1 — production des statistiques
