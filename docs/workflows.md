@@ -51,7 +51,7 @@ La fusion se fait avec provider_match_id. Les saisons et matchs existants qui ne
 - Matchs passés bruts : data/raw/pitchapi/{slug}/{season}.json.
 - Matchs passés normalisés : data/processed/matches/{slug}.json.
 - Matchs futurs bruts : data/raw/pitchapi_future/{slug}/{season}.json.
-- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.
+- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.\n- Estimations pré-match : `data/processed/goal-predictions.json`, également publié dans `data/goal-predictions.json` sur le dépôt public.
 
 Le flux PitchAPI played est la référence pour le passage vers l'historique. La date initiale seule ne suffit pas à classer un match comme passé.
 
