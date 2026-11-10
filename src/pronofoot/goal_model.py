@@ -127,7 +127,7 @@ def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
     from datetime import UTC, datetime
     from pathlib import Path
 
-    from pronofoot.season_stats import _read_json, build_pre_match_features
+    from pronofoot.season_stats import _read_json, _season_key, build_pre_match_features
     from pronofoot.status import ROOT
 
     base = Path(root) if root is not None else ROOT
@@ -143,9 +143,11 @@ def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
         if not isinstance(item, dict) or not isinstance(item.get("slug"), str):
             continue
         slug = item["slug"]
-        for folder, target, label in (
-            ("matches", history, "history"),
-            ("matches_future", fixtures, "fixtures"),
+        competition_history = []
+        competition_fixtures = []
+        for folder, target in (
+            ("matches", competition_history),
+            ("matches_future", competition_fixtures),
         ):
             path = base / "data/processed" / folder / f"{slug}.json"
             rows = _read_json(path, [], source_label=f"data/processed/{folder}/{slug}.json")
@@ -156,6 +158,23 @@ def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
                 source_files_invalid.append(f"data/processed/{folder}/{slug}.json")
                 continue
             target.extend(row for row in rows if isinstance(row, dict))
+
+        seasons = {
+            str(row.get("season")).strip()
+            for row in [*competition_history, *competition_fixtures]
+            if isinstance(row.get("season"), str) and row.get("season").strip()
+        }
+        if not seasons:
+            continue
+        selected_season = max(seasons, key=_season_key)
+        history.extend(
+            row for row in competition_history
+            if str(row.get("season", "")).strip() == selected_season
+        )
+        fixtures.extend(
+            row for row in competition_fixtures
+            if str(row.get("season", "")).strip() == selected_season
+        )
 
     feature_payload = build_pre_match_features([*history, *fixtures])
     predictions = {}
