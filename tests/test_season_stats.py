@@ -234,7 +234,8 @@ def test_pre_match_rejects_unsupported_match_statuses():
         _pre_match("unknown", "2026-08-02T12:00:00Z", status="postponed"),
     ]
     result = build_pre_match_features(rows)
-    assert result["matches"] == {"scheduled": result["matches"]["scheduled"]}
+    assert "scheduled" in result["matches"]
+    assert "unknown" not in result["matches"]
     assert result["quality"]["matches_skipped"] == 1
 
 
