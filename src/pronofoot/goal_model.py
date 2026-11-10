@@ -99,15 +99,15 @@ def predict_expected_goals(
     if any(value is None for value in ratios):
         return {"status": "unavailable", "reason": "invalid_team_rates"}
 
-    lambda_home = home_baseline * home_attack * away_defence
-    lambda_away = away_baseline * away_attack * home_defence
+    lambda_home = round(home_baseline * home_attack * away_defence, 4)
+    lambda_away = round(away_baseline * away_attack * home_defence, 4)
     home_n = int(home_selected.get("played", 0))
     away_n = int(away_selected.get("played", 0))
     return {
         "status": "estimated",
         "model": "venue_attack_defence_poisson_baseline_v1",
-        "lambda_home": round(lambda_home, 4),
-        "lambda_away": round(lambda_away, 4),
+        "lambda_home": lambda_home,
+        "lambda_away": lambda_away,
         "total_expected_goals": round(lambda_home + lambda_away, 4),
         "prior_matches": float(prior_matches),
         "samples": {"home": home_n, "away": away_n},
