@@ -56,7 +56,9 @@ Le statut consolidé des sources est généré dans `data/processed/site-status.
 - src/pronofoot/pitchapi.py : client REST PitchAPI.
 - src/pronofoot/collector.py : résolution du catalogue, fusion et persistance des matchs.
 - src/pronofoot/normalizer.py : normalisation des matchs.
-- src/pronofoot/cli.py : synchronisation des matchs passés et futurs.\n- src/pronofoot/season_stats.py : statistiques de saison et caractéristiques pré-match sans fuite temporelle.\n- src/pronofoot/goal_model.py : modèle de buts attendus et export JSON des matchs futurs.
+- src/pronofoot/cli.py : synchronisation des matchs passés et futurs.
+- src/pronofoot/season_stats.py : statistiques de saison et caractéristiques pré-match sans fuite temporelle.
+- src/pronofoot/goal_model.py : modèle de buts attendus et export JSON des matchs futurs.
 - src/pronofoot/odds_api.py : client REST Odds-API.io.
 - src/pronofoot/odds_collector.py : collecte Unibet, rapprochement, budget et persistance des snapshots.
 - tests/ : tests automatisés.
