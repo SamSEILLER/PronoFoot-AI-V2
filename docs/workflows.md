@@ -43,7 +43,7 @@ Un contrôle dans le workflow vérifie le fuseau Europe/Paris et ne laisse passe
 5. Si match_futur=true, récupère également status=upcoming et actualise les fichiers du calendrier futur.
 6. Génère les statistiques de saison, puis les estimations de buts attendus (λ) dans `data/processed/goal-predictions.json` à partir des seuls matchs antérieurs de la même compétition et saison.
 7. Écrit le rapport, puis commit et push les JSON modifiés sur main.
-7. Publie un artifact de diagnostic conservé 30 jours.
+8. Publie un artifact de diagnostic conservé 30 jours.
 
 La fusion se fait avec provider_match_id. Les saisons et matchs existants qui ne sont pas renvoyés lors d'une collecte ne sont pas supprimés.
 
