@@ -9,6 +9,7 @@ from typing import Any
 from pronofoot.status import ROOT
 
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time"}
+FIXTURE_STATUSES = {"scheduled", "upcoming", "not_started", "not started", "not-started", "timed", "ns"}
 THRESHOLDS = (0, 1, 2, 3)
 
 
@@ -263,16 +264,28 @@ def _pre_match_kickoff(value: Any) -> datetime | None:
 
 
 def _pre_match_valid(match: Any) -> bool:
-    return (
-        isinstance(match, dict)
-        and str(match.get("status", "")).strip().lower() in FINISHED_STATUSES
-        and isinstance(match.get("competition_slug"), str)
+    if not isinstance(match, dict):
+        return False
+    status = str(match.get("status", "")).strip().lower()
+    has_identity = (
+        isinstance(match.get("competition_slug"), str)
         and isinstance(match.get("season"), str)
         and bool(match.get("home_team_id"))
         and bool(match.get("away_team_id"))
+        and _pre_match_kickoff(match.get("kickoff_utc")) is not None
+    )
+    if not has_identity:
+        return False
+    if status in FINISHED_STATUSES:
+        return _valid_score(match.get("home_score")) and _valid_score(match.get("away_score"))
+    return status in FIXTURE_STATUSES
+
+
+def _pre_match_is_result(match: dict[str, Any]) -> bool:
+    return (
+        str(match.get("status", "")).strip().lower() in FINISHED_STATUSES
         and _valid_score(match.get("home_score"))
         and _valid_score(match.get("away_score"))
-        and _pre_match_kickoff(match.get("kickoff_utc")) is not None
     )
 
 
@@ -373,8 +386,11 @@ def build_pre_match_features(matches: Any) -> dict[str, Any]:
                     "history_cutoff_exclusive_utc": match["kickoff_utc"],
                 }
 
-            # Apply the batch only after every same-time fixture has been snapshotted.
+            # Apply only completed results after every same-time fixture has been snapshotted.
+            # Scheduled fixtures are feature targets, never historical observations.
             for match in batch:
+                if not _pre_match_is_result(match):
+                    continue
                 home_id, away_id = str(match["home_team_id"]), str(match["away_team_id"])
                 home = teams.setdefault(home_id, _pre_match_empty_team())
                 away = teams.setdefault(away_id, _pre_match_empty_team())
