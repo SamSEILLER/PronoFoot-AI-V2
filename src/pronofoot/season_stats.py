@@ -51,6 +51,12 @@ def _team_stats(name: str, team_id: str) -> dict[str, Any]:
         "played": 0,
         "goals_for": 0,
         "goals_against": 0,
+        "home_played": 0,
+        "home_goals_for": 0,
+        "home_goals_against": 0,
+        "away_played": 0,
+        "away_goals_for": 0,
+        "away_goals_against": 0,
         "scored_0_count": 0,
         "scored_2plus_count": 0,
         "over_0_5": 0,
@@ -185,12 +191,16 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
             home = teams.setdefault(home_id, _team_stats(home_name.strip(), home_id))
             away = teams.setdefault(away_id, _team_stats(away_name.strip(), away_id))
             total_goals = home_score + away_score
-            for team, goals_for, goals_against in (
-                (home, home_score, away_score), (away, away_score, home_score)
+            for team, goals_for, goals_against, venue in (
+                (home, home_score, away_score, "home"),
+                (away, away_score, home_score, "away"),
             ):
                 team["played"] += 1
                 team["goals_for"] += goals_for
                 team["goals_against"] += goals_against
+                team[f"{venue}_played"] += 1
+                team[f"{venue}_goals_for"] += goals_for
+                team[f"{venue}_goals_against"] += goals_against
                 if goals_for == 0:
                     team["scored_0_count"] += 1
                 if goals_for >= 2:
