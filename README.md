@@ -4,7 +4,7 @@ Socle de collecte et de normalisation des matchs de football via PitchAPI et des
 
 ## Périmètre actuel
 
-- 11 compétitions configurées dans config/competitions.json.
+- 12 compétitions configurées dans config/competitions.json.
 - Jusqu'aux trois dernières saisons disponibles par compétition.
 - Matchs passés et matchs à venir stockés séparément.
 - Cotes pré-match du bookmaker Unibet pour les rencontres des prochaines 48 heures.
