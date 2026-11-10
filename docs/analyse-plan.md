@@ -1,6 +1,6 @@
 # Plan global — onglet Analyse
 
-> Document de pilotage du parcours Analyse en 6 étapes. État au 9 novembre 2026. Les éléments cochés correspondent uniquement aux travaux vérifiés dans le dépôt ; une fonctionnalité planifiée n'est pas considérée comme implémentée.
+> Document de pilotage du parcours Analyse en 6 étapes. État au 10 novembre 2026. Les éléments cochés correspondent uniquement aux travaux vérifiés dans le dépôt ; une fonctionnalité planifiée n'est pas considérée comme implémentée.
 
 ## Objectif
 
@@ -25,11 +25,14 @@ Constituer la base descriptive utilisée par les étapes suivantes.
 - [x] Agrégation par compétition, saison et équipe.
 - [x] JSON data/processed/season-goals.json généré et versionné.
 - [x] Contrôles de cohérence interne du snapshot effectués.
-- [ ] Recalcul indépendant des agrégats depuis les matchs sources.
-- [ ] Contrôler les formats de saison atypiques et les identifiants de match manquants.
+- [x] Recalcul indépendant sur 8/12 compétitions : 712 matchs, 182 équipes, aucun écart avec le JSON.
+- [ ] Étendre ce recalcul à Premier League, La Liga, MLS et J1 League.
+- [x] Rapport qualité : 0 identifiant de match manquant sur le snapshot ; confirmation indépendante sur les huit sources accessibles.
+- [ ] Contrôler les formats de saison atypiques au-delà des deux formats observés (`2026/2027` et `2026`).
 - [x] Workflow GitHub Actions Tests Python créé pour exécuter pytest sur les changements de `main` et les pull requests.
 
 Détail et audit : [Analyse — statistiques de buts par compétition et saison](analysis-season-goals.md).  
+Contrôle CI : [Workflow GitHub Actions — Tests Python](workflow-tests-python.md).  
 Contrôle automatisé : [Workflow GitHub Actions — Tests Python](workflow-tests-python.md).
 
 ### Étape 2 — Raccordement des données à l'interface
@@ -37,11 +40,14 @@ Contrôle automatisé : [Workflow GitHub Actions — Tests Python](workflow-test
 Rendre les statistiques disponibles dans l'onglet Analyse sans modifier la maquette validée.
 
 - [x] Génération et copie du JSON prévues dans le workflow PitchAPI.
-- [ ] Vérifier le fichier réellement publié dans le dépôt d'interface.
-- [ ] Identifier le point d'entrée et le composant réel de l'onglet Analyse.
-- [ ] Charger et valider le JSON dans l'interface.
-- [ ] Relier le match à sa compétition et aux équipes par identifiants stables.
-- [ ] Gérer chargement, fraîcheur, données absentes et erreurs.
+- [x] Vérifier le JSON publié : blob SHA identique au fichier moteur.
+- [x] Identifier le point d'entrée : `scripts/display/matches.js` chargé par `index.html`.
+- [x] Confirmer le chargement production, l'indexation et le rendu des cinq marchés dans `Analyse & IA`.
+- [x] Confirmer le rapprochement par compétition, saison et identifiants stables ; les 136 matchs de démonstration ont des équipes présentes dans le JSON.
+- [x] Confirmer les états d'indisponibilité et l'interception des erreurs de chargement dans le code.
+- [ ] Tester le rendu en production sur un vrai match futur : la liste publiée est actuellement vide.
+- [ ] Vérifier/afficher la fraîcheur du JSON (`generated_at_utc`).
+- [ ] Décider si le mode test doit charger aussi les statistiques saisonnières (il les ignore actuellement).
 - [ ] Tester ordinateur et mobile en préservant la maquette.
 
 ### Étape 3 — Analyse offensive et défensive
@@ -107,8 +113,8 @@ Transformer la prédiction en décision prudente, puis apprendre des paris effec
 
 ## État global
 
-- Étape 1 : **partiellement terminée** — génération et audit de cohérence effectués ; validations indépendantes restantes.
-- Étape 2 : **à vérifier / non démontrée** — le workflow prévoit la publication, mais le raccordement réel à l'interface n'est pas établi.
+- Étape 1 : **partiellement terminée** — génération, cohérence interne et recalcul indépendant sur 8/12 compétitions effectués ; quatre sources restent à vérifier.
+- Étape 2 : **raccordement technique confirmé, validation runtime incomplète** — JSON publié identique et rendu présent dans `matches.js`, mais aucun match futur réel n'est actuellement publié pour un test de bout en bout.
 - Étapes 3 à 6 : **planifiées, non implémentées ou non vérifiées** dans le cadre des travaux documentés ici.
 
 Ce plan organise les six étapes de l'onglet Analyse. Il ne prétend pas certifier l'état de fonctionnalités qui n'ont pas encore été auditées dans le code.
