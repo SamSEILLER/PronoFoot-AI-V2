@@ -239,3 +239,39 @@ def test_pre_match_fallback_uses_venue_then_overall_then_competition():
     assert result["home"]["selected"]["played"] == 1
     assert result["away"]["selected_source"] == "competition_fallback"
     assert result["away"]["selected"]["played"] == 2
+
+
+
+def test_pre_match_features_include_fixtures_without_using_their_scores():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("played", "2026-08-01T12:00:00Z", home="a", away="b", hs=3, aws=0),
+        _pre_match(
+            "fixture-1", "2026-08-08T12:00:00Z", home="a", away="c",
+            status="scheduled", hs=None, aws=None,
+        ),
+        _pre_match(
+            "fixture-2", "2026-08-15T12:00:00Z", home="a", away="d",
+            status="upcoming", hs=None, aws=None,
+        ),
+    ]
+    result = build_pre_match_features(rows)["matches"]
+    assert result["fixture-1"]["home"]["selected"]["played"] == 1
+    assert result["fixture-1"]["home"]["selected"]["goals_for_per_match"] == 3
+    assert result["fixture-2"]["home"]["selected"]["played"] == 1
+    assert result["fixture-2"]["home"]["selected"]["goals_for_per_match"] == 3
+
+
+def test_pre_match_fixture_at_same_kickoff_does_not_leak_completed_result():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("played", "2026-08-01T12:00:00Z", home="a", away="b", hs=2, aws=0),
+        _pre_match(
+            "same-time-fixture", "2026-08-01T12:00:00Z", home="a", away="c",
+            status="scheduled", hs=None, aws=None,
+        ),
+    ]
+    result = build_pre_match_features(rows)["matches"]
+    assert result["same-time-fixture"]["home"]["selected"]["played"] == 0
