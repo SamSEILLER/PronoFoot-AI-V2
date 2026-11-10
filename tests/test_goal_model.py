@@ -69,3 +69,48 @@ def test_expected_goals_validate_prior_strength():
 
     with pytest.raises(ValueError):
         predict_expected_goals(_features(), prior_matches=0)
+
+
+
+def test_build_goal_predictions_exports_only_upcoming_fixtures(tmp_path):
+    import json
+    from datetime import UTC, datetime
+
+    from pronofoot.goal_model import build_goal_predictions
+
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data/processed/matches").mkdir(parents=True)
+    (tmp_path / "data/processed/matches_future").mkdir(parents=True)
+    (tmp_path / "config/competitions.json").write_text(json.dumps({
+        "competitions": [{"slug": "test", "name": "Test League"}]
+    }), encoding="utf-8")
+    history = [
+        {
+            "match_id": "h1", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": "2026-08-01T12:00:00Z", "status": "finished",
+            "home_team_id": "a", "away_team_id": "b", "home_score": 2, "away_score": 0,
+            "home_team": "Alpha", "away_team": "Beta",
+        },
+        {
+            "match_id": "h2", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": "2026-08-02T12:00:00Z", "status": "finished",
+            "home_team_id": "c", "away_team_id": "d", "home_score": 1, "away_score": 1,
+            "home_team": "Gamma", "away_team": "Delta",
+        },
+    ]
+    fixtures = [{
+        "match_id": "f1", "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": "2026-08-10T12:00:00Z", "status": "scheduled",
+        "home_team_id": "a", "away_team_id": "d",
+        "home_team": "Alpha", "away_team": "Delta",
+        "home_score": None, "away_score": None,
+    }]
+    (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(history), encoding="utf-8")
+    (tmp_path / "data/processed/matches_future/test.json").write_text(json.dumps(fixtures), encoding="utf-8")
+
+    result = build_goal_predictions(tmp_path, datetime(2026, 8, 9, tzinfo=UTC))
+
+    assert list(result["matches"]) == ["f1"]
+    assert result["matches"]["f1"]["expected_goals"]["status"] == "estimated"
+    assert result["matches"]["f1"]["history_cutoff_exclusive_utc"] == "2026-08-10T12:00:00Z"
+    assert result["quality"]["fixtures_with_predictions"] == 1
