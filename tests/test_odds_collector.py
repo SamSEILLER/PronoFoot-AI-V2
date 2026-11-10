@@ -175,7 +175,7 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
     (future_dir / "fr-ligue-1.json").write_text(json.dumps([
         {"match_category": "future", "provider_match_id": f"p{i}", "competition_slug": "fr-ligue-1",
          "home_team": f"Home {i}", "away_team": f"Away {i}",
-         "kickoff_utc": (now + timedelta(hours=5)).isoformat()}
+         "kickoff_utc": (now + timedelta(hours=5, minutes=i * 20)).isoformat()}
         for i in range(12)
     ]), encoding="utf-8")
     monkeypatch.setattr(collector, "ROOT", tmp_path)
@@ -184,11 +184,11 @@ def test_run_collection_batches_events_and_preserves_all_unibet_markets(tmp_path
     monkeypatch.setattr(collector, "PROCESSED_DIR", tmp_path / "processed")
     events = [
         {"id": i, "home": f"Home {i}", "away": f"Away {i}",
-         "date": (now + timedelta(hours=5, minutes=i)).isoformat(),
+         "date": (now + timedelta(hours=5, minutes=i * 20)).isoformat(),
          "league": {"slug": "france-ligue-1"}}
         for i in range(12)
     ]
-    # These distinct kickoffs make each simulated Odds event uniquely match one fixture.
+    # Fixture and event kickoffs are aligned and spaced beyond the 10-minute matching tolerance.
     markets = [
         {"name": "ML", "updatedAt": "2026-11-02T11:59:00Z",
          "odds": [{"home": "2.1", "draw": "3.2", "away": "3.8"}]},
