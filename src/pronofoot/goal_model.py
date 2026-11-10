@@ -215,7 +215,7 @@ def write_goal_predictions(root=None, now=None) -> dict[str, Any]:
     payload = build_goal_predictions(root=base, now=now)
     output = base / "data/processed/goal-predictions.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
 
 
