@@ -249,3 +249,154 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def _pre_match_kickoff(value: Any) -> datetime | None:
+    """Parse an ISO kickoff only when it includes an explicit timezone."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
+def _pre_match_valid(match: Any) -> bool:
+    return (
+        isinstance(match, dict)
+        and str(match.get("status", "")).strip().lower() in FINISHED_STATUSES
+        and isinstance(match.get("competition_slug"), str)
+        and isinstance(match.get("season"), str)
+        and bool(match.get("home_team_id"))
+        and bool(match.get("away_team_id"))
+        and _valid_score(match.get("home_score"))
+        and _valid_score(match.get("away_score"))
+        and _pre_match_kickoff(match.get("kickoff_utc")) is not None
+    )
+
+
+def _pre_match_empty_team() -> dict[str, dict[str, float | int]]:
+    return {
+        "home": {"played": 0, "goals_for": 0, "goals_against": 0},
+        "away": {"played": 0, "goals_for": 0, "goals_against": 0},
+        "overall": {"played": 0, "goals_for": 0, "goals_against": 0},
+    }
+
+
+def _pre_match_means(bucket: dict[str, float | int]) -> dict[str, float | int | None]:
+    played = int(bucket["played"])
+    return {
+        "played": played,
+        "goals_for_per_match": round(bucket["goals_for"] / played, 4) if played else None,
+        "goals_against_per_match": round(bucket["goals_against"] / played, 4) if played else None,
+    }
+
+
+def _pre_match_snapshot(
+    team: dict[str, Any], venue: str, competition_venue: dict[str, Any]
+) -> dict[str, Any]:
+    venue_stats = _pre_match_means(team[venue])
+    overall_stats = _pre_match_means(team["overall"])
+    competition_stats = _pre_match_means(competition_venue)
+    if venue_stats["played"]:
+        selected, source = venue_stats, "venue"
+    elif overall_stats["played"]:
+        selected, source = overall_stats, "overall_fallback"
+    elif competition_stats["played"]:
+        selected, source = competition_stats, "competition_fallback"
+    else:
+        selected, source = {
+            "played": 0, "goals_for_per_match": None, "goals_against_per_match": None
+        }, "unavailable"
+    return {
+        "venue": venue_stats,
+        "overall": overall_stats,
+        "competition_venue": competition_stats,
+        "selected": selected,
+        "selected_source": source,
+    }
+
+
+def build_pre_match_features(matches: Any) -> dict[str, Any]:
+    """Build leakage-safe features from strictly earlier kickoffs in same competition/season.
+
+    Fixtures sharing an exact kickoff timestamp are snapshotted together, before any
+    result from that timestamp is added to team or competition aggregates.
+    """
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    skipped = 0
+    for match in matches:
+        if not _pre_match_valid(match):
+            skipped += 1
+            continue
+        groups.setdefault((match["competition_slug"], match["season"]), []).append(match)
+
+    output: dict[str, Any] = {}
+    for (competition_slug, season), records in groups.items():
+        records.sort(key=lambda row: _pre_match_kickoff(row["kickoff_utc"]))
+        teams: dict[str, dict[str, Any]] = {}
+        league = {
+            "home": {"played": 0, "goals_for": 0, "goals_against": 0},
+            "away": {"played": 0, "goals_for": 0, "goals_against": 0},
+        }
+        cursor = 0
+        while cursor < len(records):
+            stamp = _pre_match_kickoff(records[cursor]["kickoff_utc"])
+            end = cursor
+            while end < len(records) and _pre_match_kickoff(records[end]["kickoff_utc"]) == stamp:
+                end += 1
+            batch = records[cursor:end]
+
+            for match in batch:
+                home_id, away_id = str(match["home_team_id"]), str(match["away_team_id"])
+                home = teams.get(home_id, _pre_match_empty_team())
+                away = teams.get(away_id, _pre_match_empty_team())
+                match_id = match.get("match_id") or match.get("provider_match_id")
+                if match_id is None or not str(match_id).strip():
+                    skipped += 1
+                    continue
+                key = str(match_id)
+                output[key] = {
+                    "match_id": key,
+                    "competition_slug": competition_slug,
+                    "season": season,
+                    "kickoff_utc": match["kickoff_utc"],
+                    "home_team_id": home_id,
+                    "away_team_id": away_id,
+                    "home": _pre_match_snapshot(home, "home", league["home"]),
+                    "away": _pre_match_snapshot(away, "away", league["away"]),
+                    "competition": {
+                        "home": _pre_match_means(league["home"]),
+                        "away": _pre_match_means(league["away"]),
+                    },
+                    "history_cutoff_exclusive_utc": match["kickoff_utc"],
+                }
+
+            # Apply the batch only after every same-time fixture has been snapshotted.
+            for match in batch:
+                home_id, away_id = str(match["home_team_id"]), str(match["away_team_id"])
+                home = teams.setdefault(home_id, _pre_match_empty_team())
+                away = teams.setdefault(away_id, _pre_match_empty_team())
+                hs, aws = match["home_score"], match["away_score"]
+                for bucket, gf, ga in (
+                    (home["home"], hs, aws), (home["overall"], hs, aws),
+                    (away["away"], aws, hs), (away["overall"], aws, hs),
+                    (league["home"], hs, aws), (league["away"], aws, hs),
+                ):
+                    bucket["played"] += 1
+                    bucket["goals_for"] += gf
+                    bucket["goals_against"] += ga
+            cursor = end
+
+    return {
+        "schema_version": 1,
+        "method": "strictly_prior_same_competition_season",
+        "matches": output,
+        "quality": {
+            "matches_with_features": len(output),
+            "matches_skipped": skipped,
+            "competition_seasons": len(groups),
+            "same_kickoff_batching": True,
+        },
+    }
