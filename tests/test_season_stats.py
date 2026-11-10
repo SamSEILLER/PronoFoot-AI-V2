@@ -213,7 +213,7 @@ def test_pre_match_isolates_competition_and_season():
     assert result["m3"]["home"]["selected_source"] == "unavailable"
 
 
-def test_pre_match_rejects_unzoned_dates_and_unfinished_matches():
+def test_pre_match_rejects_unzoned_dates_but_keeps_scheduled_fixture():
     from pronofoot.season_stats import build_pre_match_features
 
     rows = [
@@ -222,8 +222,10 @@ def test_pre_match_rejects_unzoned_dates_and_unfinished_matches():
         _pre_match("scheduled", "2026-08-01T12:00:00Z", status="scheduled"),
     ]
     result = build_pre_match_features(rows)
-    assert result["matches"] == {}
-    assert result["quality"]["matches_skipped"] == 3
+    assert list(result["matches"]) == ["scheduled"]
+    assert result["matches"]["scheduled"]["home"]["selected"]["played"] == 0
+    assert result["matches"]["scheduled"]["away"]["selected"]["played"] == 0
+    assert result["quality"]["matches_skipped"] == 2
 
 
 def test_pre_match_rejects_unsupported_match_statuses():
