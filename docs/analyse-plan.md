@@ -27,8 +27,10 @@ Constituer la base descriptive utilisée par les étapes suivantes.
 - [x] Contrôles de cohérence interne du snapshot effectués.
 - [ ] Recalcul indépendant des agrégats depuis les matchs sources.
 - [ ] Contrôler les formats de saison atypiques et les identifiants de match manquants.
+- [x] Workflow GitHub Actions Tests Python créé pour exécuter pytest sur les changements de `main` et les pull requests.
 
-Détail et audit : [Analyse — statistiques de buts par compétition et saison](analysis-season-goals.md).
+Détail et audit : [Analyse — statistiques de buts par compétition et saison](analysis-season-goals.md).  
+Contrôle automatisé : [Workflow GitHub Actions — Tests Python](workflow-tests-python.md).
 
 ### Étape 2 — Raccordement des données à l'interface
 
