@@ -226,6 +226,18 @@ def test_pre_match_rejects_unzoned_dates_and_unfinished_matches():
     assert result["quality"]["matches_skipped"] == 3
 
 
+def test_pre_match_rejects_unsupported_match_statuses():
+    from pronofoot.season_stats import build_pre_match_features
+
+    rows = [
+        _pre_match("scheduled", "2026-08-01T12:00:00Z", status="scheduled"),
+        _pre_match("unknown", "2026-08-02T12:00:00Z", status="postponed"),
+    ]
+    result = build_pre_match_features(rows)
+    assert result["matches"] == {"scheduled": result["matches"]["scheduled"]}
+    assert result["quality"]["matches_skipped"] == 1
+
+
 def test_pre_match_fallback_uses_venue_then_overall_then_competition():
     from pronofoot.season_stats import build_pre_match_features
 
