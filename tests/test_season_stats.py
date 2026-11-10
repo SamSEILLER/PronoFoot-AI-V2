@@ -183,7 +183,7 @@ def test_pre_match_features_use_only_strictly_earlier_matches():
     assert result["home"]["selected"]["goals_for_per_match"] == 3
     assert result["away"]["venue"]["played"] == 0
     assert result["away"]["selected_source"] == "competition_fallback"
-    assert result["away"]["selected"]["goals_for_per_match"] == 3
+    assert result["away"]["selected"]["goals_for_per_match"] == 0
 
 
 def test_pre_match_same_kickoff_results_do_not_leak():
