@@ -145,7 +145,7 @@ def test_explicit_provider_id_rejects_name_mismatch():
     assert result[0]["mapping_status"] == "provider_name_mismatch"
 
  
-def test_future_sync_keeps_only_utc_collection_date_through_day_plus_seven(tmp_path):
+def test_future_sync_keeps_only_utc_collection_date_through_day_plus_thirteen(tmp_path):
     from datetime import date
 
     competition = {"name": "Premier League", "slug": "gb-premier-league"}
@@ -153,8 +153,9 @@ def test_future_sync_keeps_only_utc_collection_date_through_day_plus_seven(tmp_p
         [
             {"id": "m_today", "time_utc": "2026-11-03T00:00:00Z"},
             {"id": "m_day7", "time_utc": "2026-11-10T23:59:59Z"},
+            {"id": "m_day13", "time_utc": "2026-11-16T23:59:59Z"},
             {"id": "m_old", "time_utc": "2026-11-02T23:59:59Z"},
-            {"id": "m_day8", "time_utc": "2026-11-11T00:00:00Z"},
+            {"id": "m_day14", "time_utc": "2026-11-17T00:00:00Z"},
             {"id": "m_missing", "status": "scheduled"},
             {"id": "m_invalid", "time_utc": "not-a-date"},
         ],
@@ -164,7 +165,7 @@ def test_future_sync_keeps_only_utc_collection_date_through_day_plus_seven(tmp_p
     )
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert moved == 4  # 4 enregistrements retirés : hors fenêtre ou kickoff invalide
-    assert {item["provider_match_id"] for item in saved} == {"m_today", "m_day7"}
+    assert {item["provider_match_id"] for item in saved} == {"m_today", "m_day7", "m_day13"}
 
 
 def test_future_sync_removes_stale_existing_matches_outside_window(tmp_path):
@@ -175,7 +176,7 @@ def test_future_sync_removes_stale_existing_matches_outside_window(tmp_path):
     root.mkdir()
     (root / "gb-premier-league.json").write_text(json.dumps([
         {"provider_match_id": "m_expired", "kickoff_utc": "2026-11-02T18:00:00Z"},
-        {"provider_match_id": "m_later", "kickoff_utc": "2026-11-11T18:00:00Z"},
+        {"provider_match_id": "m_later", "kickoff_utc": "2026-11-17T18:00:00Z"},
         {"provider_match_id": "m_inside", "kickoff_utc": "2026-11-09T18:00:00Z"},
     ]), encoding="utf-8")
 
