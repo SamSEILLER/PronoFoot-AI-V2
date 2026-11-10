@@ -126,7 +126,7 @@ Constats vérifiés dans le dépôt :
 ### Limites constatées
 
 - Le fichier publié `data/matches_future.json` contient actuellement une liste vide (`[]`). Les fichiers du dossier moteur `data/processed/matches_future/` sont également vides à la date de cette vérification. Il n'y a donc pas de rencontre réelle à sélectionner pour un test de bout en bout en mode production.
-- Le jeu de démonstration `data/matches_test.json` contient 136 matchs. Les 136 paires de clubs ont été rapprochées avec succès des identifiants équipe de la saison correspondante dans `season-goals.json`. Cependant, le code actuel désactive explicitement le chargement de `season-goals.json` en `TEST_MODE` ; ce contrôle de correspondance statique ne constitue donc pas un test de rendu navigateur en mode test.
+- Le jeu de démonstration `data/matches_test.json` contient 136 matchs. Les 136 paires de clubs ont été rapprochées avec succès des identifiants équipe de la saison correspondante dans `season-goals.json`. Le 10 novembre 2026, le dépôt d'interface a été modifié pour charger également `season-goals.json` en `TEST_MODE`, afin de permettre la consultation des statistiques historiques dans l'onglet Analyse. Le chargement reste en lecture seule ; aucun résultat passé ni fichier source n'est modifié. Le rendu navigateur réel reste à tester.
 - Le rendu affiche la saison et le nombre de matchs, mais pas la date `generated_at_utc`. L'indicateur de fraîcheur reste à définir/valider.
 - Aucun test navigateur réel desktop/mobile n'a été exécuté dans cet audit.
 
@@ -161,7 +161,7 @@ Constats vérifiés dans le dépôt :
 - [x] Contrôler les identifiants des 136 matchs de démonstration : les deux équipes de chaque match existent dans le JSON de la compétition/saison correspondante.
 - [ ] Tester le rendu de bout en bout avec un vrai match futur en mode production (aucun match futur publié actuellement).
 - [ ] Vérifier/afficher la date de fraîcheur `generated_at_utc`.
-- [ ] Décider si le mode test doit charger aussi les statistiques de saison ; il les ignore actuellement.
+- [x] Mode test : charger aussi les statistiques de saison pour consultation ; modification effectuée dans le dépôt d'interface le 10 novembre 2026. Le mode test est documenté comme strictement en lecture seule.
 - [ ] Tester le rendu sur ordinateur et mobile sans modifier la maquette validée.
 
 ### Étape 3 — préparation de la prédiction
