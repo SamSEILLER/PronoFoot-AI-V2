@@ -71,19 +71,37 @@ Couverture du snapshot :
 
 Ces contrôles vérifient la cohérence interne du JSON, pas l'exactitude de chaque résultat par rapport à la source PitchAPI. Les saisons et volumes sont ceux du snapshot, pas une garantie de couverture exhaustive de la saison entière.
 
-### Recalcul indépendant des agrégats — contrôle partiel du 10 novembre
+### Recalcul indépendant des agrégats — contrôle complet du 10 novembre
 
-Un recalcul indépendant a été effectué à partir des fichiers sources de matchs accessibles dans cette vérification, sans réutiliser les fonctions de `season_stats.py`. Le contrôle a comparé la saison retenue, les matchs comptabilisés, les équipes, les buts pour/contre, les compteurs des cinq marchés, les moyennes et les pourcentages imbriqués.
+Le recalcul indépendant a maintenant été étendu aux douze compétitions. Les fichiers sources ont été relus depuis leurs blobs GitHub, y compris les quatre fichiers volumineux qui n'étaient pas renvoyés par l'outil de lecture standard. L'agrégation a été réimplémentée séparément, sans appeler ni importer les fonctions de `season_stats.py`.
 
-| Périmètre vérifié | Résultat |
-|---|---:|
-| Compétitions recalculées indépendamment | 8 / 12 |
-| Matchs recalculés | 712 |
-| Équipes recalculées | 182 |
-| Écarts détectés avec le JSON | 0 |
-| Identifiants de match manquants sur ces sources | 0 |
+Le contrôle compare, pour chaque compétition, la saison sélectionnée, les matchs comptabilisés, les équipes, les buts pour/contre, les compteurs des cinq marchés, les moyennes et les pourcentages imbriqués.
 
-Les huit compétitions vérifiées sont Bundesliga, Serie A, Ligue 1, Ligue 2, Belgian Pro League, Primeira Liga, Ligue des champions et Ligue Europa. Les quatre fichiers Premier League, La Liga, MLS et J1 League n'ont pas pu être relus intégralement par l'outil GitHub utilisé dans cette passe (contenu volumineux non retourné), bien que leurs empreintes de fichier soient visibles. Le recalcul indépendant est donc **partiel** et ne doit pas être présenté comme une validation des 12 compétitions.
+| Compétition | Saison | Matchs recalculés | Équipes |
+|---|---:|---:|---:|
+| Premier League | 2026/2027 | 100 | 20 |
+| Bundesliga | 2026/2027 | 81 | 18 |
+| La Liga | 2026/2027 | 119 | 20 |
+| Serie A | 2026/2027 | 110 | 20 |
+| Ligue 1 | 2026/2027 | 90 | 18 |
+| Ligue 2 | 2026/2027 | 98 | 18 |
+| Belgian Pro League | 2026/2027 | 99 | 18 |
+| Primeira Liga | 2026/2027 | 90 | 18 |
+| MLS | 2026 | 510 | 30 |
+| Ligue des champions UEFA | 2026/2027 | 72 | 36 |
+| Ligue Europa UEFA | 2026/2027 | 72 | 36 |
+| J1 League | 2026 | 339 | 20 |
+| **Total** | | **1 780** | **272** |
+
+**Résultat du contrôle indépendant :**
+- 12 compétitions sur 12 recalculées.
+- 1 780 matchs recalculés et comparés au JSON.
+- 272 équipes contrôlées.
+- 0 écart détecté sur les champs et agrégats comparés.
+- 0 identifiant de match manquant dans les sources indépendamment vérifiées.
+- Pour les quatre fichiers précédemment inaccessibles : 4 410 enregistrements scannés, 1 068 matchs comptabilisés, 90 équipes et aucun motif d'exclusion autre que les enregistrements hors saison sélectionnée.
+
+Le recalcul confirme donc les agrégats du snapshot sur l'ensemble des douze compétitions. Il valide la cohérence entre les fichiers de matchs présents dans le dépôt et le JSON généré ; il ne constitue pas une vérification externe de chaque résultat auprès de PitchAPI ni une garantie d'exhaustivité de la saison.
 
 Les libellés de saison présents dans le JSON sont de deux formes : `2026/2027` pour dix compétitions et `2026` pour MLS et J1 League. Cela confirme les formats actuellement observés, mais ne valide pas encore tous les formats atypiques possibles.
 
@@ -126,11 +144,10 @@ Constats vérifiés dans le dépôt :
 - [x] Tests unitaires présents pour les seuils, saisons, compétitions, scores et doublons.
 - [x] JSON généré et versionné.
 - [x] Cohérence interne du snapshot contrôlée.
-- [x] Recalcul indépendant effectué sur 8/12 compétitions (712 matchs, 182 équipes, aucun écart).
-- [ ] Étendre le recalcul indépendant aux quatre sources restantes : Premier League, La Liga, MLS et J1 League.
+- [x] Recalcul indépendant effectué sur 12/12 compétitions (1 780 matchs, 272 équipes, aucun écart).
+- [x] Étendre le recalcul indépendant aux quatre sources restantes : Premier League, La Liga, MLS et J1 League (1 068 matchs, 90 équipes, aucun écart).
 - [ ] Vérifier la sélection de saison sur les formats de saison atypiques et les saisons interrompues.
-- [x] Le rapport qualité du snapshot indique `matches_missing_id = 0` ; le recalcul indépendant confirme 0 identifiant manquant sur les huit sources vérifiées.
-- [ ] Confirmer indépendamment l'absence d'identifiants manquants sur les quatre sources restantes.
+- [x] Le rapport qualité du snapshot indique `matches_missing_id = 0` ; le recalcul indépendant confirme 0 identifiant manquant sur les douze sources.
 
 ### Étape 2 — publication et interface
 - [x] Étape de génération ajoutée au workflow PitchAPI.
@@ -160,7 +177,7 @@ Constats vérifiés dans le dépôt :
 2. La génération lit les fichiers de matchs normalisés et dépend donc de leur fraîcheur et de leur qualité.
 3. Les marchés sont des fréquences de total de buts du match observées dans les matchs de chaque équipe ; leur présentation doit conserver ce sens.
 4. Le JSON contient des statistiques descriptives, pas les probabilités d'un match à venir, pas de cotes et pas de value betting.
-5. Le README moteur annonce actuellement 11 compétitions configurées, tandis que le snapshot observé en contient 12 : cette documentation générale est à réconcilier.
+5. Le README moteur a été corrigé le 10 novembre 2026 : il annonce désormais 12 compétitions configurées.
 6. Le workflow Python est documenté dans [workflow-tests-python.md](workflow-tests-python.md). Il valide la suite automatisée, mais ne remplace pas les contrôles de données externes ni un test navigateur.
 
 ## Références du dépôt
