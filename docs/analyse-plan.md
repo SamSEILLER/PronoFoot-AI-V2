@@ -25,9 +25,9 @@ Constituer la base descriptive utilisée par les étapes suivantes.
 - [x] Agrégation par compétition, saison et équipe.
 - [x] JSON data/processed/season-goals.json généré et versionné.
 - [x] Contrôles de cohérence interne du snapshot effectués.
-- [x] Recalcul indépendant sur 8/12 compétitions : 712 matchs, 182 équipes, aucun écart avec le JSON.
-- [ ] Étendre ce recalcul à Premier League, La Liga, MLS et J1 League.
-- [x] Rapport qualité : 0 identifiant de match manquant sur le snapshot ; confirmation indépendante sur les huit sources accessibles.
+- [x] Recalcul indépendant sur 12/12 compétitions : 1 780 matchs, 272 équipes, aucun écart avec le JSON.
+- [x] Étendre ce recalcul à Premier League, La Liga, MLS et J1 League : 1 068 matchs, 90 équipes, aucun écart.
+- [x] Rapport qualité : 0 identifiant de match manquant sur le snapshot ; confirmation indépendante sur les douze sources.
 - [ ] Contrôler les formats de saison atypiques au-delà des deux formats observés (`2026/2027` et `2026`).
 - [x] Workflow GitHub Actions Tests Python créé pour exécuter pytest sur les changements de `main` et les pull requests.
 
@@ -113,7 +113,7 @@ Transformer la prédiction en décision prudente, puis apprendre des paris effec
 
 ## État global
 
-- Étape 1 : **partiellement terminée** — génération, cohérence interne et recalcul indépendant sur 8/12 compétitions effectués ; quatre sources restent à vérifier.
+- Étape 1 : **audit des agrégats terminé** — génération, cohérence interne et recalcul indépendant sur 12/12 compétitions (1 780 matchs, 272 équipes, aucun écart). Les formats atypiques de saison et l'exhaustivité externe des historiques restent à surveiller.
 - Étape 2 : **raccordement technique confirmé, validation runtime incomplète** — JSON publié identique et rendu présent dans `matches.js`, mais aucun match futur réel n'est actuellement publié pour un test de bout en bout.
 - Étapes 3 à 6 : **planifiées, non implémentées ou non vérifiées** dans le cadre des travaux documentés ici.
 
