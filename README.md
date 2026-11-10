@@ -30,7 +30,9 @@ Pour limiter le quota, il effectue une découverte d'événements, puis regroupe
 - data/processed/matches/{slug}.json : matchs passés normalisés.
 - data/raw/pitchapi_future/{slug}/{season}.json : réponses brutes des matchs futurs.
 - data/processed/matches_future/{slug}.json : matchs futurs normalisés.
-- data/processed/collection_report.json : rapport de synchronisation PitchAPI.\n- data/processed/site-status.json : statut de fraîcheur et de qualité PitchAPI / Odds-API.
+- data/processed/collection_report.json : rapport de synchronisation PitchAPI.
+- data/processed/goal-predictions.json : estimations pré-match des buts attendus (λ domicile/extérieur), calculées uniquement à partir des matchs antérieurs de la même compétition et saison.
+- data/processed/site-status.json : statut de fraîcheur et de qualité PitchAPI / Odds-API.
 - data/raw/odds-api/{date}/ : réponses brutes Odds-API.io.
 - data/processed/odds/unibet/{date}/ : snapshots et rapports de cotes Unibet.
 
