@@ -104,6 +104,12 @@ def test_build_goal_predictions_exports_only_upcoming_fixtures(tmp_path):
         "home_team_id": "a", "away_team_id": "d",
         "home_team": "Alpha", "away_team": "Delta",
         "home_score": None, "away_score": None,
+    }, {
+        "match_id": "old-fixture", "competition_slug": "test", "season": "2025/2026",
+        "kickoff_utc": "2026-08-11T12:00:00Z", "status": "scheduled",
+        "home_team_id": "a", "away_team_id": "b",
+        "home_team": "Alpha", "away_team": "Beta",
+        "home_score": None, "away_score": None,
     }]
     (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(history), encoding="utf-8")
     (tmp_path / "data/processed/matches_future/test.json").write_text(json.dumps(fixtures), encoding="utf-8")
