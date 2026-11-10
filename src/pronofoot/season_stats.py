@@ -278,7 +278,9 @@ def _pre_match_valid(match: Any) -> bool:
         return False
     if status in FINISHED_STATUSES:
         return _valid_score(match.get("home_score")) and _valid_score(match.get("away_score"))
-    return status in FIXTURE_STATUSES
+    # Include only explicit upcoming-fixture records as prediction targets.
+    # Unknown/other statuses must not silently enter the feature set.
+    return status in FIXTURE_STATUSES and status not in FINISHED_STATUSES
 
 
 def _pre_match_is_result(match: dict[str, Any]) -> bool:
