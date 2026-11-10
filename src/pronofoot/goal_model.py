@@ -137,8 +137,7 @@ def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
 
     history = []
     fixtures = []
-    source_files_missing = []
-    source_files_invalid = []
+    source_quality = {"source_files_missing": [], "source_files_invalid": []}
     for item in config["competitions"]:
         if not isinstance(item, dict) or not isinstance(item.get("slug"), str):
             continue
@@ -150,12 +149,14 @@ def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
             ("matches_future", competition_fixtures),
         ):
             path = base / "data/processed" / folder / f"{slug}.json"
-            rows = _read_json(path, [], source_label=f"data/processed/{folder}/{slug}.json")
+            label = f"data/processed/{folder}/{slug}.json"
             if not path.exists():
-                source_files_missing.append(f"data/processed/{folder}/{slug}.json")
+                source_quality["source_files_missing"].append(label)
                 continue
-            if not isinstance(rows, list):
-                source_files_invalid.append(f"data/processed/{folder}/{slug}.json")
+            rows = _read_json(path, [], source_quality, label)
+            if label in source_quality["source_files_invalid"] or not isinstance(rows, list):
+                if label not in source_quality["source_files_invalid"]:
+                    source_quality["source_files_invalid"].append(label)
                 continue
             target.extend(row for row in rows if isinstance(row, dict))
 
@@ -218,8 +219,8 @@ def build_goal_predictions(root=None, now=None) -> dict[str, Any]:
             "fixtures_with_predictions": len(predictions),
             "fixtures_without_features": missing_features,
             "feature_builder": feature_payload["quality"],
-            "source_files_missing": source_files_missing,
-            "source_files_invalid": source_files_invalid,
+            "source_files_missing": source_quality["source_files_missing"],
+            "source_files_invalid": source_quality["source_files_invalid"],
         },
     }
 
