@@ -135,6 +135,7 @@ jobs:
           [ ! -e data/processed/head-to-head.json ] || git add -A -- data/processed/head-to-head.json
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
+          [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
           git add -A -- data/processed/site-status.json
@@ -176,10 +177,11 @@ jobs:
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cp data/processed/season-goals.json public-site/data/season-goals.json
           cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
+          cp data/processed/match-analytics.json public-site/data/match-analytics.json
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/season-goals.json data/goal-predictions.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/season-goals.json data/goal-predictions.json data/match-analytics.json
           if ! git diff --cached --quiet; then
             git commit -m "data: publish PitchAPI daily refresh"
             git push origin HEAD:main
@@ -199,6 +201,7 @@ jobs:
             data/processed/head-to-head.json
             data/processed/season-goals.json
             data/processed/goal-predictions.json
+            data/processed/match-analytics.json
             data/processed/collection_report.json
             data/processed/site-status.json
           if-no-files-found: warn
