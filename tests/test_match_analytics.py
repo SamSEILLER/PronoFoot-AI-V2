@@ -65,7 +65,8 @@ def test_collects_unique_recent_matches_for_upcoming_teams(tmp_path):
         "shots_available": 2,
     }
     saved = json.loads(output.read_text(encoding="utf-8"))
-    assert saved["competitions"][0]["teams"][0]["recent_match_ids"] == ["m_000006", "m_000005"]
+    team_a = next(team for team in saved["competitions"][0]["teams"] if team["team_id"] == "t_AAAAAA")
+    assert team_a["recent_match_ids"] == ["m_000006", "m_000005"]
 
 
 def test_analytics_unavailable_is_recorded_without_aborting(tmp_path):
