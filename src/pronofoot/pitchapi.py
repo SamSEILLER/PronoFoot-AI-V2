@@ -54,6 +54,16 @@ class PitchAPIClient:
             raise PitchAPIError("Réponse PitchAPI inattendue : enveloppe 'data' absente.")
         return payload
 
+    def get_match_stats(self, match_id: str) -> dict[str, Any]:
+        if not match_id:
+            raise ValueError("match_id est requis.")
+        return self.get_json(f"/v1/matches/{match_id}/stats")
+
+    def get_match_shots(self, match_id: str) -> dict[str, Any]:
+        if not match_id:
+            raise ValueError("match_id est requis.")
+        return self.get_json(f"/v1/matches/{match_id}/shots")
+
     def list_leagues(self) -> dict[str, Any]:
         return self.get_json("/v1/leagues")
 
