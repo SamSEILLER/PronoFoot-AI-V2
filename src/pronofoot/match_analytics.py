@@ -1,0 +1,153 @@
+"""Collecte ciblée des statistiques d'équipe et tirs des matchs récents utiles aux prochaines affiches."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+def _load_matches(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, list):
+        raise ValueError(f"Fichier de matchs invalide : {path}")
+    return [item for item in payload if isinstance(item, dict)]
+
+
+def _kickoff_key(match: dict[str, Any]) -> str:
+    return str(match.get("kickoff_utc") or match.get("date") or "")
+
+
+def collect_recent_match_analytics(
+    client: Any,
+    competitions: list[dict[str, Any]],
+    matches_root: Path = Path("data/processed/matches"),
+    future_root: Path = Path("data/processed/matches_future"),
+    output_path: Path = Path("data/processed/match-analytics.json"),
+    matches_per_team: int = 5,
+) -> dict[str, Any]:
+    """Collecte stats et tirs pour les 5 derniers matchs de chaque équipe à venir.
+
+    Les endpoints sont appelés une seule fois par match unique. Les indisponibilités
+    analytiques sont consignées sans interrompre la collecte générale.
+    """
+    if matches_per_team < 1:
+        raise ValueError("matches_per_team doit être supérieur ou égal à 1.")
+
+    result: dict[str, Any] = {
+        "schema_version": 1,
+        "provider": "pitchapi",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "scope": "last_matches_same_competition_same_season",
+        "matches_per_team": matches_per_team,
+        "competitions": [],
+        "summary": {"matches_selected": 0, "stats_available": 0, "shots_available": 0},
+    }
+
+    for competition in competitions:
+        slug = competition.get("slug")
+        if not slug:
+            continue
+        future = _load_matches(future_root / f"{slug}.json")
+        past = _load_matches(matches_root / f"{slug}.json")
+        future_seasons = {str(item.get("season") or "") for item in future}
+        if not future_seasons:
+            continue
+
+        selected_ids: set[str] = set()
+        teams: dict[str, dict[str, Any]] = {}
+        for season in future_seasons:
+            fixtures = [item for item in future if str(item.get("season") or "") == season]
+            historical = [
+                item for item in past
+                if str(item.get("season") or "") == season
+                and item.get("status") in {"finished", "FT", "full_time", "played"}
+                and item.get("provider_match_id")
+            ]
+            team_ids = {
+                str(team_id)
+                for fixture in fixtures
+                for team_id in (fixture.get("home_team_id"), fixture.get("away_team_id"))
+                if team_id
+            }
+            for team_id in team_ids:
+                team_matches = [
+                    item for item in historical
+                    if team_id in {str(item.get("home_team_id") or ""), str(item.get("away_team_id") or "")}
+                ]
+                team_matches.sort(key=_kickoff_key, reverse=True)
+                chosen = team_matches[:matches_per_team]
+                team_name = next((
+                    item.get("home_team") if str(item.get("home_team_id")) == team_id else item.get("away_team")
+                    for item in fixtures
+                    if team_id in {str(item.get("home_team_id") or ""), str(item.get("away_team_id") or "")}
+                ), None)
+                team_entry = teams.setdefault(team_id, {
+                    "team_id": team_id, "team_name": team_name, "recent_match_ids": []
+                })
+                team_entry["recent_match_ids"] = list(dict.fromkeys(
+                    [*team_entry["recent_match_ids"], *[
+                        str(item["provider_match_id"]) for item in chosen
+                    ]]
+                ))
+                selected_ids.update(team_entry["recent_match_ids"])
+
+        historical_by_id = {
+            str(item.get("provider_match_id")): item
+            for item in past
+            if item.get("provider_match_id") and str(item.get("season") or "") in future_seasons
+        }
+        match_results = []
+        for match_id in sorted(selected_ids):
+            match = historical_by_id.get(match_id)
+            if not match:
+                continue
+            item: dict[str, Any] = {
+                "match_id": match_id,
+                "season": match.get("season"),
+                "kickoff_utc": match.get("kickoff_utc"),
+                "home_team": match.get("home_team"),
+                "home_team_id": match.get("home_team_id"),
+                "away_team": match.get("away_team"),
+                "away_team_id": match.get("away_team_id"),
+                "home_score": match.get("home_score"),
+                "away_score": match.get("away_score"),
+                "stats_status": "unavailable",
+                "shots_status": "unavailable",
+            }
+            for endpoint, status_key in (
+                (client.get_match_stats, "stats_status"),
+                (client.get_match_shots, "shots_status"),
+            ):
+                try:
+                    payload = endpoint(match_id)
+                    data = payload.get("data") if isinstance(payload, dict) else None
+                    if isinstance(data, dict):
+                        item[status_key] = "available"
+                        item["team_stats" if status_key == "stats_status" else "shots"] = data
+                    else:
+                        item[status_key] = "invalid_response"
+                except Exception as exc:  # analytics indisponibles ne doivent pas bloquer les matchs
+                    message = str(exc)
+                    item[status_key] = "unavailable"
+                    item[status_key + "_reason"] = (
+                        "ANALYTICS_UNAVAILABLE" if "ANALYTICS_UNAVAILABLE" in message
+                        else "provider_error"
+                    )
+            result["summary"]["matches_selected"] += 1
+            result["summary"]["stats_available"] += item["stats_status"] == "available"
+            result["summary"]["shots_available"] += item["shots_status"] == "available"
+            match_results.append(item)
+
+        result["competitions"].append({
+            "id": slug,
+            "name": competition.get("name"),
+            "teams": list(teams.values()),
+            "matches": match_results,
+        })
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result
