@@ -1,0 +1,101 @@
+import json
+
+from pronofoot.match_analytics import collect_recent_match_analytics
+
+
+class FakeClient:
+    def __init__(self):
+        self.stats_calls = []
+        self.shots_calls = []
+
+    def get_match_stats(self, match_id):
+        self.stats_calls.append(match_id)
+        return {"data": {"match_id": match_id, "periods": []}}
+
+    def get_match_shots(self, match_id):
+        self.shots_calls.append(match_id)
+        return {"data": {"match_id": match_id, "periods": []}}
+
+
+def test_collects_unique_recent_matches_for_upcoming_teams(tmp_path):
+    past_root = tmp_path / "past"
+    future_root = tmp_path / "future"
+    past_root.mkdir()
+    future_root.mkdir()
+    slug = "fr-ligue-1"
+
+    past = [
+        {
+            "provider_match_id": f"m_{i:06d}",
+            "season": "2026/2027",
+            "status": "finished",
+            "kickoff_utc": f"2026-08-{i:02d}T18:00:00Z",
+            "home_team": "Team A",
+            "home_team_id": "t_AAAAAA",
+            "away_team": "Team B",
+            "away_team_id": "t_BBBBBB",
+        }
+        for i in range(1, 7)
+    ]
+    (past_root / f"{slug}.json").write_text(json.dumps(past), encoding="utf-8")
+    (future_root / f"{slug}.json").write_text(json.dumps([{
+        "season": "2026/2027",
+        "home_team_id": "t_AAAAAA",
+        "home_team": "Team A",
+        "away_team_id": "t_BBBBBB",
+        "away_team": "Team B",
+    }]), encoding="utf-8")
+
+    client = FakeClient()
+    output = tmp_path / "match-analytics.json"
+    result = collect_recent_match_analytics(
+        client,
+        [{"slug": slug, "name": "Ligue 1"}],
+        matches_root=past_root,
+        future_root=future_root,
+        output_path=output,
+        matches_per_team=2,
+    )
+
+    assert set(client.stats_calls) == {"m_000005", "m_000006"}
+    assert client.stats_calls == client.shots_calls
+    assert result["summary"] == {
+        "matches_selected": 2,
+        "stats_available": 2,
+        "shots_available": 2,
+    }
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    assert saved["competitions"][0]["teams"][0]["recent_match_ids"] == ["m_000006", "m_000005"]
+
+
+def test_analytics_unavailable_is_recorded_without_aborting(tmp_path):
+    class UnavailableClient(FakeClient):
+        def get_match_stats(self, match_id):
+            raise RuntimeError("ANALYTICS_UNAVAILABLE")
+
+    past_root = tmp_path / "past"
+    future_root = tmp_path / "future"
+    past_root.mkdir()
+    future_root.mkdir()
+    match = {
+        "provider_match_id": "m_ABC123", "season": "2026/2027",
+        "status": "finished", "kickoff_utc": "2026-08-01T18:00:00Z",
+        "home_team": "A", "home_team_id": "t_AAAAAA",
+        "away_team": "B", "away_team_id": "t_BBBBBB",
+    }
+    (past_root / "league.json").write_text(json.dumps([match]), encoding="utf-8")
+    (future_root / "league.json").write_text(json.dumps([{
+        "season": "2026/2027", "home_team_id": "t_AAAAAA",
+        "away_team_id": "t_BBBBBB",
+    }]), encoding="utf-8")
+
+    result = collect_recent_match_analytics(
+        UnavailableClient(), [{"slug": "league", "name": "League"}],
+        matches_root=past_root, future_root=future_root,
+        output_path=tmp_path / "out.json", matches_per_team=1,
+    )
+
+    stored = result["competitions"][0]["matches"][0]
+    assert stored["stats_status"] == "unavailable"
+    assert stored["stats_status_reason"] == "ANALYTICS_UNAVAILABLE"
+    assert stored["shots_status"] == "available"
