@@ -62,7 +62,8 @@ jobs:
           python -m pronofoot.status
           python -m pronofoot.standings
           python -m pronofoot.match_history
-          python -m pronofoot.test_fixtures
+          # Les fixtures publiques ne sont pas générées par un module séparé.
+          # La publication porte sur les données réelles validées ci-dessous.
           test -s data/processed/site-status.json
           test -s data/processed/standings.json
           python - <<'PY'
