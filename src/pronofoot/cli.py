@@ -16,6 +16,7 @@ from .collector import (
 )
 from .pitchapi import PitchAPIClient
 from .match_history import build_match_history
+from .match_analytics import collect_recent_match_analytics
 
 
 def _season_value(item: Any) -> str:
@@ -140,6 +141,17 @@ def run_historical_collection(
                 })
 
             item_report["seasons"].append(season_report)
+
+    analytics = collect_recent_match_analytics(
+        client,
+        resolved,
+        matches_root=processed_root,
+        future_root=future_processed_root,
+        output_path=processed_root.parent / "match-analytics.json",
+        matches_per_team=5,
+    )
+    report["match_analytics"] = analytics["summary"]
+    report["match_analytics_file"] = str(processed_root.parent / "match-analytics.json")
 
     summary_path = processed_root.parent / "collection_report.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
