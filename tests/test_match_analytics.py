@@ -1,6 +1,6 @@
 import json
 
-from pronofoot.match_analytics import collect_recent_match_analytics
+from pronofoot.match_analytics import collect_recent_match_analytics, _standings_positions_before
 
 
 class FakeClient:
@@ -100,3 +100,52 @@ def test_analytics_unavailable_is_recorded_without_aborting(tmp_path):
     assert stored["stats_status"] == "unavailable"
     assert stored["stats_status_reason"] == "ANALYTICS_UNAVAILABLE"
     assert stored["shots_status"] == "available"
+
+
+def test_historical_positions_use_only_matches_before_target_kickoff():
+    history = [
+        {
+            "season": "2026/2027", "status": "finished",
+            "kickoff_utc": "2026-08-01T18:00:00Z",
+            "home_team": "A", "home_team_id": "A",
+            "away_team": "C", "away_team_id": "C",
+            "home_score": 2, "away_score": 0,
+        },
+        {
+            "season": "2026/2027", "status": "finished",
+            "kickoff_utc": "2026-08-02T18:00:00Z",
+            "home_team": "D", "home_team_id": "D",
+            "away_team": "B", "away_team_id": "B",
+            "home_score": 1, "away_score": 0,
+        },
+        {
+            "season": "2026/2027", "status": "finished",
+            "kickoff_utc": "2026-08-03T18:00:00Z",
+            "home_team": "C", "home_team_id": "C",
+            "away_team": "B", "away_team_id": "B",
+            "home_score": 1, "away_score": 0,
+        },
+        {
+            "season": "2026/2027", "status": "finished",
+            "kickoff_utc": "2026-08-04T18:00:00Z",
+            "home_team": "A", "home_team_id": "A",
+            "away_team": "D", "away_team_id": "D",
+            "home_score": 1, "away_score": 0,
+        },
+        # Ce résultat postérieur ne doit pas influencer le classement avant la cible.
+        {
+            "season": "2026/2027", "status": "finished",
+            "kickoff_utc": "2026-08-06T18:00:00Z",
+            "home_team": "B", "home_team_id": "B",
+            "away_team": "A", "away_team_id": "A",
+            "home_score": 5, "away_score": 0,
+        },
+    ]
+    target = {
+        "season": "2026/2027",
+        "kickoff_utc": "2026-08-05T18:00:00Z",
+        "home_team_id": "A",
+        "away_team_id": "B",
+    }
+
+    assert _standings_positions_before(target, history) == (1, 4)
