@@ -20,6 +20,73 @@ def _kickoff_key(match: dict[str, Any]) -> str:
     return str(match.get("kickoff_utc") or match.get("date") or "")
 
 
+def _standings_positions_before(
+    target: dict[str, Any], matches: list[dict[str, Any]]
+) -> tuple[int | None, int | None]:
+    """Return each team's league position using only finished matches before kickoff."""
+    kickoff = _kickoff_key(target)
+    season = str(target.get("season") or "")
+    table: dict[str, dict[str, Any]] = {}
+    finished_statuses = {"finished", "ft", "full_time", "played"}
+
+    for item in matches:
+        if str(item.get("season") or "") != season:
+            continue
+        if str(item.get("status") or "").strip().lower() not in finished_statuses:
+            continue
+        item_kickoff = _kickoff_key(item)
+        if not item_kickoff or item_kickoff >= kickoff:
+            continue
+        home_id = str(item.get("home_team_id") or "")
+        away_id = str(item.get("away_team_id") or "")
+        home_name = str(item.get("home_team") or "").strip()
+        away_name = str(item.get("away_team") or "").strip()
+        try:
+            home_score = int(item.get("home_score"))
+            away_score = int(item.get("away_score"))
+        except (TypeError, ValueError):
+            continue
+        if not home_id or not away_id or not home_name or not away_name or home_score < 0 or away_score < 0:
+            continue
+
+        home = table.setdefault(home_id, {
+            "team_name": home_name, "played": 0, "points": 0,
+            "goals_for": 0, "goals_against": 0,
+        })
+        away = table.setdefault(away_id, {
+            "team_name": away_name, "played": 0, "points": 0,
+            "goals_for": 0, "goals_against": 0,
+        })
+        home["played"] += 1
+        away["played"] += 1
+        home["goals_for"] += home_score
+        home["goals_against"] += away_score
+        away["goals_for"] += away_score
+        away["goals_against"] += home_score
+        if home_score > away_score:
+            home["points"] += 3
+        elif away_score > home_score:
+            away["points"] += 3
+        else:
+            home["points"] += 1
+            away["points"] += 1
+
+    ordered = sorted(
+        table.items(),
+        key=lambda entry: (
+            -entry[1]["points"],
+            -(entry[1]["goals_for"] - entry[1]["goals_against"]),
+            -entry[1]["goals_for"],
+            entry[1]["team_name"].casefold(),
+        ),
+    )
+    positions = {team_id: rank for rank, (team_id, _) in enumerate(ordered, start=1)}
+    return (
+        positions.get(str(target.get("home_team_id") or "")),
+        positions.get(str(target.get("away_team_id") or "")),
+    )
+
+
 def collect_recent_match_analytics(
     client: Any,
     competitions: list[dict[str, Any]],
@@ -114,6 +181,8 @@ def collect_recent_match_analytics(
                 "away_team_id": match.get("away_team_id"),
                 "home_score": match.get("home_score"),
                 "away_score": match.get("away_score"),
+                "home_position_before": _standings_positions_before(match, historical)[0],
+                "away_position_before": _standings_positions_before(match, historical)[1],
                 "stats_status": "unavailable",
                 "shots_status": "unavailable",
             }
