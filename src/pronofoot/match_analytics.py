@@ -171,6 +171,7 @@ def collect_recent_match_analytics(
             match = historical_by_id.get(match_id)
             if not match:
                 continue
+            home_position, away_position = _standings_positions_before(match, historical)
             item: dict[str, Any] = {
                 "match_id": match_id,
                 "season": match.get("season"),
@@ -181,8 +182,8 @@ def collect_recent_match_analytics(
                 "away_team_id": match.get("away_team_id"),
                 "home_score": match.get("home_score"),
                 "away_score": match.get("away_score"),
-                "home_position_before": _standings_positions_before(match, historical)[0],
-                "away_position_before": _standings_positions_before(match, historical)[1],
+                "home_position_before": home_position,
+                "away_position_before": away_position,
                 "stats_status": "unavailable",
                 "shots_status": "unavailable",
             }
