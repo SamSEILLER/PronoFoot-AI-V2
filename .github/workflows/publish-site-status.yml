@@ -108,13 +108,11 @@ jobs:
           cp data/processed/matches_future.json public-site/data/matches_future.json
           cp data/processed/recent-form.json public-site/data/recent-form.json
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
-          cp data/processed/matches_test.json public-site/data/matches_test.json
-          cp data/processed/recent-form_test.json public-site/data/recent-form_test.json
-          cp data/processed/head-to-head_test.json public-site/data/head-to-head_test.json
+          # Ne publier que les fichiers réellement générés et consommés par l'interface.
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/matches_test.json data/recent-form_test.json data/head-to-head_test.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
