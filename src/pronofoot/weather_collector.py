@@ -16,6 +16,7 @@ import requests
 ROOT = Path(os.getenv("PRONOFOOT_PROJECT_ROOT") or Path.cwd()).resolve()
 FIXTURES_DIR = ROOT / "data/processed/matches_future"
 STADIUMS_FILE = ROOT / "data/reference/stadiums.json"
+MATCH_VENUES_FILE = ROOT / "data/reference/match_venues.json"
 WEATHER_DIR = ROOT / "data/processed/weather"
 OPEN_METEO_ENDPOINT = "https://api.open-meteo.com/v1/forecast"
 HOURLY_VARIABLES = [
@@ -52,6 +53,16 @@ def load_stadium_registry(path: Path = STADIUMS_FILE) -> dict[str, Any]:
     return payload
 
 
+
+def load_match_venue_registry(path: Path = MATCH_VENUES_FILE) -> dict[str, Any]:
+    """Charge les lieux spécifiques de match, indépendamment des fiches club."""
+    if not path.exists():
+        return {"schema_version": 1, "matches": {}}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("matches"), dict):
+        raise ValueError(f"Référentiel des lieux de match invalide : {path}")
+    return payload
+
 def save_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -68,7 +79,7 @@ def _valid_coordinates(value: Any) -> bool:
     return -90 <= latitude <= 90 and -180 <= longitude <= 180
 
 
-def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str, Any]:
+def resolve_stadium(team: dict[str, Any], registry: dict[str, Any], match_venue: dict[str, Any] | None = None) -> dict[str, Any]:
     """Résout une localisation depuis le référentiel statique, sans appel externe."""
     team_id = str(team.get("home_team_id") or "")
     if not team_id:
@@ -83,7 +94,7 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
         "status": entry.get("location_status", "legacy_registry"),
         "source": entry.get("location_source"),
     }
-    match_venue = team.get("match_venue") if isinstance(team.get("match_venue"), dict) else None
+    match_venue = match_venue if isinstance(match_venue, dict) else (team.get("match_venue") if isinstance(team.get("match_venue"), dict) else None)
     # Match-specific override only when explicitly verified. Current PitchAPI
     # normalized fixtures do not expose a venue, so use the regular home ground.
     selected = match_venue if match_venue and match_venue.get("status") == "verified" and _valid_coordinates(match_venue.get("coordinates")) else home_stadium
@@ -224,6 +235,7 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
     started = time.perf_counter()
     current = (now or datetime.now(UTC)).astimezone(UTC)
     registry = load_stadium_registry()
+    match_venues = load_match_venue_registry()
     report = {
         "provider": "Open-Meteo",
         "generated_at_utc": current.isoformat(),
@@ -283,7 +295,7 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
     located: list[tuple[dict[str, Any], datetime, str, str, dict[str, Any]]] = []
     for match, kickoff, stage, match_id in candidates:
         try:
-            stadium = resolve_stadium(match, registry)
+            stadium = resolve_stadium(match, registry, match_venues.get(match_id))
         except (requests.RequestException, ValueError) as exc:
             report["errors"].append({
                 "match_id": match_id, "team": match.get("home_team"),
