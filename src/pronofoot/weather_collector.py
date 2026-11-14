@@ -204,6 +204,45 @@ def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str
     }
 
 
+def archive_played_weather(weather_dir: Path, past_root: Path) -> tuple[int, int, list[dict[str, str]]]:
+    """Transfère la dernière prévision des matchs joués dans leur historique."""
+    past_by_id: dict[str, tuple[Path, dict[str, Any]]] = {}
+    loaded_files: dict[Path, list[dict[str, Any]]] = {}
+    errors: list[dict[str, str]] = []
+    for past_path in sorted(past_root.glob("*.json")):
+        try:
+            records = json.loads(past_path.read_text(encoding="utf-8"))
+            if not isinstance(records, list):
+                raise ValueError("L'historique doit être une liste de matchs.")
+            loaded_files[past_path] = records
+            for match in records:
+                if isinstance(match, dict) and match.get("provider_match_id") is not None:
+                    past_by_id[str(match["provider_match_id"])] = (past_path, match)
+        except (OSError, ValueError) as exc:
+            errors.append({"file": str(past_path), "error": str(exc)})
+    archived = deleted = 0
+    for weather_path in sorted(weather_dir.glob("*.json")):
+        if weather_path.name == "collection-report.json":
+            continue
+        target = past_by_id.get(weather_path.stem)
+        if target is None:
+            continue
+        try:
+            weather_record = json.loads(weather_path.read_text(encoding="utf-8"))
+            if not isinstance(weather_record, dict):
+                raise ValueError("Le fichier météo doit contenir un objet JSON.")
+            past_path, past_match = target
+            if not isinstance(past_match.get("weather"), dict):
+                past_match["weather"] = {"forecast": weather_record}
+                archived += 1
+            save_json(past_path, loaded_files[past_path])
+            weather_path.unlink()
+            deleted += 1
+        except (OSError, ValueError) as exc:
+            errors.append({"match_id": weather_path.stem, "status": "WEATHER_ARCHIVE_FAILED", "error": str(exc)})
+    return archived, deleted, errors
+
+
 def run_collection(now: datetime | None = None) -> dict[str, Any]:
     current = (now or datetime.now(UTC)).astimezone(UTC)
     registry = load_stadium_registry()
@@ -213,8 +252,10 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
         "status": "COMPLETE",
         "fixtures_considered": 0,
         "forecasts_saved": 0,
-        "j7_updated": 0,
-        "j2_saved": 0,
+        "j7_created": 0,
+        "j2_replaced": 0,
+        "archived_to_past": 0,
+        "temporary_files_deleted": 0,
         "unverified_stadiums": 0,
         "errors": [],
     }
@@ -266,17 +307,12 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     existing = json.loads(destination.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     existing = {}
-            stages = existing.get("stages") if isinstance(existing.get("stages"), dict) else {}
-            if stage == "J-2" and isinstance(stages.get("J-2"), dict):
-                continue  # Le relevé J-2 est immuable après sa première sauvegarde.
+            # Un seul relevé courant par match : J-2 remplace J-7.
+            # Une relance J-7 ne doit jamais faire régresser un relevé déjà passé à J-2.
+            if stage == "J-7" and existing.get("collection_stage") == "J-2":
+                continue
             try:
                 forecast = fetch_match_forecast(stadium, kickoff)
-                stages[stage] = {
-                    "horizon": stage,
-                    "kickoff_utc": kickoff.isoformat(),
-                    "stadium": stadium,
-                    **forecast,
-                }
                 save_json(destination, {
                     "schema_version": 1,
                     "match_id": match_id,
@@ -284,15 +320,25 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     "competition_slug": match.get("competition_slug"),
                     "home_team": match.get("home_team"),
                     "away_team": match.get("away_team"),
-                    "stages": stages,
+                    "kickoff_utc": kickoff.isoformat(),
+                    "collection_stage": stage,
+                    "stadium": stadium,
+                    **forecast,
                     "updated_at_utc": datetime.now(UTC).isoformat(),
                 })
                 report["forecasts_saved"] += 1
-                report["j7_updated" if stage == "J-7" else "j2_saved"] += 1
+                report["j7_created" if stage == "J-7" else "j2_replaced"] += 1
             except (requests.RequestException, ValueError, KeyError) as exc:
                 report["errors"].append({
                     "match_id": match_id, "stage": stage, "error": str(exc),
                 })
+    archived, deleted, archive_errors = archive_played_weather(
+        WEATHER_DIR, ROOT / "data/processed/matches"
+    )
+    report["archived_to_past"] = archived
+    report["temporary_files_deleted"] = deleted
+    report["errors"].extend(archive_errors)
+
     save_json(STADIUMS_FILE, registry)
     if report["errors"]:
         report["status"] = "PARTIAL"

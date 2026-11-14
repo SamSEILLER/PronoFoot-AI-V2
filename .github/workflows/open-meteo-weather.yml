@@ -68,7 +68,7 @@ jobs:
           report = json.loads(Path("data/processed/weather/collection-report.json").read_text(encoding="utf-8"))
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("## Collecte météo Open-Meteo\n\n")
-              for key in ("status", "fixtures_considered", "forecasts_saved", "j7_updated", "j2_saved", "unverified_stadiums"):
+              for key in ("status", "fixtures_considered", "forecasts_saved", "j7_created", "j2_replaced", "archived_to_past", "temporary_files_deleted", "unverified_stadiums"):
                   out.write(f"- {key} : {report.get(key)}\n")
               if report.get("errors"):
                   out.write(f"- Anomalies : {len(report['errors'])}\n")

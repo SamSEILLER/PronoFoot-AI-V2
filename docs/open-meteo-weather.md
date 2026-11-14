@@ -2,13 +2,21 @@
 
 ## Principe
 
-PronoFoot-AI récupère une prévision horaire pour le lieu du match, au créneau du coup d'envoi. La collecte météo est exécutée après le workflow Odds afin de respecter l'ordre demandé : PitchAPI, Odds, puis météo.
+PronoFoot-AI récupère une prévision horaire pour le lieu du match, au créneau du coup d'envoi. La collecte météo est exécutée après le workflow Odds.
 
-## Horizons et conservation
+## Cycle de vie d'une donnée météo
 
-- J-7 : relevé actualisable ; une nouvelle prévision J-7 remplace la précédente.
-- J-2 : relevé initial conservé ; une nouvelle exécution ne le remplace pas.
-- Les horizons sont déclenchés sur le jour calendaire UTC du coup d'envoi (écart de 7 ou 2 jours), et non sur une fenêtre de 24 heures glissante.
+- Le collecteur traite uniquement les matchs dont le coup d'envoi se situe dans les 7 prochains jours.
+- À J-7 : création du fichier météo temporaire avec la première prévision disponible.
+- À J-2 : récupération d'une nouvelle prévision qui remplace entièrement celle de J-7. Un seul relevé courant existe par match.
+- Une relance J-7 ne peut pas faire régresser un relevé déjà actualisé à J-2.
+- Lorsque PitchAPI confirme le match dans le flux `played`, la dernière prévision est intégrée à l'objet du match dans `data/processed/matches/{competition}.json`, sous la propriété `weather.forecast`. Le fichier temporaire correspondant est ensuite supprimé.
+- Les matchs reportés ou non confirmés comme joués ne sont pas archivés/supprimés sur la seule base de leur date initiale.
+- Le transfert historique est idempotent : une météo déjà archivée n'est pas écrasée lors d'une relance.
+
+Le fichier temporaire est `data/processed/weather/{match_id}.json`. Il contient un seul relevé, son horizon de collecte (J-7 ou J-2), la date de récupération, l'heure locale et UTC ciblée, la localisation et la source du stade, ainsi que les variables météo horaires.
+
+Après transfert, l'historique conserve la dernière prévision connue avant le coup d'envoi. Il ne s'agit pas de la météo réellement observée pendant le match.
 
 ## Localisation des stades
 
@@ -16,12 +24,6 @@ Le référentiel `data/reference/stadiums.json` est enrichi à la demande, à pa
 
 Cette résolution identifie le stade habituel du club recevant. Elle ne prouve pas qu'un match donné n'a pas été déplacé ou programmé sur terrain neutre ; ces cas doivent être contrôlés avant d'interpréter la météo.
 
-## Données conservées
+## Rapport et limites
 
-Chaque fichier `data/processed/weather/{match_id}.json` conserve les identifiants du match, les relevés séparés `stages.J-7` et `stages.J-2`, la date de récupération, l'heure locale et UTC ciblée, la localisation et la source du stade, ainsi que les variables météo horaires.
-
-Le rapport de la dernière exécution est `data/processed/weather/collection-report.json`.
-
-## Limites
-
-Les prévisions à J-7 sont plus incertaines que celles à J-2. Une donnée absente n'est jamais remplacée par une estimation. Open-Meteo peut retourner un créneau manquant ou une erreur ; ces cas apparaissent dans le rapport. Open-Meteo est utilisé sans clé pour l'usage non commercial, avec attribution CC BY 4.0.
+Le rapport de la dernière exécution est `data/processed/weather/collection-report.json`. Les prévisions à J-7 sont plus incertaines que celles à J-2. Une donnée absente n'est jamais remplacée par une estimation. Open-Meteo est utilisé sans clé pour l'usage non commercial, avec attribution CC BY 4.0.
