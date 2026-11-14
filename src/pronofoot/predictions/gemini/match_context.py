@@ -55,8 +55,8 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
     for match in fixtures:
         kickoff = _date(match["kickoff_utc"])
         if kickoff is None: continue
-        days = (kickoff - current).total_seconds() / 86400
-        if days <= 0 or days > 7: continue
+        days = (kickoff.date() - current.date()).days
+        if days < 0 or days > 7 or (days == 0 and kickoff <= current): continue
         phase = "J-2" if days <= 2 else "J-7"
         key = f'{match["match_id"]}:{phase}'
         if key in processed:
