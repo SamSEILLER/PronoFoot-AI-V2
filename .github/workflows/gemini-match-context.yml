@@ -3,11 +3,11 @@ name: Collecte du contexte Gemini des matchs
 on:
   workflow_dispatch:
     inputs:
-      force:
-        description: "Forcer le test manuel même si les synchronisations du jour ne sont pas disponibles"
+      test_strasbourg_brest:
+        description: "Limiter le test manuel à Strasbourg–Brest (m_47p1ca)"
         required: false
         type: boolean
-        default: false
+        default: true
   workflow_run:
     workflows:
       - Collecte des cotes - matchs prochaines 48H
@@ -43,7 +43,7 @@ jobs:
           ref: main
 
       - name: Vérifier les prérequis PitchAPI et Odds API
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.force != true }}
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.test_strasbourg_brest != true }}
         run: |
           python - <<'PY'
           import json
@@ -97,6 +97,8 @@ jobs:
           python -m pip install .
 
       - name: Collecter les faits contextuels avec Gemini Search
+        env:
+          GEMINI_MATCH_IDS: ${{ inputs.test_strasbourg_brest && github.event_name == 'workflow_dispatch' && 'm_47p1ca' || '' }}
         run: python -m pronofoot.gemini_context
 
       - name: Vérifier le JSON et les changements
