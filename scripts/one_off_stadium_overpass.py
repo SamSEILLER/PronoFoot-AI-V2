@@ -42,7 +42,7 @@ def build_query(names: list[str]) -> str:
         return "".join("\\" + char if char in special else char for char in value)
 
     escaped = [quote_regex(name) for name in sorted(set(names), key=len, reverse=True)]
-    pattern = "^(?:" + "|".join(escaped) + ")$"
+    pattern = "|".join("^" + name + "$" for name in escaped)
     return (
         "[out:json][timeout:60];\n"
         "(\n"
