@@ -7,7 +7,8 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 | Workflow GitHub Actions | Déclenchement | Effet |
 |---|---|---|
 | **Synchronisation des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
-| **Collecte des cotes - matchs prochaines 48H** | Planifiée ou manuelle | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |\n| **Collecte météo Open-Meteo - J-7 et J-2** | Après la fin réussie du workflow Odds, ou lancement manuel | Résout le stade domicile via Wikidata et collecte la météo au coup d'envoi à J-7/J-2 |
+| **Collecte des cotes - matchs prochaines 48H** | Planifiée ou manuelle | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
+| **Collecte météo Open-Meteo - J-7 et J-2** | Après la fin réussie du workflow Odds, ou lancement manuel | Résout le stade domicile via Wikidata et collecte la météo au coup d'envoi à J-7/J-2 |
 | **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
 | **Publication du statut vers le site public** | Automatique après modification du statut sur main, ou manuel | Copie `site-status.json` vers le dépôt public `PronoFoot-AI-interface` et le publie sur main |
 
@@ -52,7 +53,8 @@ La fusion se fait avec provider_match_id. Les saisons et matchs existants qui ne
 - Matchs passés bruts : data/raw/pitchapi/{slug}/{season}.json.
 - Matchs passés normalisés : data/processed/matches/{slug}.json.
 - Matchs futurs bruts : data/raw/pitchapi_future/{slug}/{season}.json.
-- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.\n- Estimations pré-match : `data/processed/goal-predictions.json`, également publié dans `data/goal-predictions.json` sur le dépôt public.
+- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.
+- Estimations pré-match : `data/processed/goal-predictions.json`, également publié dans `data/goal-predictions.json` sur le dépôt public.
 
 Le flux PitchAPI played est la référence pour le passage vers l'historique. La date initiale seule ne suffit pas à classer un match comme passé.
 
