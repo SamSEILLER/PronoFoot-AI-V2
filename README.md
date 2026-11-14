@@ -8,7 +8,7 @@ Socle de collecte et de normalisation des matchs de football via PitchAPI et des
 - Jusqu'aux trois dernières saisons disponibles par compétition.
 - Matchs passés et matchs à venir stockés séparément.
 - Cotes pré-match du bookmaker Unibet pour les rencontres des prochaines 48 heures.
-- Prévisions météo Open-Meteo aux horizons J-7 et J-2, rattachées au stade lorsque sa localisation est vérifiée.
+- Prévisions météo Open-Meteo : collecte à J-7, remplacement à J-2, puis archivage de la dernière prévision dans l'historique du match après confirmation PitchAPI du statut joué.
 - Réponses brutes et données normalisées conservées dans des dossiers distincts.
 - Les données sont versionnées directement sur main.
 
@@ -47,7 +47,7 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 
 - **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 02:00, heure de Paris, et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
 - **Collecte des cotes - matchs prochaines 48H** : collecte Unibet et commit les snapshots bruts et traités sur `main`.
-- **Collecte météo Open-Meteo - J-7 et J-2** : se déclenche après la fin réussie du workflow Odds (ou manuellement). Elle utilise les matchs futurs PitchAPI, enrichit le référentiel des stades via Wikidata et conserve les relevés J-7/J-2.
+- **Collecte météo Open-Meteo** : se déclenche après la fin réussie du workflow Odds (ou manuellement). Elle crée une prévision temporaire à J-7, la remplace à J-2, puis transfère la dernière prévision dans l'historique du match lorsque PitchAPI confirme son statut joué.
 - **Publication du statut vers le site public** : publie automatiquement `data/processed/site-status.json` vers `SamSEILLER/PronoFoot-AI-interface/data/site-status.json` après modification du fichier sur `main`. Requiert le secret `PUBLIC_INTERFACE_TOKEN` dans V2, avec droit `Contents: Read and write` sur le dépôt public.
 - **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
 
