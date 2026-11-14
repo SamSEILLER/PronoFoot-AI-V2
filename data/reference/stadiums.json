@@ -1743,20 +1743,20 @@
         "de-bundesliga"
       ],
       "stadium_name": "URSAPHARM-Arena an der Kaiserlinde",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 49.3186111,
+        "longitude": 7.1216944
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_09f2sq",
-          "m_2C6T56",
-          "m_42JFAN",
-          "m_3OT7Pa"
-        ],
-        "matches_confirming": 4,
-        "retrieved_at_utc": "2026-11-14T21:23:27.767681+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q474858",
+        "item_url": "https://www.wikidata.org/wiki/Q474858",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:10:00Z"
       }
     },
     "t_3QZ23I": {
@@ -2024,18 +2024,18 @@
       "stadium_name": "Parken",
       "stadium_coordinates": null,
       "city": "Kopenhagen",
-      "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "city_coordinates": {
+        "latitude": 55.6761111,
+        "longitude": 12.5688889
+      },
+      "location_status": "city_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_34qfMW",
-          "m_0yteA5",
-          "m_0Uj3zt",
-          "m_3WAwnx"
-        ],
-        "matches_confirming": 4,
-        "retrieved_at_utc": "2026-11-14T21:23:27.768288+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q1748",
+        "item_url": "https://www.wikidata.org/wiki/Q1748",
+        "matching_method": "exact_city_entity_coordinate_location_used_as_city_fallback",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:10:00Z"
       }
     },
     "t_0b9L5I": {
@@ -2737,20 +2737,18 @@
       "stadium_name": "SNP Arena",
       "stadium_coordinates": null,
       "city": "Sinsheim",
-      "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "city_coordinates": {
+        "latitude": 49.25,
+        "longitude": 8.8833333
+      },
+      "location_status": "city_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_1yCXSs",
-          "m_3YgM7X",
-          "m_3BS3ZY",
-          "m_00rm2w",
-          "m_0BPcb9",
-          "m_0vc9Ho"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.769665+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q14950",
+        "item_url": "https://www.wikidata.org/wiki/Q14950",
+        "matching_method": "exact_city_entity_coordinate_location_used_as_city_fallback",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:10:00Z"
       }
     },
     "t_2CL7ND": {
@@ -6942,8 +6940,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:06:00Z",
-      "updated_stadiums": 121,
+      "updated_at_utc": "2026-11-14T23:10:00Z",
+      "updated_stadiums": 122,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7503,14 +7501,38 @@
           "team": "Urawa Red Diamonds",
           "stadium": "Saitama Stadium 2002",
           "item_id": "Q482446"
+        },
+        {
+          "team": "Elversberg",
+          "stadium": "URSAPHARM-Arena an der Kaiserlinde",
+          "item_id": "Q474858",
+          "type": "stadium"
+        },
+        {
+          "team": "FC København",
+          "city": "Kopenhagen",
+          "item_id": "Q1748",
+          "type": "city"
+        },
+        {
+          "team": "Hoffenheim",
+          "city": "Sinsheim",
+          "item_id": "Q14950",
+          "type": "city"
         }
       ]
+    },
+    "wikidata_city_coordinates": {
+      "provider": "Wikidata",
+      "updated_at_utc": "2026-11-14T23:10:00Z",
+      "updated_cities": 2,
+      "note": "City-center coordinates used only as fallback when exact city identity matches the team's recorded city; not represented as stadium coordinates."
     }
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 200,
-    "city_coordinates": 33,
-    "pending": 57
+    "stadium_coordinates": 201,
+    "city_coordinates": 35,
+    "pending": 54
   }
 }
