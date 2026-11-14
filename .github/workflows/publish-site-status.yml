@@ -23,6 +23,13 @@ on:
       - completed
     branches:
       - main
+  workflow_run:
+    workflows:
+      - Collecte météo Open-Meteo - J-7 et J-2
+    types:
+      - completed
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
