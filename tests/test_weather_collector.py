@@ -13,7 +13,10 @@ def test_target_stage_j7_and_j2():
     now = datetime(2026, 11, 14, 12, tzinfo=UTC)
     assert target_stage(now + timedelta(days=7), now) == "J-7"
     assert target_stage(now + timedelta(days=2), now) == "J-2"
-    assert target_stage(now + timedelta(days=5), now) is None
+    assert target_stage(now + timedelta(days=5), now) == "J-5"
+    assert target_stage(now + timedelta(days=4), now) == "J-4"
+    assert target_stage(now + timedelta(days=3), now) == "J-3"
+    assert target_stage(now + timedelta(days=1), now) is None
 
 
 def test_archive_played_weather_moves_single_forecast_and_deletes_temp_file(tmp_path):
