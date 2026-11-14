@@ -3515,18 +3515,20 @@
         "uefa-europa-league"
       ],
       "stadium_name": "Stadion Vasil Levski",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 42.6876111,
+        "longitude": 23.3353889
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_1HX51i",
-          "m_4Nxbkm"
-        ],
-        "matches_confirming": 2,
-        "retrieved_at_utc": "2026-11-14T21:23:27.771115+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q1327903",
+        "item_url": "https://www.wikidata.org/wiki/Q1327903",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T22:34:00Z"
       }
     },
     "t_0tnX1I": {
@@ -4422,18 +4424,20 @@
         "uefa-europa-league"
       ],
       "stadium_name": "Stadion Z'dežele",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 46.2466694,
+        "longitude": 15.2702806
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_1Y8u7K",
-          "m_4A13Hh"
-        ],
-        "matches_confirming": 2,
-        "retrieved_at_utc": "2026-11-14T21:23:27.772775+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q641455",
+        "item_url": "https://www.wikidata.org/wiki/Q641455",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T22:34:00Z"
       }
     },
     "t_0msSwp": {
@@ -6983,8 +6987,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T22:30:00Z",
-      "updated_stadiums": 94,
+      "updated_at_utc": "2026-11-14T22:34:00Z",
+      "updated_stadiums": 96,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7409,14 +7413,24 @@
           "team": "Red Star",
           "stadium": "Stade Bauer",
           "item_id": "Q1320249"
+        },
+        {
+          "team": "Levski Sofia",
+          "stadium": "Stadion Vasil Levski",
+          "item_id": "Q1327903"
+        },
+        {
+          "team": "NK Celje",
+          "stadium": "Stadion Z'dežele",
+          "item_id": "Q641455"
         }
       ]
     }
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 173,
+    "stadium_coordinates": 175,
     "city_coordinates": 33,
-    "pending": 84
+    "pending": 82
   }
 }
