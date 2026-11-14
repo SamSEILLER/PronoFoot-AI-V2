@@ -8,7 +8,7 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 |---|---|---|
 | **Synchronisation des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
 | **Collecte des cotes - matchs prochaines 48H** | Planifiée ou manuelle | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
-| **Collecte météo Open-Meteo - J-7 et J-2** | Après la fin réussie du workflow Odds, ou lancement manuel | Résout le stade domicile via Wikidata et collecte la météo au coup d'envoi à J-7/J-2 |
+| **Collecte météo Open-Meteo - J-7 et J-2** | Après la fin réussie du workflow Odds, ou lancement manuel | Lit les coordonnées vérifiées du référentiel statique des stades et collecte la météo au coup d'envoi à J-7/J-2 |
 | **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
 | **Publication du statut vers le site public** | Automatique après modification du statut sur main, ou manuel | Copie `site-status.json` vers le dépôt public `PronoFoot-AI-interface` et le publie sur main |
 
@@ -177,19 +177,37 @@ Le workflow est déclenché après la fin réussie de **Collecte des cotes - mat
 ### Fonctionnement
 
 1. Lit les rencontres futures PitchAPI.
-2. Sélectionne les matchs dont la date de coup d'envoi UTC est à exactement 7 jours ou 2 jours de la date d'exécution.
-3. Résout le stade de l'équipe à domicile à partir du référentiel `data/reference/stadiums.json`.
-4. Si le stade n'est pas encore connu, tente une résolution Wikidata stricte : club de football, propriété P115 (home venue), coordonnées P625. Le rapprochement se fait par libellé exact en anglais puis en français ; aucune correspondance floue n'est acceptée.
-5. Interroge Open-Meteo avec les coordonnées vérifiées et extrait les variables horaires au créneau du coup d'envoi.
-6. Enregistre les données dans `data/processed/weather/{provider_match_id}.json`.
+2. Sélectionne les matchs dans la fenêtre de prévision définie par le collecteur (J-7 à J-2).
+3. Identifie l'équipe à domicile avec son identifiant PitchAPI dans `data/reference/stadiums.json`.
+4. Utilise les coordonnées GPS du stade lorsqu'elles sont disponibles et vérifiées.
+5. À défaut, utilise les coordonnées vérifiées de la ville si elles sont renseignées.
+6. Si aucune coordonnée vérifiée n'est disponible, ignore la prévision et consigne `LOCATION_NOT_VERIFIED`.
+7. Interroge Open-Meteo au créneau horaire du coup d'envoi et enregistre le résultat dans `data/processed/weather/{provider_match_id}.json`.
 
-### Politique de conservation
+### Référentiel géographique
 
-- J-7 : le relevé peut être remplacé par une nouvelle prévision J-7.
-- J-2 : le premier relevé J-2 est conservé et n'est jamais écrasé.
-- Un stade non vérifié n'entraîne aucune requête météo ; le rapport indique `LOCATION_NOT_VERIFIED`.
-- Les réponses et erreurs sont résumées dans `data/processed/weather/collection-report.json`.
+Le référentiel `data/reference/stadiums.json` est un fichier JSON statique. Il est construit à partir des 290 clubs rencontrés dans les historiques PitchAPI. Les noms de stade sont confirmés par les détails des matchs à domicile PitchAPI ; les coordonnées sont enregistrées séparément et accompagnées de leur source.
 
-Le référentiel conserve les identifiants des clubs PitchAPI, le nom du stade, les coordonnées et les liens Wikidata utilisés. L'absence ou l'ambiguïté d'une correspondance reste explicite. Les rencontres disputées sur terrain neutre doivent être contrôlées : la résolution automatique par stade habituel du club recevant ne suffit pas à confirmer un changement de lieu.
+Sources géographiques utilisées pour les coordonnées :
+- OpenStreetMap : coordonnées d'objets de stade identifiés par correspondance exacte du nom ; licence ODbL 1.0.
+- WorldSoccerStadiums : base publique de stades avec latitude/longitude ; données dédiées au domaine public.
+- Les sources et références exactes sont conservées dans `location_source` pour chaque club.
 
-Open-Meteo est utilisé sans clé pour l'usage non commercial du projet. L'attribution CC BY 4.0 est conservée dans les relevés. La prévision à J-7 reste indicative et peut évoluer fortement ; J-2 est plus proche du match mais demeure une prévision, pas une observation.
+Aucune interrogation Wikidata n'est effectuée par le collecteur météo ou par l'application. Aucune API de géocodage n'est appelée pendant l'utilisation du site : les coordonnées sont versionnées dans le JSON.
+
+### Priorité et fiabilité de la localisation
+
+1. `stadium_coordinates` : localisation précise du stade, à privilégier.
+2. `city_coordinates` : approximation géographique de la ville, à utiliser uniquement si le stade n'est pas géolocalisé.
+3. Aucune coordonnée vérifiée : pas de requête météo.
+
+Le relevé conserve `location_source` (`stadium` ou `city`) et les références du fournisseur. La localisation correspond au stade habituel du club recevant ; les terrains neutres et les délocalisations doivent être contrôlés séparément.
+
+### Conservation et limites
+
+- J-7 : création de la première prévision.
+- J-2 : actualisation de la prévision à l'approche du match.
+- Lorsque PitchAPI confirme le match dans le flux `played`, la dernière prévision est archivée dans l'historique sous `weather.forecast`, puis le fichier temporaire est supprimé.
+- Les prévisions ne sont pas des observations météo réelles.
+
+Le rapport est `data/processed/weather/collection-report.json`. Open-Meteo est utilisé sans clé pour l'usage non commercial du projet, avec attribution CC BY 4.0. Une prévision J-7 reste indicative et peut évoluer fortement ; J-2 est plus proche du match mais demeure une prévision.
