@@ -1,11 +1,3884 @@
 {
-  "schema_version": 1,
-  "provider": "Wikidata",
-  "resolution_policy": {
-    "team_property": "P115 (home venue)",
-    "coordinates_property": "P625",
-    "matching": "exact club label only; no fuzzy match",
-    "unverified_policy": "never request weather without a verified stadium location"
+  "schema_version": 2,
+  "provider": "Static project registry",
+  "generated_from": {
+    "source": "data/processed/matches/*.json",
+    "historical_files": 12,
+    "distinct_clubs": 290
   },
-  "teams": {}
+  "coordinate_policy": {
+    "priority": [
+      "stadium_coordinates",
+      "city_coordinates"
+    ],
+    "fallback": "Use city coordinates only when stadium coordinates are unavailable and city coordinates are verified; otherwise skip forecast.",
+    "coordinates_format": "{latitude, longitude}",
+    "unverified_policy": "Never request weather without verified coordinates."
+  },
+  "teams": {
+    "t_0x6Gji": {
+      "pitchapi_team_id": "t_0x6Gji",
+      "team_name": "1. FC Köln",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4gF23N": {
+      "pitchapi_team_id": "t_4gF23N",
+      "team_name": "Académico Viseu",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2jeqmO": {
+      "pitchapi_team_id": "t_2jeqmO",
+      "team_name": "AEK Athens",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1iaglr": {
+      "pitchapi_team_id": "t_1iaglr",
+      "team_name": "AFC Bournemouth",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3t08JG": {
+      "pitchapi_team_id": "t_3t08JG",
+      "team_name": "Ajax",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2hE7e4": {
+      "pitchapi_team_id": "t_2hE7e4",
+      "team_name": "Albirex Niigata",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_30Ofp1": {
+      "pitchapi_team_id": "t_30Ofp1",
+      "team_name": "Alverca",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1yTLn3": {
+      "pitchapi_team_id": "t_1yTLn3",
+      "team_name": "Amiens",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2J5yFC": {
+      "pitchapi_team_id": "t_2J5yFC",
+      "team_name": "Anderlecht",
+      "competitions": [
+        "be-first-division-a",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0ZkdUF": {
+      "pitchapi_team_id": "t_0ZkdUF",
+      "team_name": "Angers",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3wk0nN": {
+      "pitchapi_team_id": "t_3wk0nN",
+      "team_name": "Annecy FC",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2cGY1H": {
+      "pitchapi_team_id": "t_2cGY1H",
+      "team_name": "Ararat Armenia",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0LVHGt": {
+      "pitchapi_team_id": "t_0LVHGt",
+      "team_name": "Arouca",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1gkhxH": {
+      "pitchapi_team_id": "t_1gkhxH",
+      "team_name": "Arsenal",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4RqKpo": {
+      "pitchapi_team_id": "t_4RqKpo",
+      "team_name": "Aston Villa",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0r0zEG": {
+      "pitchapi_team_id": "t_0r0zEG",
+      "team_name": "Atalanta",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3kZPrE": {
+      "pitchapi_team_id": "t_3kZPrE",
+      "team_name": "Athletic Club",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_32YjfW": {
+      "pitchapi_team_id": "t_32YjfW",
+      "team_name": "Atlanta United",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3NIiXl": {
+      "pitchapi_team_id": "t_3NIiXl",
+      "team_name": "Atlético Madrid",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_14USF9": {
+      "pitchapi_team_id": "t_14USF9",
+      "team_name": "Augsburg",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2fvzmL": {
+      "pitchapi_team_id": "t_2fvzmL",
+      "team_name": "Austin FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2Vc7mg": {
+      "pitchapi_team_id": "t_2Vc7mg",
+      "team_name": "Auxerre",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2u1BXQ": {
+      "pitchapi_team_id": "t_2u1BXQ",
+      "team_name": "Avispa Fukuoka",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3dYtb5": {
+      "pitchapi_team_id": "t_3dYtb5",
+      "team_name": "AVS Futebol SAD",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1cDwJb": {
+      "pitchapi_team_id": "t_1cDwJb",
+      "team_name": "AZ Alkmaar",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_32jSEF": {
+      "pitchapi_team_id": "t_32jSEF",
+      "team_name": "Barcelona",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0nmcie": {
+      "pitchapi_team_id": "t_0nmcie",
+      "team_name": "Basel",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2lHR8t": {
+      "pitchapi_team_id": "t_2lHR8t",
+      "team_name": "Bayer Leverkusen",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1cpjqO": {
+      "pitchapi_team_id": "t_1cpjqO",
+      "team_name": "Bayern München",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2JfyiO": {
+      "pitchapi_team_id": "t_2JfyiO",
+      "team_name": "Beerschot",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0Mzm1V": {
+      "pitchapi_team_id": "t_0Mzm1V",
+      "team_name": "Benfica",
+      "competitions": [
+        "pt-primeira-liga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0QAIlC": {
+      "pitchapi_team_id": "t_0QAIlC",
+      "team_name": "Beşiktaş",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1H87M1": {
+      "pitchapi_team_id": "t_1H87M1",
+      "team_name": "Boavista",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3bSOvQ": {
+      "pitchapi_team_id": "t_3bSOvQ",
+      "team_name": "Bochum",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0SGPHB": {
+      "pitchapi_team_id": "t_0SGPHB",
+      "team_name": "Bodø/Glimt",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2O0E6I": {
+      "pitchapi_team_id": "t_2O0E6I",
+      "team_name": "Bologna",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_386iz1": {
+      "pitchapi_team_id": "t_386iz1",
+      "team_name": "Borussia Dortmund",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2g37DO": {
+      "pitchapi_team_id": "t_2g37DO",
+      "team_name": "Borussia Mönchengladbach",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1D4Jo3": {
+      "pitchapi_team_id": "t_1D4Jo3",
+      "team_name": "Boulogne",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2kXart": {
+      "pitchapi_team_id": "t_2kXart",
+      "team_name": "Braga",
+      "competitions": [
+        "pt-primeira-liga",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1XFW8M": {
+      "pitchapi_team_id": "t_1XFW8M",
+      "team_name": "Brann",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2ihyjC": {
+      "pitchapi_team_id": "t_2ihyjC",
+      "team_name": "Brentford",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0EMLtg": {
+      "pitchapi_team_id": "t_0EMLtg",
+      "team_name": "Brest",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3eV7Ev": {
+      "pitchapi_team_id": "t_3eV7Ev",
+      "team_name": "Brighton & Hove Albion",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0VMURm": {
+      "pitchapi_team_id": "t_0VMURm",
+      "team_name": "Burnley",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3V0mmv": {
+      "pitchapi_team_id": "t_3V0mmv",
+      "team_name": "Cagliari",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4M4lCK": {
+      "pitchapi_team_id": "t_4M4lCK",
+      "team_name": "Casa Pia AC",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4aQcO7": {
+      "pitchapi_team_id": "t_4aQcO7",
+      "team_name": "Celta Vigo",
+      "competitions": [
+        "es-la-liga",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3k7Fcc": {
+      "pitchapi_team_id": "t_3k7Fcc",
+      "team_name": "Celtic",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4GqgXb": {
+      "pitchapi_team_id": "t_4GqgXb",
+      "team_name": "Cercle Brugge",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4gLxod": {
+      "pitchapi_team_id": "t_4gLxod",
+      "team_name": "Cerezo Osaka",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0vjCk0": {
+      "pitchapi_team_id": "t_0vjCk0",
+      "team_name": "CF Montréal",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3NDbTT": {
+      "pitchapi_team_id": "t_3NDbTT",
+      "team_name": "Charlotte FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4R934X": {
+      "pitchapi_team_id": "t_4R934X",
+      "team_name": "Chelsea",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_09gmAn": {
+      "pitchapi_team_id": "t_09gmAn",
+      "team_name": "Chicago Fire FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0VSvmD": {
+      "pitchapi_team_id": "t_0VSvmD",
+      "team_name": "Clermont Foot",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1mTmMO": {
+      "pitchapi_team_id": "t_1mTmMO",
+      "team_name": "Club Brugge",
+      "competitions": [
+        "be-first-division-a",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3KnkWI": {
+      "pitchapi_team_id": "t_3KnkWI",
+      "team_name": "Colorado Rapids",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1avIKi": {
+      "pitchapi_team_id": "t_1avIKi",
+      "team_name": "Columbus Crew",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0oXTvZ": {
+      "pitchapi_team_id": "t_0oXTvZ",
+      "team_name": "Como",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0C4xyR": {
+      "pitchapi_team_id": "t_0C4xyR",
+      "team_name": "Coventry City",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_03WIaG": {
+      "pitchapi_team_id": "t_03WIaG",
+      "team_name": "Cremonese",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4bz4EP": {
+      "pitchapi_team_id": "t_4bz4EP",
+      "team_name": "Crystal Palace",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3BC5BT": {
+      "pitchapi_team_id": "t_3BC5BT",
+      "team_name": "DC United",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2xafLl": {
+      "pitchapi_team_id": "t_2xafLl",
+      "team_name": "Deportivo A Coruña",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1cpTpB": {
+      "pitchapi_team_id": "t_1cpTpB",
+      "team_name": "Deportivo Alavés",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2rAdp6": {
+      "pitchapi_team_id": "t_2rAdp6",
+      "team_name": "Dijon",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1n1mzJ": {
+      "pitchapi_team_id": "t_1n1mzJ",
+      "team_name": "Dinamo Zagreb",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3CPWDJ": {
+      "pitchapi_team_id": "t_3CPWDJ",
+      "team_name": "Dunkerque",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2YGh1d": {
+      "pitchapi_team_id": "t_2YGh1d",
+      "team_name": "Dynamo Kyiv",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0acTGj": {
+      "pitchapi_team_id": "t_0acTGj",
+      "team_name": "Eintracht Frankfurt",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2PLTQW": {
+      "pitchapi_team_id": "t_2PLTQW",
+      "team_name": "Elche",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1A5Ku8": {
+      "pitchapi_team_id": "t_1A5Ku8",
+      "team_name": "Elfsborg",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0qsY4J": {
+      "pitchapi_team_id": "t_0qsY4J",
+      "team_name": "Elversberg",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3QZ23I": {
+      "pitchapi_team_id": "t_3QZ23I",
+      "team_name": "Empoli",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3WlXqr": {
+      "pitchapi_team_id": "t_3WlXqr",
+      "team_name": "Espanyol",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0V3djZ": {
+      "pitchapi_team_id": "t_0V3djZ",
+      "team_name": "Estoril",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4JHbKY": {
+      "pitchapi_team_id": "t_4JHbKY",
+      "team_name": "Estrela da Amadora",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_21IR9d": {
+      "pitchapi_team_id": "t_21IR9d",
+      "team_name": "Everton",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2fx2NT": {
+      "pitchapi_team_id": "t_2fx2NT",
+      "team_name": "Fagiano Okayama FC",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3cfbYN": {
+      "pitchapi_team_id": "t_3cfbYN",
+      "team_name": "Famalicão",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0xVBbr": {
+      "pitchapi_team_id": "t_0xVBbr",
+      "team_name": "Farense",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0T0wL5": {
+      "pitchapi_team_id": "t_0T0wL5",
+      "team_name": "FC Cincinnati",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1Rkw2U": {
+      "pitchapi_team_id": "t_1Rkw2U",
+      "team_name": "FC Dallas",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2m5aqN": {
+      "pitchapi_team_id": "t_2m5aqN",
+      "team_name": "FC Heidenheim",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4eCFHQ": {
+      "pitchapi_team_id": "t_4eCFHQ",
+      "team_name": "FC København",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0b9L5I": {
+      "pitchapi_team_id": "t_0b9L5I",
+      "team_name": "FC Midtjylland",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0dVrhE": {
+      "pitchapi_team_id": "t_0dVrhE",
+      "team_name": "FC Porto",
+      "competitions": [
+        "pt-primeira-liga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_17gQhK": {
+      "pitchapi_team_id": "t_17gQhK",
+      "team_name": "FC Tokyo",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0Q0ym3": {
+      "pitchapi_team_id": "t_0Q0ym3",
+      "team_name": "FC Twente",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0oYO4I": {
+      "pitchapi_team_id": "t_0oYO4I",
+      "team_name": "FC Utrecht",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0T7psQ": {
+      "pitchapi_team_id": "t_0T7psQ",
+      "team_name": "FCSB",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1XQ7N5": {
+      "pitchapi_team_id": "t_1XQ7N5",
+      "team_name": "FCV Dender EH",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2wJJY2": {
+      "pitchapi_team_id": "t_2wJJY2",
+      "team_name": "Fenerbahçe",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0Ep5Xd": {
+      "pitchapi_team_id": "t_0Ep5Xd",
+      "team_name": "Ferencváros",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4KvHFN": {
+      "pitchapi_team_id": "t_4KvHFN",
+      "team_name": "Feyenoord",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3QzSiW": {
+      "pitchapi_team_id": "t_3QzSiW",
+      "team_name": "Fiorentina",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4W9DaV": {
+      "pitchapi_team_id": "t_4W9DaV",
+      "team_name": "FK Crvena Zvezda",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_40kQKX": {
+      "pitchapi_team_id": "t_40kQKX",
+      "team_name": "Freiburg",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1YXpHZ": {
+      "pitchapi_team_id": "t_1YXpHZ",
+      "team_name": "Frosinone",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1c1ZPD": {
+      "pitchapi_team_id": "t_1c1ZPD",
+      "team_name": "Fulham",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_15TWxO": {
+      "pitchapi_team_id": "t_15TWxO",
+      "team_name": "Galatasaray",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1pt1Bj": {
+      "pitchapi_team_id": "t_1pt1Bj",
+      "team_name": "Gamba Osaka",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3o2Gex": {
+      "pitchapi_team_id": "t_3o2Gex",
+      "team_name": "Genk",
+      "competitions": [
+        "be-first-division-a",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_24sV8w": {
+      "pitchapi_team_id": "t_24sV8w",
+      "team_name": "Genoa",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3CeUfH": {
+      "pitchapi_team_id": "t_3CeUfH",
+      "team_name": "Gent",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3i7zAH": {
+      "pitchapi_team_id": "t_3i7zAH",
+      "team_name": "Getafe",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0gXPER": {
+      "pitchapi_team_id": "t_0gXPER",
+      "team_name": "Gil Vicente",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1pKstK": {
+      "pitchapi_team_id": "t_1pKstK",
+      "team_name": "Girona",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0maIeN": {
+      "pitchapi_team_id": "t_0maIeN",
+      "team_name": "Go Ahead Eagles",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0M7O86": {
+      "pitchapi_team_id": "t_0M7O86",
+      "team_name": "Grenoble",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3pELAG": {
+      "pitchapi_team_id": "t_3pELAG",
+      "team_name": "Guingamp",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1pQZDX": {
+      "pitchapi_team_id": "t_1pQZDX",
+      "team_name": "Hamburger SV",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3A3W9Z": {
+      "pitchapi_team_id": "t_3A3W9Z",
+      "team_name": "Hapoel Beer Sheva",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0YcbNh": {
+      "pitchapi_team_id": "t_0YcbNh",
+      "team_name": "Hellas Verona",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3xyER9": {
+      "pitchapi_team_id": "t_3xyER9",
+      "team_name": "Hoffenheim",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2CL7ND": {
+      "pitchapi_team_id": "t_2CL7ND",
+      "team_name": "Hokkaido Consadole Sapporo",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3BPd5k": {
+      "pitchapi_team_id": "t_3BPd5k",
+      "team_name": "Holstein Kiel",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2L8yh8": {
+      "pitchapi_team_id": "t_2L8yh8",
+      "team_name": "Houston Dynamo FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0HV3k6": {
+      "pitchapi_team_id": "t_0HV3k6",
+      "team_name": "Hull City",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3CPHHF": {
+      "pitchapi_team_id": "t_3CPHHF",
+      "team_name": "Inter",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1rgPN4": {
+      "pitchapi_team_id": "t_1rgPN4",
+      "team_name": "Inter Miami CF",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2C9laO": {
+      "pitchapi_team_id": "t_2C9laO",
+      "team_name": "Ipswich Town",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4E67Fm": {
+      "pitchapi_team_id": "t_4E67Fm",
+      "team_name": "Jagiellonia Białystok",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_25A1QK": {
+      "pitchapi_team_id": "t_25A1QK",
+      "team_name": "JEF United Chiba",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2cE6eV": {
+      "pitchapi_team_id": "t_2cE6eV",
+      "team_name": "Jubilo Iwata",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4ZwKDn": {
+      "pitchapi_team_id": "t_4ZwKDn",
+      "team_name": "Juventus",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0Gz1mu": {
+      "pitchapi_team_id": "t_0Gz1mu",
+      "team_name": "Kairat Almaty",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3RSWKx": {
+      "pitchapi_team_id": "t_3RSWKx",
+      "team_name": "Kashima Antlers",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_49j3Z1": {
+      "pitchapi_team_id": "t_49j3Z1",
+      "team_name": "Kashiwa Reysol",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_37dBko": {
+      "pitchapi_team_id": "t_37dBko",
+      "team_name": "Kawasaki Frontale",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3F5Qx8": {
+      "pitchapi_team_id": "t_3F5Qx8",
+      "team_name": "Kortrijk",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3HWU9N": {
+      "pitchapi_team_id": "t_3HWU9N",
+      "team_name": "KV Mechelen",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3lBlnh": {
+      "pitchapi_team_id": "t_3lBlnh",
+      "team_name": "Kyoto Sanga FC",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2zauCD": {
+      "pitchapi_team_id": "t_2zauCD",
+      "team_name": "LA Galaxy",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_39xTkA": {
+      "pitchapi_team_id": "t_39xTkA",
+      "team_name": "Las Palmas",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1ta56l": {
+      "pitchapi_team_id": "t_1ta56l",
+      "team_name": "LASK",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4Qvzoj": {
+      "pitchapi_team_id": "t_4Qvzoj",
+      "team_name": "Laval",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0KBH0z": {
+      "pitchapi_team_id": "t_0KBH0z",
+      "team_name": "Lazio",
+      "competitions": [
+        "it-serie-a",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4BCeSu": {
+      "pitchapi_team_id": "t_4BCeSu",
+      "team_name": "Le Havre",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0GDAiO": {
+      "pitchapi_team_id": "t_0GDAiO",
+      "team_name": "Le Mans",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_35suku": {
+      "pitchapi_team_id": "t_35suku",
+      "team_name": "Lecce",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0PcBZL": {
+      "pitchapi_team_id": "t_0PcBZL",
+      "team_name": "Lech Poznań",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_19Nr9K": {
+      "pitchapi_team_id": "t_19Nr9K",
+      "team_name": "Leeds United",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_15AmuZ": {
+      "pitchapi_team_id": "t_15AmuZ",
+      "team_name": "Leganés",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4CU3Gy": {
+      "pitchapi_team_id": "t_4CU3Gy",
+      "team_name": "Leicester City",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_38NVJO": {
+      "pitchapi_team_id": "t_38NVJO",
+      "team_name": "Lens",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0NnBSa": {
+      "pitchapi_team_id": "t_0NnBSa",
+      "team_name": "Levante",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2EeexA": {
+      "pitchapi_team_id": "t_2EeexA",
+      "team_name": "Levski Sofia",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0tnX1I": {
+      "pitchapi_team_id": "t_0tnX1I",
+      "team_name": "Lille",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1wU4wq": {
+      "pitchapi_team_id": "t_1wU4wq",
+      "team_name": "Lillestrøm",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0BrMnM": {
+      "pitchapi_team_id": "t_0BrMnM",
+      "team_name": "Liverpool",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2Ylrj9": {
+      "pitchapi_team_id": "t_2Ylrj9",
+      "team_name": "Lommel",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2lHmy6": {
+      "pitchapi_team_id": "t_2lHmy6",
+      "team_name": "Lorient",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4ac71F": {
+      "pitchapi_team_id": "t_4ac71F",
+      "team_name": "Los Angeles FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_35Zfsh": {
+      "pitchapi_team_id": "t_35Zfsh",
+      "team_name": "Ludogorets Razgrad",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0xMlRV": {
+      "pitchapi_team_id": "t_0xMlRV",
+      "team_name": "Lyon",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2saIo8": {
+      "pitchapi_team_id": "t_2saIo8",
+      "team_name": "Maccabi Tel Aviv",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2731yf": {
+      "pitchapi_team_id": "t_2731yf",
+      "team_name": "Machida Zelvia",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3pp390": {
+      "pitchapi_team_id": "t_3pp390",
+      "team_name": "Mainz 05",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2DcXQn": {
+      "pitchapi_team_id": "t_2DcXQn",
+      "team_name": "Málaga",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_06N2GA": {
+      "pitchapi_team_id": "t_06N2GA",
+      "team_name": "Mallorca",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0BJtVe": {
+      "pitchapi_team_id": "t_0BJtVe",
+      "team_name": "Malmö FF",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0UCNPX": {
+      "pitchapi_team_id": "t_0UCNPX",
+      "team_name": "Manchester City",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2I313i": {
+      "pitchapi_team_id": "t_2I313i",
+      "team_name": "Manchester United",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_191XJT": {
+      "pitchapi_team_id": "t_191XJT",
+      "team_name": "Marítimo",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2s2eyG": {
+      "pitchapi_team_id": "t_2s2eyG",
+      "team_name": "Marseille",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0YXPxP": {
+      "pitchapi_team_id": "t_0YXPxP",
+      "team_name": "Metz",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1DYf1D": {
+      "pitchapi_team_id": "t_1DYf1D",
+      "team_name": "Milan",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0S1a2R": {
+      "pitchapi_team_id": "t_0S1a2R",
+      "team_name": "Minnesota United",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_01uUy2": {
+      "pitchapi_team_id": "t_01uUy2",
+      "team_name": "Mito Hollyhock",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_13gLEF": {
+      "pitchapi_team_id": "t_13gLEF",
+      "team_name": "Monaco",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1ZWgCw": {
+      "pitchapi_team_id": "t_1ZWgCw",
+      "team_name": "Montpellier",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1pp2Qa": {
+      "pitchapi_team_id": "t_1pp2Qa",
+      "team_name": "Monza",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0t0HHy": {
+      "pitchapi_team_id": "t_0t0HHy",
+      "team_name": "Moreirense",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2JgxI7": {
+      "pitchapi_team_id": "t_2JgxI7",
+      "team_name": "Nacional",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1mrdfo": {
+      "pitchapi_team_id": "t_1mrdfo",
+      "team_name": "Nagoya Grampus",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3eq3Zz": {
+      "pitchapi_team_id": "t_3eq3Zz",
+      "team_name": "Nancy",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0JtwBe": {
+      "pitchapi_team_id": "t_0JtwBe",
+      "team_name": "Nantes",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2toJRF": {
+      "pitchapi_team_id": "t_2toJRF",
+      "team_name": "Napoli",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0DpITA": {
+      "pitchapi_team_id": "t_0DpITA",
+      "team_name": "Nashville SC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_20mGQ4": {
+      "pitchapi_team_id": "t_20mGQ4",
+      "team_name": "NEC Nijmegen",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0G2JlW": {
+      "pitchapi_team_id": "t_0G2JlW",
+      "team_name": "New England Revolution",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2HLI7U": {
+      "pitchapi_team_id": "t_2HLI7U",
+      "team_name": "New York City FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2eQl9k": {
+      "pitchapi_team_id": "t_2eQl9k",
+      "team_name": "Newcastle United",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0QUJ2Y": {
+      "pitchapi_team_id": "t_0QUJ2Y",
+      "team_name": "Nice",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2ULmuf": {
+      "pitchapi_team_id": "t_2ULmuf",
+      "team_name": "NK Celje",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0msSwp": {
+      "pitchapi_team_id": "t_0msSwp",
+      "team_name": "Nottingham Forest",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0G7jPq": {
+      "pitchapi_team_id": "t_0G7jPq",
+      "team_name": "OFI Crete",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3rAYPk": {
+      "pitchapi_team_id": "t_3rAYPk",
+      "team_name": "OH Leuven",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3rpdJh": {
+      "pitchapi_team_id": "t_3rpdJh",
+      "team_name": "Olympiacos",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0YNrpr": {
+      "pitchapi_team_id": "t_0YNrpr",
+      "team_name": "Omonia Nicosia",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3N3Xe0": {
+      "pitchapi_team_id": "t_3N3Xe0",
+      "team_name": "Orlando City",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0HBI4G": {
+      "pitchapi_team_id": "t_0HBI4G",
+      "team_name": "Osasuna",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3j2hQL": {
+      "pitchapi_team_id": "t_3j2hQL",
+      "team_name": "Paderborn",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3zsN4F": {
+      "pitchapi_team_id": "t_3zsN4F",
+      "team_name": "Pafos FC",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3ImeRW": {
+      "pitchapi_team_id": "t_3ImeRW",
+      "team_name": "Panathinaikos",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2LBMDR": {
+      "pitchapi_team_id": "t_2LBMDR",
+      "team_name": "PAOK Thessaloniki",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0LMnwp": {
+      "pitchapi_team_id": "t_0LMnwp",
+      "team_name": "Paris FC",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_41iFW3": {
+      "pitchapi_team_id": "t_41iFW3",
+      "team_name": "Paris Saint-Germain",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2QjZae": {
+      "pitchapi_team_id": "t_2QjZae",
+      "team_name": "Parma",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_46kxcK": {
+      "pitchapi_team_id": "t_46kxcK",
+      "team_name": "Pau",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0uw6NW": {
+      "pitchapi_team_id": "t_0uw6NW",
+      "team_name": "Philadelphia Union",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4bV9e3": {
+      "pitchapi_team_id": "t_4bV9e3",
+      "team_name": "Pisa",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0ptYTE": {
+      "pitchapi_team_id": "t_0ptYTE",
+      "team_name": "Portland Timbers",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1jOgDP": {
+      "pitchapi_team_id": "t_1jOgDP",
+      "team_name": "PSV Eindhoven",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1Bgyrl": {
+      "pitchapi_team_id": "t_1Bgyrl",
+      "team_name": "Qarabag FK",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1vesUg": {
+      "pitchapi_team_id": "t_1vesUg",
+      "team_name": "RAAL La Louvière",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3kAVv6": {
+      "pitchapi_team_id": "t_3kAVv6",
+      "team_name": "Racing Santander",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0TPUj3": {
+      "pitchapi_team_id": "t_0TPUj3",
+      "team_name": "Rangers",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_17aOG3": {
+      "pitchapi_team_id": "t_17aOG3",
+      "team_name": "Rayo Vallecano",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0oqUbb": {
+      "pitchapi_team_id": "t_0oqUbb",
+      "team_name": "RB Leipzig",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0HSzvM": {
+      "pitchapi_team_id": "t_0HSzvM",
+      "team_name": "Real Betis",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4NZcri": {
+      "pitchapi_team_id": "t_4NZcri",
+      "team_name": "Real Madrid",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3x8HUq": {
+      "pitchapi_team_id": "t_3x8HUq",
+      "team_name": "Real Oviedo",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2o7nsk": {
+      "pitchapi_team_id": "t_2o7nsk",
+      "team_name": "Real Salt Lake",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1hKtUw": {
+      "pitchapi_team_id": "t_1hKtUw",
+      "team_name": "Real Sociedad",
+      "competitions": [
+        "es-la-liga",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_09S6wR": {
+      "pitchapi_team_id": "t_09S6wR",
+      "team_name": "Real Valladolid",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_49deIt": {
+      "pitchapi_team_id": "t_49deIt",
+      "team_name": "Red Bull New York",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3c2oAw": {
+      "pitchapi_team_id": "t_3c2oAw",
+      "team_name": "Red Star",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_48iHmF": {
+      "pitchapi_team_id": "t_48iHmF",
+      "team_name": "Reims",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3Ng6PH": {
+      "pitchapi_team_id": "t_3Ng6PH",
+      "team_name": "Rennes",
+      "competitions": [
+        "fr-ligue-1",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4EfjSE": {
+      "pitchapi_team_id": "t_4EfjSE",
+      "team_name": "RFS",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1r1ant": {
+      "pitchapi_team_id": "t_1r1ant",
+      "team_name": "Rio Ave",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_26EC4s": {
+      "pitchapi_team_id": "t_26EC4s",
+      "team_name": "Rodez",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0RhqmW": {
+      "pitchapi_team_id": "t_0RhqmW",
+      "team_name": "Roma",
+      "competitions": [
+        "it-serie-a",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0E5vxj": {
+      "pitchapi_team_id": "t_0E5vxj",
+      "team_name": "Royal Antwerp",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_30ZV5A": {
+      "pitchapi_team_id": "t_30ZV5A",
+      "team_name": "Sabah FK",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_33kj6a": {
+      "pitchapi_team_id": "t_33kj6a",
+      "team_name": "Sagan Tosu",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4EnJ8g": {
+      "pitchapi_team_id": "t_4EnJ8g",
+      "team_name": "Saint-Étienne",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2Mf10x": {
+      "pitchapi_team_id": "t_2Mf10x",
+      "team_name": "Salzburg",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3qzA8c": {
+      "pitchapi_team_id": "t_3qzA8c",
+      "team_name": "San Diego FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1ngZfb": {
+      "pitchapi_team_id": "t_1ngZfb",
+      "team_name": "San Jose Earthquakes",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4Oonn6": {
+      "pitchapi_team_id": "t_4Oonn6",
+      "team_name": "Sanfrecce Hiroshima",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2TePe3": {
+      "pitchapi_team_id": "t_2TePe3",
+      "team_name": "Santa Clara",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_20vMky": {
+      "pitchapi_team_id": "t_20vMky",
+      "team_name": "Sassuolo",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3nYPkh": {
+      "pitchapi_team_id": "t_3nYPkh",
+      "team_name": "SC Bastia",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2yQXrt": {
+      "pitchapi_team_id": "t_2yQXrt",
+      "team_name": "Schalke 04",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0DiXbX": {
+      "pitchapi_team_id": "t_0DiXbX",
+      "team_name": "Seattle Sounders FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4XayA9": {
+      "pitchapi_team_id": "t_4XayA9",
+      "team_name": "Sevilla",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4Wrrym": {
+      "pitchapi_team_id": "t_4Wrrym",
+      "team_name": "Shakhtar Donetsk",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1E6Pbm": {
+      "pitchapi_team_id": "t_1E6Pbm",
+      "team_name": "Shimizu S-Pulse",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0mCfSI": {
+      "pitchapi_team_id": "t_0mCfSI",
+      "team_name": "Shonan Bellmare",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0BmLrB": {
+      "pitchapi_team_id": "t_0BmLrB",
+      "team_name": "SK Beveren",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_41GCDg": {
+      "pitchapi_team_id": "t_41GCDg",
+      "team_name": "Slavia Prague",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2yHOns": {
+      "pitchapi_team_id": "t_2yHOns",
+      "team_name": "Slovan Bratislava",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4VDrtD": {
+      "pitchapi_team_id": "t_4VDrtD",
+      "team_name": "Sochaux",
+      "competitions": [
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4YyS8J": {
+      "pitchapi_team_id": "t_4YyS8J",
+      "team_name": "Southampton",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_19pSyq": {
+      "pitchapi_team_id": "t_19pSyq",
+      "team_name": "Sparta Prague",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3UiOcj": {
+      "pitchapi_team_id": "t_3UiOcj",
+      "team_name": "Sporting Charleroi",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1TAfIz": {
+      "pitchapi_team_id": "t_1TAfIz",
+      "team_name": "Sporting CP",
+      "competitions": [
+        "pt-primeira-liga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3QNs7g": {
+      "pitchapi_team_id": "t_3QNs7g",
+      "team_name": "Sporting Kansas City",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3B5RBi": {
+      "pitchapi_team_id": "t_3B5RBi",
+      "team_name": "St. Louis City",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0U19Vd": {
+      "pitchapi_team_id": "t_0U19Vd",
+      "team_name": "St. Pauli",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_11R95l": {
+      "pitchapi_team_id": "t_11R95l",
+      "team_name": "St.Truiden",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0xsWjs": {
+      "pitchapi_team_id": "t_0xsWjs",
+      "team_name": "Standard Liège",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1p1AQf": {
+      "pitchapi_team_id": "t_1p1AQf",
+      "team_name": "Strasbourg",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0qB4tc": {
+      "pitchapi_team_id": "t_0qB4tc",
+      "team_name": "Sturm Graz",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2xPV6y": {
+      "pitchapi_team_id": "t_2xPV6y",
+      "team_name": "Sunderland",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2HK8gL": {
+      "pitchapi_team_id": "t_2HK8gL",
+      "team_name": "Tokyo Verdy",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1gBcAQ": {
+      "pitchapi_team_id": "t_1gBcAQ",
+      "team_name": "Tondela",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1fXtzU": {
+      "pitchapi_team_id": "t_1fXtzU",
+      "team_name": "Torino",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1TFG85": {
+      "pitchapi_team_id": "t_1TFG85",
+      "team_name": "Toronto FC",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0btWrh": {
+      "pitchapi_team_id": "t_0btWrh",
+      "team_name": "Torreense",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4A7FfD": {
+      "pitchapi_team_id": "t_4A7FfD",
+      "team_name": "Tottenham Hotspur",
+      "competitions": [
+        "gb-premier-league",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3t6spd": {
+      "pitchapi_team_id": "t_3t6spd",
+      "team_name": "Toulouse",
+      "competitions": [
+        "fr-ligue-1"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0zVhE4": {
+      "pitchapi_team_id": "t_0zVhE4",
+      "team_name": "Troyes",
+      "competitions": [
+        "fr-ligue-1",
+        "fr-ligue-2"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2ur07g": {
+      "pitchapi_team_id": "t_2ur07g",
+      "team_name": "Udinese",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1VWvPZ": {
+      "pitchapi_team_id": "t_1VWvPZ",
+      "team_name": "Union Berlin",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3pK6v1": {
+      "pitchapi_team_id": "t_3pK6v1",
+      "team_name": "Union St.Gilloise",
+      "competitions": [
+        "be-first-division-a",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2SxYow": {
+      "pitchapi_team_id": "t_2SxYow",
+      "team_name": "Urawa Red Diamonds",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1W837G": {
+      "pitchapi_team_id": "t_1W837G",
+      "team_name": "V-Varen Nagasaki",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3TftmE": {
+      "pitchapi_team_id": "t_3TftmE",
+      "team_name": "Valencia",
+      "competitions": [
+        "es-la-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2CuHdk": {
+      "pitchapi_team_id": "t_2CuHdk",
+      "team_name": "Vancouver Whitecaps",
+      "competitions": [
+        "us-mls"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_3TALFY": {
+      "pitchapi_team_id": "t_3TALFY",
+      "team_name": "Venezia",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0iJNOA": {
+      "pitchapi_team_id": "t_0iJNOA",
+      "team_name": "VfB Stuttgart",
+      "competitions": [
+        "de-bundesliga",
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0jjyWh": {
+      "pitchapi_team_id": "t_0jjyWh",
+      "team_name": "Viking",
+      "competitions": [
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1G8RuA": {
+      "pitchapi_team_id": "t_1G8RuA",
+      "team_name": "Viktoria Plzeň",
+      "competitions": [
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4SV4jg": {
+      "pitchapi_team_id": "t_4SV4jg",
+      "team_name": "Villarreal",
+      "competitions": [
+        "es-la-liga",
+        "uefa-champions-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0LfLJ4": {
+      "pitchapi_team_id": "t_0LfLJ4",
+      "team_name": "Vissel Kobe",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2S7UQI": {
+      "pitchapi_team_id": "t_2S7UQI",
+      "team_name": "Vitória de Guimarães",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2vkbPM": {
+      "pitchapi_team_id": "t_2vkbPM",
+      "team_name": "Werder Bremen",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4LT5Yy": {
+      "pitchapi_team_id": "t_4LT5Yy",
+      "team_name": "West Ham United",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0wF6Y2": {
+      "pitchapi_team_id": "t_0wF6Y2",
+      "team_name": "Westerlo",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_2lPgUL": {
+      "pitchapi_team_id": "t_2lPgUL",
+      "team_name": "Wolfsburg",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_18kSmS": {
+      "pitchapi_team_id": "t_18kSmS",
+      "team_name": "Wolverhampton Wanderers",
+      "competitions": [
+        "gb-premier-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1mTqNS": {
+      "pitchapi_team_id": "t_1mTqNS",
+      "team_name": "Yokohama F.Marinos",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_1kSmQT": {
+      "pitchapi_team_id": "t_1kSmQT",
+      "team_name": "Yokohama FC",
+      "competitions": [
+        "jp-j1-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_4BMKXx": {
+      "pitchapi_team_id": "t_4BMKXx",
+      "team_name": "Young Boys",
+      "competitions": [
+        "uefa-champions-league",
+        "uefa-europa-league"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    },
+    "t_0n3xxl": {
+      "pitchapi_team_id": "t_0n3xxl",
+      "team_name": "Zulte Waregem",
+      "competitions": [
+        "be-first-division-a"
+      ],
+      "stadium_name": null,
+      "stadium_coordinates": null,
+      "city": null,
+      "city_coordinates": null,
+      "location_status": "pending_verification",
+      "location_source": null
+    }
+  }
 }

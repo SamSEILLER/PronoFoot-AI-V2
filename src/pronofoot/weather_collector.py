@@ -44,110 +44,65 @@ def parse_datetime(value: Any) -> datetime | None:
 
 def load_stadium_registry(path: Path = STADIUMS_FILE) -> dict[str, Any]:
     if not path.exists():
-        return {"schema_version": 1, "provider": "Wikidata", "teams": {}}
+        raise FileNotFoundError(f"Référentiel statique des clubs introuvable : {path}")
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict) or not isinstance(payload.get("teams", {}), dict):
-        raise ValueError(f"Référentiel des stades invalide : {path}")
-    payload.setdefault("schema_version", 1)
-    payload.setdefault("provider", "Wikidata")
-    payload.setdefault("teams", {})
+    if not isinstance(payload, dict) or not isinstance(payload.get("teams"), dict):
+        raise ValueError(f"Référentiel des clubs invalide : {path}")
+    if payload.get("provider") != "Static project registry":
+        raise ValueError("Le référentiel météo doit être statique et indépendant de Wikidata.")
     return payload
 
 
 def save_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
 
-def parse_wikidata_point(value: str) -> tuple[float, float] | None:
-    match = re.fullmatch(r"Point\(([-+0-9.]+) ([-+0-9.]+)\)", value.strip())
-    if not match:
-        return None
-    longitude, latitude = map(float, match.groups())
-    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
-        return None
-    return latitude, longitude
-
-
-def lookup_stadium_wikidata(team_name: str, language: str = "en") -> dict[str, Any]:
-    # Résolution stricte par libellé exact du club puis propriété P115 (home venue).
-    safe_name = team_name.replace("\\", "\\\\").replace('"', '\\"')
-    query = f"""
-    SELECT DISTINCT ?team ?teamLabel ?stadium ?stadiumLabel ?coord WHERE {{
-      ?team wdt:P31/wdt:P279* wd:Q476028;
-            rdfs:label ?teamLabel;
-            wdt:P115 ?stadium.
-      FILTER(LCASE(STR(?teamLabel)) = LCASE("{safe_name}") && LANG(?teamLabel) = "{language}")
-      ?stadium wdt:P625 ?coord.
-      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "{language},en". }}
-    }} LIMIT 5
-    """
-    time.sleep(1.0)  # Respecte une cadence prudente sur Wikidata Query Service.
-    response = requests.get(
-        WIKIDATA_ENDPOINT,
-        params={"query": query, "format": "json"},
-        headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"},
-        timeout=REQUEST_TIMEOUT,
-    )
-    response.raise_for_status()
-    bindings = response.json().get("results", {}).get("bindings", [])
-    candidates = []
-    for item in bindings:
-        point = parse_wikidata_point(item.get("coord", {}).get("value", ""))
-        if not point:
-            continue
-        latitude, longitude = point
-        candidates.append({
-            "team_uri": item.get("team", {}).get("value"),
-            "stadium_uri": item.get("stadium", {}).get("value"),
-            "stadium_name": item.get("stadiumLabel", {}).get("value"),
-            "latitude": latitude,
-            "longitude": longitude,
-            "source": "Wikidata (P115 home venue, P625 coordinates)",
-            "source_url": item.get("stadium", {}).get("value"),
-            "status": "verified",
-        })
-    unique = {(x["stadium_uri"], x["latitude"], x["longitude"]): x for x in candidates}
-    if len(unique) == 1:
-        return next(iter(unique.values()))
-    return {
-        "status": "unverified",
-        "reason": "no_exact_verified_stadium" if not unique else "ambiguous_stadium_candidates",
-        "source": "Wikidata",
-        "candidates": list(unique.values()),
-    }
+def _valid_coordinates(value: Any) -> bool:
+    if not isinstance(value, dict):
+        return False
+    try:
+        latitude = float(value["latitude"])
+        longitude = float(value["longitude"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return -90 <= latitude <= 90 and -180 <= longitude <= 180
 
 
 def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str, Any]:
+    """Résout une localisation depuis le référentiel statique, sans appel externe."""
     team_id = str(team.get("home_team_id") or "")
     if not team_id:
         return {"status": "unverified", "reason": "missing_pitchapi_team_id"}
-    cached = registry["teams"].get(team_id)
-    if isinstance(cached, dict):
-        # Les localisations non vérifiées sont également mises en cache afin
-        # d'éviter de répéter les mêmes requêtes Wikidata à chaque exécution.
-        # Elles seront réévaluées après 7 jours.
-        resolved_at = parse_datetime(cached.get("resolved_at_utc"))
-        age_days = (datetime.now(UTC) - resolved_at).total_seconds() / 86400 if resolved_at else 999
-        if cached.get("status") == "verified" or age_days < 7:
-            return cached
-    name = str(team.get("home_team") or "").strip()
-    if not name:
-        return {"status": "unverified", "reason": "missing_team_name"}
-    result = lookup_stadium_wikidata(name, "en")
-    if result.get("status") != "verified":
-        # Certains labels sont publiés uniquement dans la langue du pays ; on
-        # ne fait pas de recherche approximative et on garde un statut explicite.
-        result_fr = lookup_stadium_wikidata(name, "fr")
-        if result_fr.get("status") == "verified":
-            result = result_fr
-    result.update({
+    entry = registry.get("teams", {}).get(team_id)
+    if not isinstance(entry, dict):
+        return {"status": "unverified", "reason": "team_not_in_static_registry", "pitchapi_team_id": team_id}
+    common = {
         "pitchapi_team_id": team_id,
-        "team_name": name,
-        "resolved_at_utc": datetime.now(UTC).isoformat(),
-    })
-    registry["teams"][team_id] = result
-    return result
+        "team_name": entry.get("team_name") or team.get("home_team"),
+        "stadium_name": entry.get("stadium_name"),
+        "city": entry.get("city"),
+    }
+    stadium_coords = entry.get("stadium_coordinates")
+    if _valid_coordinates(stadium_coords):
+        return {
+            **common, "status": "verified", "location_source": "stadium",
+            "latitude": float(stadium_coords["latitude"]),
+            "longitude": float(stadium_coords["longitude"]),
+            "coordinates": stadium_coords,
+        }
+    city_coords = entry.get("city_coordinates")
+    if _valid_coordinates(city_coords):
+        return {
+            **common, "status": "verified", "location_source": "city",
+            "latitude": float(city_coords["latitude"]),
+            "longitude": float(city_coords["longitude"]),
+            "coordinates": city_coords,
+        }
+    return {
+        **common, "status": "unverified", "reason": "no_verified_stadium_or_city_coordinates",
+        "location_status": entry.get("location_status", "pending_verification"),
+    }
 
 
 def target_stage(kickoff: datetime, now: datetime) -> str | None:
