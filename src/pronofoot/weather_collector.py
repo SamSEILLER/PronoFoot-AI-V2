@@ -26,7 +26,10 @@ HOURLY_VARIABLES = [
     "wind_gusts_10m", "wind_direction_10m",
 ]
 USER_AGENT = "PronoFoot-AI/1.0 (match weather; contact via project repository)"
-REQUEST_TIMEOUT = 15
+REQUEST_TIMEOUT = 20
+REQUEST_MAX_RETRIES = 3
+REQUEST_BACKOFF_SECONDS = 1.5
+RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
 WEATHER_WORKERS = 4
 
 
@@ -141,6 +144,36 @@ def target_stage(kickoff: datetime, now: datetime) -> str | None:
     return None
 
 
+def _request_open_meteo(params: dict[str, Any]) -> tuple[dict[str, Any], int]:
+    """Appelle Open-Meteo avec retries bornés sur les erreurs transitoires."""
+    last_error: requests.RequestException | None = None
+    for attempt in range(1, REQUEST_MAX_RETRIES + 2):
+        try:
+            response = requests.get(OPEN_METEO_ENDPOINT, params=params, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            response.raise_for_status()
+            payload = response.json()
+            if not isinstance(payload, dict):
+                raise ValueError("Réponse Open-Meteo invalide : objet JSON attendu.")
+            return payload, attempt
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as exc:
+            last_error = exc
+            response = getattr(exc, "response", None)
+            status = getattr(response, "status_code", None)
+            retryable = isinstance(exc, (requests.Timeout, requests.ConnectionError)) or status in RETRYABLE_HTTP_STATUSES
+            if not retryable or attempt > REQUEST_MAX_RETRIES:
+                raise
+            retry_after = None
+            if response is not None:
+                try:
+                    retry_after = float(response.headers.get("Retry-After", ""))
+                except (TypeError, ValueError):
+                    retry_after = None
+            delay = min(20.0, max(0.0, retry_after)) if retry_after is not None else REQUEST_BACKOFF_SECONDS * (2 ** (attempt - 1))
+            time.sleep(delay)
+    if last_error:
+        raise last_error
+    raise RuntimeError("Appel Open-Meteo interrompu sans réponse.")
+
 def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str, Any]:
     params = {
         "latitude": stadium["latitude"],
@@ -153,9 +186,7 @@ def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str
         "wind_speed_unit": "kmh",
         "precipitation_unit": "mm",
     }
-    response = requests.get(OPEN_METEO_ENDPOINT, params=params, timeout=REQUEST_TIMEOUT)
-    response.raise_for_status()
-    payload = response.json()
+    payload, request_attempts = _request_open_meteo(params)
     times = payload.get("hourly", {}).get("time", [])
     if not isinstance(times, list):
         raise ValueError("Réponse Open-Meteo invalide : hourly.time absent.")
@@ -181,6 +212,7 @@ def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str
         selected[key] = values[index] if isinstance(values, list) and index < len(values) else None
     return {
         "provider": "Open-Meteo",
+        "request_attempts": request_attempts,
         "retrieved_at_utc": datetime.now(UTC).isoformat(),
         "latitude": payload.get("latitude"),
         "longitude": payload.get("longitude"),
@@ -242,6 +274,8 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
         "status": "COMPLETE",
         "fixtures_considered": 0,
         "forecasts_saved": 0,
+        "http_requests": 0,
+        "http_retries": 0,
         "j7_created": 0,
         "j2_replaced": 0,
         "intermediate_created": 0,
@@ -338,6 +372,9 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     "updated_at_utc": datetime.now(UTC).isoformat(),
                 })
                 report["forecasts_saved"] += 1
+                attempts = int(forecast.get("request_attempts", 1))
+                report["http_requests"] += attempts
+                report["http_retries"] += max(0, attempts - 1)
                 if stage == "J-7":
                     report["j7_created"] += 1
                 elif stage == "J-2":
@@ -369,7 +406,7 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
 def main() -> None:
     report = run_collection()
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if report["status"] == "FAILED":
+    if report["status"] != "COMPLETE":
         raise SystemExit(1)
 
 
