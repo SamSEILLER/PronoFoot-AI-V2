@@ -383,7 +383,10 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                 else:
                     report["intermediate_created"] += 1
             except (requests.RequestException, ValueError, KeyError) as exc:
-                attempts = int(getattr(exc, "request_attempts", 0))
+                attempts = int(getattr(
+                    exc, "request_attempts",
+                    1 if isinstance(exc, (ValueError, KeyError)) else 0,
+                ))
                 report["http_requests"] += attempts
                 report["http_retries"] += max(0, attempts - 1)
                 report["errors"].append({
