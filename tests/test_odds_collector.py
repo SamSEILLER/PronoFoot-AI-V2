@@ -496,3 +496,16 @@ def test_event_without_unibet_markets_is_informational_not_collection_error(tmp_
     assert report["errors"] == []
     assert report["summary"]["events_without_unibet_markets"] == 1
     assert report["events"][0]["odds_status"] == "no_unibet_markets"
+
+
+def test_main_returns_success_for_no_fixtures(monkeypatch):
+    import pronofoot.odds_collector as collector
+
+    monkeypatch.setattr(collector, "run_collection", lambda: {
+        "status": "NO_FIXTURES",
+        "summary": {"future_files_found": 12, "pitchapi_fixtures_in_window": 0,
+                    "requests_attempted": 0, "request_budget": 20},
+        "errors": [],
+    })
+
+    assert collector.main() == 0
