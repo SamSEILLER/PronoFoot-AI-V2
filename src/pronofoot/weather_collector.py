@@ -17,7 +17,6 @@ ROOT = Path(os.getenv("PRONOFOOT_PROJECT_ROOT") or Path.cwd()).resolve()
 FIXTURES_DIR = ROOT / "data/processed/matches_future"
 STADIUMS_FILE = ROOT / "data/reference/stadiums.json"
 WEATHER_DIR = ROOT / "data/processed/weather"
-WIKIDATA_ENDPOINT = "https://query.wikidata.org/sparql"
 OPEN_METEO_ENDPOINT = "https://api.open-meteo.com/v1/forecast"
 HOURLY_VARIABLES = [
     "temperature_2m", "apparent_temperature", "relative_humidity_2m",
