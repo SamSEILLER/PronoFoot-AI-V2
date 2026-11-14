@@ -133,3 +133,31 @@ def test_resolve_stadium_ignores_unverified_match_venue_and_uses_home_ground():
     assert result["venue_type"] == "regular_home_stadium"
     assert result["stadium_name"] == "Stade habituel"
     assert result["latitude"] == 48.1
+
+
+def test_resolve_stadium_uses_verified_external_match_venue_registry_entry():
+    registry = {"teams": {"t_home": {"team_name": "Club test", "home_stadium": {
+        "name": "Stade habituel", "city": "Ville A",
+        "coordinates": {"latitude": 48.1, "longitude": 7.2}, "status": "verified"
+    }}}}
+    venue = {"name": "Stade neutre", "city": "Ville B", "status": "verified",
+             "coordinates": {"latitude": 49.1, "longitude": 8.2}}
+    result = resolve_stadium({"home_team_id": "t_home"}, registry, venue)
+    assert result["venue_type"] == "match_venue"
+    assert result["stadium_name"] == "Stade neutre"
+    assert result["latitude"] == 49.1
+
+
+def test_load_match_venue_registry_defaults_to_empty(tmp_path):
+    from pronofoot.weather_collector import load_match_venue_registry
+    assert load_match_venue_registry(tmp_path / "missing.json") == {"schema_version": 1, "matches": {}}
+
+
+def test_load_match_venue_registry_rejects_invalid_shape(tmp_path):
+    import json
+    import pytest
+    from pronofoot.weather_collector import load_match_venue_registry
+    path = tmp_path / "venues.json"
+    path.write_text(json.dumps({"schema_version": 1, "venues": []}), encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_match_venue_registry(path)
