@@ -245,8 +245,9 @@ def test_open_meteo_request_stops_after_initial_attempt_and_three_retries(monkey
     monkeypatch.setattr(weather.requests, "get", fake_get)
     monkeypatch.setattr(weather.time, "sleep", delays.append)
 
-    with pytest.raises(requests.Timeout):
+    with pytest.raises(requests.Timeout) as error:
         weather._request_open_meteo({"latitude": 48.0})
 
     assert len(calls) == 4
     assert delays == [1.5, 3.0, 6.0]
+    assert error.value.request_attempts == 4
