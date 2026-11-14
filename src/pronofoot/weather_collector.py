@@ -236,7 +236,7 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
             report["fixtures_considered"] += 1
             try:
                 stadium = resolve_stadium(match, registry)
-            except requests.RequestException as exc:
+            except (requests.RequestException, ValueError) as exc:
                 report["errors"].append({
                     "match_id": match.get("provider_match_id"),
                     "team": match.get("home_team"),
