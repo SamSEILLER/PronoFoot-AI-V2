@@ -48,3 +48,14 @@ Le rapport de la dernière exécution est `data/processed/weather/collection-rep
 Les lieux temporaires, neutres ou déplacés sont gérés dans `data/reference/match_venues.json`, séparément du stade habituel du club. Le fichier est indexé par identifiant de match PitchAPI (`provider_match_id`). Une entrée ne remplace le stade habituel que si `status` vaut `verified` et si les coordonnées latitude/longitude sont valides. Sans entrée vérifiée, le collecteur conserve le repli vers le stade habituel. Les lieux historiques ou inactifs ne doivent jamais être enregistrés comme lieux spécifiques actuels.
 
 Schéma d'une entrée : `matches[provider_match_id] = {name, city, coordinates: {latitude, longitude}, status: "verified", source}`. Le champ `source` doit documenter une annonce officielle du club, de la compétition ou de l'organisateur confirmant le lieu pour cette rencontre. Les coordonnées seules ne prouvent pas que le match y est joué.
+
+
+## Résilience des requêtes
+
+Chaque appel Open-Meteo utilise un timeout de 20 secondes et jusqu'à trois nouvelles tentatives après la tentative initiale. Les timeouts, erreurs de connexion et réponses HTTP 429/500/502/503/504 sont réessayés avec un délai progressif de 1,5, 3 puis 6 secondes ; un en-tête `Retry-After` valide est respecté (plafond de 20 secondes). Les erreurs HTTP non transitoires ne sont pas réessayées.
+
+Le rapport compte les requêtes et les reprises, y compris les tentatives échouées. Si au moins une collecte échoue, le statut reste `PARTIAL` et le processus termine en erreur pour que GitHub Actions ne présente pas une collecte incomplète comme réussie. Les fichiers de prévision déjà enregistrés ne sont remplacés qu'après réception et validation d'une nouvelle réponse complète.
+
+## Publication dans l'interface
+
+Le workflow de publication agrège les fichiers individuels en `data/processed/weather.json`, indexé par identifiant de match, puis le publie dans `SamSEILLER/PronoFoot-AI-interface/data/weather.json`. Le détail de chaque rencontre affiche ces données dans un accordéon « Météo » : conditions, température, ressenti, pluie, vent, humidité, nébulosité, lieu utilisé et date de collecte. Si aucun fichier de prévision n'existe pour le match, l'interface indique explicitement que la donnée est indisponible.
