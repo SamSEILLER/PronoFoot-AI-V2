@@ -20,17 +20,17 @@ Après transfert, l'historique conserve la dernière prévision connue avant le 
 
 ## Localisation des stades
 
-Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI, avec leur identifiant fournisseur et le nom de leur stade habituel. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile. À ce jour, 79 clubs disposent de coordonnées GPS de stade vérifiées et 19 clubs supplémentaires disposent de coordonnées de ville vérifiées. 192 clubs restent sans coordonnées exploitables ; aucune coordonnée n'est inventée pour compléter artificiellement la couverture.
+Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI. Le champ canonique `home_stadium` décrit le stade habituel du club, distinct du lieu éventuellement utilisé pour un match donné. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile. À ce jour, 79 clubs disposent de coordonnées GPS de stade vérifiées et 19 clubs supplémentaires disposent de coordonnées de ville vérifiées. 192 clubs restent sans coordonnées exploitables ; aucune coordonnée n'est inventée pour compléter artificiellement la couverture.
 
-Les coordonnées sont stockées dans deux champs distincts :
+Dans chaque entrée club, `home_stadium` contient `name`, `city`, `coordinates`, `city_coordinates`, `status` et `source`. Les anciens champs plats sont conservés temporairement pour compatibilité, mais `home_stadium` devient la référence canonique. Les coordonnées de ville ne sont utilisées qu’en repli documenté.
 
-- `stadium_coordinates` : latitude/longitude du stade, lorsque la correspondance géographique est vérifiée.
-- `city_coordinates` : latitude/longitude de la ville, uniquement comme solution de repli si elle est renseignée et vérifiée.
+Le collecteur météo n’effectue aucun géocodage à l’exécution. Il suit cet ordre :
+1. `match_venue.coordinates` si le match possède un lieu spécifique explicitement vérifié.
+2. `home_stadium.coordinates` du club recevant.
+3. `home_stadium.city_coordinates` comme repli approximatif vérifié.
+4. Pas de prévision si aucune position vérifiée n’est disponible.
 
-Le collecteur météo n'effectue aucun géocodage à l'exécution. Il lit uniquement ce JSON statique et suit cet ordre :
-1. Coordonnées du stade.
-2. Coordonnées de la ville.
-3. Pas de prévision si aucune position vérifiée n'est disponible.
+Le champ optionnel `match_venue` appartient au match, pas à la fiche du club. Il ne doit être renseigné qu’avec une source fiable confirmant le lieu exact de cette rencontre. Les matchs PitchAPI actuellement normalisés ne fournissent pas de champ de stade : en l’absence de donnée spécifique, le collecteur utilise donc le stade habituel du club.
 
 Chaque entrée renseigne `location_status` et `location_source` pour tracer la provenance des coordonnées. Les coordonnées de stade proviennent du référentiel statique WorldSoccerStadiums ; les associations club/stade/ville sont recoupées avec le jeu palomaval/football. Pour les clubs sans coordonnées de stade, les coordonnées de ville ont été ajoutées uniquement lorsqu'une association unique club-ville-pays et une correspondance ville-pays dans le jeu de coordonnées étaient disponibles. Les sources et méthodes sont conservées dans `location_source`. Les rapports sont `data/processed/stadium_coordinates_import_report.json` et `data/processed/city_coordinates_import_report.json`.
 
