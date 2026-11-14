@@ -161,6 +161,7 @@ def _request_open_meteo(params: dict[str, Any]) -> tuple[dict[str, Any], int]:
             status = getattr(response, "status_code", None)
             retryable = isinstance(exc, (requests.Timeout, requests.ConnectionError)) or status in RETRYABLE_HTTP_STATUSES
             if not retryable or attempt > REQUEST_MAX_RETRIES:
+                setattr(exc, "request_attempts", attempt)
                 raise
             retry_after = None
             if response is not None:
@@ -382,8 +383,12 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                 else:
                     report["intermediate_created"] += 1
             except (requests.RequestException, ValueError, KeyError) as exc:
+                attempts = int(getattr(exc, "request_attempts", 0))
+                report["http_requests"] += attempts
+                report["http_retries"] += max(0, attempts - 1)
                 report["errors"].append({
-                    "match_id": match_id, "stage": stage, "error": str(exc),
+                    "match_id": match_id, "stage": stage, "status": "WEATHER_FETCH_FAILED",
+                    "attempts": attempts or None, "error": str(exc),
                 })
     report["timings_seconds"]["previsions_open_meteo"] = round(time.perf_counter() - phase, 3)
 
