@@ -20,7 +20,16 @@ Après transfert, l'historique conserve la dernière prévision connue avant le 
 
 ## Localisation des stades
 
-Le référentiel `data/reference/stadiums.json` est enrichi à la demande, à partir des équipes à domicile des matchs qui atteignent J-7 ou J-2. Wikidata est interrogé sur le libellé exact du club, sa propriété de stade habituel P115 et les coordonnées géographiques P625. Les résultats ambigus ou incomplets restent `unverified`. Aucun repli vers le centre d'une ville ou une localisation approximative n'est effectué.
+Le référentiel statique `data/reference/stadiums.json` contient les clubs détectés dans les 12 fichiers historiques, identifiés par leur ID PitchAPI. Le collecteur ne consulte aucun service externe pour résoudre un club ou son stade.
+
+La localisation suit cet ordre :
+1. Coordonnées GPS du stade, lorsqu'elles sont renseignées et vérifiées.
+2. Coordonnées GPS de la ville du club, lorsqu'elles sont renseignées et vérifiées.
+3. Aucune prévision si aucune de ces deux localisations n'est vérifiée.
+
+Les champs `stadium_coordinates` et `city_coordinates` restent distincts. Le relevé météo enregistre `location_source` (`stadium` ou `city`) afin de savoir quelle position a été utilisée. Les coordonnées manquantes restent nulles : elles ne sont jamais déduites du nom du club.
+
+Le référentiel initial recense les 290 clubs, mais les noms de stades, villes et coordonnées restent à documenter et vérifier avant activation des prévisions pour chaque club. Cette étape de constitution géographique n'est donc pas considérée comme terminée.
 
 Cette résolution identifie le stade habituel du club recevant. Elle ne prouve pas qu'un match donné n'a pas été déplacé ou programmé sur terrain neutre ; ces cas doivent être contrôlés avant d'interpréter la météo.
 
