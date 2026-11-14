@@ -11,12 +11,12 @@ permissions:
 
 concurrency:
   group: one-off-stadium-coordinates
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   import-coordinates:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
