@@ -211,3 +211,10 @@ Le relevé conserve `location_source` (`stadium` ou `city`) et les références 
 - Les prévisions ne sont pas des observations météo réelles.
 
 Le rapport est `data/processed/weather/collection-report.json`. Open-Meteo est utilisé sans clé pour l'usage non commercial du projet, avec attribution CC BY 4.0. Une prévision J-7 reste indicative et peut évoluer fortement ; J-2 est plus proche du match mais demeure une prévision.
+
+
+## 6. Référentiel géographique des clubs
+
+Le fichier statique `data/reference/stadiums.json` couvre 290 clubs issus des historiques PitchAPI. Au 14 novembre 2026, 79 clubs disposent de coordonnées de stade vérifiées et 19 disposent de coordonnées de ville vérifiées comme solution de repli ; 192 restent sans coordonnées exploitables. Le collecteur météo utilise d'abord les coordonnées du stade, puis celles de la ville. Les coordonnées de ville sont des approximations et ne doivent pas être interprétées comme la position exacte de la pelouse.
+
+Les imports ponctuels sont documentés dans `data/processed/stadium_coordinates_import_report.json` et `data/processed/city_coordinates_import_report.json`. Aucun géocodage n'est effectué à l'exécution et aucune dépendance à Wikidata n'est utilisée.
