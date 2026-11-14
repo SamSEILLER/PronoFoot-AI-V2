@@ -525,7 +525,9 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(json.dumps({"status": report["status"], **report["summary"]}, ensure_ascii=False, indent=2))
-    return 1 if report["status"] in {"NO_FIXTURES", "PARTIAL_RATE_LIMITED"} or report["errors"] else 0
+    # Aucune rencontre dans l’horizon est un résultat normal de planification :
+    # ne pas appeler Odds API, conserver le rapport NO_FIXTURES et terminer en succès.
+    return 1 if report["status"] == "PARTIAL_RATE_LIMITED" or report["errors"] else 0
 
 
 if __name__ == "__main__":
