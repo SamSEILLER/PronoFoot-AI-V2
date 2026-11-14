@@ -76,13 +76,30 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
     entry = registry.get("teams", {}).get(team_id)
     if not isinstance(entry, dict):
         return {"status": "unverified", "reason": "team_not_in_static_registry", "pitchapi_team_id": team_id}
+    home_stadium = entry.get("home_stadium") if isinstance(entry.get("home_stadium"), dict) else {
+        "name": entry.get("stadium_name"), "city": entry.get("city"),
+        "coordinates": entry.get("stadium_coordinates"),
+        "city_coordinates": entry.get("city_coordinates"),
+        "status": entry.get("location_status", "legacy_registry"),
+        "source": entry.get("location_source"),
+    }
+    match_venue = team.get("match_venue") if isinstance(team.get("match_venue"), dict) else None
+    # Match-specific override only when explicitly verified. Current PitchAPI
+    # normalized fixtures do not expose a venue, so use the regular home ground.
+    selected = match_venue if match_venue and match_venue.get("status") == "verified" and _valid_coordinates(match_venue.get("coordinates")) else home_stadium
+    selected_is_match_venue = selected is match_venue
     common = {
         "pitchapi_team_id": team_id,
         "team_name": entry.get("team_name") or team.get("home_team"),
-        "stadium_name": entry.get("stadium_name"),
-        "city": entry.get("city"),
+        "stadium_name": selected.get("name"),
+        "city": selected.get("city"),
+        "home_stadium_name": home_stadium.get("name"),
+        "home_stadium_city": home_stadium.get("city"),
+        "venue_type": "match_venue" if selected_is_match_venue else "regular_home_stadium",
+        "location_status": selected.get("status"),
+        "location_source_details": selected.get("source"),
     }
-    stadium_coords = entry.get("stadium_coordinates")
+    stadium_coords = selected.get("coordinates")
     if _valid_coordinates(stadium_coords):
         return {
             **common, "status": "verified", "location_source": "stadium",
@@ -90,7 +107,7 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
             "longitude": float(stadium_coords["longitude"]),
             "coordinates": stadium_coords,
         }
-    city_coords = entry.get("city_coordinates")
+    city_coords = selected.get("city_coordinates")
     if _valid_coordinates(city_coords):
         return {
             **common, "status": "verified", "location_source": "city",
@@ -100,7 +117,7 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
         }
     return {
         **common, "status": "unverified", "reason": "no_verified_stadium_or_city_coordinates",
-        "location_status": entry.get("location_status", "pending_verification"),
+        "location_status": selected.get("status", "pending_verification"),
     }
 
 
