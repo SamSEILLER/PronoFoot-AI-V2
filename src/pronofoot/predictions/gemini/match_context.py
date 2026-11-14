@@ -1,6 +1,7 @@
 """Orchestration J-7 / J-2 et persistance du contexte des matchs."""
 from __future__ import annotations
 import json, os
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -46,6 +47,9 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
     current = (now or datetime.now(UTC)).astimezone(UTC)
     today = current.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
     fixtures = load_fixtures()
+    target_ids = {x.strip() for x in os.getenv("GEMINI_MATCH_IDS", "").split(",") if x.strip()}
+    if target_ids:
+        fixtures = [match for match in fixtures if match["match_id"] in target_ids]
     state = _read(STATE, {"processed": {}})
     output = _read(OUTPUT, {"provider": "Google Gemini", "schema_version": 1, "generated_at_utc": None, "matches": {}})
     processed = state.setdefault("processed", {})
@@ -53,6 +57,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
     api = client or GeminiContextClient()
     attempted = succeeded = skipped = 0
     errors = []
+    phase_counts: Counter[str] = Counter()
     for match in fixtures:
         kickoff = _date(match["kickoff_utc"])
         if kickoff is None: continue
@@ -61,6 +66,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         days = (match_day - today_local).days
         if days < 0 or days > 7 or (days == 0 and kickoff <= current): continue
         phase = "J-2" if days <= 2 else "J-7"
+        phase_counts[phase] += 1
         key = f'{match["match_id"]}:{phase}'
         if key in processed:
             skipped += 1
@@ -89,7 +95,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         "provider": "Google Gemini", "model": getattr(api, "model", os.getenv("GEMINI_MODEL", "gemini-2.5-flash")),
         "generated_at_utc": output["generated_at_utc"], "fixtures_scanned": len(fixtures),
         "requests_attempted": attempted, "requests_succeeded": succeeded,
-        "already_processed": skipped, "errors": errors,
+        "already_processed": skipped, "phase_candidates": dict(phase_counts), "target_match_ids": sorted(target_ids), "errors": errors,
     }
     _write(ROOT / "data/processed/gemini/collection-report.json", report)
     return report
