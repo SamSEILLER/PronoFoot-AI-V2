@@ -5139,22 +5139,20 @@
         "es-la-liga"
       ],
       "stadium_name": "Estadio Municipal José Zorrilla",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 41.6443889,
+        "longitude": -4.7611111
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_0jSwrF",
-          "m_10TUFq",
-          "m_3baGpK",
-          "m_4P83W0",
-          "m_1Aq8cP",
-          "m_4Q9Ifi"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.774232+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q151816",
+        "item_url": "https://www.wikidata.org/wiki/Q151816",
+        "matching_method": "exact_current_stadium_entity_with_coordinate_location_and_club_venue_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-15T00:00:00Z"
       }
     },
     "t_49deIt": {
@@ -5261,18 +5259,19 @@
       ],
       "stadium_name": "Daugavas Stadionā",
       "stadium_coordinates": null,
-      "city": null,
-      "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "city": "Riga",
+      "city_coordinates": {
+        "latitude": 56.9475,
+        "longitude": 24.1069444
+      },
+      "location_status": "city_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_3qvcvA",
-          "m_48PD9V",
-          "m_0Hvaev"
-        ],
-        "matches_confirming": 3,
-        "retrieved_at_utc": "2026-11-14T21:23:27.774444+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q1773",
+        "item_url": "https://www.wikidata.org/wiki/Q1773",
+        "matching_method": "exact_home_city_entity_coordinate_location_used_as_city_fallback",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-15T00:00:00Z"
       }
     },
     "t_1r1ant": {
@@ -5748,21 +5747,20 @@
         "be-first-division-a"
       ],
       "stadium_name": "Freethielstadion",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 51.214139,
+        "longitude": 4.243931
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_3Uj2no",
-          "m_0SvN1v",
-          "m_4QjPnV",
-          "m_4Vwxmn",
-          "m_3KfZmV"
-        ],
-        "matches_confirming": 5,
-        "retrieved_at_utc": "2026-11-14T21:23:27.775418+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q2135912",
+        "item_url": "https://www.wikidata.org/wiki/Q2135912",
+        "matching_method": "exact_current_stadium_entity_with_coordinate_location_and_club_venue_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-15T00:00:00Z"
       }
     },
     "t_41GCDg": {
@@ -6875,8 +6873,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:56:00Z",
-      "updated_stadiums": 150,
+      "updated_at_utc": "2026-11-15T00:00:00Z",
+      "updated_stadiums": 152,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7594,20 +7592,30 @@
           "team": "Sporting Kansas City",
           "stadium": "Sporting Park",
           "item_id": "Q1787141"
+        },
+        {
+          "team": "Real Valladolid",
+          "stadium": "Estadio Municipal José Zorrilla",
+          "item_id": "Q151816"
+        },
+        {
+          "team": "SK Beveren",
+          "stadium": "Freethielstadion",
+          "item_id": "Q2135912"
         }
       ]
     },
     "wikidata_city_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:56:00Z",
-      "updated_cities": 18,
+      "updated_at_utc": "2026-11-15T00:00:00Z",
+      "updated_cities": 19,
       "note": "City-center coordinates used only as fallback when exact home-city identity matches the club/stadium record; not represented as stadium coordinates."
     }
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 229,
-    "city_coordinates": 51,
-    "pending": 10
+    "stadium_coordinates": 231,
+    "city_coordinates": 52,
+    "pending": 7
   }
 }
