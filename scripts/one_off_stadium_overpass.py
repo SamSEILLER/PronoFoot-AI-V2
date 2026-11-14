@@ -38,17 +38,18 @@ def country_for_team(team: dict[str, Any], countries: dict[str, str]) -> str | N
 def build_query(names: list[str]) -> str:
     def quote_regex(value: str) -> str:
         # Escape only PCRE metacharacters; Overpass regex does not need escaped spaces.
-        return re.sub(r"([.^$*+?{}\\[\\]\\\\|()])", r"\\\\\\1", value)
+        special = r".^$*+?{}[]\|()"
+        return "".join("\\" + char if char in special else char for char in value)
 
     escaped = [quote_regex(name) for name in sorted(set(names), key=len, reverse=True)]
     pattern = "^(?:" + "|".join(escaped) + ")$"
     return (
-        "[out:json][timeout:120];\\n"
-        "(\\n"
-        f'  nwr["name"~"{pattern}",i]["leisure"="stadium"];\\n'
-        f'  nwr["name"~"{pattern}",i]["building"="stadium"];\\n'
-        f'  nwr["name"~"{pattern}",i]["sport"~"soccer|football",i];\\n'
-        ");\\n"
+        "[out:json][timeout:120];\n"
+        "(\n"
+        f'  nwr["name"~"{pattern}",i]["leisure"="stadium"];\n'
+        f'  nwr["name"~"{pattern}",i]["building"="stadium"];\n'
+        f'  nwr["name"~"{pattern}",i]["sport"~"soccer|football",i];\n'
+        ");\n"
         "out center tags;"
     )
 
