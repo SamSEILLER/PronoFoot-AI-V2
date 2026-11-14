@@ -5038,21 +5038,20 @@
         "uefa-europa-league"
       ],
       "stadium_name": "Estadio La Cartuja de Sevilla",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 37.417236,
+        "longitude": -6.004564
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_0c2nEn",
-          "m_2Sd0n0",
-          "m_10CVCK",
-          "m_09f77c",
-          "m_3PazTX"
-        ],
-        "matches_confirming": 5,
-        "retrieved_at_utc": "2026-11-14T21:23:27.773963+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q368737",
+        "item_url": "https://www.wikidata.org/wiki/Q368737",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:06:00Z"
       }
     },
     "t_4NZcri": {
@@ -6433,22 +6432,20 @@
         "jp-j1-league"
       ],
       "stadium_name": "Saitama Stadium 2002",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 35.90311,
+        "longitude": 139.71761
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_3jSWXY",
-          "m_0ZTPV9",
-          "m_2k5FfI",
-          "m_3f6tjT",
-          "m_0Cg9tG",
-          "m_32LjUE"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.776629+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q482446",
+        "item_url": "https://www.wikidata.org/wiki/Q482446",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:06:00Z"
       }
     },
     "t_1W837G": {
@@ -6945,8 +6942,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:02:00Z",
-      "updated_stadiums": 119,
+      "updated_at_utc": "2026-11-14T23:06:00Z",
+      "updated_stadiums": 121,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7496,14 +7493,24 @@
           "team": "Benfica",
           "stadium": "Estádio do Sport Lisboa e Benfica (da Luz)",
           "item_id": "Q7875112"
+        },
+        {
+          "team": "Real Betis",
+          "stadium": "Estadio La Cartuja de Sevilla",
+          "item_id": "Q368737"
+        },
+        {
+          "team": "Urawa Red Diamonds",
+          "stadium": "Saitama Stadium 2002",
+          "item_id": "Q482446"
         }
       ]
     }
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 198,
+    "stadium_coordinates": 200,
     "city_coordinates": 33,
-    "pending": 59
+    "pending": 57
   }
 }
