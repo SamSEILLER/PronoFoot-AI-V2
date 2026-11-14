@@ -41,3 +41,10 @@ Le référentiel identifie le stade habituel du club recevant. Il ne garantit pa
 ## Rapport et limites
 
 Le rapport de la dernière exécution est `data/processed/weather/collection-report.json`. Les prévisions à J-7 sont plus incertaines que celles à J-2. Une donnée absente n'est jamais remplacée par une estimation. Open-Meteo est utilisé sans clé pour l'usage non commercial, avec attribution CC BY 4.0.
+
+
+## Lieux spécifiques à une rencontre
+
+Les lieux temporaires, neutres ou déplacés sont gérés dans `data/reference/match_venues.json`, séparément du stade habituel du club. Le fichier est indexé par identifiant de match PitchAPI (`provider_match_id`). Une entrée ne remplace le stade habituel que si `status` vaut `verified` et si les coordonnées latitude/longitude sont valides. Sans entrée vérifiée, le collecteur conserve le repli vers le stade habituel. Les lieux historiques ou inactifs ne doivent jamais être enregistrés comme lieux spécifiques actuels.
+
+Schéma d'une entrée : `matches[provider_match_id] = {name, city, coordinates: {latitude, longitude}, status: "verified", source}`. Le champ `source` doit documenter une annonce officielle du club, de la compétition ou de l'organisateur confirmant le lieu pour cette rencontre. Les coordonnées seules ne prouvent pas que le match y est joué.
