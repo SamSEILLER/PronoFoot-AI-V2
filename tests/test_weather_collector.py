@@ -7,9 +7,7 @@ def test_resolve_stadium_prefers_verified_stadium_coordinates():
     registry = {"teams": {"t_home": {
         "team_name": "Club test",
         "stadium_name": "Stade test",
-        "stadium_coordinates": {"latitude": 48.1, "longitude": 7.2},
-        "city": "Ville test",
-        "city_coordinates": {"latitude": 48.2, "longitude": 7.3},
+        "home_stadium": {"name": "Stade test", "city": "Ville test", "coordinates": {"latitude": 48.1, "longitude": 7.2}, "city_coordinates": {"latitude": 48.2, "longitude": 7.3}, "status": "verified"},
     }}}
     result = resolve_stadium({"home_team_id": "t_home"}, registry)
     assert result["status"] == "verified"
@@ -22,9 +20,7 @@ def test_resolve_stadium_falls_back_to_verified_city_coordinates():
     registry = {"teams": {"t_home": {
         "team_name": "Club test",
         "stadium_name": "Stade test",
-        "stadium_coordinates": None,
-        "city": "Ville test",
-        "city_coordinates": {"latitude": 48.2, "longitude": 7.3},
+        "home_stadium": {"name": "Stade test", "city": "Ville test", "coordinates": None, "city_coordinates": {"latitude": 48.2, "longitude": 7.3}, "status": "verified"},
     }}}
     result = resolve_stadium({"home_team_id": "t_home"}, registry)
     assert result["status"] == "verified"
@@ -36,8 +32,7 @@ def test_resolve_stadium_falls_back_to_verified_city_coordinates():
 def test_resolve_stadium_skips_unverified_location():
     registry = {"teams": {"t_home": {
         "team_name": "Club test",
-        "stadium_coordinates": None,
-        "city_coordinates": None,
+        "home_stadium": {"name": "Stade test", "coordinates": None, "city_coordinates": None, "status": "pending_verification"},
     }}}
     result = resolve_stadium({"home_team_id": "t_home"}, registry)
     assert result["status"] == "unverified"
@@ -110,3 +105,31 @@ def test_archive_played_weather_is_idempotent_and_keeps_unplayed_forecast(tmp_pa
     assert saved[0]["weather"]["forecast"]["original"] is True
     assert not (weather_dir / "played.json").exists()
     assert (weather_dir / "not-played.json").exists()
+
+
+def test_resolve_stadium_uses_verified_match_specific_venue_when_present():
+    registry = {"teams": {"t_home": {"team_name": "Club test", "home_stadium": {
+        "name": "Stade habituel", "city": "Ville A",
+        "coordinates": {"latitude": 48.1, "longitude": 7.2}, "status": "verified"
+    }}}}
+    result = resolve_stadium({"home_team_id": "t_home", "match_venue": {
+        "name": "Stade neutre", "city": "Ville B", "status": "verified",
+        "coordinates": {"latitude": 49.1, "longitude": 8.2}
+    }}, registry)
+    assert result["venue_type"] == "match_venue"
+    assert result["stadium_name"] == "Stade neutre"
+    assert result["latitude"] == 49.1
+
+
+def test_resolve_stadium_ignores_unverified_match_venue_and_uses_home_ground():
+    registry = {"teams": {"t_home": {"team_name": "Club test", "home_stadium": {
+        "name": "Stade habituel", "city": "Ville A",
+        "coordinates": {"latitude": 48.1, "longitude": 7.2}, "status": "verified"
+    }}}}
+    result = resolve_stadium({"home_team_id": "t_home", "match_venue": {
+        "name": "Stade neutre", "city": "Ville B", "status": "unverified",
+        "coordinates": {"latitude": 49.1, "longitude": 8.2}
+    }}, registry)
+    assert result["venue_type"] == "regular_home_stadium"
+    assert result["stadium_name"] == "Stade habituel"
+    assert result["latitude"] == 48.1
