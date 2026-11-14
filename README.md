@@ -48,10 +48,10 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 - **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 02:00, heure de Paris, et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
 - **Collecte des cotes - matchs prochaines 48H** : collecte Unibet et commit les snapshots bruts et traités sur `main`.
 - **Collecte météo Open-Meteo** : se déclenche après la fin réussie du workflow Odds (ou manuellement). Elle crée une prévision temporaire à J-7, la remplace à J-2, puis transfère la dernière prévision dans l'historique du match lorsque PitchAPI confirme son statut joué.
-- **Publication du statut vers le site public** : publie automatiquement `data/processed/site-status.json` vers `SamSEILLER/PronoFoot-AI-interface/data/site-status.json` après modification du fichier sur `main`. Requiert le secret `PUBLIC_INTERFACE_TOKEN` dans V2, avec droit `Contents: Read and write` sur le dépôt public.
+- **Publication des données vers le site public** : workflow central déclenché après PitchAPI, Odds et météo, sur les modifications pertinentes de `main`, ou manuellement. Il régénère puis publie les JSON de calendrier, classements, forme, confrontations, statistiques de saison, buts attendus, cotes, météo et statut. Les workflows de collecte ne publient plus directement vers le dépôt public. Requiert `PUBLIC_INTERFACE_TOKEN` avec droit `Contents: Read and write` sur le dépôt public.
 - **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
 
-Le statut consolidé des sources est généré dans `data/processed/site-status.json`, puis publié sur le dépôt du site public. La publication ne déclenche aucune collecte. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
+La publication centrale régénère les vues publiques à partir des données versionnées dans V2, puis synchronise le dépôt du site. Elle ne déclenche aucune collecte et n'appelle aucun fournisseur de données. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
 
 ## Architecture
 
