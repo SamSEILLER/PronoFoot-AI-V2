@@ -5,6 +5,7 @@ import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -25,7 +26,8 @@ HOURLY_VARIABLES = [
     "wind_gusts_10m", "wind_direction_10m",
 ]
 USER_AGENT = "PronoFoot-AI/1.0 (match weather; contact via project repository)"
-REQUEST_TIMEOUT = 25
+REQUEST_TIMEOUT = 15
+WEATHER_WORKERS = 4
 
 
 def parse_datetime(value: Any) -> datetime | None:
@@ -121,8 +123,14 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
     if not team_id:
         return {"status": "unverified", "reason": "missing_pitchapi_team_id"}
     cached = registry["teams"].get(team_id)
-    if isinstance(cached, dict) and cached.get("status") == "verified":
-        return cached
+    if isinstance(cached, dict):
+        # Les localisations non vérifiées sont également mises en cache afin
+        # d'éviter de répéter les mêmes requêtes Wikidata à chaque exécution.
+        # Elles seront réévaluées après 7 jours.
+        resolved_at = parse_datetime(cached.get("resolved_at_utc"))
+        age_days = (datetime.now(UTC) - resolved_at).total_seconds() / 86400 if resolved_at else 999
+        if cached.get("status") == "verified" or age_days < 7:
+            return cached
     name = str(team.get("home_team") or "").strip()
     if not name:
         return {"status": "unverified", "reason": "missing_team_name"}
@@ -143,13 +151,11 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
 
 
 def target_stage(kickoff: datetime, now: datetime) -> str | None:
-    # Le workflow tourne une fois par jour après Odds : raisonner en jours
-    # calendaires UTC évite de manquer J-7 à cause de l'heure du coup d'envoi.
+    # J-7 est la collecte initiale, J-2 l'actualisation. Entre les deux,
+    # on accepte uniquement les matchs qui n'ont encore aucune prévision.
     days = (kickoff.date() - now.date()).days
-    if days == 7:
-        return "J-7"
-    if days == 2:
-        return "J-2"
+    if 2 <= days <= 7:
+        return f"J-{days}"
     return None
 
 
@@ -244,6 +250,7 @@ def archive_played_weather(weather_dir: Path, past_root: Path) -> tuple[int, int
 
 
 def run_collection(now: datetime | None = None) -> dict[str, Any]:
+    started = time.perf_counter()
     current = (now or datetime.now(UTC)).astimezone(UTC)
     registry = load_stadium_registry()
     report = {
@@ -254,11 +261,17 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
         "forecasts_saved": 0,
         "j7_created": 0,
         "j2_replaced": 0,
+        "intermediate_created": 0,
+        "already_forecasted_skipped": 0,
         "archived_to_past": 0,
         "temporary_files_deleted": 0,
         "unverified_stadiums": 0,
+        "timings_seconds": {},
         "errors": [],
     }
+
+    phase = time.perf_counter()
+    candidates: list[tuple[dict[str, Any], datetime, str, str]] = []
     for path in sorted(FIXTURES_DIR.glob("*.json")):
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
@@ -274,28 +287,6 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
             stage = target_stage(kickoff, current) if kickoff else None
             if not stage:
                 continue
-            report["fixtures_considered"] += 1
-            try:
-                stadium = resolve_stadium(match, registry)
-            except (requests.RequestException, ValueError) as exc:
-                report["errors"].append({
-                    "match_id": match.get("provider_match_id"),
-                    "team": match.get("home_team"),
-                    "stage": stage,
-                    "status": "STADIUM_LOOKUP_FAILED",
-                    "error": str(exc),
-                })
-                continue
-            if stadium.get("status") != "verified":
-                report["unverified_stadiums"] += 1
-                report["errors"].append({
-                    "match_id": match.get("provider_match_id"),
-                    "team": match.get("home_team"),
-                    "stage": stage,
-                    "status": "LOCATION_NOT_VERIFIED",
-                    "details": stadium,
-                })
-                continue
             match_id = str(match.get("provider_match_id") or "")
             if not match_id:
                 report["errors"].append({"file": str(path), "error": "Match sans provider_match_id."})
@@ -307,12 +298,49 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     existing = json.loads(destination.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     existing = {}
-            # Un seul relevé courant par match : J-2 remplace J-7.
-            # Une relance J-7 ne doit jamais faire régresser un relevé déjà passé à J-2.
-            if stage == "J-7" and existing.get("collection_stage") == "J-2":
+            # J-2 actualise toujours. Entre J-7 et J-3, on ne collecte que
+            # les matchs sans fichier météo : cela rattrape les absents sans
+            # remplacer une prévision déjà enregistrée.
+            if stage != "J-2" and existing:
+                report["already_forecasted_skipped"] += 1
                 continue
+            candidates.append((match, kickoff, stage, match_id))
+    report["timings_seconds"]["identification"] = round(time.perf_counter() - phase, 3)
+    report["fixtures_considered"] = len(candidates)
+
+    phase = time.perf_counter()
+    located: list[tuple[dict[str, Any], datetime, str, str, dict[str, Any]]] = []
+    for match, kickoff, stage, match_id in candidates:
+        try:
+            stadium = resolve_stadium(match, registry)
+        except (requests.RequestException, ValueError) as exc:
+            report["errors"].append({
+                "match_id": match_id, "team": match.get("home_team"),
+                "stage": stage, "status": "STADIUM_LOOKUP_FAILED", "error": str(exc),
+            })
+            continue
+        if stadium.get("status") != "verified":
+            report["unverified_stadiums"] += 1
+            report["errors"].append({
+                "match_id": match_id, "team": match.get("home_team"),
+                "stage": stage, "status": "LOCATION_NOT_VERIFIED", "details": stadium,
+            })
+            continue
+        located.append((match, kickoff, stage, match_id, stadium))
+    report["timings_seconds"]["localisation"] = round(time.perf_counter() - phase, 3)
+
+    phase = time.perf_counter()
+    def collect_one(item):
+        match, kickoff, stage, match_id, stadium = item
+        return item, fetch_match_forecast(stadium, kickoff)
+
+    with ThreadPoolExecutor(max_workers=WEATHER_WORKERS) as executor:
+        futures = {executor.submit(collect_one, item): item for item in located}
+        for future in as_completed(futures):
+            match, kickoff, stage, match_id, stadium = futures[future]
             try:
-                forecast = fetch_match_forecast(stadium, kickoff)
+                _, forecast = future.result()
+                destination = WEATHER_DIR / f"{match_id}.json"
                 save_json(destination, {
                     "schema_version": 1,
                     "match_id": match_id,
@@ -327,24 +355,33 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     "updated_at_utc": datetime.now(UTC).isoformat(),
                 })
                 report["forecasts_saved"] += 1
-                report["j7_created" if stage == "J-7" else "j2_replaced"] += 1
+                if stage == "J-7":
+                    report["j7_created"] += 1
+                elif stage == "J-2":
+                    report["j2_replaced"] += 1
+                else:
+                    report["intermediate_created"] += 1
             except (requests.RequestException, ValueError, KeyError) as exc:
                 report["errors"].append({
                     "match_id": match_id, "stage": stage, "error": str(exc),
                 })
+    report["timings_seconds"]["previsions_open_meteo"] = round(time.perf_counter() - phase, 3)
+
+    phase = time.perf_counter()
     archived, deleted, archive_errors = archive_played_weather(
         WEATHER_DIR, ROOT / "data/processed/matches"
     )
     report["archived_to_past"] = archived
     report["temporary_files_deleted"] = deleted
     report["errors"].extend(archive_errors)
+    report["timings_seconds"]["archivage"] = round(time.perf_counter() - phase, 3)
 
     save_json(STADIUMS_FILE, registry)
     if report["errors"]:
         report["status"] = "PARTIAL"
+    report["timings_seconds"]["total"] = round(time.perf_counter() - started, 3)
     save_json(ROOT / "data/processed/weather/collection-report.json", report)
     return report
-
 
 def main() -> None:
     report = run_collection()
