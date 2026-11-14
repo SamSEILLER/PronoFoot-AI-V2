@@ -20,7 +20,7 @@ Après transfert, l'historique conserve la dernière prévision connue avant le 
 
 ## Localisation des stades
 
-Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI, avec leur identifiant fournisseur et le nom de leur stade habituel. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile.
+Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI, avec leur identifiant fournisseur et le nom de leur stade habituel. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile. À ce jour, 79 clubs disposent de coordonnées GPS de stade vérifiées et 211 restent en attente ; aucune coordonnée n'est inventée pour compléter artificiellement la couverture.
 
 Les coordonnées sont stockées dans deux champs distincts :
 
@@ -32,7 +32,7 @@ Le collecteur météo n'effectue aucun géocodage à l'exécution. Il lit unique
 2. Coordonnées de la ville.
 3. Pas de prévision si aucune position vérifiée n'est disponible.
 
-Chaque entrée renseigne `location_status` et `location_source` pour tracer la provenance des coordonnées. Les coordonnées OpenStreetMap conservent l'identifiant et l'URL de l'objet OSM (licence ODbL 1.0). Les autres sources géographiques sont précisées dans le champ `location_source`.
+Chaque entrée renseigne `location_status` et `location_source` pour tracer la provenance des coordonnées. Les coordonnées de stade proviennent du référentiel statique WorldSoccerStadiums ; les associations club/stade/ville sont recoupées avec le jeu palomaval/football. Le nom utilisé dans la source, le pays et la méthode de rapprochement sont conservés dans `location_source`. Le rapport d'import est `data/processed/stadium_coordinates_import_report.json`.
 
 Aucune dépendance à Wikidata n'est utilisée. Les noms de stade fournis par PitchAPI ne sont pas transformés en coordonnées sans une source géographique identifiable. Une localisation de ville reste une approximation et ne doit pas être présentée comme la météo exacte au niveau de la pelouse.
 
