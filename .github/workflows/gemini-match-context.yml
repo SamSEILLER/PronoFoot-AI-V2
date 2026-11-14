@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: true
+      force_test:
+        description: "Forcer une nouvelle collecte même si cette phase est déjà enregistrée"
+        required: false
+        type: boolean
+        default: true
   workflow_run:
     workflows:
       - Collecte des cotes - matchs prochaines 48H
@@ -100,6 +105,7 @@ jobs:
       - name: Collecter les faits contextuels avec Gemini Search
         env:
           GEMINI_MATCH_IDS: ${{ inputs.test_strasbourg_brest && github.event_name == 'workflow_dispatch' && 'm_47p1ca' || '' }}
+          GEMINI_FORCE_MATCH_IDS: ${{ inputs.test_strasbourg_brest && inputs.force_test && github.event_name == 'workflow_dispatch' && 'm_47p1ca' || '' }}
         run: python -m pronofoot.gemini_context
 
       - name: Vérifier le JSON et les changements
