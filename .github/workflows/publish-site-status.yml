@@ -10,6 +10,10 @@ on:
       - "data/processed/recent-form.json"
       - "data/processed/head-to-head.json"
       - "data/processed/weather/*.json"
+      - "data/processed/season-goals.json"
+      - "data/processed/goal-predictions.json"
+      - "data/processed/match-analytics.json"
+      - "data/processed/odds/unibet/**/*.json"
       - "src/pronofoot/match_history.py"
       - "src/pronofoot/test_fixtures.py"
       - "src/pronofoot/standings.py"
@@ -31,7 +35,8 @@ permissions:
 
 jobs:
   publish:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    # Publier aussi les statuts produits par les workflows terminés en échec.
+    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) }}
     runs-on: ubuntu-latest
     steps:
       - name: Vérifier le secret de publication
@@ -64,6 +69,8 @@ jobs:
           python -m pronofoot.status
           python -m pronofoot.standings
           python -m pronofoot.match_history
+          python -m pronofoot.season_stats
+          python -m pronofoot.goal_model
           # Les fixtures publiques ne sont pas générées par un module séparé.
           # La publication porte sur les données réelles validées ci-dessous.
           test -s data/processed/site-status.json
@@ -110,6 +117,23 @@ jobs:
           )
 
           print("Prévisions météo publiables :", len(weather_matches))
+          odds_root = Path("data/processed/odds/unibet")
+          snapshots = sorted(odds_root.glob("*/snapshot-*.json")) if odds_root.exists() else []
+          odds_payload = {"provider":"Odds-API.io","bookmaker":"Unibet","generated_at_utc":None,"status":"UNAVAILABLE","events":[]}
+          if snapshots:
+              snapshot = json.loads(snapshots[-1].read_text(encoding="utf-8"))
+              odds_payload = {
+                  "provider": snapshot.get("provider", "Odds-API.io"),
+                  "bookmaker": snapshot.get("bookmaker", "Unibet"),
+                  "generated_at_utc": snapshot.get("generated_at_utc"),
+                  "status": snapshot.get("status", "UNKNOWN"),
+                  "events": snapshot.get("events", [])
+              }
+          Path("data/processed/odds_latest.json").write_text(
+              json.dumps(odds_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+          )
+          print("Snapshot Odds publié :", len(odds_payload["events"]), "événements")
+
           print("Statut :", status.get("status"))
           print("Compétitions avec classement :", len(standings.get("competitions", [])))
           for competition in standings.get("competitions", []):
@@ -120,6 +144,9 @@ jobs:
           test -s data/processed/matches_future.json
           test -s data/processed/recent-form.json
           test -s data/processed/head-to-head.json
+          test -s data/processed/season-goals.json
+          test -s data/processed/goal-predictions.json
+          test -s data/processed/odds_latest.json
 
       - name: Publier les données sur le site
         run: |
@@ -130,11 +157,18 @@ jobs:
           cp data/processed/recent-form.json public-site/data/recent-form.json
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cp data/processed/weather.json public-site/data/weather.json
+          cp data/processed/season-goals.json public-site/data/season-goals.json
+          cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
+          cp data/processed/odds_latest.json public-site/data/odds_latest.json
+          if [ -s data/processed/match-analytics.json ]; then
+            cp data/processed/match-analytics.json public-site/data/match-analytics.json
+          fi
           # Ne publier que les fichiers réellement générés et consommés par l'interface.
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json
+          if [ -f data/match-analytics.json ]; then git add data/match-analytics.json; fi
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
