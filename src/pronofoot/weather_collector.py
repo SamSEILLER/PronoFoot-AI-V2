@@ -54,7 +54,7 @@ def load_stadium_registry(path: Path = STADIUMS_FILE) -> dict[str, Any]:
 
 def save_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def _valid_coordinates(value: Any) -> bool:
