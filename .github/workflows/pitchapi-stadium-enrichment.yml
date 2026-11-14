@@ -2,6 +2,10 @@ name: Enrichissement des stades via PitchAPI
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pitchapi-stadium-enrichment.yml'
+      - 'src/pronofoot/stadium_enrichment.py'
 
 permissions:
   contents: write
