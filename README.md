@@ -7,7 +7,8 @@ Socle de collecte et de normalisation des matchs de football via PitchAPI et des
 - 12 compétitions configurées dans config/competitions.json.
 - Jusqu'aux trois dernières saisons disponibles par compétition.
 - Matchs passés et matchs à venir stockés séparément.
-- Cotes pré-match du bookmaker Unibet pour les rencontres des prochaines 48 heures.\n- Prévisions météo Open-Meteo aux horizons J-7 et J-2, rattachées au stade lorsque sa localisation est vérifiée.
+- Cotes pré-match du bookmaker Unibet pour les rencontres des prochaines 48 heures.
+- Prévisions météo Open-Meteo aux horizons J-7 et J-2, rattachées au stade lorsque sa localisation est vérifiée.
 - Réponses brutes et données normalisées conservées dans des dossiers distincts.
 - Les données sont versionnées directement sur main.
 
@@ -45,7 +46,8 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 ## Workflows GitHub Actions
 
 - **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 02:00, heure de Paris, et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
-- **Collecte des cotes - matchs prochaines 48H** : collecte Unibet et commit les snapshots bruts et traités sur `main`.\n- **Collecte météo Open-Meteo - J-7 et J-2** : se déclenche après la fin réussie du workflow Odds (ou manuellement). Elle utilise les matchs futurs PitchAPI, enrichit le référentiel des stades via Wikidata et conserve les relevés J-7/J-2.
+- **Collecte des cotes - matchs prochaines 48H** : collecte Unibet et commit les snapshots bruts et traités sur `main`.
+- **Collecte météo Open-Meteo - J-7 et J-2** : se déclenche après la fin réussie du workflow Odds (ou manuellement). Elle utilise les matchs futurs PitchAPI, enrichit le référentiel des stades via Wikidata et conserve les relevés J-7/J-2.
 - **Publication du statut vers le site public** : publie automatiquement `data/processed/site-status.json` vers `SamSEILLER/PronoFoot-AI-interface/data/site-status.json` après modification du fichier sur `main`. Requiert le secret `PUBLIC_INTERFACE_TOKEN` dans V2, avec droit `Contents: Read and write` sur le dépôt public.
 - **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
 
@@ -60,7 +62,8 @@ Le statut consolidé des sources est généré dans `data/processed/site-status.
 - src/pronofoot/season_stats.py : statistiques de saison et caractéristiques pré-match sans fuite temporelle.
 - src/pronofoot/goal_model.py : modèle de buts attendus et export JSON des matchs futurs.
 - src/pronofoot/odds_api.py : client REST Odds-API.io.
-- src/pronofoot/odds_collector.py : collecte Unibet, rapprochement, budget et persistance des snapshots.\n- src/pronofoot/weather_collector.py : résolution prudente des stades via Wikidata et collecte des prévisions Open-Meteo à J-7/J-2.
+- src/pronofoot/odds_collector.py : collecte Unibet, rapprochement, budget et persistance des snapshots.
+- src/pronofoot/weather_collector.py : résolution prudente des stades via Wikidata et collecte des prévisions Open-Meteo à J-7/J-2.
 - tests/ : tests automatisés.
 
 ## Secrets
