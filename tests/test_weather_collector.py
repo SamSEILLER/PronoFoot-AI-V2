@@ -161,3 +161,16 @@ def test_load_match_venue_registry_rejects_invalid_shape(tmp_path):
     path.write_text(json.dumps({"schema_version": 1, "venues": []}), encoding="utf-8")
     with pytest.raises(ValueError):
         load_match_venue_registry(path)
+
+
+def test_resolve_stadium_does_not_use_historical_inactive_ground_as_weather_fallback():
+    registry = {"teams": {"t_shakhtar": {"team_name": "Shakhtar Donetsk", "home_stadium": {
+        "name": "Current home venue not established", "coordinates": None,
+        "city_coordinates": None, "status": "current_home_venue_unresolved"
+    }, "historical_stadium": {
+        "name": "Donbas Arena", "coordinates": {"latitude": 48.020833, "longitude": 37.809722},
+        "status": "historical_inactive"
+    }}}}
+    result = resolve_stadium({"home_team_id": "t_shakhtar"}, registry)
+    assert result["status"] == "unverified"
+    assert result["reason"] == "no_verified_stadium_or_city_coordinates"
