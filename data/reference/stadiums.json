@@ -1809,21 +1809,19 @@
       ],
       "stadium_name": "Estádio António Coimbra da Mota",
       "stadium_coordinates": null,
-      "city": null,
-      "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "city": "Estoril",
+      "city_coordinates": {
+        "latitude": 38.7097111,
+        "longitude": -9.3897889
+      },
+      "location_status": "city_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_39JsCU",
-          "m_4QJo2o",
-          "m_2DrkEQ",
-          "m_1VHsud",
-          "m_3FfO19",
-          "m_2zZ8Yy"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.767888+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q193305",
+        "item_url": "https://www.wikidata.org/wiki/Q193305",
+        "matching_method": "exact_home_city_entity_coordinate_location_used_as_city_fallback",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:52:00Z"
       }
     },
     "t_4JHbKY": {
@@ -3666,22 +3664,20 @@
         "uefa-europa-league"
       ],
       "stadium_name": "Huvepharma Arena",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 43.53462,
+        "longitude": 26.52761
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_2R36pu",
-          "m_2x8TVG",
-          "m_4PHGfz",
-          "m_4dlcCA",
-          "m_14feOi",
-          "m_2kiDGG"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.771418+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q3625171",
+        "item_url": "https://www.wikidata.org/wiki/Q3625171",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_club_home_venue_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:52:00Z"
       }
     },
     "t_0xMlRV": {
@@ -4914,21 +4910,19 @@
       ],
       "stadium_name": "Easi Arena",
       "stadium_coordinates": null,
-      "city": null,
-      "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "city": "La Louvière",
+      "city_coordinates": {
+        "latitude": 50.4777778,
+        "longitude": 4.1880556
+      },
+      "location_status": "city_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_15S8J5",
-          "m_0FU6Yt",
-          "m_2tVQiH",
-          "m_1TYoQo",
-          "m_1xg2uy",
-          "m_4Q2Qwj"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.773711+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q211572",
+        "item_url": "https://www.wikidata.org/wiki/Q211572",
+        "matching_method": "exact_home_city_entity_coordinate_location_used_as_city_fallback",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:52:00Z"
       }
     },
     "t_3kAVv6": {
@@ -6893,8 +6887,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:48:00Z",
-      "updated_stadiums": 147,
+      "updated_at_utc": "2026-11-14T23:52:00Z",
+      "updated_stadiums": 148,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7597,20 +7591,25 @@
           "team": "Yokohama FC",
           "stadium": "NHK Spring Mitsuzawa Football Stadium",
           "item_id": "Q1749770"
+        },
+        {
+          "team": "Ludogorets Razgrad",
+          "stadium": "Huvepharma Arena",
+          "item_id": "Q3625171"
         }
       ]
     },
     "wikidata_city_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:48:00Z",
-      "updated_cities": 12,
+      "updated_at_utc": "2026-11-14T23:52:00Z",
+      "updated_cities": 14,
       "note": "City-center coordinates used only as fallback when exact home-city identity matches the club/stadium record; not represented as stadium coordinates."
     }
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 226,
-    "city_coordinates": 45,
-    "pending": 19
+    "stadium_coordinates": 227,
+    "city_coordinates": 47,
+    "pending": 16
   }
 }
