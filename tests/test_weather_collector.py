@@ -1,12 +1,47 @@
 from datetime import UTC, datetime, timedelta
 
-from pronofoot.weather_collector import parse_wikidata_point, target_stage
+from pronofoot.weather_collector import resolve_stadium, target_stage
 
 
-def test_parse_wikidata_point():
-    assert parse_wikidata_point("Point(2.333 48.867)") == (48.867, 2.333)
-    assert parse_wikidata_point("Point(200 95)") is None
-    assert parse_wikidata_point("invalid") is None
+def test_resolve_stadium_prefers_verified_stadium_coordinates():
+    registry = {"teams": {"t_home": {
+        "team_name": "Club test",
+        "stadium_name": "Stade test",
+        "stadium_coordinates": {"latitude": 48.1, "longitude": 7.2},
+        "city": "Ville test",
+        "city_coordinates": {"latitude": 48.2, "longitude": 7.3},
+    }}}
+    result = resolve_stadium({"home_team_id": "t_home"}, registry)
+    assert result["status"] == "verified"
+    assert result["location_source"] == "stadium"
+    assert result["latitude"] == 48.1
+    assert result["longitude"] == 7.2
+
+
+def test_resolve_stadium_falls_back_to_verified_city_coordinates():
+    registry = {"teams": {"t_home": {
+        "team_name": "Club test",
+        "stadium_name": "Stade test",
+        "stadium_coordinates": None,
+        "city": "Ville test",
+        "city_coordinates": {"latitude": 48.2, "longitude": 7.3},
+    }}}
+    result = resolve_stadium({"home_team_id": "t_home"}, registry)
+    assert result["status"] == "verified"
+    assert result["location_source"] == "city"
+    assert result["latitude"] == 48.2
+    assert result["longitude"] == 7.3
+
+
+def test_resolve_stadium_skips_unverified_location():
+    registry = {"teams": {"t_home": {
+        "team_name": "Club test",
+        "stadium_coordinates": None,
+        "city_coordinates": None,
+    }}}
+    result = resolve_stadium({"home_team_id": "t_home"}, registry)
+    assert result["status"] == "unverified"
+    assert result["reason"] == "no_verified_stadium_or_city_coordinates"
 
 
 def test_target_stage_j7_and_j2():
