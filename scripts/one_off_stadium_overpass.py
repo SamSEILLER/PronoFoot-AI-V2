@@ -44,7 +44,7 @@ def build_query(names: list[str]) -> str:
     escaped = [quote_regex(name) for name in sorted(set(names), key=len, reverse=True)]
     pattern = "^(?:" + "|".join(escaped) + ")$"
     return (
-        "[out:json][timeout:120];\n"
+        "[out:json][timeout:60];\n"
         "(\n"
         f'  nwr["name"~"{pattern}",i]["leisure"="stadium"];\n'
         f'  nwr["name"~"{pattern}",i]["building"="stadium"];\n'
@@ -62,7 +62,7 @@ def fetch_overpass(query: str) -> dict[str, Any]:
                 endpoint,
                 data={"data": query},
                 headers={"User-Agent": USER_AGENT},
-                timeout=240,
+                timeout=60,
             )
             response.raise_for_status()
             payload = response.json()
