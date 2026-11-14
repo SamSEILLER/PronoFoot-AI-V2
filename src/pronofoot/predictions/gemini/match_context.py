@@ -4,6 +4,7 @@ import json, os
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 from .client import GeminiContextClient
 
 ROOT = Path(os.getenv("PRONOFOOT_PROJECT_ROOT") or Path.cwd()).resolve()
@@ -43,7 +44,7 @@ def load_fixtures() -> list[dict[str, Any]]:
 
 def run_collection(now: datetime | None = None, client: GeminiContextClient | None = None) -> dict:
     current = (now or datetime.now(UTC)).astimezone(UTC)
-    today = current.date().isoformat()
+    today = current.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
     fixtures = load_fixtures()
     state = _read(STATE, {"processed": {}})
     output = _read(OUTPUT, {"provider": "Google Gemini", "schema_version": 1, "generated_at_utc": None, "matches": {}})
@@ -55,7 +56,9 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
     for match in fixtures:
         kickoff = _date(match["kickoff_utc"])
         if kickoff is None: continue
-        days = (kickoff.date() - current.date()).days
+        match_day = kickoff.astimezone(ZoneInfo("Europe/Paris")).date()
+        today_local = current.astimezone(ZoneInfo("Europe/Paris")).date()
+        days = (match_day - today_local).days
         if days < 0 or days > 7 or (days == 0 and kickoff <= current): continue
         phase = "J-2" if days <= 2 else "J-7"
         key = f'{match["match_id"]}:{phase}'
