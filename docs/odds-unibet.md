@@ -41,7 +41,7 @@ Une absence de bookmaker, de marché ou de ligne reste une absence ; aucune cote
 - COMPLETE : toutes les rencontres locales dans la fenêtre ont été rapprochées et les réponses Unibet sont présentes.
 - PARTIAL : couverture incomplète, match non rapproché/ambigu, erreur fournisseur, marché absent ou budget atteint.
 - PARTIAL_RATE_LIMITED : Odds-API.io a répondu HTTP 429 ; les appels suivants sont arrêtés.
-- NO_FIXTURES : aucun fichier de matchs futurs n'a été trouvé dans le checkout ; le collecteur s'arrête avant tout appel Odds-API.io afin de préserver le quota.
+- NO_FIXTURES : aucun match PitchAPI éligible n'est prévu dans les prochaines 48 heures. Le collecteur n'appelle pas Odds-API.io, écrit son rapport et termine normalement (succès technique, sans cote disponible).
 
 Le statut de collecte ne constitue pas une recommandation de pari ni une validation de value.
 
@@ -63,7 +63,7 @@ Secret requis dans le dépôt V2 : ODDS_API_KEY. Ne jamais placer la clé dans l
 3. Cliquer sur Run workflow, choisir main, puis confirmer.
 4. Vérifier le statut, le nombre de fichiers futurs détectés, les matchs dans la fenêtre, les marchés/lignes et les requêtes consommées dans le rapport.
 
-Si le statut est NO_FIXTURES, consulter les champs project_root, future_data_directory et future_files du rapport ainsi que l'étape de diagnostic du checkout dans les logs GitHub Actions.
+Si le statut est NO_FIXTURES, consulter les champs project_root, future_data_directory et future_files du rapport ainsi que l'étape de diagnostic du checkout. Vérifier les dates de coup d'envoi : il est normal qu'aucun match ne tombe dans la fenêtre de 48 heures.
 
 ## Limites
 
