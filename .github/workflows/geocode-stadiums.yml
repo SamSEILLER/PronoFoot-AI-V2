@@ -67,7 +67,7 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("data/reference/stadiums.json").read_text(encoding="utf-8"))
           stats = data.get("geocoding", {})
-          with open("${{ github.step_summary }}", "a", encoding="utf-8") as out:
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("## Enrichissement GPS OpenStreetMap\n\n")
               for key, value in stats.items():
                   if key != "errors":
