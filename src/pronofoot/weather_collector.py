@@ -80,6 +80,7 @@ def lookup_stadium_wikidata(team_name: str, language: str = "en") -> dict[str, A
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "{language},en". }}
     }} LIMIT 5
     """
+    time.sleep(1.0)  # Respecte une cadence prudente sur Wikidata Query Service.
     response = requests.get(
         WIKIDATA_ENDPOINT,
         params={"query": query, "format": "json"},
@@ -138,7 +139,6 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any]) -> dict[str,
         "resolved_at_utc": datetime.now(UTC).isoformat(),
     })
     registry["teams"][team_id] = result
-    time.sleep(1.0)  # Respecte une cadence prudente sur Wikidata Query Service.
     return result
 
 
@@ -160,6 +160,7 @@ def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str
         "hourly": ",".join(HOURLY_VARIABLES),
         "forecast_days": 16,
         "timezone": "auto",
+        "timeformat": "unixtime",
         "temperature_unit": "celsius",
         "wind_speed_unit": "kmh",
         "precipitation_unit": "mm",
@@ -172,24 +173,21 @@ def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str
         raise ValueError("Réponse Open-Meteo invalide : hourly.time absent.")
     target_utc = kickoff.replace(minute=0, second=0, microsecond=0)
     index = None
-    for i, local_value in enumerate(times):
+    for i, unix_value in enumerate(times):
         try:
-            local_dt = datetime.fromisoformat(local_value)
-        except (TypeError, ValueError):
+            forecast_utc = datetime.fromtimestamp(int(unix_value), UTC)
+        except (TypeError, ValueError, OverflowError):
             continue
-        # Open-Meteo renvoie l'heure locale du lieu ; on reconvertit avec le
-        # fuseau fourni par l'API afin de sélectionner le bon créneau UTC.
-        from zoneinfo import ZoneInfo
-        tz_name = payload.get("timezone")
-        if not tz_name:
-            continue
-        if local_dt.replace(tzinfo=ZoneInfo(tz_name)).astimezone(UTC) == target_utc:
+        if forecast_utc == target_utc:
             index = i
             break
     if index is None:
         raise ValueError("Créneau horaire exact du coup d'envoi absent de la prévision.")
     hourly = payload["hourly"]
-    selected = {"time_local": times[index], "time_utc": target_utc.isoformat()}
+    from zoneinfo import ZoneInfo
+    tz_name = payload.get("timezone")
+    local_time = datetime.fromtimestamp(int(times[index]), UTC).astimezone(ZoneInfo(tz_name)).isoformat() if tz_name else None
+    selected = {"time_local": local_time, "time_utc": target_utc.isoformat()}
     for key in HOURLY_VARIABLES:
         values = hourly.get(key)
         selected[key] = values[index] if isinstance(values, list) and index < len(values) else None
@@ -236,7 +234,17 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
             if not stage:
                 continue
             report["fixtures_considered"] += 1
-            stadium = resolve_stadium(match, registry)
+            try:
+                stadium = resolve_stadium(match, registry)
+            except requests.RequestException as exc:
+                report["errors"].append({
+                    "match_id": match.get("provider_match_id"),
+                    "team": match.get("home_team"),
+                    "stage": stage,
+                    "status": "STADIUM_LOOKUP_FAILED",
+                    "error": str(exc),
+                })
+                continue
             if stadium.get("status") != "verified":
                 report["unverified_stadiums"] += 1
                 report["errors"].append({
