@@ -48,6 +48,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
     today = current.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
     fixtures = load_fixtures()
     target_ids = {x.strip() for x in os.getenv("GEMINI_MATCH_IDS", "").split(",") if x.strip()}
+    force_ids = {x.strip() for x in os.getenv("GEMINI_FORCE_MATCH_IDS", "").split(",") if x.strip()}
     if target_ids:
         fixtures = [match for match in fixtures if match["match_id"] in target_ids]
     state = _read(STATE, {"processed": {}})
@@ -69,7 +70,8 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         phase = "J-2" if days <= 2 else "J-7"
         phase_counts[phase] += 1
         key = f'{match["match_id"]}:{phase}'
-        if key in processed:
+        forced = match["match_id"] in force_ids
+        if key in processed and not forced:
             skipped += 1
             continue
         if attempted >= max_requests:
@@ -86,7 +88,15 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
                 "search_queries": result["search_queries"], "usage": result["usage"], "status": "complete",
             }
             output["matches"][match["match_id"]] = record
-            processed[key] = {"status": "complete", "requested_at_utc": stamp}
+            usable_facts = [
+                fact for fact in record["facts"]
+                if fact.get("status") != "not_available" and fact.get("source_url")
+            ]
+            processed[key] = {
+                "status": "complete" if usable_facts else "no_usable_facts",
+                "requested_at_utc": stamp,
+                "usable_facts": len(usable_facts),
+            }
             succeeded += 1
             print(f'Gemini OK {match["match_id"]} {phase}: {len(record["facts"])} fait(s)')
         except Exception as exc:
@@ -99,7 +109,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         "provider": "Google Gemini", "model": getattr(api, "model", os.getenv("GEMINI_MODEL", "gemini-2.5-flash")),
         "generated_at_utc": output["generated_at_utc"], "fixtures_scanned": len(fixtures),
         "requests_attempted": attempted, "requests_succeeded": succeeded,
-        "already_processed": skipped, "max_requests_per_run": max_requests, "phase_candidates": dict(phase_counts), "target_match_ids": sorted(target_ids), "errors": errors,
+        "already_processed": skipped, "max_requests_per_run": max_requests, "phase_candidates": dict(phase_counts), "target_match_ids": sorted(target_ids), "force_match_ids": sorted(force_ids), "errors": errors,
     }
     _write(ROOT / "data/processed/gemini/collection-report.json", report)
     return report
