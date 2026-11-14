@@ -20,18 +20,23 @@ Après transfert, l'historique conserve la dernière prévision connue avant le 
 
 ## Localisation des stades
 
-Le référentiel statique `data/reference/stadiums.json` contient les clubs détectés dans les 12 fichiers historiques, identifiés par leur ID PitchAPI. Le collecteur ne consulte aucun service externe pour résoudre un club ou son stade.
+Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI, avec leur identifiant fournisseur et le nom de leur stade habituel. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile.
 
-La localisation suit cet ordre :
-1. Coordonnées GPS du stade, lorsqu'elles sont renseignées et vérifiées.
-2. Coordonnées GPS de la ville du club, lorsqu'elles sont renseignées et vérifiées.
-3. Aucune prévision si aucune de ces deux localisations n'est vérifiée.
+Les coordonnées sont stockées dans deux champs distincts :
 
-Les champs `stadium_coordinates` et `city_coordinates` restent distincts. Le relevé météo enregistre `location_source` (`stadium` ou `city`) afin de savoir quelle position a été utilisée. Les coordonnées manquantes restent nulles : elles ne sont jamais déduites du nom du club.
+- `stadium_coordinates` : latitude/longitude du stade, lorsque la correspondance géographique est vérifiée.
+- `city_coordinates` : latitude/longitude de la ville, uniquement comme solution de repli si elle est renseignée et vérifiée.
 
-Le référentiel initial recense les 290 clubs, mais les noms de stades, villes et coordonnées restent à documenter et vérifier avant activation des prévisions pour chaque club. Cette étape de constitution géographique n'est donc pas considérée comme terminée.
+Le collecteur météo n'effectue aucun géocodage à l'exécution. Il lit uniquement ce JSON statique et suit cet ordre :
+1. Coordonnées du stade.
+2. Coordonnées de la ville.
+3. Pas de prévision si aucune position vérifiée n'est disponible.
 
-Cette résolution identifie le stade habituel du club recevant. Elle ne prouve pas qu'un match donné n'a pas été déplacé ou programmé sur terrain neutre ; ces cas doivent être contrôlés avant d'interpréter la météo.
+Chaque entrée renseigne `location_status` et `location_source` pour tracer la provenance des coordonnées. Les coordonnées OpenStreetMap conservent l'identifiant et l'URL de l'objet OSM (licence ODbL 1.0). Les autres sources géographiques sont précisées dans le champ `location_source`.
+
+Aucune dépendance à Wikidata n'est utilisée. Les noms de stade fournis par PitchAPI ne sont pas transformés en coordonnées sans une source géographique identifiable. Une localisation de ville reste une approximation et ne doit pas être présentée comme la météo exacte au niveau de la pelouse.
+
+Le référentiel identifie le stade habituel du club recevant. Il ne garantit pas qu'un match donné n'a pas été déplacé ou programmé sur terrain neutre ; ces situations doivent être vérifiées avant d'interpréter la météo.
 
 ## Rapport et limites
 
