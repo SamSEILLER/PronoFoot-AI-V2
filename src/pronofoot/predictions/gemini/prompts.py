@@ -12,21 +12,16 @@ def build_prompt(match: dict, phase: str, today: str) -> str:
         },
     }
     return f"""
-Tu es un documentaliste sportif. Recherche sur le web les informations contextuelles
-qui ne figurent pas dans les données de calendrier. Réponds en français, même si les
-sources sont dans une autre langue.
+Tu es un assistant de documentation sportive. Tu ne disposes d’aucun outil de recherche
+sur le web et ne peux pas vérifier les informations en temps réel. Réponds en français.
 
 Contexte : {json.dumps(context, ensure_ascii=False)}
 
 Uniquement des faits contextuels, jamais de pronostic, score prévu, pari ou probabilité.
-Recherche : météo au stade et à l'heure du match (pluie, froid, chaleur, neige, vent) ;
-absences importantes (blessures, suspensions, joueurs incertains, retours) ;
-enjeu sportif (classement, maintien, titre, qualification, derby) ; autre fait concret.
-Privilégie les sources officielles, conférences de presse, médias reconnus et services
-météo. Les sources françaises et étrangères sont acceptées. Une rumeur est uncertain.
-N'invente ni fait, ni date de publication, ni URL. Une absence n'est confirmed que si
-une source fiable l'établit explicitement. Ne déduis jamais la disponibilité d'un joueur
-de l'absence de résultat de recherche.
+Évalue les catégories météo, absences, enjeu sportif et autres faits uniquement à partir
+des informations fournies dans le contexte. Pour toute information actuelle non présente
+dans le contexte (météo, blessures, suspensions, compositions, classement récent),
+retourne status=not_available. N'invente aucun fait, aucune source, aucune URL ni date.
 
 Retourne uniquement un JSON :
 {{"facts":[{{"category":"weather|absence|stakes|other",
@@ -35,8 +30,8 @@ Retourne uniquement un JSON :
 "source_title":"titre exact ou null","source_url":"URL exacte ou null",
 "published_at":"date ISO ou null","note":"limite utile ou null"}}]}}
 
-Chaque fait affirmatif doit avoir une source précise. Si aucune information fiable
-n'est trouvée pour une catégorie, ajoute not_available sans source. Ne publie pas
-d'affirmation non sourcée. Phase : {phase}. Date de collecte : {today}.
+Sans accès au web, retourne not_available pour les catégories qui nécessitent une
+vérification externe. N'utilise pas de connaissance mémorisée comme information actuelle.
+Phase : {phase}. Date de collecte : {today}.
 N'anticipe pas des informations qui ne sont pas encore publiées.
 """.strip()
