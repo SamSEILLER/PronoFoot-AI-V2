@@ -36,17 +36,19 @@ def country_for_team(team: dict[str, Any], countries: dict[str, str]) -> str | N
 
 
 def build_query(names: list[str]) -> str:
-    escaped = [re.escape(name) for name in sorted(set(names), key=len, reverse=True)]
+    def quote_regex(value: str) -> str:
+        # Escape only PCRE metacharacters; Overpass regex does not need escaped spaces.
+        return re.sub(r"([.^$*+?{}\\[\\]\\\\|()])", r"\\\\\\1", value)
+
+    escaped = [quote_regex(name) for name in sorted(set(names), key=len, reverse=True)]
     pattern = "^(?:" + "|".join(escaped) + ")$"
-    # Look across the common OSM name tags, but only for stadium/football features.
-    name_selector = f'[~"^(name|alt_name|official_name|old_name|short_name)$"~"{pattern}",i]'
     return (
-        "[out:json][timeout:180];\n"
-        "(\n"
-        f'  nwr["leisure"="stadium"]{name_selector};\n'
-        f'  nwr["building"="stadium"]{name_selector};\n'
-        f'  nwr["sport"~"soccer|football",i]{name_selector};\n'
-        ");\n"
+        "[out:json][timeout:120];\\n"
+        "(\\n"
+        f'  nwr["name"~"{pattern}",i]["leisure"="stadium"];\\n'
+        f'  nwr["name"~"{pattern}",i]["building"="stadium"];\\n'
+        f'  nwr["name"~"{pattern}",i]["sport"~"soccer|football",i];\\n'
+        ");\\n"
         "out center tags;"
     )
 
