@@ -63,7 +63,7 @@ Le statut consolidé des sources est généré dans `data/processed/site-status.
 - src/pronofoot/goal_model.py : modèle de buts attendus et export JSON des matchs futurs.
 - src/pronofoot/odds_api.py : client REST Odds-API.io.
 - src/pronofoot/odds_collector.py : collecte Unibet, rapprochement, budget et persistance des snapshots.
-- src/pronofoot/weather_collector.py : résolution prudente des stades via Wikidata et collecte des prévisions Open-Meteo à J-7/J-2.
+- src/pronofoot/weather_collector.py : résolution des lieux météo depuis le stade habituel du club, avec prise en charge d'un lieu spécifique de match vérifié, puis collecte Open-Meteo à J-7/J-2.
 - tests/ : tests automatisés.
 
 ## Secrets
