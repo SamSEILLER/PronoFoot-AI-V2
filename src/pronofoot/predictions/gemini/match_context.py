@@ -110,6 +110,9 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         "generated_at_utc": output["generated_at_utc"], "fixtures_scanned": len(fixtures),
         "requests_attempted": attempted, "requests_succeeded": succeeded,
         "already_processed": skipped, "max_requests_per_run": max_requests, "phase_candidates": dict(phase_counts), "target_match_ids": sorted(target_ids), "force_match_ids": sorted(force_ids), "errors": errors,
+        "grounded_searches": sum(len(record.get("search_queries", [])) for record in output["matches"].values()),
+        "grounded_sources": sum(len(record.get("grounded_sources", [])) for record in output["matches"].values()),
+        "usable_facts": sum(1 for record in output["matches"].values() for fact in record.get("facts", []) if fact.get("status") != "not_available" and fact.get("source_url")),
     }
     _write(ROOT / "data/processed/gemini/collection-report.json", report)
     return report
