@@ -7,7 +7,8 @@ Ce document décrit les workflows réellement présents dans .github/workflows/ 
 | Workflow GitHub Actions | Déclenchement | Effet |
 |---|---|---|
 | **Synchronisation des matchs PitchAPI** | Automatique chaque jour à 02:00 (Europe/Paris) et manuel | Récupère les matchs passés et futurs ; met à jour les JSON et les commit sur main |
-| **Collecte des cotes - matchs prochaines 48H** | Après toute collecte PitchAPI réussie (planifiée ou manuelle), ou lancement manuel direct | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
+| **Collecte des cotes - matchs prochaines 48H** | Planifiée ou manuelle | Réutilise les matchs futurs locaux, collecte les marchés Unibet des 48 prochaines heures et versionne les snapshots |
+| **Collecte météo Open-Meteo - J-7 et J-2** | Après la fin réussie du workflow Odds, ou lancement manuel | Résout le stade domicile via Wikidata et collecte la météo au coup d'envoi à J-7/J-2 |
 | **Audit catalogue PitchAPI** | Manuel uniquement | Vérifie le catalogue et les correspondances des compétitions ; publie les rapports en artifact sans modifier main |
 | **Publication du statut vers le site public** | Automatique après modification du statut sur main, ou manuel | Copie `site-status.json` vers le dépôt public `PronoFoot-AI-interface` et le publie sur main |
 
@@ -52,7 +53,8 @@ La fusion se fait avec provider_match_id. Les saisons et matchs existants qui ne
 - Matchs passés bruts : data/raw/pitchapi/{slug}/{season}.json.
 - Matchs passés normalisés : data/processed/matches/{slug}.json.
 - Matchs futurs bruts : data/raw/pitchapi_future/{slug}/{season}.json.
-- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.\n- Estimations pré-match : `data/processed/goal-predictions.json`, également publié dans `data/goal-predictions.json` sur le dépôt public.
+- Matchs futurs normalisés : data/processed/matches_future/{slug}.json.
+- Estimations pré-match : `data/processed/goal-predictions.json`, également publié dans `data/goal-predictions.json` sur le dépôt public.
 
 Le flux PitchAPI played est la référence pour le passage vers l'historique. La date initiale seule ne suffit pas à classer un match comme passé.
 
@@ -164,3 +166,30 @@ Ne jamais écrire les valeurs des secrets dans un fichier du dépôt, les param�
 ## 7. Stockage permanent et artifacts
 
 Les fichiers JSON dans data/ versionnés sur main constituent le stockage permanent. Les artifacts GitHub Actions sont uniquement des copies de diagnostic temporaires, conservées 30 jours.
+
+
+## 8. Collecte météo Open-Meteo
+
+Fichier : `.github/workflows/open-meteo-weather.yml`
+
+Le workflow est déclenché après la fin réussie de **Collecte des cotes - matchs prochaines 48H** (`workflow_run`) ou manuellement. Il ne bloque donc pas la collecte des cotes.
+
+### Fonctionnement
+
+1. Lit les rencontres futures PitchAPI.
+2. Sélectionne les matchs dont la date de coup d'envoi UTC est à exactement 7 jours ou 2 jours de la date d'exécution.
+3. Résout le stade de l'équipe à domicile à partir du référentiel `data/reference/stadiums.json`.
+4. Si le stade n'est pas encore connu, tente une résolution Wikidata stricte : club de football, propriété P115 (home venue), coordonnées P625. Le rapprochement se fait par libellé exact en anglais puis en français ; aucune correspondance floue n'est acceptée.
+5. Interroge Open-Meteo avec les coordonnées vérifiées et extrait les variables horaires au créneau du coup d'envoi.
+6. Enregistre les données dans `data/processed/weather/{provider_match_id}.json`.
+
+### Politique de conservation
+
+- J-7 : le relevé peut être remplacé par une nouvelle prévision J-7.
+- J-2 : le premier relevé J-2 est conservé et n'est jamais écrasé.
+- Un stade non vérifié n'entraîne aucune requête météo ; le rapport indique `LOCATION_NOT_VERIFIED`.
+- Les réponses et erreurs sont résumées dans `data/processed/weather/collection-report.json`.
+
+Le référentiel conserve les identifiants des clubs PitchAPI, le nom du stade, les coordonnées et les liens Wikidata utilisés. L'absence ou l'ambiguïté d'une correspondance reste explicite. Les rencontres disputées sur terrain neutre doivent être contrôlées : la résolution automatique par stade habituel du club recevant ne suffit pas à confirmer un changement de lieu.
+
+Open-Meteo est utilisé sans clé pour l'usage non commercial du projet. L'attribution CC BY 4.0 est conservée dans les relevés. La prévision à J-7 reste indicative et peut évoluer fortement ; J-2 est plus proche du match mais demeure une prévision, pas une observation.
