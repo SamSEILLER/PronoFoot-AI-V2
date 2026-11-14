@@ -20,7 +20,7 @@ Après transfert, l'historique conserve la dernière prévision connue avant le 
 
 ## Localisation des stades
 
-Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI. Le champ canonique `home_stadium` décrit le stade habituel du club, distinct du lieu éventuellement utilisé pour un match donné. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile. À ce jour, 79 clubs disposent de coordonnées GPS de stade vérifiées et 19 clubs supplémentaires disposent de coordonnées de ville vérifiées. 192 clubs restent sans coordonnées exploitables ; aucune coordonnée n'est inventée pour compléter artificiellement la couverture.
+Le référentiel statique `data/reference/stadiums.json` contient les 290 clubs identifiés dans les historiques PitchAPI. Le champ canonique `home_stadium` décrit le stade habituel du club, distinct du lieu éventuellement utilisé pour un match donné. Les noms de stade sont confirmés à partir de plusieurs matchs récents à domicile. À la dernière mise à jour du référentiel, 231 clubs disposent de coordonnées de stade, 52 de coordonnées de ville et 7 restent sans coordonnées exploitables. Les sept entrées dont les coordonnées ont été retirées restent volontairement exclues de la collecte tant que leur stade habituel et sa localisation ne sont pas validés.
 
 Dans chaque entrée club, `home_stadium` contient `name`, `city`, `coordinates`, `city_coordinates`, `status` et `source`. Les anciens champs plats sont conservés temporairement pour compatibilité, mais `home_stadium` devient la référence canonique. Les coordonnées de ville ne sont utilisées qu’en repli documenté.
 
