@@ -59,6 +59,10 @@ class GeminiContextClient:
         queries, sources = self._grounding_metadata(interaction)
         source_urls = {source["url"] for source in sources}
         parsed = parse_json_response(response_text, allowed_source_urls=source_urls)
+        source_titles = {source["url"]: source["title"] for source in sources}
+        for fact in parsed["facts"]:
+            if fact["source_url"] in source_titles:
+                fact["source_title"] = source_titles[fact["source_url"]]
 
         usage = self._field(interaction, "usage")
         return {
