@@ -57,7 +57,7 @@ def coordinates(item: dict[str, Any]) -> dict[str, float] | None:
 
 def find_stadium(results: list[dict[str, Any]]) -> dict[str, Any] | None:
     for item in results:
-        if item.get("category") == "leisure" and item.get("type") == "stadium":
+        if (item.get("category") or item.get("class")) == "leisure" and item.get("type") == "stadium":
             coords = coordinates(item)
             if coords:
                 return {"item": item, "coordinates": coords}
@@ -67,7 +67,7 @@ def find_stadium(results: list[dict[str, Any]]) -> dict[str, Any] | None:
 def find_city(results: list[dict[str, Any]]) -> dict[str, Any] | None:
     city_types = {"city", "town", "village", "municipality"}
     for item in results:
-        if item.get("category") == "place" and item.get("type") in city_types:
+        if (item.get("category") or item.get("class")) == "place" and item.get("type") in city_types:
             coords = coordinates(item)
             if coords:
                 return {"item": item, "coordinates": coords}
