@@ -174,3 +174,79 @@ def test_resolve_stadium_does_not_use_historical_inactive_ground_as_weather_fall
     result = resolve_stadium({"home_team_id": "t_shakhtar"}, registry)
     assert result["status"] == "unverified"
     assert result["reason"] == "no_verified_stadium_or_city_coordinates"
+
+
+
+def test_open_meteo_request_retries_timeout_then_succeeds(monkeypatch):
+    from unittest.mock import Mock
+    import requests
+    import pronofoot.weather_collector as weather
+
+    response = Mock()
+    response.status_code = 200
+    response.raise_for_status.return_value = None
+    response.json.return_value = {"hourly": {"time": []}}
+    calls = []
+
+    def fake_get(*args, **kwargs):
+        calls.append(kwargs)
+        if len(calls) == 1:
+            raise requests.Timeout("temporary timeout")
+        return response
+
+    monkeypatch.setattr(weather.requests, "get", fake_get)
+    monkeypatch.setattr(weather.time, "sleep", lambda _delay: None)
+
+    payload, attempts = weather._request_open_meteo({"latitude": 48.0})
+
+    assert payload == {"hourly": {"time": []}}
+    assert attempts == 2
+    assert len(calls) == 2
+    assert calls[0]["timeout"] == weather.REQUEST_TIMEOUT == 20
+    assert calls[0]["headers"]["User-Agent"] == weather.USER_AGENT
+
+
+def test_open_meteo_request_does_not_retry_non_transient_http_error(monkeypatch):
+    from unittest.mock import Mock
+    import requests
+    import pytest
+    import pronofoot.weather_collector as weather
+
+    response = Mock()
+    response.status_code = 400
+    error = requests.HTTPError("bad request", response=response)
+    response.raise_for_status.side_effect = error
+    calls = []
+
+    def fake_get(*args, **kwargs):
+        calls.append(kwargs)
+        return response
+
+    monkeypatch.setattr(weather.requests, "get", fake_get)
+    monkeypatch.setattr(weather.time, "sleep", lambda _delay: pytest.fail("unexpected retry"))
+
+    with pytest.raises(requests.HTTPError):
+        weather._request_open_meteo({"latitude": 48.0})
+
+    assert len(calls) == 1
+
+
+def test_open_meteo_request_stops_after_initial_attempt_and_three_retries(monkeypatch):
+    import requests
+    import pytest
+    import pronofoot.weather_collector as weather
+
+    calls = []
+    def fake_get(*args, **kwargs):
+        calls.append(kwargs)
+        raise requests.Timeout("still unavailable")
+
+    delays = []
+    monkeypatch.setattr(weather.requests, "get", fake_get)
+    monkeypatch.setattr(weather.time, "sleep", delays.append)
+
+    with pytest.raises(requests.Timeout):
+        weather._request_open_meteo({"latitude": 48.0})
+
+    assert len(calls) == 4
+    assert delays == [1.5, 3.0, 6.0]
