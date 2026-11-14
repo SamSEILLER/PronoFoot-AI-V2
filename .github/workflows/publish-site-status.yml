@@ -9,6 +9,7 @@ on:
       - "data/processed/matches_future/*.json"
       - "data/processed/recent-form.json"
       - "data/processed/head-to-head.json"
+      - "data/processed/weather/*.json"
       - "src/pronofoot/match_history.py"
       - "src/pronofoot/test_fixtures.py"
       - "src/pronofoot/standings.py"
@@ -89,6 +90,25 @@ jobs:
               encoding="utf-8",
           )
 
+          weather_dir = Path("data/processed/weather")
+          weather_matches = {}
+          if weather_dir.exists():
+              for weather_path in sorted(weather_dir.glob("*.json")):
+                  if weather_path.name == "collection-report.json":
+                      continue
+                  try:
+                      weather_record = json.loads(weather_path.read_text(encoding="utf-8"))
+                  except (OSError, ValueError):
+                      continue
+                  if isinstance(weather_record, dict) and weather_record.get("match_id"):
+                      weather_matches[str(weather_record["match_id"])] = weather_record
+          Path("data/processed/weather.json").write_text(
+              json.dumps({"schema_version": 1, "provider": "Open-Meteo", "matches": weather_matches},
+                         ensure_ascii=False, separators=(",", ":")),
+              encoding="utf-8",
+          )
+
+          print("Prévisions météo publiables :", len(weather_matches))
           print("Statut :", status.get("status"))
           print("Compétitions avec classement :", len(standings.get("competitions", [])))
           for competition in standings.get("competitions", []):
@@ -108,11 +128,12 @@ jobs:
           cp data/processed/matches_future.json public-site/data/matches_future.json
           cp data/processed/recent-form.json public-site/data/recent-form.json
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
+          cp data/processed/weather.json public-site/data/weather.json
           # Ne publier que les fichiers réellement générés et consommés par l'interface.
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
