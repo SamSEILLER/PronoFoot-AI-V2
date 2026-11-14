@@ -57,6 +57,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
     api = client or GeminiContextClient()
     attempted = succeeded = skipped = 0
     errors = []
+    max_requests = max(1, int(os.getenv('GEMINI_MAX_REQUESTS_PER_RUN', '1')))
     phase_counts: Counter[str] = Counter()
     for match in fixtures:
         kickoff = _date(match["kickoff_utc"])
@@ -69,6 +70,9 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         phase_counts[phase] += 1
         key = f'{match["match_id"]}:{phase}'
         if key in processed:
+            skipped += 1
+            continue
+        if attempted >= max_requests:
             skipped += 1
             continue
         attempted += 1
@@ -95,7 +99,7 @@ def run_collection(now: datetime | None = None, client: GeminiContextClient | No
         "provider": "Google Gemini", "model": getattr(api, "model", os.getenv("GEMINI_MODEL", "gemini-2.5-flash")),
         "generated_at_utc": output["generated_at_utc"], "fixtures_scanned": len(fixtures),
         "requests_attempted": attempted, "requests_succeeded": succeeded,
-        "already_processed": skipped, "phase_candidates": dict(phase_counts), "target_match_ids": sorted(target_ids), "errors": errors,
+        "already_processed": skipped, "max_requests_per_run": max_requests, "phase_candidates": dict(phase_counts), "target_match_ids": sorted(target_ids), "errors": errors,
     }
     _write(ROOT / "data/processed/gemini/collection-report.json", report)
     return report
