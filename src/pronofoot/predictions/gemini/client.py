@@ -11,7 +11,7 @@ class GeminiContextClient:
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
             raise RuntimeError("Secret GEMINI_API_KEY absent.")
-        self.model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+        self.model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self.client = genai.Client(api_key=api_key)
 
     @staticmethod
