@@ -70,18 +70,20 @@
         "uefa-champions-league"
       ],
       "stadium_name": "ALLWYN Arena",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 38.03715,
+        "longitude": 23.7415389
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_2pqLCB",
-          "m_18MAD7"
-        ],
-        "matches_confirming": 2,
-        "retrieved_at_utc": "2026-11-14T21:23:27.764322+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q15284032",
+        "item_url": "https://www.wikidata.org/wiki/Q15284032",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_club_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:48:00Z"
       }
     },
     "t_1iaglr": {
@@ -1554,21 +1556,19 @@
       ],
       "stadium_name": "Estadio de Mendizorroza",
       "stadium_coordinates": null,
-      "city": null,
-      "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "city": "Vitoria-Gasteiz",
+      "city_coordinates": {
+        "latitude": 42.8466667,
+        "longitude": -2.6730556
+      },
+      "location_status": "city_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_23U7CS",
-          "m_2HMhcZ",
-          "m_3NVWdj",
-          "m_0RgVtY",
-          "m_2ZPwzR",
-          "m_0Xfvtb"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.767337+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q14318",
+        "item_url": "https://www.wikidata.org/wiki/Q14318",
+        "matching_method": "exact_home_city_entity_coordinate_location_used_as_city_fallback",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:48:00Z"
       }
     },
     "t_2rAdp6": {
@@ -6796,22 +6796,20 @@
         "jp-j1-league"
       ],
       "stadium_name": "NHK Spring Mitsuzawa Football Stadium",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 35.4691667,
+        "longitude": 139.6036111
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_3jHpfU",
-          "m_02pMK6",
-          "m_1fE5P6",
-          "m_0aYIcT",
-          "m_0bKIEP",
-          "m_4I2CQG"
-        ],
-        "matches_confirming": 6,
-        "retrieved_at_utc": "2026-11-14T21:23:27.777372+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q1749770",
+        "item_url": "https://www.wikidata.org/wiki/Q1749770",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_club_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:48:00Z"
       }
     },
     "t_4BMKXx": {
@@ -6895,8 +6893,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:38:00Z",
-      "updated_stadiums": 145,
+      "updated_at_utc": "2026-11-14T23:48:00Z",
+      "updated_stadiums": 147,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7589,20 +7587,30 @@
           "team": "FCV Dender EH",
           "stadium": "DENDER Football Complex",
           "item_id": "Q2744854"
+        },
+        {
+          "team": "AEK Athens",
+          "stadium": "ALLWYN Arena",
+          "item_id": "Q15284032"
+        },
+        {
+          "team": "Yokohama FC",
+          "stadium": "NHK Spring Mitsuzawa Football Stadium",
+          "item_id": "Q1749770"
         }
       ]
     },
     "wikidata_city_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:42:00Z",
-      "updated_cities": 11,
+      "updated_at_utc": "2026-11-14T23:48:00Z",
+      "updated_cities": 12,
       "note": "City-center coordinates used only as fallback when exact home-city identity matches the club/stadium record; not represented as stadium coordinates."
     }
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 224,
-    "city_coordinates": 44,
-    "pending": 22
+    "stadium_coordinates": 226,
+    "city_coordinates": 45,
+    "pending": 19
   }
 }
