@@ -186,14 +186,14 @@ Le workflow est déclenché après la fin réussie de **Collecte des cotes - mat
 
 ### Référentiel géographique
 
-Le référentiel `data/reference/stadiums.json` est un fichier JSON statique. Il est construit à partir des 290 clubs rencontrés dans les historiques PitchAPI. Les noms de stade sont confirmés par les détails des matchs à domicile PitchAPI ; les coordonnées sont enregistrées séparément et accompagnées de leur source.
+Le référentiel `data/reference/stadiums.json` est un fichier JSON statique. Il couvre les 290 clubs rencontrés dans les historiques PitchAPI. Les noms de stade sont confirmés par les détails des matchs à domicile PitchAPI. À la dernière mise à jour, 79 clubs sur 290 disposent de coordonnées GPS de stade vérifiées ; 211 restent sans coordonnées vérifiées et ne déclenchent donc pas de prévision météo. Le bilan détaillé est conservé dans `data/processed/stadium_coordinates_import_report.json`.
 
 Sources géographiques utilisées pour les coordonnées :
-- OpenStreetMap : coordonnées d'objets de stade identifiés par correspondance exacte du nom ; licence ODbL 1.0.
-- WorldSoccerStadiums : base publique de stades avec latitude/longitude ; données dédiées au domaine public.
-- Les sources et références exactes sont conservées dans `location_source` pour chaque club.
+- WorldSoccerStadiums : base statique de stades avec latitude/longitude.
+- palomaval/football : association club/stade/ville/pays, utilisée pour confirmer certaines correspondances et les changements de nom du même stade.
+- Les sources, le nom du stade dans la source et la méthode de rapprochement sont conservés dans `location_source` pour chaque club.
 
-Aucune interrogation Wikidata n'est effectuée par le collecteur météo ou par l'application. Aucune API de géocodage n'est appelée pendant l'utilisation du site : les coordonnées sont versionnées dans le JSON.
+Aucune dépendance à Wikidata ni aucun appel de géocodage n'est utilisé par le collecteur météo ou par l'application. Les coordonnées sont versionnées dans le JSON.
 
 ### Priorité et fiabilité de la localisation
 
