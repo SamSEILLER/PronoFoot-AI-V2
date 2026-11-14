@@ -13,7 +13,7 @@ TEAMS = {"Strasbourg", "Brest", "both", "null", None}
 def parse_json_response(text: str, allowed_source_urls: set[str] | None = None) -> dict:
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Réponse Gemini vide.")
-    cleaned = re.sub(r"^\`\`\`(?:json)?\s*|\s*\`\`\`$", "", text.strip(), flags=re.I)
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip(), flags=re.I)
     try:
         payload = json.loads(cleaned)
     except json.JSONDecodeError as exc:
