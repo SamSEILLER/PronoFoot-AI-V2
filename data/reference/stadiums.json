@@ -1835,20 +1835,20 @@
         "pt-primeira-liga"
       ],
       "stadium_name": "Estádio José Gomes",
-      "stadium_coordinates": null,
+      "stadium_coordinates": {
+        "latitude": 38.75208,
+        "longitude": -9.22798
+      },
       "city": null,
       "city_coordinates": null,
-      "location_status": "stadium_name_verified_pitchapi_coordinates_pending",
+      "location_status": "stadium_coordinates_verified_wikidata",
       "location_source": {
-        "provider": "PitchAPI match details",
-        "match_ids": [
-          "m_0FPJr3",
-          "m_36YLPP",
-          "m_0LebFh",
-          "m_2U22LK"
-        ],
-        "matches_confirming": 4,
-        "retrieved_at_utc": "2026-11-14T21:23:27.767941+00:00"
+        "provider": "Wikidata",
+        "item_id": "Q3059095",
+        "item_url": "https://www.wikidata.org/wiki/Q3059095",
+        "matching_method": "exact_stadium_entity_with_coordinate_location_and_club_occupant_match",
+        "coordinate_property": "P625",
+        "retrieved_at_utc": "2026-11-14T23:30:00Z"
       }
     },
     "t_21IR9d": {
@@ -6911,8 +6911,8 @@
     },
     "wikidata_stadium_coordinates": {
       "provider": "Wikidata",
-      "updated_at_utc": "2026-11-14T23:22:00Z",
-      "updated_stadiums": 138,
+      "updated_at_utc": "2026-11-14T23:30:00Z",
+      "updated_stadiums": 139,
       "note": "One-time static enrichment only. Wikidata is not queried at runtime. Only identified venue entities with coordinate data and a checked club/venue relationship are imported. Temporary/neutral or mismatched venues are excluded.",
       "source": "https://www.wikidata.org/",
       "matching_method": "exact_stadium_name_and_verified_club_stadium_association",
@@ -7570,6 +7570,11 @@
           "team": "Viking",
           "stadium": "Lyse Arena",
           "item_id": "Q1417248"
+        },
+        {
+          "team": "Estrela da Amadora",
+          "stadium": "Estádio José Gomes",
+          "item_id": "Q3059095"
         }
       ]
     },
@@ -7582,8 +7587,8 @@
   },
   "coordinate_coverage": {
     "total_clubs": 290,
-    "stadium_coordinates": 217,
+    "stadium_coordinates": 218,
     "city_coordinates": 39,
-    "pending": 34
+    "pending": 33
   }
 }
