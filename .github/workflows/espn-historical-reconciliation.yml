@@ -1,20 +1,11 @@
 name: Rapprochement historique ESPN et PitchAPI
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/pronofoot/espn_historical.py"
-      - "src/pronofoot/espn_audit.py"
-      - "src/pronofoot/match_analytics.py"
-      - "tests/test_espn_historical.py"
-      - ".github/workflows/espn-historical-reconciliation.yml"
-      - "data/processed/matches/**"
-      - "data/processed/match-analytics.json"
   workflow_dispatch:
-  schedule:
-    # Exécution quotidienne à 05:30 UTC (06:30 à Paris en hiver, 07:30 en été).
-    - cron: "30 5 * * *"
+  workflow_run:
+    workflows: ["Collecte des compositions PitchAPI"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -52,6 +43,18 @@ jobs:
         run: |
           python -m json.tool data/processed/espn-pitchapi-historical.json > /dev/null
           git diff --check
+      - name: Versionner le rapport ESPN dans V2
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/espn-pitchapi-historical.json
+          if git diff --cached --quiet; then
+            echo "Rapport ESPN inchangé."
+          else
+            git commit -m "data: publish ESPN historical reconciliation"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - name: Publier le rapport de diagnostic
         uses: actions/upload-artifact@v4
         with:
