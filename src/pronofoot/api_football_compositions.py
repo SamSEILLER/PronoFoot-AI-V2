@@ -11,6 +11,7 @@ import json
 import os
 import re
 import unicodedata
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -34,8 +35,14 @@ class APIFootballClient:
             raise ValueError("API_FOOTBALL_KEY est requis.")
         self.session = session or requests.Session()
         self.session.headers.update({"x-apisports-key": self.api_key, "Accept": "application/json"})
+        self._last_request_at = 0.0
+        self._minimum_request_interval = 6.2  # forfait actuel : 10 requêtes/minute
 
     def get(self, endpoint: str, params: dict[str, Any]) -> dict[str, Any]:
+        elapsed = time.monotonic() - self._last_request_at
+        if self._last_request_at and elapsed < self._minimum_request_interval:
+            time.sleep(self._minimum_request_interval - elapsed)
+        self._last_request_at = time.monotonic()
         try:
             response = self.session.get(
                 f"{BASE_URL}/{endpoint.lstrip('/')}", params=params, timeout=30
@@ -241,6 +248,14 @@ def collect_api_football_compositions(
             report["squads_provided"] += 1
         elif squads_status == "partial":
             report["squads_partial"] += 1
+        for side, squad in (("home", home_squad), ("away", away_squad)):
+            if squad.get("status") == "collection_error":
+                report["errors"].append({
+                    "match_id": str(match_id),
+                    "snapshot": snapshot,
+                    "stage": f"{side}_squad",
+                    "detail": squad.get("error_detail"),
+                })
 
         date_key = kickoff.date().isoformat()
         record: dict[str, Any] = {
