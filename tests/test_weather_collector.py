@@ -202,7 +202,7 @@ def test_open_meteo_request_retries_timeout_then_succeeds(monkeypatch):
     assert payload == {"hourly": {"time": []}}
     assert attempts == 2
     assert len(calls) == 2
-    assert calls[0]["timeout"] == weather.REQUEST_TIMEOUT == 20
+    assert calls[0]["timeout"] == weather.REQUEST_TIMEOUT == 45
     assert calls[0]["headers"]["User-Agent"] == weather.USER_AGENT
 
 
@@ -231,7 +231,7 @@ def test_open_meteo_request_does_not_retry_non_transient_http_error(monkeypatch)
     assert len(calls) == 1
 
 
-def test_open_meteo_request_stops_after_initial_attempt_and_three_retries(monkeypatch):
+def test_open_meteo_request_stops_after_initial_attempt_and_four_retries(monkeypatch):
     import requests
     import pytest
     import pronofoot.weather_collector as weather
