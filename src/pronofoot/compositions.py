@@ -72,7 +72,7 @@ def probe_recent_pitchapi_lineups(
     matches_root: Path = Path("data/processed/matches_future"),
     output_path: Path = Path("data/processed/compositions/pitchapi-recent-probe.json"),
     now: datetime | None = None,
-    limit: int = 5,
+    limit: int = 10,
 ) -> dict[str, Any]:
     """Sonde les matchs futurs les plus proches sans créer d'instantanés."""
     current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
