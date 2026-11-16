@@ -15,7 +15,7 @@ from typing import Any
 
 import requests
 
-from .espn_audit import BASE, HEADERS, LEAGUES, TIMEOUT, find_match, get_json, read_fixtures
+from .espn_audit import BASE, LEAGUES, find_match, get_json, read_fixtures, event_teams
 
 MAX_MATCHES_PER_LEAGUE = int(os.getenv("ESPN_HISTORICAL_MATCHES_PER_LEAGUE", "5"))
 FINISHED = {"finished", "ft", "full_time", "fulltime", "played", "completed",
@@ -237,9 +237,7 @@ def reconcile_historical(
             else:
                 report["summary"]["matches_matched"] += 1
                 event_id = str(event.get("id") or "")
-                espn_home, espn_away, _ = __import__(
-                    "pronofoot.espn_audit", fromlist=["event_teams"]
-                ).event_teams(event)
+                espn_home, espn_away, _ = event_teams(event)
                 espn_score = _event_score(event)
                 score_conflict = (
                     espn_score != (int(fixture["home_score"]), int(fixture["away_score"]))
