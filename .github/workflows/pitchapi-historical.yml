@@ -82,7 +82,9 @@ jobs:
           # Ajouter uniquement les chemins réellement présents dans le workspace.
           [ ! -e data/raw/pitchapi ] || git add -A -- data/raw/pitchapi
           [ ! -e data/raw/pitchapi_future ] || git add -A -- data/raw/pitchapi_future
+          [ ! -e data/raw/pitchapi_dates ] || git add -A -- data/raw/pitchapi_dates
           [ ! -e data/processed/matches ] || git add -A -- data/processed/matches
+          [ ! -e data/processed/pitchapi-incremental-state.json ] || git add -A -- data/processed/pitchapi-incremental-state.json
           [ ! -e data/processed/matches_future ] || git add -A -- data/processed/matches_future
           [ ! -e data/processed/recent-form.json ] || git add -A -- data/processed/recent-form.json
           [ ! -e data/processed/head-to-head.json ] || git add -A -- data/processed/head-to-head.json
@@ -107,7 +109,9 @@ jobs:
           path: |
             data/raw/pitchapi/
             data/raw/pitchapi_future/
+            data/raw/pitchapi_dates/
             data/processed/matches/
+            data/processed/pitchapi-incremental-state.json
             data/processed/matches_future/
             data/processed/recent-form.json
             data/processed/head-to-head.json
