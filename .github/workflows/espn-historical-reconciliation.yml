@@ -6,9 +6,11 @@ on:
     paths:
       - "src/pronofoot/espn_historical.py"
       - "src/pronofoot/espn_audit.py"
+      - "src/pronofoot/match_analytics.py"
       - "tests/test_espn_historical.py"
       - ".github/workflows/espn-historical-reconciliation.yml"
       - "data/processed/matches/**"
+      - "data/processed/match-analytics.json"
   workflow_dispatch:
   schedule:
     - cron: "30 5 * * 1"
