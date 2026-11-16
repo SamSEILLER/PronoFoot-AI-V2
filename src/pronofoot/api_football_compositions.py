@@ -410,6 +410,14 @@ def collect_api_football_compositions(
                     "stage": f"{side}_squad",
                     "detail": squad.get("error_detail"),
                 })
+        for side, injury_data in (("home", home_team_injuries), ("away", away_team_injuries)):
+            if injury_data.get("status") == "collection_error":
+                report["errors"].append({
+                    "match_id": str(match_id),
+                    "snapshot": snapshot,
+                    "stage": f"{side}_team_injuries",
+                    "detail": injury_data.get("error_detail"),
+                })
 
         date_key = kickoff.date().isoformat()
         record: dict[str, Any] = {
@@ -442,7 +450,7 @@ def collect_api_football_compositions(
             record.update({
                 "mapping_status": "outside_plan_window",
                 "injuries_status": "plan_limited",
-                "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Les effectifs sont collectés séparément ; les absences seront vérifiées à J-1.",
+                "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Les signalements d'indisponibilité sont aussi recherchés par équipe et saison ; la confirmation match-spécifique reste attendue à J-1.",
             })
             report["plan_limited"] += 1
             if squads_status == "not_provided":
