@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from pronofoot.compositions import _has_lineup_players, _parse_kickoff, _snapshot_for
-from pronofoot.api_football_compositions import _fixture_for_match, _team_key
+from pronofoot.api_football_compositions import _collect_team_squad, _fixture_for_match, _team_key
 
 
 def test_pitchapi_snapshot_windows():
@@ -48,3 +48,22 @@ def test_lineup_metadata_is_not_mistaken_for_player_lists():
     assert _has_lineup_players(metadata) is False
     metadata["home"]["starters"] = [{"name": "Player A"}]
     assert _has_lineup_players(metadata) is True
+
+
+
+def test_collect_team_squad_uses_api_football_squads_endpoint(tmp_path):
+    class FakeClient:
+        def get(self, endpoint, params):
+            if endpoint == "teams":
+                return {"response": [{"team": {"id": 42, "name": "Paris Saint-Germain"}}]}
+            if endpoint == "players/squads":
+                assert params == {"team": 42}
+                return {"response": [{"team": {"id": 42}, "players": [{"id": 7, "name": "Player"}]}]}
+            raise AssertionError(endpoint)
+
+    now = datetime(2026, 11, 16, tzinfo=timezone.utc)
+    result = _collect_team_squad(FakeClient(), "Paris Saint-Germain", tmp_path, now, {})
+    assert result["status"] == "provided"
+    assert result["team_id"] == 42
+    assert result["players"][0]["name"] == "Player"
+    assert (tmp_path / "parissaintgermain.json").exists()
