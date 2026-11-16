@@ -18,7 +18,7 @@ jobs:
   collect:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     env:
       PRONOFOOT_PROJECT_ROOT: ${{ github.workspace }}
     steps:
@@ -39,7 +39,24 @@ jobs:
           python -m pip install .
 
       - name: Collecter la météo des matchs à J-7 et J-2
+        id: weather
+        continue-on-error: true
         run: python -m pronofoot.weather_collector
+
+      - name: Vérifier le rapport météo et signaler une collecte partielle
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report_path = Path("data/processed/weather/collection-report.json")
+          if not report_path.is_file():
+              raise SystemExit("Rapport météo absent : impossible de vérifier la collecte.")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          print("Statut météo :", report.get("status"))
+          print("Prévisions sauvegardées :", report.get("forecasts_saved"))
+          print("Erreurs :", len(report.get("errors", [])))
+          PY
 
       - name: Vérifier les changements
         run: git diff --check
@@ -77,6 +94,16 @@ jobs:
               if report.get("errors"):
                   out.write(f"- Anomalies : {len(report['errors'])}\n")
           PY
+          fi
+
+      - name: Conclure selon le résultat météo réel
+        if: always()
+        env:
+          WEATHER_STEP_OUTCOME: ${{ steps.weather.outcome }}
+        run: |
+          if [ "$WEATHER_STEP_OUTCOME" != "success" ]; then
+            echo "::error::La collecte météo est partielle ou en échec. Les données valides ont été conservées, mais la chaîne doit signaler l'anomalie."
+            exit 1
           fi
 
       - name: Artifact de diagnostic
