@@ -1,17 +1,10 @@
 name: Collecte des compositions PitchAPI
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/pronofoot/compositions.py"
-      - "src/pronofoot/pitchapi.py"
-      - "data/processed/matches_future/**"
-      - ".github/workflows/pitchapi-compositions.yml"
   workflow_dispatch:
   schedule:
-    # Trois passages quotidiens pour capter les fenêtres J-7, J-2 et J-1.
-    - cron: "0 6,12,18 * * *"
+    # Une collecte automatique quotidienne à 06:00 UTC.
+    - cron: "0 6 * * *"
 
 permissions:
   contents: write
