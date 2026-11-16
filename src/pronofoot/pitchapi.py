@@ -81,3 +81,19 @@ class PitchAPIClient:
         if status not in {"played", "upcoming", "all"}:
             raise ValueError("status doit être 'played', 'upcoming' ou 'all'.")
         return self.get_json(f"/v1/leagues/{league_id}/matches", params={"season": season, "status": status})
+
+    def get_matches_by_date(self, match_date: str, status: str = "played") -> dict[str, Any]:
+        """Liste les matchs couverts par PitchAPI pour une date UTC donnée."""
+        from datetime import date
+
+        if not isinstance(match_date, str):
+            raise ValueError("match_date doit être une date YYYY-MM-DD.")
+        try:
+            parsed = date.fromisoformat(match_date)
+        except ValueError as exc:
+            raise ValueError("match_date doit être une date YYYY-MM-DD valide.") from exc
+        if parsed.isoformat() != match_date:
+            raise ValueError("match_date doit être au format YYYY-MM-DD.")
+        if status not in {"played", "upcoming", "all"}:
+            raise ValueError("status doit être 'played', 'upcoming' ou 'all'.")
+        return self.get_json(f"/v1/date/{match_date}", params={"status": status})
