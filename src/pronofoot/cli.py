@@ -111,11 +111,10 @@ def run_historical_collection(
             existing_records = loaded
 
         for season in season_values:
-            existing_count = len({
-                str(item.get("provider_match_id"))
+            existing_count = sum(
+                str(item.get("season") or "") == season
                 for item in existing_records
-                if str(item.get("season") or "") == season and item.get("provider_match_id") is not None
-            })
+            )
             expected_count = previous_counts.get((str(competition["slug"]), season))
             needs_bootstrap = (
                 existing_count == 0 and (expected_count is None or expected_count > 0)
@@ -141,6 +140,8 @@ def run_historical_collection(
                 "competition": competition.get("slug"),
                 "season": season,
                 "reason": "missing_or_incomplete_local_season",
+                "existing_matches_before": existing_count,
+                "previous_report_expected": expected_count,
                 "matches_downloaded": len(played_records),
             })
 
