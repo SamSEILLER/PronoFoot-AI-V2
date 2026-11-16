@@ -20,6 +20,7 @@ import requests
 
 BASE_URL = "https://v3.football.api-sports.io"
 SQUAD_CACHE_TTL = timedelta(days=7)
+INJURY_CACHE_TTL = timedelta(hours=4)
 COMPETITION_COUNTRY = {
     "Premier League": "England",
     "Bundesliga": "Germany",
@@ -237,6 +238,80 @@ def _collect_team_squad(
     return result
 
 
+def _collect_team_injuries(
+    client: APIFootballClient,
+    squad: dict[str, Any],
+    season: int,
+    target_date: str,
+    cache_root: Path,
+    now: datetime,
+    memory_cache: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    team_id = squad.get("team_id")
+    if team_id is None:
+        return {"status": "team_id_unavailable", "records": [], "message": "Identifiant API-Football de l'équipe indisponible."}
+    cache_key = f"{team_id}_{season}"
+    if cache_key in memory_cache:
+        cached = memory_cache[cache_key]
+    else:
+        cache_path = cache_root / f"injuries_{cache_key}.json"
+        cached = None
+        try:
+            candidate = json.loads(cache_path.read_text(encoding="utf-8"))
+            collected = _parse_time(candidate.get("collected_at_utc"))
+            if collected is not None and now - collected <= INJURY_CACHE_TTL:
+                cached = candidate
+        except (OSError, ValueError):
+            cached = None
+        if cached is None:
+            try:
+                payload = client.get("injuries", {"team": team_id, "season": season})
+                cached = {
+                    "collected_at_utc": now.isoformat(),
+                    "response": payload.get("response", []),
+                    "status": "fetched",
+                }
+                cache_root.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(json.dumps(cached, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            except Exception as exc:
+                return {
+                    "status": "collection_error",
+                    "records": [],
+                    "message": f"Erreur API-Football injuries équipe : {type(exc).__name__}",
+                    "error_detail": str(exc)[:500],
+                }
+        memory_cache[cache_key] = cached
+
+    values = cached.get("response", [])
+    if not isinstance(values, list):
+        values = []
+    matching = []
+    for item in values:
+        if not isinstance(item, dict):
+            continue
+        item_team = item.get("team") if isinstance(item.get("team"), dict) else {}
+        fixture = item.get("fixture") if isinstance(item.get("fixture"), dict) else {}
+        fixture_time = _parse_time(fixture.get("date"))
+        if item_team.get("id") == team_id and fixture_time is not None and fixture_time.date().isoformat() == target_date:
+            matching.append(item)
+    if matching:
+        status = "provided"
+        message = None
+    elif values:
+        status = "no_match_specific_records"
+        message = "L'API a retourné des signalements pour l'équipe, mais aucun n'est rattaché à la date de ce match."
+    else:
+        status = "not_provided"
+        message = "Aucun signalement d'indisponibilité retourné pour cette équipe et cette saison."
+    return {
+        "status": status,
+        "records": matching,
+        "team_records_count": len(values),
+        "collected_at_utc": cached.get("collected_at_utc"),
+        "message": message,
+    }
+
+
 def collect_api_football_compositions(
     matches: list[dict[str, Any]],
     output_root: Path = Path("data/processed/compositions/api_football"),
@@ -257,7 +332,9 @@ def collect_api_football_compositions(
     client = APIFootballClient(api_key=api_key)
     fixtures_by_date: dict[str, list[dict[str, Any]]] = {}
     memory_cache: dict[str, dict[str, Any]] = {}
+    injury_memory_cache: dict[str, dict[str, Any]] = {}
     cache_root = output_root.parent / "api_football_cache"
+    injury_cache_root = output_root.parent / "api_football_injuries_cache"
     report: dict[str, Any] = {
         "provider": "API-Football",
         "status": "COMPLETE",
@@ -265,6 +342,8 @@ def collect_api_football_compositions(
         "squads_provided": 0,
         "squads_partial": 0,
         "injuries_provided": 0,
+        "team_injuries_provided": 0,
+        "team_injuries_errors": 0,
         "mapping_not_found": 0,
         "plan_limited": 0,
         "errors": [],
@@ -286,7 +365,7 @@ def collect_api_football_compositions(
             except (OSError, ValueError):
                 previous = {}
             # Un instantané complet ne doit jamais être remplacé.
-            if previous.get("squads_status") == "provided" and previous.get("snapshot") == snapshot:
+            if previous.get("squads_status") == "provided" and previous.get("team_injuries_status") in {"provided", "not_provided"} and previous.get("snapshot") == snapshot:
                 continue
 
         home_squad = _collect_team_squad(
@@ -306,6 +385,23 @@ def collect_api_football_compositions(
             report["squads_provided"] += 1
         elif squads_status == "partial":
             report["squads_partial"] += 1
+        target_date = kickoff.date().isoformat()
+        season = kickoff.year
+        home_team_injuries = _collect_team_injuries(
+            client, home_squad, season, target_date, injury_cache_root, current, injury_memory_cache
+        )
+        away_team_injuries = _collect_team_injuries(
+            client, away_squad, season, target_date, injury_cache_root, current, injury_memory_cache
+        )
+        team_injuries_status = (
+            "provided" if home_team_injuries.get("status") == "provided" or away_team_injuries.get("status") == "provided"
+            else "collection_error" if home_team_injuries.get("status") == "collection_error" or away_team_injuries.get("status") == "collection_error"
+            else "not_provided"
+        )
+        if team_injuries_status == "provided":
+            report["team_injuries_provided"] += 1
+        elif team_injuries_status == "collection_error":
+            report["team_injuries_errors"] += 1
         for side, squad in (("home", home_squad), ("away", away_squad)):
             if squad.get("status") == "collection_error":
                 report["errors"].append({
@@ -330,6 +426,9 @@ def collect_api_football_compositions(
             "fixture_id": None,
             "mapping_status": "not_checked",
             "squads_status": squads_status,
+            "team_injuries_status": team_injuries_status,
+            "home_team_injuries": home_team_injuries,
+            "away_team_injuries": away_team_injuries,
             "home_squad": home_squad,
             "away_squad": away_squad,
             "lineups_status": "not_collected_until_official_lineup_window",
