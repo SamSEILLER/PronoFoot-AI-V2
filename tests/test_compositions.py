@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from pronofoot.compositions import _parse_kickoff, _snapshot_for
+from pronofoot.compositions import _has_lineup_players, _parse_kickoff, _snapshot_for
 from pronofoot.api_football_compositions import _fixture_for_match, _team_key
 
 
@@ -37,3 +37,14 @@ def test_fixture_matching_requires_both_teams_and_close_kickoff():
     assert _fixture_for_match(fixtures, match)["fixture"]["id"] == 123
     fixtures[0]["teams"]["away"]["name"] = "AS Monaco"
     assert _fixture_for_match(fixtures, match) is None
+
+
+
+def test_lineup_metadata_is_not_mistaken_for_player_lists():
+    metadata = {
+        "home": {"formation": "", "confirmed": False, "starters": None, "subs": None},
+        "away": {"formation": "", "confirmed": False, "starters": None, "subs": None},
+    }
+    assert _has_lineup_players(metadata) is False
+    metadata["home"]["starters"] = [{"name": "Player A"}]
+    assert _has_lineup_players(metadata) is True
