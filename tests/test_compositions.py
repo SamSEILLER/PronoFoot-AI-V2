@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from pronofoot.compositions import _has_lineup_players, _parse_kickoff, _snapshot_for
-from pronofoot.api_football_compositions import _collect_team_squad, _fixture_for_match, _team_key
+from pronofoot.api_football_compositions import _collect_team_injuries, _collect_team_squad, _fixture_for_match, _team_key
 
 
 def test_pitchapi_snapshot_windows():
@@ -69,3 +69,31 @@ def test_collect_team_squad_uses_api_football_squads_endpoint(tmp_path):
     assert result["team_id"] == 42
     assert result["players"][0]["name"] == "Player"
     assert (tmp_path / "parissaintgermain.json").exists()
+
+
+
+def test_team_season_injuries_are_filtered_to_target_match_date(tmp_path):
+    class FakeClient:
+        def get(self, endpoint, params):
+            assert endpoint == "injuries"
+            assert params == {"team": 42, "season": 2026}
+            return {"response": [
+                {
+                    "team": {"id": 42},
+                    "fixture": {"date": "2026-11-23T19:45:00+00:00"},
+                    "player": {"name": "Player A", "type": "Missing Fixture", "reason": "Suspended"},
+                },
+                {
+                    "team": {"id": 42},
+                    "fixture": {"date": "2026-11-15T19:45:00+00:00"},
+                    "player": {"name": "Player B", "type": "Questionable", "reason": "Injured"},
+                },
+            ]}
+
+    now = datetime(2026, 11, 16, tzinfo=timezone.utc)
+    result = _collect_team_injuries(
+        FakeClient(), {"team_id": 42}, 2026, "2026-11-23", tmp_path, now, {}
+    )
+    assert result["status"] == "provided"
+    assert len(result["records"]) == 1
+    assert result["records"][0]["player"]["name"] == "Player A"
