@@ -6,6 +6,11 @@ on:
     paths:
       - "src/pronofoot/espn_audit.py"
       - ".github/workflows/espn-audit.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/pronofoot/espn_audit.py"
+      - ".github/workflows/espn-audit.yml"
   workflow_dispatch:
 
 permissions:

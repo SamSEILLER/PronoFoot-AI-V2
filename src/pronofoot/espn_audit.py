@@ -10,7 +10,7 @@ import json
 import re
 import time
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -36,10 +36,41 @@ MAX_MATCHES_PER_LEAGUE = 2
 HEADERS = {"User-Agent": "PronoFoot-AI-ESPN-Audit/1.0", "Accept": "application/json"}
 
 
+# Canonical aliases are deliberately limited to well-known display-name variants.
+# They improve provider reconciliation without changing source team names or IDs.
+TEAM_ALIASES = {
+    "bayernmunchen": "bayernmunich",
+    "bayernmunich": "bayernmunich",
+    "1fckoln": "fckoln",
+    "fckoln": "fckoln",
+    "fccologne": "fckoln",
+    "fcologne": "fckoln",
+    "alaves": "alaves",
+    "deportivoalaves": "alaves",
+    "deportivoacoruna": "deportivolacoruna",
+    "deportivolacoruna": "deportivolacoruna",
+    "deportivodelacoruna": "deportivolacoruna",
+    "sttruiden": "sinttruiden",
+    "sinttruiden": "sinttruiden",
+    "sinttruidense": "sinttruiden",
+}
+
+
 def norm(value: Any) -> str:
     value = unicodedata.normalize("NFKD", str(value or ""))
     value = "".join(c for c in value if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9]", "", value.casefold())
+    normalized = re.sub(r"[^a-z0-9]", "", value.casefold())
+    return TEAM_ALIASES.get(normalized, normalized)
+
+
+def parse_event_datetime(event: dict[str, Any]) -> datetime | None:
+    raw = event.get("date")
+    if not raw:
+        return None
+    try:
+        return datetime.fromisoformat(str(raw).replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        return None
 
 
 def get_json(session: requests.Session, url: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -96,8 +127,20 @@ def event_teams(event: dict[str, Any]) -> tuple[str, str, list[dict[str, Any]]]:
 
 def find_match(events: list[dict[str, Any]], fixture: dict[str, Any]) -> tuple[dict[str, Any] | None, float]:
     target = (norm(fixture.get("home_team")), norm(fixture.get("away_team")))
+    kickoff = None
+    try:
+        kickoff = datetime.fromisoformat(str(fixture.get("kickoff_utc")).replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        pass
+
     best, best_score = None, 0.0
     for event in events:
+        event_time = parse_event_datetime(event)
+        # ESPN's scoreboard date is league-local, while fixture files use UTC.
+        # Adjacent-day candidates are accepted only when kickoff timestamps agree.
+        if kickoff is not None and event_time is not None:
+            if abs((event_time - kickoff).total_seconds()) > 8 * 60 * 60:
+                continue
         home, away, _ = event_teams(event)
         score = (difflib.SequenceMatcher(None, target[0], norm(home)).ratio()
                  + difflib.SequenceMatcher(None, target[1], norm(away)).ratio()) / 2
@@ -204,7 +247,10 @@ def main() -> None:
             by_date.setdefault(date_key, []).append(fixture)
 
         events_by_date: dict[str, list[dict[str, Any]]] = {}
-        for date_key in by_date:
+
+        def load_scoreboard(date_key: str) -> list[dict[str, Any]]:
+            if date_key in events_by_date:
+                return events_by_date[date_key]
             result = get_json(session, f"{BASE}/{league_id}/scoreboard", {"dates": date_key, "limit": 100})
             payload = result.get("payload", {})
             events = payload.get("events", []) if isinstance(payload, dict) else []
@@ -214,20 +260,36 @@ def main() -> None:
                 "json": result.get("json", False), "event_count": len(events_by_date[date_key]),
                 "top_level_keys": result.get("top_level_keys"),
                 "error_excerpt": result.get("body_excerpt"),
+                "lookup_reason": "fixture_utc_date_or_adjacent_local_date",
             })
             if result.get("http_status") == 200:
                 report["summary"]["scoreboard_http_200"] += 1
             time.sleep(0.15)
+            return events_by_date[date_key]
+
+        for date_key in by_date:
+            load_scoreboard(date_key)
 
         for fixture in candidates:
             report["summary"]["matches_checked"] += 1
             date_key = str(fixture.get("kickoff_utc", ""))[:10].replace("-", "")
             event, confidence = find_match(events_by_date.get(date_key, []), fixture)
+            searched_dates = [date_key]
+            if event is None:
+                base_date = datetime.strptime(date_key, "%Y%m%d")
+                for offset in (-1, 1):
+                    adjacent_key = (base_date + timedelta(days=offset)).strftime("%Y%m%d")
+                    searched_dates.append(adjacent_key)
+                    adjacent_events = load_scoreboard(adjacent_key)
+                    event, confidence = find_match(adjacent_events, fixture)
+                    if event is not None:
+                        break
             match_result: dict[str, Any] = {
                 "pitchapi_match_id": fixture.get("provider_match_id") or fixture.get("match_id"),
                 "date": fixture.get("date"), "kickoff_utc": fixture.get("kickoff_utc"),
                 "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
                 "espn_match_confidence": round(confidence, 3), "matched": event is not None,
+                "scoreboard_dates_searched": searched_dates,
             }
             if event is not None:
                 report["summary"]["matches_matched"] += 1
