@@ -7,16 +7,16 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Workflow | Déclenchement | Rôle |
 |---|---|---|
 | Synchronisation des matchs PitchAPI | Cron quotidien (garde-fou 02:00 Europe/Paris) ou manuel | Collecte les matchs passés/futurs, calcule statistiques et prévisions de buts, versionne les données dans V2 |
-| Collecte des cotes - matchs prochaines 48H | Cron quotidien ou manuel | Collecte les marchés Unibet et versionne snapshots et rapports dans V2 |
-| Collecte météo Open-Meteo - J-7 et J-2 | Après le workflow Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
-| Publication des données du site public | Après PitchAPI, Odds ou météo (`workflow_run`) ; manuel | Régénère et publie les JSON dans `SamSEILLER/PronoFoot-AI-interface` |
+| Collecte des cotes - matchs prochaines 48H | Après la fin de PitchAPI ou manuel | Collecte les marchés Unibet et versionne snapshots et rapports dans V2 |
+| Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
+| Publication des données du site public | Après ESPN / PitchAPI (`workflow_run`) ; manuel | Publie en une fois les JSON et le rapport ESPN dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
-| Collecte des compositions PitchAPI | Quotidien à 06:00 UTC ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
-| Rapprochement historique ESPN / PitchAPI | **Quotidien à 05:30 UTC** ou manuel | Compare les matchs terminés, scores, statistiques et compositions des deux fournisseurs |
+| Collecte des compositions PitchAPI | Après la fin de la météo ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
+| Rapprochement historique ESPN / PitchAPI | Après les compositions ou manuel | Compare les matchs terminés, scores, statistiques et compositions des deux fournisseurs ; publie le rapport dans V2 |
 
 Les horaires cron GitHub Actions sont exprimés en UTC. 05:30 UTC correspond à 06:30 à Paris en hiver et 07:30 en été ; 06:00 UTC correspond à 07:00 à Paris en hiver et 08:00 en été.
 
-V2 est la source de vérité. Les workflows de collecte enregistrent les données dans V2 ; le workflow central assure ensuite leur publication vers l'interface publique.
+V2 est la source de vérité. La chaîne quotidienne est séquentielle : PitchAPI → Odds / Unibet → Open-Meteo → compositions PitchAPI → rapprochement historique ESPN / PitchAPI → publication publique. Chaque étape démarre à la fin de la précédente ; les workflows aval continuent même si une étape intermédiaire se termine en échec, afin que les statuts et les données disponibles puissent être publiés. Les déclenchements manuels suivent le même enchaînement.
 
 ## 2. Collecte PitchAPI
 
@@ -33,7 +33,7 @@ Données principales :
 
 ## 3. Collecte des cotes Unibet
 
-Fichier : `.github/workflows/odds-unibet-collection.yml`. Le workflow est planifié quotidiennement et peut aussi être lancé manuellement. Il lit les matchs futurs présents dans V2, filtre les coups d'envoi dans les 48 prochaines heures, interroge Odds-API.io pour Unibet, rapproche les événements puis versionne les réponses brutes, snapshots et rapports.
+Fichier : `.github/workflows/odds-unibet-collection.yml`. Le workflow démarre après la fin de `Synchronisation des matchs PitchAPI` et peut aussi être lancé manuellement. Il lit les matchs futurs présents dans V2, filtre les coups d'envoi dans les 48 prochaines heures, interroge Odds-API.io pour Unibet, rapproche les événements puis versionne les réponses brutes, snapshots et rapports.
 
 Le budget interne est limité à 20 requêtes par exécution, découverte comprise. Les réponses sont conservées telles que fournies ; un marché absent ou une cote manquante n'est jamais reconstitué.
 
@@ -45,7 +45,7 @@ Le fichier public `odds_latest.json` est assemblé par le workflow central à pa
 
 ## 4. Collecte météo Open-Meteo
 
-Fichier : `.github/workflows/open-meteo-weather.yml`. Le workflow est déclenché après la fin du workflow Odds ou manuellement. Le collecteur sélectionne les matchs dans sa fenêtre de prévision et utilise les coordonnées vérifiées du stade, puis celles de la ville si nécessaire. Sans coordonnées vérifiées, aucune requête n'est effectuée et le cas est signalé.
+Fichier : `.github/workflows/open-meteo-weather.yml`. Le workflow est déclenché après la fin du workflow Odds ou manuellement. Il poursuit la chaîne même si Odds se termine en échec ; les statuts de fraîcheur et d'erreur restent visibles. Le collecteur sélectionne les matchs dans sa fenêtre de prévision et utilise les coordonnées vérifiées du stade, puis celles de la ville si nécessaire. Sans coordonnées vérifiées, aucune requête n'est effectuée et le cas est signalé.
 
 Les prévisions sont enregistrées dans `data/processed/weather/{provider_match_id}.json`. J-7 crée une première prévision et J-2 l'actualise. Une prévision reste une prévision, pas une observation météorologique.
 
@@ -63,7 +63,7 @@ Les exécutions source terminées en succès ou en échec déclenchent la public
 
 Le workflow vérifie `PUBLIC_INTERFACE_TOKEN`, récupère les deux dépôts, régénère le statut, les classements, les historiques récents, les confrontations, les statistiques de saison et les prévisions de buts, agrège les matchs futurs et la météo, puis construit `odds_latest.json` depuis le snapshot Unibet le plus récent. Il publie les fichiers dans `data/` du dépôt de l'interface et commit uniquement en cas de différence.
 
-Jeux publiés : `site-status.json`, `standings.json`, `matches_future.json`, `recent-form.json`, `head-to-head.json`, `weather.json`, `season-goals.json`, `goal-predictions.json`, `odds_latest.json`, et `match-analytics.json` si ce dernier fichier existe dans V2.
+Jeux publiés : `site-status.json`, `standings.json`, `matches_future.json`, `recent-form.json`, `head-to-head.json`, `weather.json`, `season-goals.json`, `goal-predictions.json`, `odds_latest.json`, `compositions.json`, `espn-pitchapi-historical.json`, et `match-analytics.json` si ce dernier fichier existe dans V2.
 
 Le workflow central ne lance aucune collecte fournisseur et ne consomme aucun quota PitchAPI, Odds-API.io ou Open-Meteo.
 
@@ -75,7 +75,7 @@ Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`. Lancement manuel dep
 
 ## 7. Compositions et rapprochement ESPN
 
-Le workflow `.github/workflows/pitchapi-compositions.yml` collecte uniquement les compositions PitchAPI pour les matchs futurs, une fois par jour à 06:00 UTC. Il n'appelle plus API-Football et ne requiert donc plus de secret API-Football. Le fichier public `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
+Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin de la collecte météo. Il collecte uniquement les compositions PitchAPI pour les matchs futurs. Il n'appelle plus API-Football et ne requiert donc plus de secret API-Football. Le fichier `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
 
 Le workflow `.github/workflows/espn-historical-reconciliation.yml` exécute le rapprochement historique **tous les jours à 05:30 UTC** et peut également être lancé manuellement. Il utilise ESPN en parallèle de PitchAPI pour auditer les matchs terminés, les scores, les statistiques et les listes de joueurs. À chaque exécution, il examine les cinq derniers matchs terminés par compétition. Il publie un rapport de diagnostic temporaire ; il ne remplace pas les instantanés PitchAPI ni ne les fusionne sans validation.
 
