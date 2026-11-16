@@ -17,6 +17,7 @@ from .collector import (
 from .pitchapi import PitchAPIClient
 from .match_history import build_match_history
 from .match_analytics import collect_recent_match_analytics
+from .incremental import sync_played_matches_incrementally
 
 
 def _season_value(item: Any) -> str:
@@ -34,6 +35,8 @@ def run_historical_collection(
     processed_root: Path = Path("data/processed/matches"),
     future_raw_root: Path = Path("data/raw/pitchapi_future"),
     future_processed_root: Path = Path("data/processed/matches_future"),
+    incremental_raw_root: Path = Path("data/raw/pitchapi_dates"),
+    incremental_state_path: Path = Path("data/processed/pitchapi-incremental-state.json"),
 ) -> dict[str, Any]:
     """Collecte les matchs joués et, si activé, les matchs à venir."""
     config = json.loads(config_path.read_text(encoding="utf-8"))
@@ -65,6 +68,96 @@ def run_historical_collection(
         "competitions": [],
     }
 
+    # Bootstrap uniquement les saisons absentes/incomplètes. Les saisons déjà
+    # présentes et conformes au dernier rapport ne sont jamais rechargées intégralement.
+    previous_report_path = processed_root.parent / "collection_report.json"
+    previous_report: dict[str, Any] = {}
+    if previous_report_path.exists():
+        try:
+            loaded_report = json.loads(previous_report_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_report, dict):
+                previous_report = loaded_report
+        except (OSError, ValueError):
+            previous_report = {}
+
+    previous_counts: dict[tuple[str, str], int] = {}
+    for previous_competition in previous_report.get("competitions", []):
+        if not isinstance(previous_competition, dict):
+            continue
+        for previous_season in previous_competition.get("seasons", []):
+            if isinstance(previous_season, dict) and previous_season.get("season") is not None:
+                previous_counts[(str(previous_competition.get("slug")), str(previous_season["season"]))] = int(
+                    previous_season.get("played_matches") or 0
+                )
+
+    seasons_by_slug: dict[str, list[str]] = {}
+    bootstrap_report: list[dict[str, Any]] = []
+    for competition in resolved:
+        if competition.get("mapping_status") != "matched" or not competition.get("provider_id"):
+            continue
+        available = competition.get("available_seasons", [])
+        seasons = (
+            select_latest_seasons(available, len(available) or 1)
+            if limit is None else select_latest_seasons(available, limit)
+        )
+        season_values = [_season_value(item) for item in seasons]
+        seasons_by_slug[str(competition["slug"])] = season_values
+        destination = processed_root / f"{competition['slug']}.json"
+        existing_records: list[dict[str, Any]] = []
+        if destination.exists():
+            loaded = json.loads(destination.read_text(encoding="utf-8"))
+            if not isinstance(loaded, list) or not all(isinstance(item, dict) for item in loaded):
+                raise ValueError(f"Historique normalisé invalide : {destination}")
+            existing_records = loaded
+
+        for season in season_values:
+            existing_count = len({
+                str(item.get("provider_match_id"))
+                for item in existing_records
+                if str(item.get("season") or "") == season and item.get("provider_match_id") is not None
+            })
+            expected_count = previous_counts.get((str(competition["slug"]), season))
+            needs_bootstrap = (
+                existing_count == 0 and (expected_count is None or expected_count > 0)
+            ) or (
+                expected_count is not None and existing_count < expected_count
+            )
+            if not needs_bootstrap:
+                continue
+
+            played_payload = client.get_league_matches(
+                str(competition["provider_id"]), season=season, status="played"
+            )
+            played_raw = save_season_payload(
+                played_payload, competition, season, raw_root=raw_root
+            )
+            played_records = extract_match_records(played_payload)
+            past_file = save_normalized_matches(
+                played_records, competition, season, played_raw,
+                output_root=processed_root, match_category="past",
+            )
+            existing_records = json.loads(past_file.read_text(encoding="utf-8"))
+            bootstrap_report.append({
+                "competition": competition.get("slug"),
+                "season": season,
+                "reason": "missing_or_incomplete_local_season",
+                "matches_downloaded": len(played_records),
+            })
+
+    incremental_report = sync_played_matches_incrementally(
+        client,
+        resolved,
+        seasons_by_slug,
+        matches_root=processed_root,
+        future_root=future_processed_root,
+        future_raw_root=future_raw_root,
+        raw_root=incremental_raw_root,
+        state_path=incremental_state_path,
+        now=datetime.now(UTC),
+    )
+    report["bootstrap_seasons"] = bootstrap_report
+    report["incremental_played_sync"] = incremental_report
+
     for competition in resolved:
         item_report: dict[str, Any] = {
             "name": competition.get("name"),
@@ -79,44 +172,43 @@ def run_historical_collection(
             item_report["status"] = "skipped_unresolved_competition"
             continue
 
-        available = competition.get("available_seasons", [])
-        seasons = (
-            select_latest_seasons(available, len(available) or 1)
-            if limit is None else select_latest_seasons(available, limit)
-        )
-        if not seasons:
+        season_values = seasons_by_slug.get(str(competition["slug"]), [])
+        if not season_values:
             item_report["status"] = "skipped_no_season"
             continue
 
         item_report["status"] = "collected"
-        for season_item in seasons:
-            season = _season_value(season_item)
+        latest_season = season_values[0]
+        destination = processed_root / f"{competition['slug']}.json"
+        past_records = json.loads(destination.read_text(encoding="utf-8")) if destination.exists() else []
+        played_ids = {
+            str(record["provider_match_id"])
+            for record in past_records
+            if record.get("provider_match_id") is not None
+        }
 
-            # Le flux played est la source d'autorité pour le passage en historique.
-            played_payload = client.get_league_matches(
-                str(competition["provider_id"]), season=season, status="played"
-            )
-            played_raw = save_season_payload(
-                played_payload, competition, season, raw_root=raw_root
-            )
-            played_records = extract_match_records(played_payload)
-            past_file = save_normalized_matches(
-                played_records, competition, season, played_raw, output_root=processed_root,
-                match_category="past",
-            )
-            played_ids = {
-                str(record["id"]) for record in played_records if record.get("id") is not None
-            }
-
+        for season in season_values:
+            season_past = [
+                record for record in past_records
+                if str(record.get("season") or "") == season
+            ]
             season_report: dict[str, Any] = {
                 "season": season,
-                "played_matches": len(played_records),
-                "past_file": str(past_file),
+                "played_matches": len(season_past),
+                "past_file": str(destination),
                 "future_matches": None,
                 "moved_from_future": 0,
+                "played_sync_mode": (
+                    "bootstrap" if any(
+                        item["competition"] == competition["slug"] and item["season"] == season
+                        for item in bootstrap_report
+                    ) else "incremental"
+                ),
             }
 
-            if match_futur:
+            # Les saisons anciennes ne peuvent plus avoir de fixtures à venir.
+            # Un seul appel upcoming est donc nécessaire pour la saison courante.
+            if match_futur and season == latest_season:
                 future_payload = client.get_league_matches(
                     str(competition["provider_id"]), season=season, status="upcoming"
                 )
@@ -138,6 +230,13 @@ def run_historical_collection(
                     "future_matches": future_season_matches,
                     "future_file": str(future_file),
                     "moved_from_future": moved,
+                })
+            elif match_futur:
+                season_report.update({
+                    "future_source_matches": 0,
+                    "future_matches": 0,
+                    "future_file": str(future_processed_root / f"{competition['slug']}.json"),
+                    "future_collection_skipped": "season_not_current",
                 })
 
             item_report["seasons"].append(season_report)
@@ -161,6 +260,10 @@ def run_historical_collection(
     report["competitions_collected"] = sum(item.get("status") == "collected" for item in report["competitions"])
     report["competitions_failed"] = report["competitions_total"] - report["competitions_collected"]
     report["past_matches"] = sum(season.get("played_matches", 0) for item in report["competitions"] for season in item.get("seasons", []))
+    report["historical_api_requests"] = {
+        "incremental_date_requests": incremental_report.get("api_requests", 0),
+        "full_season_bootstrap_requests": len(bootstrap_report),
+    }
     report["future_matches"] = sum(season.get("future_matches") or 0 for item in report["competitions"] for season in item.get("seasons", []))
     report["status"] = "COMPLETE" if report["competitions_failed"] == 0 else "PARTIAL"
     report["last_successful_collection_at_utc"] = report["completed_at_utc"] if report["status"] == "COMPLETE" else None
