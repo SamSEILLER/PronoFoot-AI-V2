@@ -50,6 +50,26 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Synchroniser pending.json vers le site PronoFoot AI
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          path: interface
+      - name: Publier la copie publique de pending.json
+        run: |
+          mkdir -p interface/data/player-availability
+          cp data/processed/player-availability/pending.json interface/data/player-availability/pending.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/player-availability/pending.json
+          if git -C interface diff --cached --quiet; then
+            echo "Copie publique déjà à jour."
+          else
+            git -C interface commit -m "data: sync player availability pending"
+            git -C interface push origin HEAD:main
+          fi
       - name: Archiver le fichier à compléter
         uses: actions/upload-artifact@v4
         with:
