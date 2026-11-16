@@ -45,6 +45,7 @@ jobs:
       - name: Rapprocher les derniers matchs historiques
         env:
           ESPN_HISTORICAL_MATCHES_PER_LEAGUE: "5"
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: python -m pronofoot.espn_historical
       - name: Vérifier le rapport
         run: |
