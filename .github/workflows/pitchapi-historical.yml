@@ -9,8 +9,9 @@ on:
 permissions:
   contents: write
 
+# Sérialiser les écritures de données de tous les workflows qui poussent sur main.
 concurrency:
-  group: pitchapi-historical-collection
+  group: pronofoot-data-main-writes
   cancel-in-progress: false
 
 jobs:
@@ -98,6 +99,10 @@ jobs:
             echo "Aucune donnée modifiée."
           else
             git commit -m "data: synchronize PitchAPI past and future matches"
+            # Récupérer les commits éventuellement publiés après checkout, conserver
+            # les changements de ce job, puis pousser en fast-forward.
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
 
