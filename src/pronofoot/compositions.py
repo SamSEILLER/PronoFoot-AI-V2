@@ -87,6 +87,7 @@ def collect_pitchapi_compositions(
         "snapshots_with_players": 0,
         "metadata_only": 0,
         "not_provided": 0,
+        "migrated_records": 0,
         "errors": [],
     }
 
@@ -108,6 +109,23 @@ def collect_pitchapi_compositions(
         destination = output_root / str(match_id) / f"{snapshot}.json"
         if destination.exists():
             report["already_collected"] += 1
+            try:
+                previous = json.loads(destination.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                previous = {}
+            # Migration de la première collecte : une enveloppe de métadonnées
+            # ne doit pas être confondue avec une composition contenant des joueurs.
+            if previous.get("status") == "provided" and previous.get("lineups") is not None:
+                if not _has_lineup_players(previous.get("lineups")):
+                    previous["status"] = "metadata_only"
+                    previous["message"] = "Endpoint accessible, mais aucun titulaire ni remplaçant n'est fourni à cette échéance."
+                    destination.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                    report["migrated_records"] += 1
+                    report["metadata_only"] += 1
+            elif previous.get("status") == "metadata_only":
+                report["metadata_only"] += 1
+            elif previous.get("status") == "provided":
+                report["snapshots_with_players"] += 1
             continue
 
         record: dict[str, Any] = {
@@ -173,7 +191,7 @@ def collect_pitchapi_compositions(
         report["status"] = "PARTIAL"
     output_root.mkdir(parents=True, exist_ok=True)
     report_path = output_root.parent / "pitchapi-report.json"
-    if report["snapshots_created"] or report["errors"] or not report_path.exists():
+    if report["snapshots_created"] or report["errors"] or report["migrated_records"] or not report_path.exists():
         report_path.write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
