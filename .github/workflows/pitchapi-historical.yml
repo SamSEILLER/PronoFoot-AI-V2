@@ -30,13 +30,13 @@ jobs:
           cache: pip
 
       - name: Installer le projet
-        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
+        if: always()
         run: |
           python -m pip install --upgrade pip
           python -m pip install .
 
       - name: Récupérer les matchs passés et futurs
-        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
+        if: always()
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: python -m pronofoot.cli
@@ -68,15 +68,15 @@ jobs:
           fi
 
       - name: Générer les statistiques de buts par compétition et saison
-        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
+        if: always()
         run: python -m pronofoot.season_stats
 
       - name: Générer les buts attendus des matchs à venir
-        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
+        if: always()
         run: python -m pronofoot.goal_model
 
       - name: Vérifier les changements
-        if: github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true'
+        if: always()
         run: git diff --check
 
       - name: Enregistrer les données dans main
@@ -105,7 +105,7 @@ jobs:
           fi
 
       - name: Publier une copie de diagnostic
-        if: always() && (github.event_name == 'workflow_dispatch' || steps.schedule_gate.outputs.run == 'true')
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pitchapi-match-sync
