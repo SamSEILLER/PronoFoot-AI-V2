@@ -21,6 +21,7 @@ import requests
 BASE_URL = "https://v3.football.api-sports.io"
 SQUAD_CACHE_TTL = timedelta(days=7)
 INJURY_CACHE_TTL = timedelta(hours=4)
+API_FOOTBALL_FREE_MAX_INJURY_SEASON = 2024
 COMPETITION_COUNTRY = {
     "Premier League": "England",
     "Bundesliga": "Germany",
@@ -344,6 +345,7 @@ def collect_api_football_compositions(
         "injuries_provided": 0,
         "team_injuries_provided": 0,
         "team_injuries_errors": 0,
+        "team_injuries_plan_limited": 0,
         "mapping_not_found": 0,
         "plan_limited": 0,
         "errors": [],
@@ -365,7 +367,7 @@ def collect_api_football_compositions(
             except (OSError, ValueError):
                 previous = {}
             # Un instantané complet ne doit jamais être remplacé.
-            if previous.get("squads_status") == "provided" and previous.get("team_injuries_status") in {"provided", "not_provided"} and previous.get("snapshot") == snapshot:
+            if previous.get("squads_status") == "provided" and previous.get("team_injuries_status") in {"provided", "not_provided", "plan_limited"} and previous.get("snapshot") == snapshot:
                 continue
 
         home_squad = _collect_team_squad(
@@ -387,19 +389,31 @@ def collect_api_football_compositions(
             report["squads_partial"] += 1
         target_date = kickoff.date().isoformat()
         season = kickoff.year
-        home_team_injuries = _collect_team_injuries(
-            client, home_squad, season, target_date, injury_cache_root, current, injury_memory_cache
-        )
-        away_team_injuries = _collect_team_injuries(
-            client, away_squad, season, target_date, injury_cache_root, current, injury_memory_cache
-        )
+        if season > API_FOOTBALL_FREE_MAX_INJURY_SEASON:
+            limited = {
+                "status": "plan_limited",
+                "records": [],
+                "message": f"Le forfait API-Football actuel ne donne pas accès aux blessures de la saison {season} (saisons autorisées annoncées par l'API : 2022 à 2024).",
+            }
+            home_team_injuries = dict(limited)
+            away_team_injuries = dict(limited)
+        else:
+            home_team_injuries = _collect_team_injuries(
+                client, home_squad, season, target_date, injury_cache_root, current, injury_memory_cache
+            )
+            away_team_injuries = _collect_team_injuries(
+                client, away_squad, season, target_date, injury_cache_root, current, injury_memory_cache
+            )
         team_injuries_status = (
             "provided" if home_team_injuries.get("status") == "provided" or away_team_injuries.get("status") == "provided"
             else "collection_error" if home_team_injuries.get("status") == "collection_error" or away_team_injuries.get("status") == "collection_error"
+            else "plan_limited" if home_team_injuries.get("status") == "plan_limited" or away_team_injuries.get("status") == "plan_limited"
             else "not_provided"
         )
         if team_injuries_status == "provided":
             report["team_injuries_provided"] += 1
+        elif team_injuries_status == "plan_limited":
+            report["team_injuries_plan_limited"] += 1
         elif team_injuries_status == "collection_error":
             report["team_injuries_errors"] += 1
         for side, squad in (("home", home_squad), ("away", away_squad)):
@@ -450,7 +464,7 @@ def collect_api_football_compositions(
             record.update({
                 "mapping_status": "outside_plan_window",
                 "injuries_status": "plan_limited",
-                "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Les signalements d'indisponibilité sont aussi recherchés par équipe et saison ; la confirmation match-spécifique reste attendue à J-1.",
+                "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Le forfait actuel limite aussi les blessures de saison aux saisons 2022–2024 ; les absences match-spécifiques seront retestées à J-1.",
             })
             report["plan_limited"] += 1
             if squads_status == "not_provided":
