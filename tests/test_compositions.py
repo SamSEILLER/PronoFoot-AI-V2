@@ -1,7 +1,6 @@
 from datetime import datetime, timezone
 
-from pronofoot.compositions import _has_lineup_players, _parse_kickoff, _snapshot_for
-from pronofoot.api_football_compositions import _collect_team_injuries, _collect_team_squad, _fixture_for_match, _team_key
+from pronofoot.compositions import _has_lineup_players, _parse_kickoff, _snapshot_for, build_public_compositions
 
 
 def test_pitchapi_snapshot_windows():
@@ -16,32 +15,6 @@ def test_parse_kickoff_normalizes_to_utc():
     assert value == datetime(2026, 11, 16, 9, 0, tzinfo=timezone.utc)
 
 
-def test_team_key_removes_accents_and_punctuation():
-    assert _team_key("Paris Saint-Germain") == "parissaintgermain"
-    assert _team_key("Atlético Madrid") == "atleticomadrid"
-    assert _team_key("Chicago Fire FC") == "chicagofire"
-    assert _team_key("Levante UD") == "levante"
-
-
-def test_fixture_matching_requires_both_teams_and_close_kickoff():
-    match = {
-        "home_team": "Paris Saint-Germain",
-        "away_team": "Olympique de Marseille",
-        "kickoff_utc": "2026-11-16T20:00:00Z",
-    }
-    fixtures = [{
-        "fixture": {"id": 123, "date": "2026-11-16T20:00:00+00:00"},
-        "teams": {
-            "home": {"name": "Paris Saint-Germain"},
-            "away": {"name": "Olympique de Marseille"},
-        },
-    }]
-    assert _fixture_for_match(fixtures, match)["fixture"]["id"] == 123
-    fixtures[0]["teams"]["away"]["name"] = "AS Monaco"
-    assert _fixture_for_match(fixtures, match) is None
-
-
-
 def test_lineup_metadata_is_not_mistaken_for_player_lists():
     metadata = {
         "home": {"formation": "", "confirmed": False, "starters": None, "subs": None},
@@ -53,47 +26,23 @@ def test_lineup_metadata_is_not_mistaken_for_player_lists():
 
 
 
-def test_collect_team_squad_uses_api_football_squads_endpoint(tmp_path):
-    class FakeClient:
-        def get(self, endpoint, params):
-            if endpoint == "teams":
-                return {"response": [{"team": {"id": 42, "name": "Paris Saint-Germain"}}]}
-            if endpoint == "players/squads":
-                assert params == {"team": 42}
-                return {"response": [{"team": {"id": 42}, "players": [{"id": 7, "name": "Player"}]}]}
-            raise AssertionError(endpoint)
+def test_public_compositions_include_pitchapi_only(tmp_path):
+    import json
 
-    now = datetime(2026, 11, 16, tzinfo=timezone.utc)
-    result = _collect_team_squad(FakeClient(), "Paris Saint-Germain", tmp_path, now, {})
-    assert result["status"] == "provided"
-    assert result["team_id"] == 42
-    assert result["players"][0]["name"] == "Player"
-    assert (tmp_path / "parissaintgermain.json").exists()
+    root = tmp_path / "compositions"
+    pitchapi = root / "pitchapi" / "match-1"
+    api_football = root / "api_football" / "match-1"
+    pitchapi.mkdir(parents=True)
+    api_football.mkdir(parents=True)
+    (pitchapi / "J-7.json").write_text(json.dumps({
+        "provider": "PitchAPI", "match_id": "match-1", "status": "metadata_only"
+    }), encoding="utf-8")
+    (api_football / "J-7.json").write_text(json.dumps({
+        "provider": "API-Football", "match_id": "match-1", "status": "provided"
+    }), encoding="utf-8")
+    (root / "pitchapi-report.json").write_text(json.dumps({"status": "PARTIAL"}), encoding="utf-8")
+    (root / "api-football-report.json").write_text(json.dumps({"status": "SUCCESS"}), encoding="utf-8")
 
-
-
-def test_team_season_injuries_are_filtered_to_target_match_date(tmp_path):
-    class FakeClient:
-        def get(self, endpoint, params):
-            assert endpoint == "injuries"
-            assert params == {"team": 42, "season": 2026}
-            return {"response": [
-                {
-                    "team": {"id": 42},
-                    "fixture": {"date": "2026-11-23T19:45:00+00:00"},
-                    "player": {"name": "Player A", "type": "Missing Fixture", "reason": "Suspended"},
-                },
-                {
-                    "team": {"id": 42},
-                    "fixture": {"date": "2026-11-15T19:45:00+00:00"},
-                    "player": {"name": "Player B", "type": "Questionable", "reason": "Injured"},
-                },
-            ]}
-
-    now = datetime(2026, 11, 16, tzinfo=timezone.utc)
-    result = _collect_team_injuries(
-        FakeClient(), {"team_id": 42}, 2026, "2026-11-23", tmp_path, now, {}
-    )
-    assert result["status"] == "provided"
-    assert len(result["records"]) == 1
-    assert result["records"][0]["player"]["name"] == "Player A"
+    result = build_public_compositions(root, tmp_path / "public.json")
+    assert [item["provider"] for item in result["records"]] == ["PitchAPI"]
+    assert list(result["sources"]) == ["pitchapi"]
