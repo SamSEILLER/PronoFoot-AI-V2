@@ -13,6 +13,9 @@ on:
       - "data/processed/season-goals.json"
       - "data/processed/goal-predictions.json"
       - "data/processed/match-analytics.json"
+      - "data/processed/compositions.json"
+      - "data/processed/compositions/**/*.json"
+      - "src/pronofoot/compositions.py"
       - "data/processed/odds/unibet/**/*.json"
       - "src/pronofoot/match_history.py"
       - "src/pronofoot/test_fixtures.py"
@@ -24,6 +27,7 @@ on:
       - Synchronisation des matchs PitchAPI
       - Collecte des cotes - matchs prochaines 48H
       - Collecte météo Open-Meteo - J-7 et J-2
+      - Collecte des compositions PitchAPI
     types:
       - completed
     branches:
@@ -163,11 +167,14 @@ jobs:
           if [ -s data/processed/match-analytics.json ]; then
             cp data/processed/match-analytics.json public-site/data/match-analytics.json
           fi
+          if [ -s data/processed/compositions.json ]; then
+            cp data/processed/compositions.json public-site/data/compositions.json
+          fi
           # Ne publier que les fichiers réellement générés et consommés par l'interface.
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json data/compositions.json
           if [ -f data/match-analytics.json ]; then git add data/match-analytics.json; fi
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
