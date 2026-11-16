@@ -260,8 +260,7 @@ def build_public_compositions(
     output: Path = Path("data/processed/compositions.json"),
 ) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
-    for provider in ("pitchapi", "api_football"):
-        for path in sorted((root / provider).glob("*/*.json")):
+    for path in sorted((root / "pitchapi").glob("*/*.json")):
             try:
                 item = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
@@ -279,11 +278,7 @@ def build_public_compositions(
         "sources": {
             "pitchapi": {
                 "status": _report_status(root / "pitchapi-report.json", "not_tested"),
-                "message": "Endpoint PitchAPI testé ; les instantanés J-7/J-2/J-1 distinguent les listes de joueurs des réponses ne contenant que des métadonnées.",
-            },
-            "api_football": {
-                "status": _report_status(root / "api-football-report.json", "not_configured"),
-                "message": "Effectifs courants via teams/players-squads. Le forfait actuel bloque les blessures de saison 2026 et limite les fixtures aux dates proches ; les absences match-spécifiques seront donc vérifiées à J-1. Les compositions officielles sont disponibles 20 à 40 minutes avant le match selon la compétition.",
+                "message": "Source active des compositions à venir ; les instantanés J-7/J-2/J-1 distinguent les listes de joueurs des réponses ne contenant que des métadonnées.",
             },
         },
         "records": records,
@@ -304,11 +299,13 @@ def main() -> None:
     if os.getenv("PITCHAPI_PROBE_RECENT", "").strip().lower() in {"1", "true", "yes"}:
         probe_report = probe_recent_pitchapi_lineups()
     report = collect_pitchapi_compositions()
-    matches = _read_future_matches(Path("data/processed/matches_future"))
-    from .api_football_compositions import collect_api_football_compositions
-    api_report = collect_api_football_compositions(matches)
-    build_public_compositions()
-    print(json.dumps({"pitchapi_recent_probe": probe_report, "pitchapi": report, "api_football": api_report}, ensure_ascii=False, indent=2))
+    public = build_public_compositions()
+    print(json.dumps({
+        "pitchapi_recent_probe": probe_report,
+        "pitchapi": report,
+        "public_records": len(public["records"]),
+        "active_providers": list(public["sources"]),
+    }, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
