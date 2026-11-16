@@ -22,10 +22,14 @@ BASE_URL = "https://v3.football.api-sports.io"
 SQUAD_CACHE_TTL = timedelta(days=7)
 
 
-def _team_key(value: Any) -> str:
+def _team_key_strict(value: Any) -> str:
     text = unicodedata.normalize("NFKD", str(value or ""))
     text = "".join(c for c in text if not unicodedata.combining(c))
-    key = re.sub(r"[^a-z0-9]+", "", text.casefold())
+    return re.sub(r"[^a-z0-9]+", "", text.casefold())
+
+
+def _team_key(value: Any) -> str:
+    key = _team_key_strict(value)
     for suffix in ("fc", "cf", "ud"):
         if key.endswith(suffix) and len(key) > len(suffix) + 2:
             key = key[:-len(suffix)]
@@ -145,14 +149,19 @@ def _collect_team_squad(
     }
     try:
         search_payload = client.get("teams", {"search": team_name})
-        candidates = []
-        for item in search_payload.get("response", []):
-            team = item.get("team") if isinstance(item, dict) else None
-            if isinstance(team, dict) and _team_key(team.get("name")) == key and team.get("id") is not None:
-                candidates.append(team)
+        search_items = search_payload.get("response", [])
+        teams = [
+            item.get("team") for item in search_items
+            if isinstance(item, dict) and isinstance(item.get("team"), dict)
+        ]
+        strict_key = _team_key_strict(team_name)
+        candidates = [team for team in teams if _team_key_strict(team.get("name")) == strict_key]
+        if not candidates:
+            candidates = [team for team in teams if _team_key(team.get("name")) == key]
         if len(candidates) != 1:
             result["status"] = "team_mapping_ambiguous" if len(candidates) > 1 else "team_mapping_not_found"
-            result["message"] = "Correspondance d'équipe API-Football non univoque."
+            result["message"] = "Correspondance d'équipe API-Football non univoque ou équipe non trouvée."
+            result["candidate_names"] = [team.get("name") for team in teams[:10]]
         else:
             team = candidates[0]
             result["team_id"] = team["id"]
