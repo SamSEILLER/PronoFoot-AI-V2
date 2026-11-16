@@ -61,3 +61,12 @@ def test_lineup_extractor_only_counts_recognized_player_arrays():
     assert {name for row in rows for name in row["player_names"]} == {
         "Player One", "Player Two", "Player Three"
     }
+
+
+def test_match_roster_is_not_misclassified_as_starting_lineup():
+    rows = _lineup_arrays({"rosters": [{"roster": [
+        {"athlete": {"displayName": f"Player {i}"}} for i in range(20)
+    ]}]})
+    assert len(rows) == 1
+    assert rows[0]["count"] == 20
+    assert rows[0]["is_starting_lineup"] is False
