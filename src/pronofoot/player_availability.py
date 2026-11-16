@@ -125,10 +125,16 @@ def _validate_match(match: Any) -> list[str]:
     errors = []
     if not isinstance(match, dict) or not isinstance(match.get("match_id"), str) or not match["match_id"]:
         return ["match_id manquant ou invalide"]
-    if match.get("research_status") not in {"completed", "partial", "not_researched"}:
+    if match.get("research_status") not in {"completed", "partial"}:
         errors.append(f"{match['match_id']}: research_status invalide")
-    if not isinstance(match.get("checked_at_utc"), str) or not match["checked_at_utc"]:
+    checked_at = match.get("checked_at_utc")
+    if not isinstance(checked_at, str) or not checked_at:
         errors.append(f"{match['match_id']}: checked_at_utc obligatoire")
+    else:
+        try:
+            datetime.fromisoformat(checked_at.replace("Z", "+00:00"))
+        except ValueError:
+            errors.append(f"{match['match_id']}: checked_at_utc doit être une date ISO-8601")
     coverage = match.get("coverage", {})
     if not isinstance(coverage, dict) or any(coverage.get(side) not in COVERAGE for side in ("home", "away")):
         errors.append(f"{match['match_id']}: coverage home/away invalide")
