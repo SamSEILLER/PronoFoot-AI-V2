@@ -112,8 +112,7 @@ def sync_played_matches_incrementally(
         if seasons:
             latest_season_by_competition[slug] = str(seasons[0])
 
-    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
-    grouped_raw: dict[tuple[str, str], Path] = {}
+    grouped: dict[tuple[str, str, date], list[dict[str, Any]]] = defaultdict(list)
     dates_scanned = 0
     api_matches_received = 0
     relevant_matches = 0
@@ -148,9 +147,8 @@ def sync_played_matches_incrementally(
             if not season:
                 unresolved_matches.append(f"{day.isoformat()}:{slug}:{key}:season_missing")
                 continue
-            group_key = (slug, season)
+            group_key = (slug, season, day)
             grouped[group_key].append(record)
-            grouped_raw[group_key] = raw_root / f"{day.isoformat()}.json"
         day += timedelta(days=1)
 
     if unresolved_matches:
@@ -173,20 +171,24 @@ def sync_played_matches_incrementally(
 
     new_matches = 0
     updated_matches = 0
-    for (slug, season), records in grouped.items():
+    counted_new_ids: set[tuple[str, str]] = set()
+    counted_updated_ids: set[tuple[str, str]] = set()
+    for (slug, season, match_date), records in grouped.items():
         competition = next(item for item in by_provider_id.values() if item["slug"] == slug)
         existing_ids = set(existing_by_competition[slug])
         incoming_ids = {str(item["id"]) for item in records if item.get("id") is not None}
-        new_matches += len(incoming_ids - existing_ids)
-        updated_matches += len(incoming_ids & existing_ids)
+        counted_new_ids.update((slug, match_id) for match_id in incoming_ids - existing_ids)
+        counted_updated_ids.update((slug, match_id) for match_id in incoming_ids & existing_ids)
         save_normalized_matches(
             records,
             competition,
             season,
-            grouped_raw[(slug, season)],
+            raw_root / f"{match_date.isoformat()}.json",
             output_root=matches_root,
             match_category="past",
         )
+    new_matches = len(counted_new_ids)
+    updated_matches = len(counted_updated_ids)
 
     # The cursor is committed only after every date has been fetched and merged.
     state_path.parent.mkdir(parents=True, exist_ok=True)
