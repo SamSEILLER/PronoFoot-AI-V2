@@ -43,7 +43,11 @@ def norm(value: Any) -> str:
 
 
 def get_json(session: requests.Session, url: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
-    response = session.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+    try:
+        response = session.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+    except requests.RequestException as exc:
+        return {"http_status": None, "url": url, "json": False,
+                "network_error": type(exc).__name__, "error_excerpt": str(exc)[:250]}
     result: dict[str, Any] = {"http_status": response.status_code, "url": response.url}
     try:
         payload = response.json()
