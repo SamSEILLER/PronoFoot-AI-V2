@@ -29,7 +29,7 @@ def _parse_kickoff(value: Any) -> datetime | None:
 
 def _snapshot_for(hours: float) -> str | None:
     # Fenêtres larges pour ne pas manquer une échéance avec une collecte tri-quotidienne.
-    if 144 <= hours < 192:
+    if 156 <= hours < 180:
         return "J-7"
     if 36 <= hours < 60:
         return "J-2"
