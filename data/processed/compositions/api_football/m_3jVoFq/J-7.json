@@ -4,7 +4,7 @@
   "match_id": "m_3jVoFq",
   "snapshot": "J-7",
   "kickoff_utc": "2026-11-23T20:00:00+00:00",
-  "collected_at_utc": "2026-11-16T08:27:31.141367+00:00",
+  "collected_at_utc": "2026-11-16T08:28:45.858649+00:00",
   "competition": "La Liga",
   "home_team": "Levante",
   "away_team": "Elche",
@@ -12,18 +12,16 @@
   "fixture_id": null,
   "mapping_status": "outside_plan_window",
   "squads_status": "provided",
-  "team_injuries_status": "collection_error",
+  "team_injuries_status": "plan_limited",
   "home_team_injuries": {
-    "status": "collection_error",
+    "status": "plan_limited",
     "records": [],
-    "message": "Erreur API-Football injuries équipe : RuntimeError",
-    "error_detail": "API-Football a retourné une erreur fournisseur : {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    "message": "Le forfait API-Football actuel ne donne pas accès aux blessures de la saison 2026 (saisons autorisées annoncées par l'API : 2022 à 2024)."
   },
   "away_team_injuries": {
-    "status": "collection_error",
+    "status": "plan_limited",
     "records": [],
-    "message": "Erreur API-Football injuries équipe : RuntimeError",
-    "error_detail": "API-Football a retourné une erreur fournisseur : {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
+    "message": "Le forfait API-Football actuel ne donne pas accès aux blessures de la saison 2026 (saisons autorisées annoncées par l'API : 2022 à 2024)."
   },
   "home_squad": {
     "team_name": "Levante",
@@ -1190,5 +1188,5 @@
   "lineups_status": "not_collected_until_official_lineup_window",
   "injuries_status": "plan_limited",
   "injuries": null,
-  "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Les signalements d'indisponibilité sont aussi recherchés par équipe et saison ; la confirmation match-spécifique reste attendue à J-1."
+  "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Le forfait actuel limite aussi les blessures de saison aux saisons 2022–2024 ; les absences match-spécifiques seront retestées à J-1."
 }
