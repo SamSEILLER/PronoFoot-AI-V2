@@ -20,12 +20,26 @@ V2 est la source de vérité. La chaîne quotidienne est séquentielle : PitchAP
 
 ## 2. Collecte PitchAPI
 
-Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow récupère les rencontres passées et futures, met à jour les réponses brutes et les matchs normalisés, calcule les statistiques descriptives de saison et les estimations pré-match de buts attendus. Les changements sont commités dans V2. Un artifact de diagnostic est conservé 30 jours.
+Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow initialise ou répare uniquement les saisons historiques absentes/incomplètes, puis récupère les nouveaux résultats via l'endpoint documenté PitchAPI `/v1/date/{date}?status=played`. Les réponses quotidiennes sont filtrées par ID de compétition et fusionnées dans les historiques normalisés par identifiant de match. Les saisons déjà complètes ne sont donc plus retéléchargées à chaque exécution. Les fixtures `upcoming` sont actualisées séparément pour la saison courante. Le workflow calcule ensuite les statistiques descriptives de saison et les estimations pré-match de buts attendus. Les changements sont commités dans V2. Un artifact de diagnostic est conservé 30 jours.
 
 Le cron est unique : `01:00 UTC` chaque jour, soit 02:00 à Paris en hiver et 03:00 en été. Le lancement manuel reste disponible. Cette exécution unique évite de déclencher deux fois la chaîne aval avec deux événements cron.
 
+### Fonctionnement incrémental des résultats
+
+- Premier lancement avec le nouveau mécanisme : balayage des 14 derniers jours via l'endpoint par date ; les historiques déjà présents sont conservés.
+- Exécutions suivantes : reprise depuis le dernier jour réussi avec 7 jours de recouvrement, pour intégrer les scores publiés en retard et les changements de statut.
+- Une saison n'est téléchargée intégralement que si son historique local est absent ou inférieur au dernier décompte connu dans `collection_report.json`.
+- Les résultats sont fusionnés par `provider_match_id` : un match existant est actualisé, un nouveau match est ajouté, sans doublon.
+- Le curseur n'avance qu'après le succès de toutes les requêtes de date et de la fusion. En cas d'erreur, la prochaine exécution reprend la plage non validée.
+- Le rapport expose `incremental_played_sync`, `bootstrap_seasons` et `historical_api_requests` pour auditer les appels et les volumes.
+
+La documentation PitchAPI confirme que `GET /v1/date/{date}` retourne les matchs couverts d'une journée et accepte `status=played` : [référence officielle](https://pitchapi.dev/).
+
 Données principales :
-- `data/raw/pitchapi/` et `data/raw/pitchapi_future/` : réponses brutes ;
+- `data/raw/pitchapi/` : réponses brutes complètes des saisons téléchargées lors d'un bootstrap ou d'une réparation ;
+- `data/raw/pitchapi_future/` : réponses brutes des fixtures ;
+- `data/raw/pitchapi_dates/YYYY-MM-DD.json` : réponses brutes de la synchronisation incrémentale par date ;
+- `data/processed/pitchapi-incremental-state.json` : curseur de la dernière date traitée avec succès ;
 - `data/processed/matches/` et `data/processed/matches_future/` : matchs normalisés ;
 - `data/processed/season-goals.json` : statistiques historiques descriptives ;
 - `data/processed/goal-predictions.json` : estimations de buts attendus calculées sans fuite temporelle ;
