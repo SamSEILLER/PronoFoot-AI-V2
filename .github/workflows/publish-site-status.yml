@@ -138,6 +138,24 @@ jobs:
           mkdir -p public-site/data
           cp data/processed/site-status.json public-site/data/site-status.json
           cp data/processed/player-availability/pending.json public-site/data/player-availability/pending.json
+          # Publier completed.json uniquement lorsqu'il contient des recherches effectivement terminées.
+          if [ -s data/processed/player-availability/completed.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/processed/player-availability/completed.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          matches = data.get("matches") if isinstance(data, dict) else None
+          if data.get("document_type") != "pronofoot_chatgpt_player_availability" or not isinstance(matches, list):
+              raise SystemExit("completed.json invalide : publication refusée.")
+          completed = [m for m in matches if isinstance(m, dict) and m.get("research_status") in ("partial", "completed") and m.get("checked_at_utc")]
+          if not completed:
+              raise SystemExit("completed.json ne contient aucune recherche terminée : publication ignorée.")
+          PY
+            cp data/processed/player-availability/completed.json public-site/data/player-availability/completed.json
+          else
+            echo "Aucun completed.json privé : aucune publication."
+          fi
           cp data/processed/standings.json public-site/data/standings.json
           cp data/processed/matches_future.json public-site/data/matches_future.json
           cp data/processed/recent-form.json public-site/data/recent-form.json
@@ -160,6 +178,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json data/compositions.json data/player-availability.json
+          if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
           if [ -f data/match-analytics.json ]; then git add data/match-analytics.json; fi
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
