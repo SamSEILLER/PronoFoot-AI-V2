@@ -54,7 +54,7 @@ class APIFootballClient:
             raise RuntimeError("Réponse API-Football invalide : objet JSON attendu.")
         if payload.get("errors"):
             # Ne jamais journaliser la clé ni les en-têtes d'authentification.
-            raise RuntimeError("API-Football a retourné une erreur fournisseur.")
+            raise RuntimeError("API-Football a retourné une erreur fournisseur : " + str(payload.get("errors"))[:500])
         return payload
 
 
@@ -133,7 +133,14 @@ def collect_api_football_compositions(
             continue
         destination = output_root / str(match_id) / f"{snapshot}.json"
         if destination.exists():
-            continue
+            try:
+                previous = json.loads(destination.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                previous = {}
+            # Les instantanés valides restent immuables. Un rapprochement en échec
+            # peut être retenté au passage suivant, sans écraser de donnée confirmée.
+            if previous.get("mapping_status") == "matched":
+                continue
 
         date_key = kickoff.date().isoformat()
         if date_key not in fixtures_by_date:
@@ -141,7 +148,7 @@ def collect_api_football_compositions(
                 payload = client.get("fixtures", {"date": date_key})
                 fixtures_by_date[date_key] = payload.get("response", [])
             except Exception as exc:
-                report["errors"].append({"date": date_key, "error": type(exc).__name__})
+                report["errors"].append({"date": date_key, "error": type(exc).__name__, "detail": str(exc)[:500]})
                 fixtures_by_date[date_key] = []
 
         fixture = _fixture_for_match(fixtures_by_date[date_key], match)
@@ -187,6 +194,7 @@ def collect_api_football_compositions(
                         "snapshot": snapshot,
                         "endpoint": "injuries",
                         "error": type(exc).__name__,
+                        "detail": str(exc)[:500],
                     })
         if record["mapping_status"] == "matched":
             record["status"] = "provided" if record["injuries_status"] == "provided" else "not_provided"
