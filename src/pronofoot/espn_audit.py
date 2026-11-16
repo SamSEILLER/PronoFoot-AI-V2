@@ -186,7 +186,30 @@ def main() -> None:
                 event_id = str(event.get("id", ""))
                 espn_home, espn_away, competitors = event_teams(event)
                 match_result.update({"espn_event_id": event_id, "espn_home": espn_home, "espn_away": espn_away})
-                summary_result = get_json(session, f"{BASE}/summary", {"event": event_id})
+                # ESPN's summary route may be scoped to the competition. Probe both
+                # variants explicitly instead of assuming the unscoped route is valid.
+                summary_routes = [
+                    ("league_scoped", f"{BASE}/{league_id}/summary"),
+                    ("unscoped", f"{BASE}/summary"),
+                ]
+                summary_probes = []
+                summary_result = None
+                for route_name, route_url in summary_routes:
+                    probe = get_json(session, route_url, {"event": event_id})
+                    summary_probes.append({
+                        "route": route_name,
+                        "http_status": probe.get("http_status"),
+                        "json": probe.get("json", False),
+                        "top_level_keys": probe.get("top_level_keys"),
+                        "error_code": (probe.get("payload") or {}).get("code")
+                            if isinstance(probe.get("payload"), dict) else None,
+                        "error_excerpt": probe.get("body_excerpt"),
+                    })
+                    if probe.get("http_status") == 200 and summary_result is None:
+                        summary_result = probe
+                    time.sleep(0.1)
+                if summary_result is None:
+                    summary_result = probe
                 summary_payload = summary_result.get("payload", {})
                 if summary_result.get("http_status") == 200:
                     report["summary"]["summary_http_200"] += 1
@@ -197,6 +220,9 @@ def main() -> None:
                     "top_level_keys": summary_result.get("top_level_keys"),
                     "player_list_paths": player_paths,
                     "has_player_lists": bool(player_paths),
+                    "route_probes": summary_probes,
+                    "error_code": (summary_payload or {}).get("code")
+                        if isinstance(summary_payload, dict) else None,
                     "error_excerpt": summary_result.get("body_excerpt"),
                 }
                 if summary_result.get("http_status") != 200 or not isinstance(summary_payload, dict):
