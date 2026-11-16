@@ -227,7 +227,7 @@ def build_public_compositions(
             },
             "api_football": {
                 "status": _report_status(root / "api-football-report.json", "not_configured"),
-                "message": "Blessures et suspensions via API-Football (Missing Fixture / Questionable). Le forfait actuel limite les fixtures aux dates proches ; collecte des absences à J-1, couverture à vérifier. Les compositions officielles sont disponibles 20 à 40 minutes avant le match selon la compétition.",
+                "message": "Effectifs courants via teams/players-squads ; blessures et suspensions via injuries à J-1 (Missing Fixture / Questionable). Le forfait actuel limite les fixtures aux dates proches. Les compositions officielles sont disponibles 20 à 40 minutes avant le match selon la compétition.",
             },
         },
         "records": records,
