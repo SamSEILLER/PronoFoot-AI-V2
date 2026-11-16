@@ -1,0 +1,78 @@
+name: Importer disponibilités depuis dépôt public
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: player-availability-manual
+  cancel-in-progress: false
+
+jobs:
+  import-public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt moteur
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python et le projet
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Récupérer completed.json depuis le dépôt public
+        run: |
+          mkdir -p data/processed/player-availability
+          curl --fail --silent --show-error --location --retry 3 --max-filesize 5242880 \
+            "https://raw.githubusercontent.com/SamSEILLER/PronoFoot-AI-interface/main/data/player-availability/completed.json" \
+            --output data/processed/player-availability/completed.json
+
+      - name: Vérifier le document reçu
+        run: |
+          python -m json.tool data/processed/player-availability/completed.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/processed/player-availability/completed.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          if data.get("schema_version") != 1:
+              raise SystemExit("Import refusé : schema_version=1 attendu.")
+          if data.get("document_type") != "pronofoot_chatgpt_player_availability":
+              raise SystemExit("Import refusé : document_type PronoFoot invalide.")
+          if not isinstance(data.get("matches"), list) or not data["matches"]:
+              raise SystemExit("Import refusé : aucun match dans completed.json.")
+          print(f"Document reconnu : {len(data['matches'])} matchs.")
+          PY
+
+      - name: Valider et importer les recherches ChatGPT
+        run: python -m pronofoot.player_availability import
+
+      - name: Valider les fichiers résultants
+        run: |
+          python -m json.tool data/processed/player-availability/chatgpt-history.json > /dev/null
+          python -m json.tool data/processed/player-availability/chatgpt-latest.json > /dev/null
+          git diff --check
+
+      - name: Enregistrer l'historique et la dernière version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json
+          if git diff --cached --quiet; then
+            echo "Aucune nouvelle observation : import déjà effectué ou données identiques."
+          else
+            git commit -m "data: import public ChatGPT player availability"
+            git push origin HEAD:main
+          fi
