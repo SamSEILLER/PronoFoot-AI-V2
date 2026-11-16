@@ -6,6 +6,7 @@ from pronofoot.espn_historical import (
     _lineup_arrays,
     _team_statistics,
     read_historical_matches,
+    read_pitchapi_analytics,
 )
 
 
@@ -70,3 +71,16 @@ def test_match_roster_is_not_misclassified_as_starting_lineup():
     assert len(rows) == 1
     assert rows[0]["count"] == 20
     assert rows[0]["is_starting_lineup"] is False
+
+
+def test_read_pitchapi_analytics_indexes_by_match_id(tmp_path: Path):
+    path = tmp_path / "analytics.json"
+    path.write_text(json.dumps({
+        "competitions": [{"matches": [
+            {"match_id": "m-1", "stats_status": "available", "team_stats": {"home": {"shots": 9}}},
+            {"match_id": "m-2", "stats_status": "unavailable"},
+        ]}]
+    }), encoding="utf-8")
+    indexed = read_pitchapi_analytics(path)
+    assert indexed["m-1"]["team_stats"]["home"]["shots"] == 9
+    assert indexed["m-2"]["stats_status"] == "unavailable"
