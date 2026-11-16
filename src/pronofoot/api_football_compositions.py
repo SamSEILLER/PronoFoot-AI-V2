@@ -20,6 +20,18 @@ import requests
 
 BASE_URL = "https://v3.football.api-sports.io"
 SQUAD_CACHE_TTL = timedelta(days=7)
+COMPETITION_COUNTRY = {
+    "Premier League": "England",
+    "Bundesliga": "Germany",
+    "La Liga": "Spain",
+    "Serie A": "Italy",
+    "Ligue 1": "France",
+    "Ligue 2": "France",
+    "Belgian Pro League": "Belgium",
+    "Primeira Liga": "Portugal",
+    "MLS": "USA",
+    "J1 League": "Japan",
+}
 
 
 def _team_key_strict(value: Any) -> str:
@@ -126,6 +138,7 @@ def _collect_team_squad(
     cache_root: Path,
     now: datetime,
     memory_cache: dict[str, dict[str, Any]],
+    country: str | None = None,
 ) -> dict[str, Any]:
     key = _team_key(team_name)
     if not key:
@@ -158,10 +171,16 @@ def _collect_team_squad(
         candidates = [team for team in teams if _team_key_strict(team.get("name")) == strict_key]
         if not candidates:
             candidates = [team for team in teams if _team_key(team.get("name")) == key]
+        candidates_by_id = {team.get("id"): team for team in candidates if team.get("id") is not None}
+        candidates = list(candidates_by_id.values())
+        if len(candidates) > 1 and country:
+            country_matches = [team for team in candidates if team.get("country") == country]
+            if len(country_matches) == 1:
+                candidates = country_matches
         if len(candidates) != 1:
             result["status"] = "team_mapping_ambiguous" if len(candidates) > 1 else "team_mapping_not_found"
             result["message"] = "Correspondance d'équipe API-Football non univoque ou équipe non trouvée."
-            result["candidate_names"] = [team.get("name") for team in teams[:10]]
+            result["candidate_details"] = [{"id": team.get("id"), "name": team.get("name"), "country": team.get("country")} for team in candidates[:10]]
         else:
             team = candidates[0]
             result["team_id"] = team["id"]
@@ -248,10 +267,12 @@ def collect_api_football_compositions(
                 continue
 
         home_squad = _collect_team_squad(
-            client, match.get("home_team"), cache_root, current, memory_cache
+            client, match.get("home_team"), cache_root, current, memory_cache,
+            COMPETITION_COUNTRY.get(match.get("competition")),
         )
         away_squad = _collect_team_squad(
-            client, match.get("away_team"), cache_root, current, memory_cache
+            client, match.get("away_team"), cache_root, current, memory_cache,
+            COMPETITION_COUNTRY.get(match.get("competition")),
         )
         squads_status = (
             "provided" if home_squad.get("status") == "provided" and away_squad.get("status") == "provided"
