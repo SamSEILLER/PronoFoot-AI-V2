@@ -22,16 +22,6 @@ on:
       - "src/pronofoot/standings.py"
       - "src/pronofoot/status.py"
       - ".github/workflows/publish-site-status.yml"
-  workflow_run:
-    workflows:
-      - Synchronisation des matchs PitchAPI
-      - Collecte des cotes - matchs prochaines 48H
-      - Collecte météo Open-Meteo - J-7 et J-2
-      - Collecte des compositions PitchAPI
-    types:
-      - completed
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
