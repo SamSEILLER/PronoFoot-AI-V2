@@ -45,7 +45,7 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 
 ## Workflows GitHub Actions
 
-- **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 02:00, heure de Paris, et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
+- **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 01:00 UTC (02:00 à Paris en hiver, 03:00 en été), et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
 - **Collecte des cotes - matchs prochaines 48H** : démarre automatiquement après la fin de la synchronisation PitchAPI ; collecte Unibet et commit les snapshots bruts et traités sur `main`.
 - **Collecte météo Open-Meteo** : se déclenche après la fin du workflow Odds (ou manuellement). Elle crée une prévision temporaire à J-7, la remplace à J-2, puis transfère la dernière prévision dans l'historique du match lorsque PitchAPI confirme son statut joué.
 - **Publication des données vers le site public** : étape finale déclenchée après le rapprochement ESPN / PitchAPI, ou manuellement. Elle publie en une fois les JSON de calendrier, classements, forme, confrontations, statistiques de saison, buts attendus, cotes, météo, compositions, rapport ESPN et statut. Les workflows de collecte ne publient pas directement vers le dépôt public. Requiert `PUBLIC_INTERFACE_TOKEN` avec droit `Contents: Read and write` sur le dépôt public.
