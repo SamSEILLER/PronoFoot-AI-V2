@@ -22,7 +22,7 @@ V2 est la source de vérité. La chaîne quotidienne est séquentielle : PitchAP
 
 Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow récupère les rencontres passées et futures, met à jour les réponses brutes et les matchs normalisés, calcule les statistiques descriptives de saison et les estimations pré-match de buts attendus. Les changements sont commités dans V2. Un artifact de diagnostic est conservé 30 jours.
 
-Le cron utilise deux horaires UTC afin de viser 02:00 Europe/Paris. Un garde-fou vérifie le fuseau local et ignore l'exécution qui ne correspond pas à 02:00. Le lancement manuel contourne ce garde-fou.
+Le cron est unique : `01:00 UTC` chaque jour, soit 02:00 à Paris en hiver et 03:00 en été. Le lancement manuel reste disponible. Cette exécution unique évite de déclencher deux fois la chaîne aval avec deux événements cron.
 
 Données principales :
 - `data/raw/pitchapi/` et `data/raw/pitchapi_future/` : réponses brutes ;
