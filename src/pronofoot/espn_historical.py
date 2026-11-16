@@ -16,6 +16,7 @@ from typing import Any
 import requests
 
 from .espn_audit import BASE, LEAGUES, find_match, get_json, read_fixtures, event_teams
+from .pitchapi import PitchAPIClient
 
 MAX_MATCHES_PER_LEAGUE = int(os.getenv("ESPN_HISTORICAL_MATCHES_PER_LEAGUE", "5"))
 FINISHED = {"finished", "ft", "full_time", "fulltime", "played", "completed",
@@ -74,6 +75,50 @@ def _metric_paths(value: Any, path: str = "$") -> list[str]:
     if value is None or isinstance(value, (str, int, float, bool)):
         return [path]
     return []
+
+def _pitchapi_player_name(item: Any) -> str | None:
+    if isinstance(item, str) and item.strip():
+        return item.strip()
+    if not isinstance(item, dict):
+        return None
+    for key in ("name", "display_name", "displayName", "full_name", "fullName"):
+        value = item.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    for key in ("player", "athlete"):
+        nested = item.get(key)
+        if isinstance(nested, dict):
+            name = _pitchapi_player_name(nested)
+            if name:
+                return name
+    return None
+
+
+def summarize_pitchapi_lineups(payload: dict[str, Any]) -> dict[str, Any]:
+    """Summarize historical PitchAPI lineups without treating metadata as player data."""
+    data = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(data, dict) or not data:
+        return {"status": "not_provided", "has_players": False, "home": {}, "away": {}}
+    result: dict[str, Any] = {"status": "metadata_only", "has_players": False}
+    for side in ("home", "away"):
+        team = data.get(side) if isinstance(data.get(side), dict) else {}
+        starters = team.get("starters") if isinstance(team.get("starters"), list) else []
+        substitutes = team.get("subs") if isinstance(team.get("subs"), list) else (
+            team.get("substitutes") if isinstance(team.get("substitutes"), list) else []
+        )
+        starter_names = [name for name in (_pitchapi_player_name(x) for x in starters) if name]
+        substitute_names = [name for name in (_pitchapi_player_name(x) for x in substitutes) if name]
+        result[side] = {
+            "formation": team.get("formation") or None,
+            "confirmed": team.get("confirmed") if isinstance(team.get("confirmed"), bool) else None,
+            "starters_count": len(starters),
+            "substitutes_count": len(substitutes),
+            "starter_names": starter_names[:20],
+            "substitute_names": substitute_names[:20],
+        }
+        result["has_players"] = result["has_players"] or bool(starter_names or substitute_names)
+    result["status"] = "players_provided" if result["has_players"] else "metadata_only"
+    return result
 
 def _event_score(event: dict[str, Any]) -> tuple[int | None, int | None]:
     for competition in event.get("competitions", []) or []:
@@ -221,6 +266,7 @@ def reconcile_historical(
     now = datetime.now(timezone.utc)
     historical = read_historical_matches(matches_root)
     pitchapi_analytics = read_pitchapi_analytics(pitchapi_analytics_path)
+    pitchapi_client = PitchAPIClient() if os.getenv("PITCHAPI_KEY") else None
     http = session or requests.Session()
     report: dict[str, Any] = {
         "schema_version": 1,
@@ -233,6 +279,8 @@ def reconcile_historical(
             "matches_matched": 0, "matches_unmatched": 0,
             "espn_summary_http_200": 0, "matches_with_team_statistics": 0,
             "pitchapi_stats_available": 0, "pitchapi_shots_available": 0,
+            "pitchapi_lineups_players_available": 0, "pitchapi_lineups_metadata_only": 0,
+            "pitchapi_lineups_errors": 0,
             "matches_with_both_providers_stats": 0,
             "matches_with_roster_players": 0, "matches_with_starting_lineups": 0,
             "score_conflicts": 0,
@@ -287,6 +335,27 @@ def reconcile_historical(
             pitchapi_shots_available = pitchapi_analytics_row.get("shots_status") == "available" and pitchapi_shots is not None
             report["summary"]["pitchapi_stats_available"] += bool(pitchapi_stats_available)
             report["summary"]["pitchapi_shots_available"] += bool(pitchapi_shots_available)
+            if pitchapi_client is None:
+                pitchapi_lineups = {"status": "not_configured", "has_players": False}
+            else:
+                try:
+                    pitchapi_lineups = summarize_pitchapi_lineups(
+                        pitchapi_client.get_match_lineups(pitchapi_match_id)
+                    )
+                except Exception as exc:
+                    pitchapi_lineups = {
+                        "status": "collection_error", "has_players": False,
+                        "error": type(exc).__name__,
+                    }
+            report["summary"]["pitchapi_lineups_players_available"] += (
+                pitchapi_lineups.get("status") == "players_provided"
+            )
+            report["summary"]["pitchapi_lineups_metadata_only"] += (
+                pitchapi_lineups.get("status") == "metadata_only"
+            )
+            report["summary"]["pitchapi_lineups_errors"] += (
+                pitchapi_lineups.get("status") == "collection_error"
+            )
             row = {
                 "pitchapi_match_id": pitchapi_match_id,
                 "date": fixture.get("date"), "kickoff_utc": fixture.get("kickoff_utc"),
@@ -296,6 +365,7 @@ def reconcile_historical(
                 "espn_match_confidence": round(confidence, 3),
                 "scoreboard_dates_searched": searched,
                 "matched": event is not None,
+                "pitchapi_lineups": pitchapi_lineups,
                 "pitchapi_analytics": {
                     "stats_status": pitchapi_analytics_row.get("stats_status", "not_collected_for_match"),
                     "shots_status": pitchapi_analytics_row.get("shots_status", "not_collected_for_match"),
