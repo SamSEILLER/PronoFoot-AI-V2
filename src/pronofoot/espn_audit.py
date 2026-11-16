@@ -288,7 +288,8 @@ def main() -> None:
                 "pitchapi_match_id": fixture.get("provider_match_id") or fixture.get("match_id"),
                 "date": fixture.get("date"), "kickoff_utc": fixture.get("kickoff_utc"),
                 "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
-                "espn_match_confidence": round(confidence, 3), "matched": event is not None,\n                "scoreboard_dates_searched": searched_dates,
+                "espn_match_confidence": round(confidence, 3), "matched": event is not None,
+                "scoreboard_dates_searched": searched_dates,
             }
             if event is not None:
                 report["summary"]["matches_matched"] += 1
