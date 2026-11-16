@@ -50,6 +50,7 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 - **Collecte météo Open-Meteo** : se déclenche après la fin réussie du workflow Odds (ou manuellement). Elle crée une prévision temporaire à J-7, la remplace à J-2, puis transfère la dernière prévision dans l'historique du match lorsque PitchAPI confirme son statut joué.
 - **Publication des données vers le site public** : workflow central déclenché après PitchAPI, Odds et météo, sur les modifications pertinentes de `main`, ou manuellement. Il régénère puis publie les JSON de calendrier, classements, forme, confrontations, statistiques de saison, buts attendus, cotes, météo et statut. Les workflows de collecte ne publient plus directement vers le dépôt public. Requiert `PUBLIC_INTERFACE_TOKEN` avec droit `Contents: Read and write` sur le dépôt public.
 - **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
+- **Compositions d'équipe** : PitchAPI est l'unique source active pour les instantanés J-7/J-2/J-1 des matchs à venir. ESPN est utilisé séparément pour le rapprochement historique des compositions et statistiques. API-Football n'est plus appelé ni intégré dans les données de compositions.
 - **Rapprochement historique ESPN / PitchAPI** : contrôle hebdomadaire des cinq derniers matchs terminés par compétition ; rapprochement des identifiants, scores, statistiques et compositions des deux fournisseurs. Le rapport reste un artifact de diagnostic tant que les métriques et les listes de joueurs n'ont pas été harmonisées et validées.
 
 La publication centrale régénère les vues publiques à partir des données versionnées dans V2, puis synchronise le dépôt du site. Elle ne déclenche aucune collecte et n'appelle aucun fournisseur de données. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
@@ -65,6 +66,7 @@ La publication centrale régénère les vues publiques à partir des données ve
 - src/pronofoot/odds_api.py : client REST Odds-API.io.
 - src/pronofoot/odds_collector.py : collecte Unibet, rapprochement, budget et persistance des snapshots.
 - src/pronofoot/weather_collector.py : résolution des lieux météo depuis le stade habituel du club et le référentiel séparé des lieux spécifiques de match vérifiés, puis collecte Open-Meteo à J-7/J-2.
+- src/pronofoot/compositions.py : collecte des compositions PitchAPI et génération du jeu public sans mélange de fournisseurs ; ESPN est contrôlé par le workflow historique dédié.
 - tests/ : tests automatisés.
 
 ## Secrets
