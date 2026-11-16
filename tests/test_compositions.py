@@ -31,17 +31,17 @@ def test_public_compositions_include_pitchapi_only(tmp_path):
 
     root = tmp_path / "compositions"
     pitchapi = root / "pitchapi" / "match-1"
-    api_football = root / "api_football" / "match-1"
+    legacy = root / "legacy_provider" / "match-1"
     pitchapi.mkdir(parents=True)
-    api_football.mkdir(parents=True)
+    legacy.mkdir(parents=True)
     (pitchapi / "J-7.json").write_text(json.dumps({
         "provider": "PitchAPI", "match_id": "match-1", "status": "metadata_only"
     }), encoding="utf-8")
-    (api_football / "J-7.json").write_text(json.dumps({
-        "provider": "API-Football", "match_id": "match-1", "status": "provided"
+    (legacy / "J-7.json").write_text(json.dumps({
+        "provider": "Legacy", "match_id": "match-1", "status": "provided"
     }), encoding="utf-8")
     (root / "pitchapi-report.json").write_text(json.dumps({"status": "PARTIAL"}), encoding="utf-8")
-    (root / "api-football-report.json").write_text(json.dumps({"status": "SUCCESS"}), encoding="utf-8")
+    (root / "legacy-report.json").write_text(json.dumps({"status": "SUCCESS"}), encoding="utf-8")
 
     result = build_public_compositions(root, tmp_path / "public.json")
     assert [item["provider"] for item in result["records"]] == ["PitchAPI"]
