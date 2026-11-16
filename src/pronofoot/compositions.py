@@ -119,7 +119,7 @@ def collect_pitchapi_compositions(
                 if not _has_lineup_players(previous.get("lineups")):
                     previous["status"] = "metadata_only"
                     previous["message"] = "Endpoint accessible, mais aucun titulaire ni remplaçant n'est fourni à cette échéance."
-                    destination.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                    destination.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     report["migrated_records"] += 1
                     report["metadata_only"] += 1
             elif previous.get("status") == "metadata_only":
