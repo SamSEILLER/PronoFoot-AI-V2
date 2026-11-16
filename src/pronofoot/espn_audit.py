@@ -124,6 +124,54 @@ def inspect_players(value: Any, path: str = "$") -> list[dict[str, Any]]:
     return found
 
 
+def describe_structure(value: Any, path: str = "$", depth: int = 0) -> list[dict[str, Any]]:
+    """Return a compact structural map without copying player personal data."""
+    if depth > 5:
+        return []
+    rows: list[dict[str, Any]] = []
+    if isinstance(value, dict):
+        rows.append({"path": path, "type": "object", "keys": sorted(value.keys())[:80]})
+        for key, child in value.items():
+            if isinstance(child, (dict, list)):
+                rows.extend(describe_structure(child, path + "." + key, depth + 1))
+    elif isinstance(value, list):
+        row: dict[str, Any] = {"path": path, "type": "array", "count": len(value)}
+        if value and isinstance(value[0], dict):
+            row["first_item_keys"] = sorted(value[0].keys())[:80]
+        rows.append(row)
+        for index, child in enumerate(value[:3]):
+            if isinstance(child, (dict, list)):
+                rows.extend(describe_structure(child, f"{path}[{index}]", depth + 1))
+    return rows
+
+
+def collect_player_like_arrays(value: Any, path: str = "$") -> list[dict[str, Any]]:
+    """Find plausible player arrays, distinguishing actual roster structures from generic arrays."""
+    found: list[dict[str, Any]] = []
+    player_keys = {"athlete", "athletes", "player", "players", "starter", "starters",
+                   "substitute", "substitutes", "roster", "lineup", "lineups"}
+    if isinstance(value, dict):
+        for key, child in value.items():
+            child_path = path + "." + key
+            if isinstance(child, list):
+                item_keys = set()
+                if child and isinstance(child[0], dict):
+                    item_keys = set(child[0].keys())
+                likely = key.casefold() in player_keys or bool(
+                    item_keys.intersection({"athlete", "athleteId", "displayName", "fullName", "shortName"})
+                )
+                if likely:
+                    found.append({"path": child_path, "count": len(child),
+                                  "first_item_keys": sorted(item_keys)[:60]})
+            if isinstance(child, (dict, list)):
+                found.extend(collect_player_like_arrays(child, child_path))
+    elif isinstance(value, list):
+        for index, child in enumerate(value[:25]):
+            if isinstance(child, (dict, list)):
+                found.extend(collect_player_like_arrays(child, f"{path}[{index}]"))
+    return found
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     fixtures = read_fixtures(Path("data/processed/matches_future"))
@@ -220,6 +268,12 @@ def main() -> None:
                     "top_level_keys": summary_result.get("top_level_keys"),
                     "player_list_paths": player_paths,
                     "has_player_lists": bool(player_paths),
+                    "player_like_arrays": collect_player_like_arrays(summary_payload),
+                    "structure": {
+                        "boxscore": describe_structure(summary_payload.get("boxscore", {}), "$.boxscore"),
+                        "rosters": describe_structure(summary_payload.get("rosters", {}), "$.rosters"),
+                        "header": describe_structure(summary_payload.get("header", {}), "$.header"),
+                    } if isinstance(summary_payload, dict) else {},
                     "route_probes": summary_probes,
                     "error_code": (summary_payload or {}).get("code")
                         if isinstance(summary_payload, dict) else None,
