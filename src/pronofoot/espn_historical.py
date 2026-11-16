@@ -45,6 +45,36 @@ def read_historical_matches(root: Path) -> dict[str, list[dict[str, Any]]]:
     return output
 
 
+def read_pitchapi_analytics(path: Path) -> dict[str, dict[str, Any]]:
+    """Index existing PitchAPI historical stats/shots by the provider match ID."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    output: dict[str, dict[str, Any]] = {}
+    for competition in payload.get("competitions", []) if isinstance(payload, dict) else []:
+        for match in competition.get("matches", []) if isinstance(competition, dict) else []:
+            if isinstance(match, dict) and match.get("match_id"):
+                output[str(match["match_id"])] = match
+    return output
+
+
+def _metric_paths(value: Any, path: str = "$") -> list[str]:
+    """Return scalar metric paths only; values stay in the source file."""
+    if isinstance(value, dict):
+        output = []
+        for key, child in value.items():
+            output.extend(_metric_paths(child, path + "." + str(key)))
+        return output
+    if isinstance(value, list):
+        output = []
+        for index, child in enumerate(value[:40]):
+            output.extend(_metric_paths(child, f"{path}[{index}]"))
+        return output
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return [path]
+    return []
+
 def _event_score(event: dict[str, Any]) -> tuple[int | None, int | None]:
     for competition in event.get("competitions", []) or []:
         home = away = None
@@ -186,9 +216,11 @@ def reconcile_historical(
     matches_root: Path = Path("data/processed/matches"),
     output_path: Path = Path("data/processed/espn-pitchapi-historical.json"),
     session: requests.Session | None = None,
+    pitchapi_analytics_path: Path = Path("data/processed/match-analytics.json"),
 ) -> dict[str, Any]:
     now = datetime.now(timezone.utc)
     historical = read_historical_matches(matches_root)
+    pitchapi_analytics = read_pitchapi_analytics(pitchapi_analytics_path)
     http = session or requests.Session()
     report: dict[str, Any] = {
         "schema_version": 1,
@@ -200,7 +232,10 @@ def reconcile_historical(
             "competitions_tested": 0, "pitchapi_matches_checked": 0,
             "matches_matched": 0, "matches_unmatched": 0,
             "espn_summary_http_200": 0, "matches_with_team_statistics": 0,
-            "matches_with_roster_players": 0, "matches_with_starting_lineups": 0, "score_conflicts": 0,
+            "pitchapi_stats_available": 0, "pitchapi_shots_available": 0,
+            "matches_with_both_providers_stats": 0,
+            "matches_with_roster_players": 0, "matches_with_starting_lineups": 0,
+            "score_conflicts": 0,
         },
         "competitions": [],
     }
@@ -244,8 +279,16 @@ def reconcile_historical(
                     if event is not None:
                         break
 
+            pitchapi_match_id = str(fixture.get("provider_match_id") or fixture.get("match_id") or "")
+            pitchapi_analytics_row = pitchapi_analytics.get(pitchapi_match_id, {})
+            pitchapi_stats = pitchapi_analytics_row.get("team_stats")
+            pitchapi_shots = pitchapi_analytics_row.get("shots")
+            pitchapi_stats_available = pitchapi_analytics_row.get("stats_status") == "available" and pitchapi_stats is not None
+            pitchapi_shots_available = pitchapi_analytics_row.get("shots_status") == "available" and pitchapi_shots is not None
+            report["summary"]["pitchapi_stats_available"] += bool(pitchapi_stats_available)
+            report["summary"]["pitchapi_shots_available"] += bool(pitchapi_shots_available)
             row = {
-                "pitchapi_match_id": fixture.get("provider_match_id") or fixture.get("match_id"),
+                "pitchapi_match_id": pitchapi_match_id,
                 "date": fixture.get("date"), "kickoff_utc": fixture.get("kickoff_utc"),
                 "season": fixture.get("season"),
                 "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
@@ -253,6 +296,12 @@ def reconcile_historical(
                 "espn_match_confidence": round(confidence, 3),
                 "scoreboard_dates_searched": searched,
                 "matched": event is not None,
+                "pitchapi_analytics": {
+                    "stats_status": pitchapi_analytics_row.get("stats_status", "not_collected_for_match"),
+                    "shots_status": pitchapi_analytics_row.get("shots_status", "not_collected_for_match"),
+                    "stats_metric_paths": _metric_paths(pitchapi_stats)[:100],
+                    "shots_metric_paths": _metric_paths(pitchapi_shots)[:100],
+                },
             }
             if event is None:
                 report["summary"]["matches_unmatched"] += 1
@@ -268,6 +317,9 @@ def reconcile_historical(
                 details = _summary_for_event(http, league_id, event_id) if event_id else {}
                 report["summary"]["espn_summary_http_200"] += details.get("http_status") == 200
                 report["summary"]["matches_with_team_statistics"] += bool(details.get("team_statistics_available"))
+                report["summary"]["matches_with_both_providers_stats"] += bool(
+                    details.get("team_statistics_available") and pitchapi_stats_available
+                )
                 report["summary"]["matches_with_roster_players"] += bool(details.get("roster_players_available"))
                 report["summary"]["matches_with_starting_lineups"] += bool(details.get("starting_lineup_available"))
                 report["summary"]["score_conflicts"] += score_conflict is True
