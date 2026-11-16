@@ -157,6 +157,7 @@ def collect_api_football_compositions(
             "away_team": match.get("away_team"),
             "fixture_id": None,
             "mapping_status": "not_found",
+            "status": "mapping_not_found",
             "lineups_status": "not_available",
             "injuries_status": "not_available",
             "lineups": None,
@@ -191,6 +192,8 @@ def collect_api_football_compositions(
                             "endpoint": endpoint,
                             "error": type(exc).__name__,
                         })
+        if record["mapping_status"] == "matched":
+            record["status"] = "provided" if (record["lineups_status"] == "provided" or record["injuries_status"] == "provided") else "not_provided"
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         report["snapshots_created"] += 1
