@@ -9,12 +9,14 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Synchronisation des matchs PitchAPI | Cron quotidien (garde-fou 02:00 Europe/Paris) ou manuel | Collecte les matchs passés/futurs, calcule statistiques et prévisions de buts, versionne les données dans V2 |
 | Collecte des cotes - matchs prochaines 48H | Cron quotidien ou manuel | Collecte les marchés Unibet et versionne snapshots et rapports dans V2 |
 | Collecte météo Open-Meteo - J-7 et J-2 | Après le workflow Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
-| Publication des données du site public | Après PitchAPI, Odds ou météo ; push pertinent sur main ; manuel | Régénère et publie les JSON dans `SamSEILLER/PronoFoot-AI-interface` |
+| Publication des données du site public | Après PitchAPI, Odds ou météo (`workflow_run`) ; manuel | Régénère et publie les JSON dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
-| Collecte des compositions PitchAPI | Trois fois par jour ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
-| Rapprochement historique ESPN / PitchAPI | Hebdomadaire ou manuel | Compare les matchs terminés, scores, statistiques et compositions des deux fournisseurs |
+| Collecte des compositions PitchAPI | Quotidien à 06:00 UTC ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
+| Rapprochement historique ESPN / PitchAPI | **Quotidien à 05:30 UTC** ou manuel | Compare les matchs terminés, scores, statistiques et compositions des deux fournisseurs |
 
-V2 est la source de vérité. Les workflows de collecte n'écrivent plus directement dans le dépôt de l'interface : ils enregistrent les données dans V2, puis le workflow central assure une publication unique.
+Les horaires cron GitHub Actions sont exprimés en UTC. 05:30 UTC correspond à 06:30 à Paris en hiver et 07:30 en été ; 06:00 UTC correspond à 07:00 à Paris en hiver et 08:00 en été.
+
+V2 est la source de vérité. Les workflows de collecte enregistrent les données dans V2 ; le workflow central assure ensuite leur publication vers l'interface publique.
 
 ## 2. Collecte PitchAPI
 
@@ -54,8 +56,7 @@ Référence : [Collecte météo Open-Meteo](open-meteo-weather.md).
 Fichier : `.github/workflows/publish-site-status.yml`. Le nom historique du fichier est conservé, mais le workflow publie désormais l'ensemble des jeux de données utilisés par l'interface.
 
 Déclenchement :
-- après la fin des workflows PitchAPI, Odds ou météo (`workflow_run`) ;
-- après un push sur `main` touchant les données ou modules concernés ;
+- après la fin des workflows PitchAPI, Odds, météo ou compositions (`workflow_run`) ;
 - manuellement depuis Actions.
 
 Les exécutions source terminées en succès ou en échec déclenchent la publication, afin de synchroniser également les statuts d'erreur générés par les étapes de fin de collecte.
@@ -74,9 +75,11 @@ Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`. Lancement manuel dep
 
 ## 7. Compositions et rapprochement ESPN
 
-Le workflow `.github/workflows/pitchapi-compositions.yml` collecte uniquement les compositions PitchAPI pour les matchs futurs. Il n'appelle plus API-Football et ne requiert donc plus de secret API-Football. Le fichier public `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
+Le workflow `.github/workflows/pitchapi-compositions.yml` collecte uniquement les compositions PitchAPI pour les matchs futurs, une fois par jour à 06:00 UTC. Il n'appelle plus API-Football et ne requiert donc plus de secret API-Football. Le fichier public `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
 
-Le workflow `.github/workflows/espn-historical-reconciliation.yml` utilise ESPN en parallèle de PitchAPI pour auditer les matchs terminés, les scores, les statistiques et les listes de joueurs. Il publie un rapport de diagnostic temporaire ; il ne remplace pas les instantanés PitchAPI ni ne les fusionne sans validation.
+Le workflow `.github/workflows/espn-historical-reconciliation.yml` exécute le rapprochement historique **tous les jours à 05:30 UTC** et peut également être lancé manuellement. Il utilise ESPN en parallèle de PitchAPI pour auditer les matchs terminés, les scores, les statistiques et les listes de joueurs. À chaque exécution, il examine les cinq derniers matchs terminés par compétition. Il publie un rapport de diagnostic temporaire ; il ne remplace pas les instantanés PitchAPI ni ne les fusionne sans validation.
+
+Le rapport est un artifact GitHub Actions conservé 30 jours. La fréquence quotidienne améliore la fraîcheur du contrôle, mais ne signifie pas que les statistiques ou les compositions sont déjà harmonisées et validées pour la prédiction.
 
 ## 8. Secrets et stockage
 
