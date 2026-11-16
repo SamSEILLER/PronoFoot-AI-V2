@@ -112,7 +112,7 @@ def collect_pitchapi_compositions(
         try:
             payload = client.get_match_lineups(str(match_id))
             data = _extract_lineup_data(payload)
-            if data is None:
+            if data is None or data == [] or data == {}:
                 record.update({
                     "status": "not_provided",
                     "message": "PitchAPI n'a pas fourni de données de composition.",
