@@ -248,6 +248,6 @@ def test_open_meteo_request_stops_after_initial_attempt_and_four_retries(monkeyp
     with pytest.raises(requests.Timeout) as error:
         weather._request_open_meteo({"latitude": 48.0})
 
-    assert len(calls) == 4
-    assert delays == [1.5, 3.0, 6.0]
-    assert error.value.request_attempts == 4
+    assert len(calls) == 5
+    assert delays == [2.0, 4.0, 8.0, 16.0]
+    assert error.value.request_attempts == 5
