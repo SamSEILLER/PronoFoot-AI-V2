@@ -1,0 +1,63 @@
+import json
+from pathlib import Path
+
+from pronofoot.espn_historical import (
+    _event_score,
+    _lineup_arrays,
+    _team_statistics,
+    read_historical_matches,
+)
+
+
+def test_read_historical_matches_filters_unfinished_and_unscored(tmp_path: Path):
+    rows = [
+        {"provider_match_id": "past-1", "kickoff_utc": "2026-11-01T15:00:00Z",
+         "status": "finished", "home_team": "A", "away_team": "B",
+         "home_score": 2, "away_score": 1},
+        {"provider_match_id": "future", "kickoff_utc": "2026-11-02T15:00:00Z",
+         "status": "upcoming", "home_team": "A", "away_team": "B"},
+        {"provider_match_id": "no-score", "kickoff_utc": "2026-11-03T15:00:00Z",
+         "status": "finished", "home_team": "A", "away_team": "B"},
+    ]
+    (tmp_path / "fr-ligue-1.json").write_text(json.dumps(rows), encoding="utf-8")
+    result = read_historical_matches(tmp_path)
+    assert [x["provider_match_id"] for x in result["fr-ligue-1"]] == ["past-1"]
+
+
+def test_event_score_reads_home_and_away_score():
+    event = {"competitions": [{"competitors": [
+        {"homeAway": "home", "score": "3"},
+        {"homeAway": "away", "score": "1"},
+    ]}]}
+    assert _event_score(event) == (3, 1)
+
+
+def test_team_statistics_extracts_values_without_losing_labels():
+    summary = {"boxscore": {"teams": [{
+        "team": {"id": "1", "displayName": "Home"},
+        "statistics": [
+            {"name": "possessionPct", "displayName": "Possession", "displayValue": "61%"},
+            {"name": "totalShots", "displayName": "Shots", "displayValue": "14"},
+        ],
+    }]}}
+    rows = _team_statistics(summary)
+    assert rows == [{
+        "team_id": "1", "team": "Home", "statistics_count": 2,
+        "statistics": {"possessionPct": "61%", "totalShots": "14"},
+    }]
+
+
+def test_lineup_extractor_only_counts_recognized_player_arrays():
+    rosters = {
+        "home": {"starters": [
+            {"athlete": {"displayName": "Player One"}},
+            {"athlete": {"displayName": "Player Two"}},
+        ]},
+        "away": {"substitutes": [{"displayName": "Player Three"}]},
+        "statistics": [{"name": "shots", "value": 12}],
+    }
+    rows = _lineup_arrays(rosters)
+    assert sum(row["count"] for row in rows) == 3
+    assert {name for row in rows for name in row["player_names"]} == {
+        "Player One", "Player Two", "Player Three"
+    }
