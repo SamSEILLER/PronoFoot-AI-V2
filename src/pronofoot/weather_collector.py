@@ -26,11 +26,11 @@ HOURLY_VARIABLES = [
     "wind_gusts_10m", "wind_direction_10m",
 ]
 USER_AGENT = "PronoFoot-AI/1.0 (match weather; contact via project repository)"
-REQUEST_TIMEOUT = 20
-REQUEST_MAX_RETRIES = 3
-REQUEST_BACKOFF_SECONDS = 1.5
+REQUEST_TIMEOUT = 45
+REQUEST_MAX_RETRIES = 4
+REQUEST_BACKOFF_SECONDS = 2.0
 RETRYABLE_HTTP_STATUSES = {429, 500, 502, 503, 504}
-WEATHER_WORKERS = 4
+WEATHER_WORKERS = 2
 
 
 def parse_datetime(value: Any) -> datetime | None:
