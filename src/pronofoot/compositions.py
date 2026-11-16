@@ -159,24 +159,30 @@ def build_public_compositions(
     output: Path = Path("data/processed/compositions.json"),
 ) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
-    for path in sorted((root / "pitchapi").glob("*/*.json")):
+    for provider in ("pitchapi", "api_football"):
+        for path in sorted((root / provider).glob("*/*.json")):
+            try:
+                item = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if isinstance(item, dict):
+                records.append(item)
+    def _report_status(path: Path, default: str) -> str:
         try:
-            item = json.loads(path.read_text(encoding="utf-8"))
+            return json.loads(path.read_text(encoding="utf-8")).get("status", default)
         except (OSError, ValueError):
-            continue
-        if isinstance(item, dict):
-            records.append(item)
+            return default
     payload = {
         "schema_version": 1,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "sources": {
             "pitchapi": {
-                "status": "available" if records else "not_tested",
+                "status": _report_status(root / "pitchapi-report.json", "not_tested"),
                 "message": "Compositions collectées par instantanés J-7/J-2/J-1. Couverture fournisseur à vérifier.",
             },
             "api_football": {
-                "status": "not_integrated",
-                "message": "Source complémentaire nécessaire — non intégrée actuellement.",
+                "status": _report_status(root / "api-football-report.json", "not_configured"),
+                "message": "Blessures, suspensions et compositions API-Football. Les absences ne sont pas déduites des compositions.",
             },
         },
         "records": records,
@@ -188,8 +194,11 @@ def build_public_compositions(
 
 def main() -> None:
     report = collect_pitchapi_compositions()
+    matches = _read_future_matches(Path("data/processed/matches_future"))
+    from .api_football_compositions import collect_api_football_compositions
+    api_report = collect_api_football_compositions(matches)
     build_public_compositions()
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps({"pitchapi": report, "api_football": api_report}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
