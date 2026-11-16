@@ -59,6 +59,12 @@ class PitchAPIClient:
             raise ValueError("match_id est requis.")
         return self.get_json(f"/v1/matches/{match_id}/stats")
 
+    def get_match_lineups(self, match_id: str) -> dict[str, Any]:
+        """Retourne la réponse brute des compositions pour un match PitchAPI."""
+        if not match_id:
+            raise ValueError("match_id est requis.")
+        return self.get_json(f"/v1/matches/{match_id}/lineups")
+
     def get_match_shots(self, match_id: str) -> dict[str, Any]:
         if not match_id:
             raise ValueError("match_id est requis.")
