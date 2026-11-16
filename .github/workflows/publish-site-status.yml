@@ -1,27 +1,16 @@
 name: Publication des données du site public
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "data/processed/site-status.json"
-      - "data/processed/matches/*.json"
-      - "data/processed/matches_future/*.json"
-      - "data/processed/recent-form.json"
-      - "data/processed/head-to-head.json"
-      - "data/processed/weather/*.json"
-      - "data/processed/season-goals.json"
-      - "data/processed/goal-predictions.json"
-      - "data/processed/match-analytics.json"
-      - "data/processed/compositions.json"
-      - "data/processed/compositions/**/*.json"
-      - "src/pronofoot/compositions.py"
-      - "data/processed/odds/unibet/**/*.json"
-      - "src/pronofoot/match_history.py"
-      - "src/pronofoot/test_fixtures.py"
-      - "src/pronofoot/standings.py"
-      - "src/pronofoot/status.py"
-      - ".github/workflows/publish-site-status.yml"
+  workflow_run:
+    workflows:
+      - Synchronisation des matchs PitchAPI
+      - Collecte des cotes - matchs prochaines 48H
+      - Collecte météo Open-Meteo - J-7 et J-2
+      - Collecte des compositions PitchAPI
+    types:
+      - completed
+    branches:
+      - main
   workflow_dispatch:
 
 concurrency:
