@@ -261,12 +261,12 @@ def build_public_compositions(
 ) -> dict[str, Any]:
     records: list[dict[str, Any]] = []
     for path in sorted((root / "pitchapi").glob("*/*.json")):
-            try:
-                item = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                continue
-            if isinstance(item, dict):
-                records.append(item)
+        try:
+            item = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(item, dict):
+            records.append(item)
     def _report_status(path: Path, default: str) -> str:
         try:
             return json.loads(path.read_text(encoding="utf-8")).get("status", default)
