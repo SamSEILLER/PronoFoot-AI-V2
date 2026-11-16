@@ -7,6 +7,7 @@ from pronofoot.espn_historical import (
     _team_statistics,
     read_historical_matches,
     read_pitchapi_analytics,
+    summarize_pitchapi_lineups,
 )
 
 
@@ -84,3 +85,25 @@ def test_read_pitchapi_analytics_indexes_by_match_id(tmp_path: Path):
     indexed = read_pitchapi_analytics(path)
     assert indexed["m-1"]["team_stats"]["home"]["shots"] == 9
     assert indexed["m-2"]["stats_status"] == "unavailable"
+
+
+def test_pitchapi_historical_lineups_distinguish_players_from_metadata():
+    result = summarize_pitchapi_lineups({"data": {
+        "home": {"formation": "4-3-3", "confirmed": True,
+                 "starters": [{"name": "Home Player"}], "subs": [{"name": "Home Sub"}]},
+        "away": {"formation": "4-4-2", "confirmed": False,
+                 "starters": [], "subs": []},
+    }})
+    assert result["status"] == "players_provided"
+    assert result["home"]["starters_count"] == 1
+    assert result["home"]["starter_names"] == ["Home Player"]
+    assert result["away"]["confirmed"] is False
+
+
+def test_pitchapi_historical_lineups_metadata_only():
+    result = summarize_pitchapi_lineups({"data": {
+        "home": {"formation": "", "confirmed": False, "starters": None, "subs": None},
+        "away": {"formation": "", "confirmed": False, "starters": None, "subs": None},
+    }})
+    assert result["status"] == "metadata_only"
+    assert result["has_players"] is False
