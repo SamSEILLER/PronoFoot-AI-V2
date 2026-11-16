@@ -147,10 +147,12 @@ def collect_pitchapi_compositions(
     if report["errors"]:
         report["status"] = "PARTIAL"
     output_root.mkdir(parents=True, exist_ok=True)
-    (output_root.parent / "pitchapi-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    report_path = output_root.parent / "pitchapi-report.json"
+    if report["snapshots_created"] or report["errors"] or not report_path.exists():
+        report_path.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     return report
 
 
@@ -187,6 +189,12 @@ def build_public_compositions(
         },
         "records": records,
     }
+    try:
+        previous = json.loads(output.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
+    if previous.get("records") == payload["records"] and previous.get("sources") == payload["sources"]:
+        payload["generated_at_utc"] = previous.get("generated_at_utc", payload["generated_at_utc"])
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
