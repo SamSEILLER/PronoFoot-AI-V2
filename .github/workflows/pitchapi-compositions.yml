@@ -41,6 +41,7 @@ jobs:
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_MAX_INJURY_SEASON: ${{ vars.API_FOOTBALL_MAX_INJURY_SEASON || '2024' }}
         run: python -m pronofoot.compositions
       - name: Vérifier les fichiers
         run: |
