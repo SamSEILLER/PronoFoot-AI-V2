@@ -105,16 +105,38 @@ def _player_name(item: Any) -> str | None:
 
 
 def _lineup_arrays(value: Any, path: str = "$") -> list[dict[str, Any]]:
-    """Extract only recognizable player arrays; do not mistake generic stats arrays for lineups."""
+    """Extract roster arrays and separately identify explicit starting-XI arrays."""
     found = []
     player_keys = {"athletes", "players", "starters", "substitutes", "roster", "lineup"}
+    starting_keys = {"starters", "starting", "startingxi", "lineup"}
     if isinstance(value, dict):
         for key, child in value.items():
             child_path = path + "." + key
             if isinstance(child, list) and key.casefold() in player_keys:
-                names = [name for name in (_player_name(row) for row in child) if name]
-                if names or not child:
-                    found.append({"path": child_path, "count": len(child), "player_names": names[:30]})
+                names = []
+                starter_names = []
+                first_keys = sorted(child[0].keys()) if child and isinstance(child[0], dict) else []
+                for row in child:
+                    name = _player_name(row)
+                    if name:
+                        names.append(name)
+                    if isinstance(row, dict) and (
+                        row.get("starter") is True or row.get("isStarter") is True
+                        or row.get("starting") is True
+                    ):
+                        if name:
+                            starter_names.append(name)
+                found.append({
+                    "path": child_path,
+                    "count": len(child),
+                    "player_names": names[:30],
+                    "first_item_keys": first_keys[:40],
+                    "starter_count": len(starter_names),
+                    "starter_names": starter_names[:20],
+                    "is_starting_lineup": (
+                        key.casefold() in starting_keys or len(starter_names) >= 7
+                    ),
+                })
             if isinstance(child, (dict, list)):
                 found.extend(_lineup_arrays(child, child_path))
     elif isinstance(value, list):
@@ -122,7 +144,6 @@ def _lineup_arrays(value: Any, path: str = "$") -> list[dict[str, Any]]:
             if isinstance(child, (dict, list)):
                 found.extend(_lineup_arrays(child, f"{path}[{index}]"))
     return found
-
 
 def _summary_for_event(session: requests.Session, league_id: str, event_id: str) -> dict[str, Any]:
     probes = []
@@ -152,7 +173,8 @@ def _summary_for_event(session: requests.Session, league_id: str, event_id: str)
         "team_statistics_available": bool(stats),
         "team_statistics": stats,
         "lineup_arrays": lineups,
-        "lineup_players_available": any(x["player_names"] for x in lineups),
+        "roster_players_available": any(x["player_names"] for x in lineups),
+        "starting_lineup_available": any(x["is_starting_lineup"] for x in lineups),
         "rosters_structure_keys": sorted(payload.get("rosters", {}).keys())
             if isinstance(payload.get("rosters"), dict) else [],
         "boxscore_structure_keys": sorted(payload.get("boxscore", {}).keys())
@@ -178,7 +200,7 @@ def reconcile_historical(
             "competitions_tested": 0, "pitchapi_matches_checked": 0,
             "matches_matched": 0, "matches_unmatched": 0,
             "espn_summary_http_200": 0, "matches_with_team_statistics": 0,
-            "matches_with_lineup_players": 0, "score_conflicts": 0,
+            "matches_with_roster_players": 0, "matches_with_starting_lineups": 0, "score_conflicts": 0,
         },
         "competitions": [],
     }
@@ -246,7 +268,8 @@ def reconcile_historical(
                 details = _summary_for_event(http, league_id, event_id) if event_id else {}
                 report["summary"]["espn_summary_http_200"] += details.get("http_status") == 200
                 report["summary"]["matches_with_team_statistics"] += bool(details.get("team_statistics_available"))
-                report["summary"]["matches_with_lineup_players"] += bool(details.get("lineup_players_available"))
+                report["summary"]["matches_with_roster_players"] += bool(details.get("roster_players_available"))
+                report["summary"]["matches_with_starting_lineups"] += bool(details.get("starting_lineup_available"))
                 report["summary"]["score_conflicts"] += score_conflict is True
                 row.update({
                     "espn_event_id": event_id, "espn_home_team": espn_home,
