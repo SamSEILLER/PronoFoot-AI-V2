@@ -88,7 +88,7 @@ Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`. Lancement manuel dep
 
 ## 7. Compositions d'équipe
 
-Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin de la collecte météo. Il collecte uniquement les compositions PitchAPI pour les matchs futurs. Il n'appelle pas API-Football ; `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
+Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin de la collecte météo. Il collecte uniquement les compositions PitchAPI pour les matchs futurs ; `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
 
 ## 8. Secrets et stockage
 
