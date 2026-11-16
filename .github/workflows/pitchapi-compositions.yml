@@ -2,9 +2,10 @@ name: Collecte des compositions PitchAPI
 
 on:
   workflow_dispatch:
-  schedule:
-    # Une collecte automatique quotidienne à 06:00 UTC.
-    - cron: "0 6 * * *"
+  workflow_run:
+    workflows: ["Collecte météo Open-Meteo - J-7 et J-2"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
