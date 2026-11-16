@@ -57,7 +57,16 @@ jobs:
             echo "Aucun nouvel instantané."
           else
             git commit -m "data: collect PitchAPI team lineups"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push concurrent, nouvelle tentative $attempt/3"
+              sleep 5
+            done
+            echo "Impossible de publier les instantanés après 3 tentatives."
+            exit 1
           fi
       - name: Archiver le rapport
         if: always()
