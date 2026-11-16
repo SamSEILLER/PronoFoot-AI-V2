@@ -25,7 +25,12 @@ SQUAD_CACHE_TTL = timedelta(days=7)
 def _team_key(value: Any) -> str:
     text = unicodedata.normalize("NFKD", str(value or ""))
     text = "".join(c for c in text if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9]+", "", text.casefold())
+    key = re.sub(r"[^a-z0-9]+", "", text.casefold())
+    for suffix in ("fc", "cf", "ud"):
+        if key.endswith(suffix) and len(key) > len(suffix) + 2:
+            key = key[:-len(suffix)]
+            break
+    return key
 
 
 class APIFootballClient:
