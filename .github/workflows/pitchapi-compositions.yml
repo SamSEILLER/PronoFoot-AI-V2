@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - "src/pronofoot/compositions.py"
-      - "src/pronofoot/api_football_compositions.py"
       - "src/pronofoot/pitchapi.py"
       - "data/processed/matches_future/**"
       - ".github/workflows/pitchapi-compositions.yml"
@@ -37,11 +36,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install .
-      - name: Collecter les compositions PitchAPI et les absences API-Football
+      - name: Collecter les compositions PitchAPI
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          API_FOOTBALL_MAX_INJURY_SEASON: ${{ vars.API_FOOTBALL_MAX_INJURY_SEASON || '2024' }}
           PITCHAPI_PROBE_RECENT: ${{ github.event_name == 'push' }}
         run: python -m pronofoot.compositions
       - name: Vérifier les fichiers
