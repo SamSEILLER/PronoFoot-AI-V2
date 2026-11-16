@@ -161,16 +161,27 @@ def _collect_team_squad(
         "message": None,
     }
     try:
-        search_payload = client.get("teams", {"search": team_name})
-        search_items = search_payload.get("response", [])
-        teams = [
-            item.get("team") for item in search_items
-            if isinstance(item, dict) and isinstance(item.get("team"), dict)
-        ]
+        search_terms = [str(team_name)]
+        for suffix in (" FC", " CF", " UD"):
+            if str(team_name).upper().endswith(suffix):
+                search_terms.append(str(team_name)[:-len(suffix)].strip())
+                break
+        teams = []
+        candidates = []
         strict_key = _team_key_strict(team_name)
-        candidates = [team for team in teams if _team_key_strict(team.get("name")) == strict_key]
-        if not candidates:
-            candidates = [team for team in teams if _team_key(team.get("name")) == key]
+        for search_term in search_terms:
+            search_payload = client.get("teams", {"search": search_term})
+            search_items = search_payload.get("response", [])
+            found_teams = [
+                item.get("team") for item in search_items
+                if isinstance(item, dict) and isinstance(item.get("team"), dict)
+            ]
+            teams.extend(found_teams)
+            candidates = [team for team in found_teams if _team_key_strict(team.get("name")) == strict_key]
+            if not candidates:
+                candidates = [team for team in found_teams if _team_key(team.get("name")) == key]
+            if candidates:
+                break
         candidates_by_id = {team.get("id"): team for team in candidates if team.get("id") is not None}
         candidates = list(candidates_by_id.values())
         if len(candidates) > 1 and country:
