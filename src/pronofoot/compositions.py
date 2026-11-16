@@ -1,0 +1,196 @@
+"""Collecte indépendante des compositions PitchAPI pour les matchs à venir.
+
+Les instantanés J-7/J-2/J-1 sont immuables : une collecte ultérieure ne remplace
+jamais une observation antérieure. Les réponses fournisseur sont conservées
+brutes et les absences ne sont jamais déduites d'une composition incomplète.
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .pitchapi import PitchAPIClient
+
+
+def _parse_kickoff(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc)
+
+
+def _snapshot_for(hours: float) -> str | None:
+    # Fenêtres larges pour ne pas manquer une échéance avec une collecte tri-quotidienne.
+    if 144 <= hours < 192:
+        return "J-7"
+    if 36 <= hours < 60:
+        return "J-2"
+    if 12 <= hours < 36:
+        return "J-1"
+    return None
+
+
+def _read_future_matches(root: Path) -> list[dict[str, Any]]:
+    matches: list[dict[str, Any]] = []
+    for path in sorted(root.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(payload, list):
+            matches.extend(item for item in payload if isinstance(item, dict))
+    return matches
+
+
+def _extract_lineup_data(payload: dict[str, Any]) -> Any:
+    data = payload.get("data")
+    # Ne pas supposer un schéma précis : conserver l'objet data du fournisseur.
+    return data
+
+
+def collect_pitchapi_compositions(
+    matches_root: Path = Path("data/processed/matches_future"),
+    output_root: Path = Path("data/processed/compositions/pitchapi"),
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    matches = _read_future_matches(matches_root)
+    client = PitchAPIClient()
+    report: dict[str, Any] = {
+        "provider": "PitchAPI",
+        "generated_at_utc": current.isoformat(),
+        "status": "COMPLETE",
+        "matches_seen": len(matches),
+        "snapshots_created": 0,
+        "already_collected": 0,
+        "not_due": 0,
+        "errors": [],
+    }
+
+    for match in matches:
+        match_id = match.get("provider_match_id") or match.get("match_id")
+        kickoff = _parse_kickoff(match.get("kickoff_utc"))
+        if match_id is None or kickoff is None:
+            report["errors"].append({
+                "match_id": match_id,
+                "status": "invalid_match_identity_or_kickoff",
+            })
+            continue
+        hours = (kickoff - current).total_seconds() / 3600
+        snapshot = _snapshot_for(hours)
+        if snapshot is None:
+            report["not_due"] += 1
+            continue
+
+        destination = output_root / str(match_id) / f"{snapshot}.json"
+        if destination.exists():
+            report["already_collected"] += 1
+            continue
+
+        record: dict[str, Any] = {
+            "schema_version": 1,
+            "provider": "PitchAPI",
+            "match_id": str(match_id),
+            "snapshot": snapshot,
+            "kickoff_utc": kickoff.isoformat(),
+            "collected_at_utc": current.isoformat(),
+            "competition": match.get("competition"),
+            "home_team": match.get("home_team"),
+            "away_team": match.get("away_team"),
+            "status": "not_available",
+            "lineups": None,
+            "message": "Aucune réponse de composition exploitable reçue.",
+        }
+        try:
+            payload = client.get_match_lineups(str(match_id))
+            data = _extract_lineup_data(payload)
+            if data is None:
+                record.update({
+                    "status": "not_provided",
+                    "message": "PitchAPI n'a pas fourni de données de composition.",
+                    "raw_response": payload,
+                })
+            else:
+                record.update({
+                    "status": "provided",
+                    "lineups": data,
+                    "message": None,
+                    "raw_response": payload,
+                })
+        except Exception as exc:  # une erreur par match ne bloque pas les autres matchs
+            record.update({
+                "status": "collection_error",
+                "message": f"Erreur PitchAPI : {type(exc).__name__}",
+            })
+            report["errors"].append({
+                "match_id": str(match_id),
+                "snapshot": snapshot,
+                "error": type(exc).__name__,
+                "detail": str(exc),
+            })
+
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(
+            json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        report["snapshots_created"] += 1
+
+    if report["errors"]:
+        report["status"] = "PARTIAL"
+    output_root.mkdir(parents=True, exist_ok=True)
+    (output_root.parent / "pitchapi-report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return report
+
+
+def build_public_compositions(
+    root: Path = Path("data/processed/compositions"),
+    output: Path = Path("data/processed/compositions.json"),
+) -> dict[str, Any]:
+    records: list[dict[str, Any]] = []
+    for path in sorted((root / "pitchapi").glob("*/*.json")):
+        try:
+            item = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(item, dict):
+            records.append(item)
+    payload = {
+        "schema_version": 1,
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "sources": {
+            "pitchapi": {
+                "status": "available" if records else "not_tested",
+                "message": "Compositions collectées par instantanés J-7/J-2/J-1. Couverture fournisseur à vérifier.",
+            },
+            "api_football": {
+                "status": "not_integrated",
+                "message": "Source complémentaire nécessaire — non intégrée actuellement.",
+            },
+        },
+        "records": records,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def main() -> None:
+    report = collect_pitchapi_compositions()
+    build_public_compositions()
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
