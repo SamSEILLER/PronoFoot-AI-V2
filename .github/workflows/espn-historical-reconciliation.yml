@@ -13,7 +13,8 @@ on:
       - "data/processed/match-analytics.json"
   workflow_dispatch:
   schedule:
-    - cron: "30 5 * * 1"
+    # Exécution quotidienne à 05:30 UTC (06:30 à Paris en hiver, 07:30 en été).
+    - cron: "30 5 * * *"
 
 permissions:
   contents: read
