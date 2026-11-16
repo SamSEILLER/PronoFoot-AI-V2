@@ -167,7 +167,7 @@ def collect_api_football_compositions(
                 "message": "Plan API-Football actuel : fixtures accessibles uniquement autour de la date courante (J-1 à J+1). Une nouvelle collecte sera possible à J-1.",
             }
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            destination.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             report["plan_limited"] += 1
             report["snapshots_created"] += 1
             continue
