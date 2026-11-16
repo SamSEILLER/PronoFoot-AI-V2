@@ -94,6 +94,8 @@ def sync_played_matches_incrementally(
         for item in competitions
         if item.get("mapping_status") == "matched" and item.get("provider_id")
     }
+    if not by_provider_id:
+        raise ValueError("Aucune compétition PitchAPI résolue pour la synchronisation incrémentale.")
     existing_by_competition: dict[str, dict[str, str]] = {}
     future_by_competition: dict[str, dict[str, str]] = {}
     latest_season_by_competition: dict[str, str] = {}
@@ -117,6 +119,7 @@ def sync_played_matches_incrementally(
     api_matches_received = 0
     relevant_matches = 0
     unresolved_matches: list[str] = []
+    season_assignment_fallbacks: list[str] = []
     date_payloads: list[tuple[date, dict[str, Any]]] = []
 
     day = start
@@ -139,11 +142,13 @@ def sync_played_matches_incrementally(
                 continue
             slug = str(competition["slug"])
             key = str(match_id)
-            season = (
+            known_season = (
                 existing_by_competition[slug].get(key)
                 or future_by_competition[slug].get(key)
-                or latest_season_by_competition.get(slug)
             )
+            season = known_season or latest_season_by_competition.get(slug)
+            if not known_season and season:
+                season_assignment_fallbacks.append(f"{day.isoformat()}:{slug}:{key}:{season}")
             if not season:
                 unresolved_matches.append(f"{day.isoformat()}:{slug}:{key}:season_missing")
                 continue
@@ -214,6 +219,8 @@ def sync_played_matches_incrementally(
         "new_matches": new_matches,
         "existing_matches_refreshed": updated_matches,
         "unresolved_matches": len(unresolved_matches),
+        "season_assignment_fallback_count": len(season_assignment_fallbacks),
+        "season_assignment_fallbacks": season_assignment_fallbacks,
         "last_successful_date": current.isoformat(),
         "state_file": str(state_path),
     }
