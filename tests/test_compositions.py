@@ -19,6 +19,8 @@ def test_parse_kickoff_normalizes_to_utc():
 def test_team_key_removes_accents_and_punctuation():
     assert _team_key("Paris Saint-Germain") == "parissaintgermain"
     assert _team_key("Atlético Madrid") == "atleticomadrid"
+    assert _team_key("Chicago Fire FC") == "chicagofire"
+    assert _team_key("Levante UD") == "levante"
 
 
 def test_fixture_matching_requires_both_teams_and_close_kickoff():
