@@ -51,9 +51,21 @@ def _read_future_matches(root: Path) -> list[dict[str, Any]]:
 
 
 def _extract_lineup_data(payload: dict[str, Any]) -> Any:
-    data = payload.get("data")
-    # Ne pas supposer un schéma précis : conserver l'objet data du fournisseur.
-    return data
+    return payload.get("data")
+
+
+def _has_lineup_players(data: Any) -> bool:
+    if not isinstance(data, dict):
+        return False
+    for side in ("home", "away"):
+        team_data = data.get(side)
+        if not isinstance(team_data, dict):
+            continue
+        for field in ("starters", "subs"):
+            players = team_data.get(field)
+            if isinstance(players, list) and players:
+                return True
+    return False
 
 
 def collect_pitchapi_compositions(
@@ -72,6 +84,9 @@ def collect_pitchapi_compositions(
         "snapshots_created": 0,
         "already_collected": 0,
         "not_due": 0,
+        "snapshots_with_players": 0,
+        "metadata_only": 0,
+        "not_provided": 0,
         "errors": [],
     }
 
@@ -113,16 +128,26 @@ def collect_pitchapi_compositions(
             payload = client.get_match_lineups(str(match_id))
             data = _extract_lineup_data(payload)
             if data is None or data == [] or data == {}:
+                report["not_provided"] += 1
                 record.update({
                     "status": "not_provided",
                     "message": "PitchAPI n'a pas fourni de données de composition.",
                     "raw_response": payload,
                 })
-            else:
+            elif _has_lineup_players(data):
+                report["snapshots_with_players"] += 1
                 record.update({
                     "status": "provided",
                     "lineups": data,
                     "message": None,
+                    "raw_response": payload,
+                })
+            else:
+                report["metadata_only"] += 1
+                record.update({
+                    "status": "metadata_only",
+                    "lineups": data,
+                    "message": "Endpoint accessible, mais aucun titulaire ni remplaçant n'est fourni à cette échéance.",
                     "raw_response": payload,
                 })
         except Exception as exc:  # une erreur par match ne bloque pas les autres matchs
@@ -144,7 +169,7 @@ def collect_pitchapi_compositions(
         )
         report["snapshots_created"] += 1
 
-    if report["errors"]:
+    if report["errors"] or report["metadata_only"] or report["not_provided"]:
         report["status"] = "PARTIAL"
     output_root.mkdir(parents=True, exist_ok=True)
     report_path = output_root.parent / "pitchapi-report.json"
