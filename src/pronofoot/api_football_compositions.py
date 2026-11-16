@@ -158,7 +158,7 @@ def collect_api_football_compositions(
             "fixture_id": None,
             "mapping_status": "not_found",
             "status": "mapping_not_found",
-            "lineups_status": "not_available",
+            "lineups_status": "not_collected_until_official_lineup_window",
             "injuries_status": "not_available",
             "lineups": None,
             "injuries": None,
@@ -172,28 +172,24 @@ def collect_api_football_compositions(
             if fixture_id is None:
                 record["mapping_status"] = "invalid_fixture_id"
             else:
-                for endpoint, field, status_field in (
-                    ("fixtures/lineups", "lineups", "lineups_status"),
-                    ("injuries", "injuries", "injuries_status"),
-                ):
-                    try:
-                        response = client.get(endpoint, {"fixture": fixture_id})
-                        values = response.get("response")
-                        if isinstance(values, list) and values:
-                            record[field] = values
-                            record[status_field] = "provided"
-                        else:
-                            record[status_field] = "not_provided"
-                    except Exception as exc:
-                        record[status_field] = "collection_error"
-                        report["errors"].append({
-                            "match_id": str(match_id),
-                            "snapshot": snapshot,
-                            "endpoint": endpoint,
-                            "error": type(exc).__name__,
-                        })
+                try:
+                    response = client.get("injuries", {"fixture": fixture_id})
+                    values = response.get("response")
+                    if isinstance(values, list) and values:
+                        record["injuries"] = values
+                        record["injuries_status"] = "provided"
+                    else:
+                        record["injuries_status"] = "not_provided"
+                except Exception as exc:
+                    record["injuries_status"] = "collection_error"
+                    report["errors"].append({
+                        "match_id": str(match_id),
+                        "snapshot": snapshot,
+                        "endpoint": "injuries",
+                        "error": type(exc).__name__,
+                    })
         if record["mapping_status"] == "matched":
-            record["status"] = "provided" if (record["lineups_status"] == "provided" or record["injuries_status"] == "provided") else "not_provided"
+            record["status"] = "provided" if record["injuries_status"] == "provided" else "not_provided"
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         report["snapshots_created"] += 1
