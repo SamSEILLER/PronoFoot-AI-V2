@@ -26,10 +26,10 @@ jobs:
     steps:
       - name: Vérifier le secret de publication
         env:
-          PUBLIC_INTERFACE_TOKEN: ${{ secrets.PUBLIC_INTERFACE_TOKEN }}
+          INTERFACE_REPO_TOKEN: ${{ secrets.INTERFACE_REPO_TOKEN }}
         run: |
-          test -n "$PUBLIC_INTERFACE_TOKEN" || {
-            echo "::error::Le secret PUBLIC_INTERFACE_TOKEN est absent. Ajouter un fine-grained PAT avec Contents: Read and write sur SamSEILLER/PronoFoot-AI-interface."
+          test -n "$INTERFACE_REPO_TOKEN" || {
+            echo "::error::Le secret INTERFACE_REPO_TOKEN est absent. Ajouter un fine-grained PAT avec Contents: Read and write sur SamSEILLER/PronoFoot-AI-interface."
             exit 1
           }
 
@@ -44,7 +44,7 @@ jobs:
           repository: SamSEILLER/PronoFoot-AI-interface
           ref: main
           path: public-site
-          token: ${{ secrets.PUBLIC_INTERFACE_TOKEN }}
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
 
       - name: Installer et générer les fichiers publics depuis les données locales
         run: |
