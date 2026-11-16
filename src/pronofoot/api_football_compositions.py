@@ -60,26 +60,38 @@ class APIFootballClient:
         self._minimum_request_interval = 6.2  # forfait actuel : 10 requêtes/minute
 
     def get(self, endpoint: str, params: dict[str, Any]) -> dict[str, Any]:
-        elapsed = time.monotonic() - self._last_request_at
-        if self._last_request_at and elapsed < self._minimum_request_interval:
-            time.sleep(self._minimum_request_interval - elapsed)
-        self._last_request_at = time.monotonic()
-        try:
-            response = self.session.get(
-                f"{BASE_URL}/{endpoint.lstrip('/')}", params=params, timeout=30
-            )
-            response.raise_for_status()
-            payload = response.json()
-        except requests.HTTPError as exc:
-            status = exc.response.status_code if exc.response is not None else "inconnu"
-            raise RuntimeError(f"API-Football HTTP {status}") from exc
-        except (requests.RequestException, ValueError) as exc:
-            raise RuntimeError(f"API-Football : {type(exc).__name__}") from exc
-        if not isinstance(payload, dict):
-            raise RuntimeError("Réponse API-Football invalide : objet JSON attendu.")
-        if payload.get("errors"):
-            raise RuntimeError("API-Football a retourné une erreur fournisseur : " + str(payload.get("errors"))[:500])
-        return payload
+        for attempt in range(2):
+            elapsed = time.monotonic() - self._last_request_at
+            if self._last_request_at and elapsed < self._minimum_request_interval:
+                time.sleep(self._minimum_request_interval - elapsed)
+            self._last_request_at = time.monotonic()
+            try:
+                response = self.session.get(
+                    f"{BASE_URL}/{endpoint.lstrip('/')}", params=params, timeout=30
+                )
+                if response.status_code == 429 and attempt == 0:
+                    time.sleep(65)
+                    continue
+                response.raise_for_status()
+                payload = response.json()
+            except requests.HTTPError as exc:
+                status = exc.response.status_code if exc.response is not None else "inconnu"
+                if status == 429 and attempt == 0:
+                    time.sleep(65)
+                    continue
+                raise RuntimeError(f"API-Football HTTP {status}") from exc
+            except (requests.RequestException, ValueError) as exc:
+                raise RuntimeError(f"API-Football : {type(exc).__name__}") from exc
+            if not isinstance(payload, dict):
+                raise RuntimeError("Réponse API-Football invalide : objet JSON attendu.")
+            errors = payload.get("errors")
+            if errors:
+                if isinstance(errors, dict) and "rateLimit" in errors and attempt == 0:
+                    time.sleep(65)
+                    continue
+                raise RuntimeError("API-Football a retourné une erreur fournisseur : " + str(errors)[:500])
+            return payload
+        raise RuntimeError("API-Football : limite de requêtes atteinte après une nouvelle tentative.")
 
 
 def _parse_time(value: Any) -> datetime | None:
