@@ -12,6 +12,14 @@ PitchAPI
                                                     ├─ season_stats.py → season-goals.json
                                                     └─ goal_model.py   → goal-predictions.json
 
+matchs futurs
+  → PitchAPI / compositions J-7, J-2, J-1
+  → data/processed/compositions.json (PitchAPI uniquement)
+
+matchs historiques terminés
+  → PitchAPI + ESPN / rapprochement scores, statistiques et compositions
+  → rapport de diagnostic historique (artifact)
+
 matchs futurs (fenêtre 48 h)
   → Odds-API.io / Unibet
   → rapprochement strict des événements
@@ -30,6 +38,8 @@ matchs futurs (fenêtre 48 h)
 | `goal_model.py` | Estimations pré-match des buts attendus (λ) |
 | `odds_api.py`, `odds_collector.py` | Client et collecte des marchés Unibet |
 | `status.py` | Statut de fraîcheur, couverture et qualité des sources |
+| `compositions.py` | Collecte des compositions futures via PitchAPI uniquement |
+| `espn_historical.py`, `espn_audit.py` | Audit ESPN et rapprochement historique ESPN / PitchAPI |
 | `cli.py` | Point d'entrée de synchronisation |
 
 ## Périmètre des données
