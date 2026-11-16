@@ -121,6 +121,7 @@ def collect_api_football_compositions(
         "status": "COMPLETE",
         "snapshots_created": 0,
         "mapping_not_found": 0,
+        "plan_limited": 0,
         "errors": [],
     }
     for match in matches:
@@ -139,10 +140,38 @@ def collect_api_football_compositions(
                 previous = {}
             # Les instantanés valides restent immuables. Un rapprochement en échec
             # peut être retenté au passage suivant, sans écraser de donnée confirmée.
-            if previous.get("mapping_status") == "matched":
+            if previous.get("mapping_status") in {"matched", "outside_plan_window"}:
                 continue
 
         date_key = kickoff.date().isoformat()
+        # Le compte API-Football actuellement utilisé est un plan gratuit :
+        # la réponse réelle indique une fenêtre de fixtures limitée à J-1/J/J+1.
+        if date_key < (current.date()).isoformat() or (kickoff.date() - current.date()).days > 1:
+            record = {
+                "schema_version": 1,
+                "provider": "API-Football",
+                "match_id": str(match_id),
+                "snapshot": snapshot,
+                "kickoff_utc": kickoff.isoformat(),
+                "collected_at_utc": current.isoformat(),
+                "competition": match.get("competition"),
+                "home_team": match.get("home_team"),
+                "away_team": match.get("away_team"),
+                "fixture_id": None,
+                "mapping_status": "outside_plan_window",
+                "status": "plan_limited",
+                "lineups_status": "not_collected_until_official_lineup_window",
+                "injuries_status": "not_available",
+                "lineups": None,
+                "injuries": None,
+                "message": "Plan API-Football actuel : fixtures accessibles uniquement autour de la date courante (J-1 à J+1). Une nouvelle collecte sera possible à J-1.",
+            }
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            report["plan_limited"] += 1
+            report["snapshots_created"] += 1
+            continue
+
         if date_key not in fixtures_by_date:
             try:
                 payload = client.get("fixtures", {"date": date_key})
@@ -202,7 +231,7 @@ def collect_api_football_compositions(
         destination.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         report["snapshots_created"] += 1
 
-    if report["errors"] or report["mapping_not_found"]:
+    if report["errors"] or report["mapping_not_found"] or report["plan_limited"]:
         report["status"] = "PARTIAL"
     output_root.mkdir(parents=True, exist_ok=True)
     report_path = output_root.parent / "api-football-report.json"
