@@ -197,7 +197,9 @@ def collect_api_football_compositions(
     if report["errors"] or report["mapping_not_found"]:
         report["status"] = "PARTIAL"
     output_root.mkdir(parents=True, exist_ok=True)
-    (output_root.parent / "api-football-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    report_path = output_root.parent / "api-football-report.json"
+    if report["snapshots_created"] or report["errors"] or report["mapping_not_found"] or not report_path.exists():
+        report_path.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
     return report
