@@ -21,7 +21,7 @@ import requests
 BASE_URL = "https://v3.football.api-sports.io"
 SQUAD_CACHE_TTL = timedelta(days=7)
 INJURY_CACHE_TTL = timedelta(hours=4)
-API_FOOTBALL_FREE_MAX_INJURY_SEASON = 2024
+API_FOOTBALL_FREE_MAX_INJURY_SEASON = int(os.getenv("API_FOOTBALL_MAX_INJURY_SEASON", "2024"))
 COMPETITION_COUNTRY = {
     "Premier League": "England",
     "Bundesliga": "Germany",
