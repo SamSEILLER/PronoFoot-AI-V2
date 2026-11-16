@@ -101,8 +101,19 @@ jobs:
         env:
           WEATHER_STEP_OUTCOME: ${{ steps.weather.outcome }}
         run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report_path = Path("data/processed/weather/collection-report.json")
+          if not report_path.is_file():
+              raise SystemExit("Rapport météo absent.")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          report_status = report.get("status")
+          if report_status != "COMPLETE":
+              raise SystemExit(f"Collecte météo non complète : {report_status}. Prévisions sauvegardées : {report.get('forecasts_saved', 0)}.")
+          PY
           if [ "$WEATHER_STEP_OUTCOME" != "success" ]; then
-            echo "::error::La collecte météo est partielle ou en échec. Les données valides ont été conservées, mais la chaîne doit signaler l'anomalie."
+            echo "::error::Le collecteur météo a échoué malgré le rapport. Les données valides ont été conservées, mais la chaîne doit signaler l'anomalie."
             exit 1
           fi
 
