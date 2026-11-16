@@ -253,7 +253,7 @@ def collect_api_football_compositions(
             "competition": match.get("competition"),
             "home_team": match.get("home_team"),
             "away_team": match.get("away_team"),
-            "status": "provided" if squads_status != "not_provided" else "not_available",
+            "status": "provided" if squads_status == "provided" else "partial" if squads_status == "partial" else "not_available",
             "fixture_id": None,
             "mapping_status": "not_checked",
             "squads_status": squads_status,
@@ -273,6 +273,8 @@ def collect_api_football_compositions(
                 "message": "Plan API-Football actuel : les fixtures sont accessibles uniquement autour de la date courante (J-1 à J+1). Les effectifs sont collectés séparément ; les absences seront vérifiées à J-1.",
             })
             report["plan_limited"] += 1
+            if squads_status == "not_provided":
+                record["status"] = "plan_limited"
         else:
             if date_key not in fixtures_by_date:
                 try:
