@@ -68,6 +68,62 @@ def _has_lineup_players(data: Any) -> bool:
     return False
 
 
+def probe_recent_pitchapi_lineups(
+    matches_root: Path = Path("data/processed/matches_future"),
+    output_path: Path = Path("data/processed/compositions/pitchapi-recent-probe.json"),
+    now: datetime | None = None,
+    limit: int = 5,
+) -> dict[str, Any]:
+    """Sonde les matchs futurs les plus proches sans créer d'instantanés."""
+    current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    candidates = []
+    for match in _read_future_matches(matches_root):
+        match_id = match.get("provider_match_id") or match.get("match_id")
+        kickoff = _parse_kickoff(match.get("kickoff_utc"))
+        if match_id is None or kickoff is None or kickoff <= current:
+            continue
+        candidates.append((kickoff, str(match_id), match))
+    candidates.sort(key=lambda item: item[0])
+    client = PitchAPIClient()
+    results = []
+    for kickoff, match_id, match in candidates[:limit]:
+        item = {
+            "match_id": match_id,
+            "kickoff_utc": kickoff.isoformat(),
+            "competition": match.get("competition"),
+            "home_team": match.get("home_team"),
+            "away_team": match.get("away_team"),
+        }
+        try:
+            payload = client.get_match_lineups(match_id)
+            data = _extract_lineup_data(payload)
+            has_players = _has_lineup_players(data)
+            item.update({
+                "status": "players_provided" if has_players else "metadata_only" if data not in (None, [], {}) else "not_provided",
+                "has_players": has_players,
+                "response_data": data,
+            })
+        except Exception as exc:
+            item.update({
+                "status": "collection_error",
+                "has_players": False,
+                "error": type(exc).__name__,
+                "detail": str(exc)[:500],
+            })
+        results.append(item)
+    report = {
+        "provider": "PitchAPI",
+        "probe_type": "nearest_upcoming_matches",
+        "generated_at_utc": current.isoformat(),
+        "matches_considered": len(candidates),
+        "matches_probed": len(results),
+        "results": results,
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def collect_pitchapi_compositions(
     matches_root: Path = Path("data/processed/matches_future"),
     output_root: Path = Path("data/processed/compositions/pitchapi"),
@@ -244,12 +300,15 @@ def build_public_compositions(
 
 
 def main() -> None:
+    probe_report = None
+    if os.getenv("PITCHAPI_PROBE_RECENT", "").strip().lower() in {"1", "true", "yes"}:
+        probe_report = probe_recent_pitchapi_lineups()
     report = collect_pitchapi_compositions()
     matches = _read_future_matches(Path("data/processed/matches_future"))
     from .api_football_compositions import collect_api_football_compositions
     api_report = collect_api_football_compositions(matches)
     build_public_compositions()
-    print(json.dumps({"pitchapi": report, "api_football": api_report}, ensure_ascii=False, indent=2))
+    print(json.dumps({"pitchapi_recent_probe": probe_report, "pitchapi": report, "api_football": api_report}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
