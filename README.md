@@ -30,6 +30,8 @@ Pour limiter le quota, il effectue une découverte d'événements, puis regroupe
 - data/raw/pitchapi/{slug}/{season}.json : réponses brutes des matchs passés.
 - data/processed/matches/{slug}.json : matchs passés normalisés.
 - data/raw/pitchapi_future/{slug}/{season}.json : réponses brutes des matchs futurs.
+- data/raw/pitchapi_dates/YYYY-MM-DD.json : réponses brutes quotidiennes de l'endpoint PitchAPI par date.
+- data/processed/pitchapi-incremental-state.json : curseur de la dernière date synchronisée avec succès.
 - data/processed/matches_future/{slug}.json : matchs futurs normalisés.
 - data/processed/collection_report.json : rapport de synchronisation PitchAPI.
 - data/processed/goal-predictions.json : estimations pré-match des buts attendus (λ domicile/extérieur), calculées uniquement à partir des matchs antérieurs de la même compétition et saison.
@@ -41,11 +43,11 @@ Chaque match normalisé porte match_category (past ou future) et son identifiant
 
 ## Passage d'un match futur vers l'historique
 
-Le flux PitchAPI played confirme qu'un match doit être classé dans l'historique. La synchronisation actualise alors son entrée historique et retire son identifiant du fichier futur. La date seule ne suffit pas : un match reporté ou dont le statut est incertain n'est pas supprimé uniquement parce que son horaire initial est passé. Les matchs absents du flux upcoming sont conservés jusqu'à confirmation dans played.
+Le flux PitchAPI played confirme qu'un match doit être classé dans l'historique. Après initialisation ou réparation ciblée des seules saisons absentes/incomplètes, la synchronisation quotidienne interroge l'endpoint documenté `/v1/date/{date}?status=played` : elle récupère les résultats des derniers jours, filtre les compétitions configurées, puis fusionne les entrées par identifiant fournisseur. Le curseur est avancé uniquement après récupération et fusion réussies de toutes les dates. Une fenêtre de recouvrement de 7 jours permet de capter les résultats publiés en retard ; au premier lancement, 14 jours sont balayés. Les saisons historiques déjà complètes ne sont plus retéléchargées intégralement. La collecte `upcoming` reste séparée pour les fixtures. La date seule ne suffit pas : un match reporté ou dont le statut est incertain n'est pas supprimé uniquement parce que son horaire initial est passé.
 
 ## Workflows GitHub Actions
 
-- **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 01:00 UTC (02:00 à Paris en hiver, 03:00 en été), et lancement manuel possible. Elle met à jour les matchs passés et futurs ; les JSON modifiés sont versionnés sur main.
+- **Synchronisation des matchs PitchAPI** : exécution automatique chaque jour à 01:00 UTC (02:00 à Paris en hiver, 03:00 en été), et lancement manuel possible. Elle initialise uniquement les saisons passées absentes/incomplètes, puis utilise la synchronisation incrémentale par date pour les résultats récents ; elle actualise séparément les fixtures de la saison courante. Les snapshots datés et le curseur sont versionnés sur `main`.
 - **Collecte des cotes - matchs prochaines 48H** : démarre automatiquement après la fin de la synchronisation PitchAPI ; collecte Unibet et commit les snapshots bruts et traités sur `main`.
 - **Collecte météo Open-Meteo** : se déclenche après la fin du workflow Odds (ou manuellement). Elle crée une prévision temporaire à J-7, la remplace à J-2, puis transfère la dernière prévision dans l'historique du match lorsque PitchAPI confirme son statut joué.
 - **Publication des données vers le site public** : étape finale déclenchée après le rapprochement ESPN / PitchAPI, ou manuellement. Elle publie en une fois les JSON de calendrier, classements, forme, confrontations, statistiques de saison, buts attendus, cotes, météo, compositions, rapport ESPN et statut. Les workflows de collecte ne publient pas directement vers le dépôt public. Requiert `PUBLIC_INTERFACE_TOKEN` avec droit `Contents: Read and write` sur le dépôt public.
@@ -60,7 +62,8 @@ La publication centrale régénère les vues publiques à partir des données ve
 - src/pronofoot/pitchapi.py : client REST PitchAPI.
 - src/pronofoot/collector.py : résolution du catalogue, fusion et persistance des matchs.
 - src/pronofoot/normalizer.py : normalisation des matchs.
-- src/pronofoot/cli.py : synchronisation des matchs passés et futurs.
+- src/pronofoot/cli.py : orchestration du bootstrap contrôlé, de la synchronisation incrémentale et des fixtures.
+- src/pronofoot/incremental.py : collecte des résultats par date, fusion idempotente et gestion du curseur.
 - src/pronofoot/season_stats.py : statistiques de saison et caractéristiques pré-match sans fuite temporelle.
 - src/pronofoot/goal_model.py : modèle de buts attendus et export JSON des matchs futurs.
 - src/pronofoot/odds_api.py : client REST Odds-API.io.
