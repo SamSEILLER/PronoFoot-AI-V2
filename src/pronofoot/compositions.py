@@ -205,11 +205,11 @@ def build_public_compositions(
         "sources": {
             "pitchapi": {
                 "status": _report_status(root / "pitchapi-report.json", "not_tested"),
-                "message": "Compositions collectées par instantanés J-7/J-2/J-1. Couverture fournisseur à vérifier.",
+                "message": "Endpoint PitchAPI testé ; les instantanés J-7/J-2/J-1 distinguent les listes de joueurs des réponses ne contenant que des métadonnées.",
             },
             "api_football": {
                 "status": _report_status(root / "api-football-report.json", "not_configured"),
-                "message": "Blessures, suspensions et compositions API-Football. Les absences ne sont pas déduites des compositions.",
+                "message": "Endpoint injuries API-Football : absences Missing Fixture / Questionable et motifs éventuels. Couverture par compétition à vérifier ; les compositions officielles API-Football ne sont disponibles que peu avant le coup d’envoi.",
             },
         },
         "records": records,
