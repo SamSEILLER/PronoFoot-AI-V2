@@ -11,6 +11,8 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Collecte météo Open-Meteo - J-7 et J-2 | Après le workflow Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
 | Publication des données du site public | Après PitchAPI, Odds ou météo ; push pertinent sur main ; manuel | Régénère et publie les JSON dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
+| Collecte des compositions PitchAPI | Trois fois par jour ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
+| Rapprochement historique ESPN / PitchAPI | Hebdomadaire ou manuel | Compare les matchs terminés, scores, statistiques et compositions des deux fournisseurs |
 
 V2 est la source de vérité. Les workflows de collecte n'écrivent plus directement dans le dépôt de l'interface : ils enregistrent les données dans V2, puis le workflow central assure une publication unique.
 
@@ -70,10 +72,16 @@ Secret requis : créer dans V2 `PUBLIC_INTERFACE_TOKEN`, avec un fine-grained PA
 
 Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`. Lancement manuel depuis Actions. Il compare le catalogue fournisseur aux compétitions configurées et publie un artifact temporaire sans modifier les données de production.
 
-## 7. Secrets et stockage
+## 7. Compositions et rapprochement ESPN
+
+Le workflow `.github/workflows/pitchapi-compositions.yml` collecte uniquement les compositions PitchAPI pour les matchs futurs. Il n'appelle plus API-Football et ne requiert donc plus de secret API-Football. Le fichier public `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
+
+Le workflow `.github/workflows/espn-historical-reconciliation.yml` utilise ESPN en parallèle de PitchAPI pour auditer les matchs terminés, les scores, les statistiques et les listes de joueurs. Il publie un rapport de diagnostic temporaire ; il ne remplace pas les instantanés PitchAPI ni ne les fusionne sans validation.
+
+## 8. Secrets et stockage
 
 Secrets du dépôt V2 :
-- `PITCHAPI_KEY` : collecte PitchAPI et audit catalogue ;
+- `PITCHAPI_KEY` : collecte PitchAPI, compositions et audit catalogue ;
 - `ODDS_API_KEY` : collecte Odds-API.io ;
 - `PUBLIC_INTERFACE_TOKEN` : écriture dans le dépôt de l'interface.
 
