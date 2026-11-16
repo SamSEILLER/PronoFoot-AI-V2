@@ -32,6 +32,7 @@ jobs:
       - name: Collecter les compositions PitchAPI
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: python -m pronofoot.compositions
       - name: Vérifier les fichiers
         run: |
