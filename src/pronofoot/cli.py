@@ -248,7 +248,7 @@ def run_historical_collection(
         matches_root=processed_root,
         future_root=future_processed_root,
         output_path=processed_root.parent / "match-analytics.json",
-        matches_per_team=5,
+        matches_per_team=10,
     )
     report["match_analytics"] = analytics["summary"]
     report["match_analytics_file"] = str(processed_root.parent / "match-analytics.json")
