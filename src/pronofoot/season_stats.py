@@ -65,11 +65,17 @@ def _team_stats(name: str, team_id: str) -> dict[str, Any]:
         "over_2_5": 0,
         "over_3_5": 0,
         "under_2_5": 0,
+        "recent_matches": [],
     }
 
 
 def _finalize_team(team: dict[str, Any]) -> dict[str, Any]:
     played = team["played"]
+    team["recent_matches"] = sorted(
+        team.get("recent_matches", []),
+        key=lambda row: str(row.get("kickoff_utc") or ""),
+        reverse=True,
+    )[:10]
     team["average_total_goals"] = (
         round((team["goals_for"] + team["goals_against"]) / played, 2)
         if played else None
@@ -148,6 +154,10 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
         teams: dict[str, dict[str, Any]] = {}
         seen_ids: set[str] = set()
         counted = 0
+        competition_goals = 0
+        competition_over_1_5 = 0
+        competition_home_goals = 0
+        competition_away_goals = 0
 
         for match in payload:
             if not isinstance(match, dict):
@@ -192,10 +202,28 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
             home = teams.setdefault(home_id, _team_stats(home_name.strip(), home_id))
             away = teams.setdefault(away_id, _team_stats(away_name.strip(), away_id))
             total_goals = home_score + away_score
-            for team, goals_for, goals_against, venue in (
-                (home, home_score, away_score, "home"),
-                (away, away_score, home_score, "away"),
+            competition_goals += total_goals
+            competition_home_goals += home_score
+            competition_away_goals += away_score
+            if total_goals >= 2:
+                competition_over_1_5 += 1
+            kickoff = match.get("kickoff_utc") or match.get("date")
+            match_ref = str(match_id or match.get("id") or "")
+            for team, goals_for, goals_against, venue, opponent_id, opponent_name in (
+                (home, home_score, away_score, "home", away_id, away_name.strip()),
+                (away, away_score, home_score, "away", home_id, home_name.strip()),
             ):
+                team["recent_matches"].append({
+                    "match_id": match_ref,
+                    "kickoff_utc": kickoff,
+                    "opponent_team_id": opponent_id,
+                    "opponent": opponent_name,
+                    "venue": venue,
+                    "goals_for": goals_for,
+                    "goals_against": goals_against,
+                    "total_goals": total_goals,
+                    "over_1_5": total_goals >= 2,
+                })
                 team["played"] += 1
                 team["goals_for"] += goals_for
                 team["goals_against"] += goals_against
@@ -222,6 +250,13 @@ def build_season_goal_stats(root: Path = ROOT, now: datetime | None = None) -> d
             "country": str(item.get("country") or ""),
             "season": selected_season,
             "matches_counted": counted,
+            "baseline": {
+                "average_total_goals": round(competition_goals / counted, 4) if counted else None,
+                "average_home_goals": round(competition_home_goals / counted, 4) if counted else None,
+                "average_away_goals": round(competition_away_goals / counted, 4) if counted else None,
+                "over_1_5_percentage": _percentage(competition_over_1_5, counted),
+                "matches_counted": counted,
+            },
             "teams": [_finalize_team(team) for team in sorted(
                 teams.values(), key=lambda row: row["team_name"].casefold()
             )],
