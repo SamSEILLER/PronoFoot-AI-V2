@@ -140,11 +140,27 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
         "unmatched": summary.get("unmatched_or_ambiguous_fixtures", 0),
         "fixtures_not_matched": summary.get("fixtures_not_matched", 0),
         "fixtures_absent_from_odds_api_feed": summary.get("fixtures_absent_from_odds_api_feed", 0)})
+    weather_report = _read(root / "data/processed/weather/collection-report.json") or {}
+    weather_generated = _date(weather_report.get("generated_at_utc"))
+    weather_collection = str(weather_report.get("status", "UNKNOWN")).upper()
+    weather_errors = weather_report.get("errors", [])
+    weather_failed = weather_collection in {"FAILED", "ERROR"}
+    weather_warning = weather_collection not in {"COMPLETE"} or bool(weather_errors)
+    weather_success = weather_generated if weather_collection == "COMPLETE" and not weather_errors else None
+    weather = _source_status(weather_success, current, weather_failed, weather_warning)
+    weather.update({
+        "provider": weather_report.get("provider", "Open-Meteo"),
+        "collection_status": weather_collection,
+        "last_attempt_at_utc": _iso(weather_generated),
+        "forecasts_saved": weather_report.get("forecasts_saved", 0),
+        "fixtures_considered": weather_report.get("fixtures_considered", 0),
+        "errors": len(weather_errors) if isinstance(weather_errors, list) else int(weather_errors or 0),
+    })
     states = {history["status"], odds["status"]}
     overall = "error" if states == {"error"} else "warning" if states != {"ok"} else "ok"
     return {"schema_version": 1, "generated_at_utc": _iso(current), "status": overall,
         "label": {"ok": "Opérationnel", "warning": "Vigilance", "error": "Indisponible"}[overall],
-        "threshold_hours": MAX_AGE_HOURS, "history": history, "odds": odds}
+        "threshold_hours": MAX_AGE_HOURS, "history": history, "odds": odds, "weather": weather}
 
 def main() -> None:
     output = ROOT / "data/processed/site-status.json"
