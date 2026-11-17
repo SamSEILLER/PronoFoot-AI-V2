@@ -312,5 +312,5 @@ def test_exports_competition_goal_baseline_and_last_ten_team_matches(tmp_path):
     assert len(alpha["recent_matches"]) == 10
     assert alpha["recent_matches"][0]["match_id"] == "m11"
     assert alpha["recent_matches"][-1]["match_id"] == "m2"
-    assert alpha["recent_matches"][0]["goals_for"] == matches[10]["home_score"]
-    assert alpha["recent_matches"][0]["goals_against"] == matches[10]["away_score"]
+    assert alpha["recent_matches"][0]["goals_for"] == matches[11]["home_score"]
+    assert alpha["recent_matches"][0]["goals_against"] == matches[11]["away_score"]
