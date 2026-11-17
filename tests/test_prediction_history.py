@@ -35,7 +35,8 @@ def test_archive_adds_only_future_predictions_and_is_idempotent(tmp_path):
     assert len(payload["records"]) == 1
     record = payload["records"][0]
     assert record["match_id"] == "future"
-    assert record["prediction"]["over_1_5_pick"] is True
+    assert record["prediction"]["over_1_5_pick"] is False
+    assert record["prediction"]["decision_threshold"] == 0.70
     assert record["prediction"]["calibration_status"] == "not_calibrated"
     assert record["actual"] is None
 
