@@ -139,4 +139,4 @@ def test_weather_status_is_included_and_fresh_when_collection_is_complete(tmp_pa
     assert result["weather"]["status"] == "ok"
     assert result["weather"]["provider"] == "Open-Meteo"
     assert result["weather"]["forecasts_saved"] == 4
-    assert result["weather"]["last_success_at_utc"] == stamp
+    assert result["weather"]["last_success_at_utc"] == stamp.replace("+00:00", "Z")
