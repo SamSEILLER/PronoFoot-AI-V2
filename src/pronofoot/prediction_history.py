@@ -10,6 +10,7 @@ from typing import Any
 
 
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "ended"}
+OVER_1_5_SELECTION_THRESHOLD = 0.70
 
 
 def _parse_utc(value: Any) -> datetime | None:
@@ -91,8 +92,8 @@ def update_prediction_archive(
                 "prediction": {
                     "market": "over_1_5",
                     "over_1_5_probability": probability,
-                    "over_1_5_pick": probability >= 0.5,
-                    "decision_threshold": 0.5,
+                    "over_1_5_pick": probability >= OVER_1_5_SELECTION_THRESHOLD,
+                    "decision_threshold": OVER_1_5_SELECTION_THRESHOLD,
                     "lambda_home": expected.get("lambda_home"),
                     "lambda_away": expected.get("lambda_away"),
                     "model": expected.get("model"),
