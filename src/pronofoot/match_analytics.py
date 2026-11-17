@@ -152,8 +152,12 @@ def collect_recent_match_analytics(
                     if team_id in {str(item.get("home_team_id") or ""), str(item.get("away_team_id") or "")}
                 ), None)
                 team_entry = teams.setdefault(team_id, {
-                    "team_id": team_id, "team_name": team_name, "recent_match_ids": []
+                    "team_id": team_id, "team_name": team_name, "recent_match_ids": [],
+                    "season_matches_count": len(team_matches),
                 })
+                team_entry["season_matches_count"] = max(
+                    int(team_entry.get("season_matches_count") or 0), len(team_matches)
+                )
                 team_entry["recent_match_ids"] = list(dict.fromkeys(
                     [*team_entry["recent_match_ids"], *[
                         str(item["provider_match_id"]) for item in chosen
