@@ -93,9 +93,9 @@ def collect_recent_match_analytics(
     matches_root: Path = Path("data/processed/matches"),
     future_root: Path = Path("data/processed/matches_future"),
     output_path: Path = Path("data/processed/match-analytics.json"),
-    matches_per_team: int = 5,
+    matches_per_team: int = 10,
 ) -> dict[str, Any]:
-    """Collecte stats et tirs pour les 5 derniers matchs de chaque équipe à venir.
+    """Collecte stats et tirs pour les 10 derniers matchs de chaque équipe à venir.
 
     Les endpoints sont appelés une seule fois par match unique. Les indisponibilités
     analytiques sont consignées sans interrompre la collecte générale.
