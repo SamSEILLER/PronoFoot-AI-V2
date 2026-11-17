@@ -290,3 +290,27 @@ def test_pre_match_fixture_at_same_kickoff_does_not_leak_completed_result():
     ]
     result = build_pre_match_features(rows)["matches"]
     assert result["same-time-fixture"]["home"]["selected"]["played"] == 0
+
+
+
+def test_exports_competition_goal_baseline_and_last_ten_team_matches(tmp_path):
+    matches = [
+        _match(match_id=f"m{i}", kickoff_utc=f"2026-08-{i+1:02d}T12:00:00Z",
+               home_score=i % 4, away_score=(i + 1) % 3)
+        for i in range(12)
+    ]
+    result = build_season_goal_stats(_root(tmp_path, matches))
+    competition = result["competitions"][0]
+    alpha = next(team for team in competition["teams"] if team["team_id"] == "a")
+
+    expected_totals = [row["home_score"] + row["away_score"] for row in matches]
+    assert competition["baseline"]["matches_counted"] == 12
+    assert competition["baseline"]["average_total_goals"] == round(sum(expected_totals) / 12, 4)
+    assert competition["baseline"]["over_1_5_percentage"] == round(
+        sum(total >= 2 for total in expected_totals) * 100 / 12, 2
+    )
+    assert len(alpha["recent_matches"]) == 10
+    assert alpha["recent_matches"][0]["match_id"] == "m11"
+    assert alpha["recent_matches"][-1]["match_id"] == "m2"
+    assert alpha["recent_matches"][0]["goals_for"] == matches[10]["home_score"]
+    assert alpha["recent_matches"][0]["goals_against"] == matches[10]["away_score"]
