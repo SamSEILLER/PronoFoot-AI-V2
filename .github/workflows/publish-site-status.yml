@@ -3,6 +3,7 @@ name: Publication des données du site public
 on:
   workflow_run:
     workflows:
+      - Synchronisation des matchs PitchAPI
       - Collecte des compositions PitchAPI
       - Disponibilités joueurs — export et import ChatGPT
     types:
