@@ -112,3 +112,31 @@ def test_status_backfills_split_from_legacy_snapshot_diagnostics(tmp_path):
 
     assert result["odds"]["fixtures_not_matched"] == 1
     assert result["odds"]["fixtures_absent_from_odds_api_feed"] == 2
+
+
+def test_weather_status_is_included_and_fresh_when_collection_is_complete(tmp_path):
+    now = datetime(2026, 11, 17, 9, tzinfo=UTC)
+    stamp = now.isoformat()
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "collection_report.json").write_text(json.dumps({
+        "status": "COMPLETE", "last_successful_collection_at_utc": stamp, "competitions": [],
+    }))
+    odds_dir = processed / "odds/unibet/2026-11-17"
+    odds_dir.mkdir(parents=True)
+    (odds_dir / "collection-report-090000Z.json").write_text(json.dumps({
+        "generated_at_utc": stamp, "status": "COMPLETE", "summary": {}, "errors": [],
+    }))
+    weather_dir = processed / "weather"
+    weather_dir.mkdir()
+    (weather_dir / "collection-report.json").write_text(json.dumps({
+        "provider": "Open-Meteo", "generated_at_utc": stamp, "status": "COMPLETE",
+        "forecasts_saved": 4, "fixtures_considered": 4, "errors": [],
+    }))
+
+    result = build_site_status(tmp_path, now)
+
+    assert result["weather"]["status"] == "ok"
+    assert result["weather"]["provider"] == "Open-Meteo"
+    assert result["weather"]["forecasts_saved"] == 4
+    assert result["weather"]["last_success_at_utc"] == stamp
