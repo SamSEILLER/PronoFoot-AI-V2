@@ -135,6 +135,7 @@ jobs:
           test -s data/processed/season-goals.json
           test -s data/processed/goal-predictions.json
           test -s data/processed/odds_latest.json
+          python -m pronofoot.prediction_history --archive public-site/data/prediction-history.json
 
       - name: Publier les données sur le site
         run: |
@@ -180,7 +181,7 @@ jobs:
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json data/compositions.json data/player-availability.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json data/prediction-history.json data/compositions.json data/player-availability.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
           if [ -f data/match-analytics.json ]; then git add data/match-analytics.json; fi
           if git diff --cached --quiet; then
