@@ -140,3 +140,35 @@ def test_weather_status_is_included_and_fresh_when_collection_is_complete(tmp_pa
     assert result["weather"]["provider"] == "Open-Meteo"
     assert result["weather"]["forecasts_saved"] == 4
     assert result["weather"]["last_success_at_utc"] == stamp.replace("+00:00", "Z")
+
+
+
+def test_weather_partial_keeps_fresh_contribution_and_previous_complete_timestamp(tmp_path):
+    now = datetime(2026, 11, 18, 9, tzinfo=UTC)
+    previous_complete = "2026-11-17T08:00:00Z"
+    previous_success = "2026-11-17T08:00:00Z"
+    processed = tmp_path / "data/processed"
+    weather_dir = processed / "weather"
+    weather_dir.mkdir(parents=True)
+    (processed / "site-status.json").write_text(json.dumps({
+        "weather": {
+            "collection_status": "COMPLETE",
+            "last_success_at_utc": previous_success,
+            "last_complete_success_at_utc": previous_complete,
+        }
+    }))
+    (weather_dir / "collection-report.json").write_text(json.dumps({
+        "provider": "Open-Meteo", "generated_at_utc": "2026-11-18T08:28:51Z",
+        "status": "PARTIAL", "forecasts_saved": 28, "fixtures_considered": 31,
+        "errors": [{"status": "LOCATION_NOT_VERIFIED"}, {"status": "WEATHER_FETCH_FAILED"}],
+    }))
+
+    result = build_site_status(tmp_path, now)
+    weather = result["weather"]
+
+    assert weather["status"] == "warning"
+    assert weather["collection_status"] == "PARTIAL"
+    assert weather["forecasts_saved"] == 28
+    assert weather["last_success_at_utc"] == "2026-11-18T08:28:51Z"
+    assert weather["last_complete_success_at_utc"] == previous_complete
+    assert weather["age_hours"] == 0.52
