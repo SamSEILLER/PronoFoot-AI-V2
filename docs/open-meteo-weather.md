@@ -52,7 +52,7 @@ Schéma d'une entrée : `matches[provider_match_id] = {name, city, coordinates: 
 
 ## Résilience des requêtes
 
-Chaque appel Open-Meteo utilise un timeout de 20 secondes et jusqu'à trois nouvelles tentatives après la tentative initiale. Les timeouts, erreurs de connexion et réponses HTTP 429/500/502/503/504 sont réessayés avec un délai progressif de 1,5, 3 puis 6 secondes ; un en-tête `Retry-After` valide est respecté (plafond de 20 secondes). Les erreurs HTTP non transitoires ne sont pas réessayées.
+Chaque appel Open-Meteo utilise un timeout de 30 secondes et jusqu'à trois nouvelles tentatives après la tentative initiale (quatre tentatives maximum). Les timeouts, erreurs de connexion et réponses HTTP 429/500/502/503/504 sont réessayés avec un délai progressif de 2, 4 puis 8 secondes ; un en-tête `Retry-After` valide est respecté (plafond de 20 secondes). Les erreurs HTTP non transitoires ne sont pas réessayées.
 
 Le rapport compte les requêtes et les reprises, y compris les tentatives échouées. Si au moins une collecte échoue, le statut reste `PARTIAL` et le processus termine en erreur pour que GitHub Actions ne présente pas une collecte incomplète comme réussie. Les fichiers de prévision déjà enregistrés ne sont remplacés qu'après réception et validation d'une nouvelle réponse complète.
 
