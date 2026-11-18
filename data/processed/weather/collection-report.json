@@ -1,24 +1,24 @@
 {
   "provider": "Open-Meteo",
-  "generated_at_utc": "2026-11-18T08:28:51.889056+00:00",
+  "generated_at_utc": "2026-11-18T12:28:02.484903+00:00",
   "status": "PARTIAL",
-  "fixtures_considered": 31,
-  "forecasts_saved": 28,
-  "http_requests": 40,
-  "http_retries": 10,
-  "j7_created": 16,
-  "j2_replaced": 12,
+  "fixtures_considered": 15,
+  "forecasts_saved": 10,
+  "http_requests": 32,
+  "http_retries": 18,
+  "j7_created": 0,
+  "j2_replaced": 10,
   "intermediate_created": 0,
-  "already_forecasted_skipped": 80,
+  "already_forecasted_skipped": 96,
   "archived_to_past": 0,
   "temporary_files_deleted": 0,
   "unverified_stadiums": 1,
   "timings_seconds": {
     "identification": 0.015,
     "localisation": 0.0,
-    "previsions_open_meteo": 305.175,
-    "archivage": 0.095,
-    "total": 305.304
+    "previsions_open_meteo": 373.906,
+    "archivage": 0.099,
+    "total": 374.04
   },
   "errors": [
     {
@@ -45,18 +45,32 @@
       }
     },
     {
-      "match_id": "m_4McNx8",
-      "stage": "J-2",
-      "status": "WEATHER_FETCH_FAILED",
-      "attempts": 5,
-      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=45)"
-    },
-    {
       "match_id": "m_0h4svj",
       "stage": "J-2",
       "status": "WEATHER_FETCH_FAILED",
-      "attempts": 5,
-      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=45)"
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_4McNx8",
+      "stage": "J-2",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_3rtQqb",
+      "stage": "J-2",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_0iaTdE",
+      "stage": "J-2",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
     }
   ]
 }
