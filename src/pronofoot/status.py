@@ -144,17 +144,44 @@ def build_site_status(root: Path = ROOT, now: datetime | None = None) -> dict[st
     weather_generated = _date(weather_report.get("generated_at_utc"))
     weather_collection = str(weather_report.get("status", "UNKNOWN")).upper()
     weather_errors = weather_report.get("errors", [])
+    weather_error_count = len(weather_errors) if isinstance(weather_errors, list) else int(weather_errors or 0)
+    forecasts_saved = int(weather_report.get("forecasts_saved", 0) or 0)
     weather_failed = weather_collection in {"FAILED", "ERROR"}
-    weather_warning = weather_collection not in {"COMPLETE"} or bool(weather_errors)
-    weather_success = weather_generated if weather_collection == "COMPLETE" and not weather_errors else None
+    weather_warning = weather_collection != "COMPLETE" or weather_error_count > 0
+
+    # Preserve successful timestamps across status publications. A PARTIAL
+    # collection with saved forecasts is a real data contribution, but remains
+    # a warning and must never be labelled as a clean COMPLETE run.
+    previous_status = _read(root / "data/processed/site-status.json") or {}
+    previous_weather = previous_status.get("weather", {})
+    if not isinstance(previous_weather, dict):
+        previous_weather = {}
+    previous_success = _date(previous_weather.get("last_success_at_utc"))
+    previous_complete = _date(previous_weather.get("last_complete_success_at_utc"))
+    if previous_complete is None and str(previous_weather.get("collection_status", "")).upper() == "COMPLETE":
+        previous_complete = previous_success
+
+    current_complete = weather_generated if weather_collection == "COMPLETE" and weather_error_count == 0 else None
+    current_contribution = weather_generated if (
+        current_complete is not None or (weather_collection == "PARTIAL" and forecasts_saved > 0)
+    ) else None
+    weather_success = max(
+        (stamp for stamp in (previous_success, current_contribution) if stamp is not None),
+        default=None,
+    )
+    last_complete_success = max(
+        (stamp for stamp in (previous_complete, current_complete) if stamp is not None),
+        default=None,
+    )
     weather = _source_status(weather_success, current, weather_failed, weather_warning)
     weather.update({
         "provider": weather_report.get("provider", "Open-Meteo"),
         "collection_status": weather_collection,
         "last_attempt_at_utc": _iso(weather_generated),
-        "forecasts_saved": weather_report.get("forecasts_saved", 0),
+        "last_complete_success_at_utc": _iso(last_complete_success),
+        "forecasts_saved": forecasts_saved,
         "fixtures_considered": weather_report.get("fixtures_considered", 0),
-        "errors": len(weather_errors) if isinstance(weather_errors, list) else int(weather_errors or 0),
+        "errors": weather_error_count,
     })
     states = {history["status"], odds["status"]}
     overall = "error" if states == {"error"} else "warning" if states != {"ok"} else "ok"
