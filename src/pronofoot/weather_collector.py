@@ -175,12 +175,26 @@ def _request_open_meteo(params: dict[str, Any]) -> tuple[dict[str, Any], int]:
         raise last_error
     raise RuntimeError("Appel Open-Meteo interrompu sans réponse.")
 
-def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str, Any]:
+def forecast_days_for_kickoff(kickoff: datetime, now: datetime) -> int:
+    """Calcule la fenêtre minimale en jours, avec marge pour le fuseau du stade."""
+    kickoff_utc = kickoff.astimezone(UTC)
+    now_utc = now.astimezone(UTC)
+    utc_day_distance = (kickoff_utc.date() - now_utc.date()).days
+    # Open-Meteo démarre à 00:00 dans le fuseau du lieu. La marge de 2 jours
+    # couvre le décalage de date entre UTC et le fuseau local (±1 jour).
+    return max(1, min(16, utc_day_distance + 2))
+
+
+def fetch_match_forecast(
+    stadium: dict[str, Any], kickoff: datetime, now: datetime | None = None
+) -> dict[str, Any]:
+    request_now = (now or datetime.now(UTC)).astimezone(UTC)
+    requested_forecast_days = forecast_days_for_kickoff(kickoff, request_now)
     params = {
         "latitude": stadium["latitude"],
         "longitude": stadium["longitude"],
         "hourly": ",".join(HOURLY_VARIABLES),
-        "forecast_days": 16,
+        "forecast_days": requested_forecast_days,
         "timezone": "auto",
         "timeformat": "unixtime",
         "temperature_unit": "celsius",
@@ -214,6 +228,7 @@ def fetch_match_forecast(stadium: dict[str, Any], kickoff: datetime) -> dict[str
     return {
         "provider": "Open-Meteo",
         "request_attempts": request_attempts,
+        "forecast_days_requested": requested_forecast_days,
         "retrieved_at_utc": datetime.now(UTC).isoformat(),
         "latitude": payload.get("latitude"),
         "longitude": payload.get("longitude"),
@@ -351,7 +366,7 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
     phase = time.perf_counter()
     def collect_one(item):
         match, kickoff, stage, match_id, stadium = item
-        return item, fetch_match_forecast(stadium, kickoff)
+        return item, fetch_match_forecast(stadium, kickoff, current)
 
     with ThreadPoolExecutor(max_workers=WEATHER_WORKERS) as executor:
         futures = {executor.submit(collect_one, item): item for item in located}
