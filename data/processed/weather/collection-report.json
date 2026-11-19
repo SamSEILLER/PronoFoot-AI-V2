@@ -1,48 +1,39 @@
 {
   "provider": "Open-Meteo",
-  "generated_at_utc": "2026-11-19T08:16:53.869757+00:00",
+  "generated_at_utc": "2026-11-19T08:39:16.747057+00:00",
   "status": "PARTIAL",
-  "fixtures_considered": 61,
-  "forecasts_saved": 60,
-  "http_requests": 60,
-  "http_retries": 0,
-  "j7_created": 18,
-  "j2_replaced": 42,
-  "intermediate_created": 0,
-  "already_forecasted_skipped": 54,
+  "fixtures_considered": 43,
+  "forecasts_saved": 41,
+  "http_requests": 53,
+  "http_retries": 10,
+  "j7_created": 0,
+  "j2_replaced": 40,
+  "intermediate_created": 1,
+  "already_forecasted_skipped": 72,
   "archived_to_past": 0,
   "temporary_files_deleted": 0,
-  "unverified_stadiums": 1,
+  "unverified_stadiums": 0,
   "timings_seconds": {
-    "identification": 0.008,
+    "identification": 0.006,
     "localisation": 0.0,
-    "previsions_open_meteo": 3.757,
-    "archivage": 0.102,
-    "total": 3.886
+    "previsions_open_meteo": 202.983,
+    "archivage": 0.084,
+    "total": 203.133
   },
   "errors": [
     {
-      "match_id": "m_3FjwuH",
-      "team": "Shakhtar Donetsk",
-      "stage": "J-6",
-      "status": "LOCATION_NOT_VERIFIED",
-      "details": {
-        "pitchapi_team_id": "t_4Wrrym",
-        "team_name": "Shakhtar Donetsk",
-        "stadium_name": "Current home venue not established",
-        "city": null,
-        "home_stadium_name": "Current home venue not established",
-        "home_stadium_city": null,
-        "venue_type": "regular_home_stadium",
-        "location_status": "current_home_venue_unresolved",
-        "location_source_details": {
-          "provider": "Official Shakhtar source",
-          "official_url": "https://shakhtar.com/en/club/infrastructure/donbass-arena/",
-          "note": "Donbas Arena is the club's historic stadium. Shakhtar's current official infrastructure page says the club plays and trains in other cities. Historical coordinates are retained separately and must not be used as the current weather fallback."
-        },
-        "status": "unverified",
-        "reason": "no_verified_stadium_or_city_coordinates"
-      }
+      "match_id": "m_3TVwFX",
+      "stage": "J-2",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_47zSbe",
+      "stage": "J-2",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
     }
   ]
 }
