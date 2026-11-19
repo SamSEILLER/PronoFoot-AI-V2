@@ -52,6 +52,8 @@ Schéma d'une entrée : `matches[provider_match_id] = {name, city, coordinates: 
 
 ## Résilience des requêtes
 
+La fenêtre de prévision est adaptée à la date du match au lieu de demander systématiquement 16 jours : le collecteur calcule l'écart entre la date UTC actuelle et celle du coup d'envoi, puis ajoute deux jours de marge pour couvrir le décalage possible entre UTC et la date locale du stade (Open-Meteo commence ses séries horaires à 00:00 dans le fuseau demandé). La valeur est bornée entre 1 et 16 jours. Les 13 variables horaires et la vérification du créneau UTC exact restent inchangées ; si l'heure du match n'est pas présente, la prévision est rejetée et aucune valeur n'est inventée.
+
 Chaque appel Open-Meteo utilise un timeout de 30 secondes et jusqu'à trois nouvelles tentatives après la tentative initiale (quatre tentatives maximum). Les timeouts, erreurs de connexion et réponses HTTP 429/500/502/503/504 sont réessayés avec un délai progressif de 2, 4 puis 8 secondes ; un en-tête `Retry-After` valide est respecté (plafond de 20 secondes). Les erreurs HTTP non transitoires ne sont pas réessayées.
 
 Le rapport compte les requêtes et les reprises, y compris les tentatives échouées. Si au moins une collecte échoue, le statut reste `PARTIAL` et le processus termine en erreur pour que GitHub Actions ne présente pas une collecte incomplète comme réussie. Les fichiers de prévision déjà enregistrés ne sont remplacés qu'après réception et validation d'une nouvelle réponse complète.
