@@ -16,7 +16,66 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  import:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+      - name: Récupérer completed.json du dépôt public
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        id: public_completed
+        env:
+          PUBLIC_COMPLETED_URL: https://raw.githubusercontent.com/SamSEILLER/PronoFoot-AI-interface/main/data/player-availability/completed.json
+        run: |
+          status=$(curl --location --silent --show-error --output /tmp/player-availability-completed.json --write-out "%{http_code}" "$PUBLIC_COMPLETED_URL")
+          if [ "$status" = "200" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            python -m json.tool /tmp/player-availability-completed.json > /dev/null
+            echo "Fichier public récupéré et JSON syntaxiquement valide."
+          elif [ "$status" = "404" ]; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Aucun completed.json public : import ignoré."
+          else
+            echo "Échec de récupération du fichier public (HTTP $status)." >&2
+            exit 1
+          fi
+      - name: Valider et importer le fichier public
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && steps.public_completed.outputs.exists == 'true' }}
+        run: python -m pronofoot.player_availability import --completed /tmp/player-availability-completed.json
+      - name: Valider et importer le fichier privé
+        if: ${{ github.event_name == 'push' }}
+        run: python -m pronofoot.player_availability import
+      - name: Valider les fichiers résultants
+        run: |
+          python -m json.tool data/processed/player-availability/chatgpt-history.json > /dev/null
+          python -m json.tool data/processed/player-availability/chatgpt-latest.json > /dev/null
+          git diff --check
+      - name: Enregistrer l'historique et la dernière version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json
+          if git diff --cached --quiet; then
+            echo "Aucune nouvelle observation."
+          else
+            git commit -m "data: import ChatGPT player availability"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
   export:
+    needs: import
     if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -76,39 +135,3 @@ jobs:
           name: player-availability-pending
           path: data/processed/player-availability/pending.json
           retention-days: 14
-
-  import:
-    if: ${{ github.event_name == 'push' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - name: Installer le projet
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install .
-      - name: Valider et importer les recherches ChatGPT
-        run: python -m pronofoot.player_availability import
-      - name: Valider les fichiers résultants
-        run: |
-          python -m json.tool data/processed/player-availability/chatgpt-history.json > /dev/null
-          python -m json.tool data/processed/player-availability/chatgpt-latest.json > /dev/null
-          git diff --check
-      - name: Enregistrer l'historique et la dernière version
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json
-          if git diff --cached --quiet; then
-            echo "Aucune nouvelle observation."
-          else
-            git commit -m "data: import ChatGPT player availability"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
