@@ -330,7 +330,8 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
     located: list[tuple[dict[str, Any], datetime, str, str, dict[str, Any]]] = []
     for match, kickoff, stage, match_id in candidates:
         try:
-            stadium = resolve_stadium(match, registry, match_venues.get(match_id))
+            # Le fichier est enveloppé dans {"matches": {...}} : récupérer la dérogation par ID.
+            stadium = resolve_stadium(match, registry, match_venues.get("matches", {}).get(match_id))
         except (requests.RequestException, ValueError) as exc:
             report["errors"].append({
                 "match_id": match_id, "team": match.get("home_team"),
