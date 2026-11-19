@@ -1,21 +1,22 @@
-# Disponibilité des joueurs — workflow manuel ChatGPT
+# Disponibilité des joueurs — workflow ChatGPT
 
 ## Principe
 
 Le workflow conserve deux sources indépendantes :
 - **PitchAPI** : données et instantanés collectés automatiquement par le module compositions existant.
-- **ChatGPT** : recherches documentées, déclenchées manuellement par l'envoi du fichier exporté.
+- **ChatGPT** : recherches documentées, déclenchées manuellement à partir du fichier exporté.
 
 Une absence n'est jamais déduite d'une information manquante. Chaque fait ChatGPT doit contenir une URL source, un niveau de confiance et une date de vérification.
 
 ## Cycle quotidien
 
 1. L'exporteur quotidien produit `data/processed/player-availability/pending.json` avec les matchs dont le coup d'envoi se situe dans les 7 prochains jours.
-2. Télécharger ce fichier depuis le dépôt GitHub et le joindre à une conversation ChatGPT.
-3. Demander une recherche match par match, équipe par équipe, en privilégiant les communiqués des clubs, conférences de presse et médias fiables.
+2. Télécharger ce fichier depuis le dépôt moteur privé ou récupérer l'artefact `player-availability-pending`.
+3. Joindre le fichier à ChatGPT et demander une recherche match par match, équipe par équipe.
 4. ChatGPT complète les champs `checked_at_utc`, `research_status`, `coverage`, `facts` et `sources`. Il ne modifie jamais les identifiants, équipes, compétition ou coup d'envoi.
-5. Enregistrer le résultat sous `data/processed/player-availability/completed.json`.
-6. Lancer `python -m pronofoot.player_availability import` (ou le workflow d'import manuel une fois ajouté).
+5. Coller le JSON final validé dans `data/player-availability/completed.json` du dépôt public `SamSEILLER/PronoFoot-AI-interface`, puis valider le commit.
+6. Dans le dépôt moteur privé, lancer **Actions → Disponibilités joueurs — export et import ChatGPT → Run workflow**. Le workflow récupère le JSON public, le valide, l'importe et historise les observations avant de régénérer `pending.json`.
+7. Le même import public est également tenté au début de l'exécution quotidienne de 06:15 UTC. Un fichier public absent est ignoré ; une erreur réseau ou HTTP autre que 404 fait échouer le workflow plutôt que de masquer le problème.
 
 ## Schéma des observations
 
@@ -39,16 +40,6 @@ L'import :
 
 Les informations PitchAPI ne sont jamais modifiées par cet import. Les données ChatGPT ne remplacent pas les compositions officielles.
 
-## Utilisation depuis GitHub
-
-- Le workflow `Disponibilités joueurs — export et import ChatGPT` s'exécute chaque jour à 06:15 UTC et met à jour `pending.json`.
-- Il peut aussi être lancé manuellement dans l'onglet **Actions** du dépôt.
-- Télécharger `data/processed/player-availability/pending.json` depuis le dépôt privé ou récupérer l'artefact `player-availability-pending` du workflow.
-- Joindre le JSON dans ChatGPT avec le prompt ci-dessous.
-- Enregistrer le résultat complet dans le dépôt, au chemin exact `data/processed/player-availability/completed.json` (ajout ou remplacement du fichier via GitHub).
-- Le push de ce fichier déclenche automatiquement l'import. Le workflow valide le JSON, ajoute l'historique et publie la dernière version sur le site public.
-
-### Prompt à utiliser avec le fichier exporté
+## Prompt à utiliser avec le fichier exporté
 
 > Analyse tous les matchs du JSON joint, un par un, pour les deux équipes. Recherche les informations actuelles sur les blessures, suspensions, joueurs incertains, décisions/exclusions de l'entraîneur et retours de blessure. Privilégie les sources officielles des clubs, conférences de presse et médias sportifs fiables. Pour chaque fait, fournis le nom du joueur, le côté (home/away), la catégorie, le statut, le niveau de confiance, un résumé court, l'URL de la source, son titre et sa date de publication si disponible. Renseigne la date de vérification UTC et la couverture de chaque équipe. Ne modifie jamais les identifiants, équipes, compétition, saison ou coup d'envoi. N'invente aucune information. Si tu ne trouves rien, indique partial ou not_checked ; utilise checked_no_issue uniquement si tu as réellement vérifié les informations disponibles. Conserve les observations précédentes comme contexte et ne les présente pas comme des informations nouvelles sans revalidation. Retourne uniquement le JSON complet, valide, sans commentaire ni bloc Markdown.
-
