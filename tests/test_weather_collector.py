@@ -214,7 +214,7 @@ def test_run_collection_uses_nested_verified_match_venue_override(tmp_path, monk
     monkeypatch.setattr(weather, "fetch_match_forecast", fake_forecast)
     report = weather.run_collection(now=datetime(2026, 11, 19, 12, tzinfo=UTC))
 
-    assert report["status"] == "COMPLETE"
+    assert report["status"] == "COMPLETE", report["errors"]
     assert report["forecasts_saved"] == 1
     assert report["unverified_stadiums"] == 0
     assert requested_stadiums[0]["venue_type"] == "match_venue"
