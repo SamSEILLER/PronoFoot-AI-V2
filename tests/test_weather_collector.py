@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from pronofoot.weather_collector import resolve_stadium, target_stage
+from pronofoot.weather_collector import forecast_days_for_kickoff, resolve_stadium, target_stage
 
 
 def test_resolve_stadium_prefers_verified_stadium_coordinates():
@@ -203,7 +203,7 @@ def test_run_collection_uses_nested_verified_match_venue_override(tmp_path, monk
     monkeypatch.setattr(weather, "ROOT", tmp_path)
 
     requested_stadiums = []
-    def fake_forecast(stadium, _kickoff):
+    def fake_forecast(stadium, _kickoff, _now):
         requested_stadiums.append(stadium)
         return {
             "provider": "Open-Meteo",
@@ -333,3 +333,43 @@ def test_open_meteo_request_stops_after_initial_attempt_and_four_retries(monkeyp
     assert len(calls) == 4
     assert delays == [2.0, 4.0, 8.0]
     assert error.value.request_attempts == 4
+
+
+
+def test_forecast_days_are_adapted_to_kickoff_with_timezone_margin():
+    now = datetime(2026, 11, 19, 12, tzinfo=UTC)
+    assert forecast_days_for_kickoff(now + timedelta(days=2), now) == 4
+    assert forecast_days_for_kickoff(now + timedelta(days=7), now) == 9
+    assert forecast_days_for_kickoff(now + timedelta(days=14), now) == 16
+
+
+def test_fetch_match_forecast_requests_only_adapted_window_and_keeps_hourly_variables(monkeypatch):
+    from unittest.mock import Mock
+    import pronofoot.weather_collector as weather
+
+    now = datetime(2026, 11, 19, 12, tzinfo=UTC)
+    kickoff = datetime(2026, 11, 22, 18, tzinfo=UTC)
+    target_unix = int(kickoff.timestamp())
+    response = Mock()
+    response.raise_for_status.return_value = None
+    response.json.return_value = {
+        "timezone": "Europe/Paris",
+        "hourly": {
+            "time": [target_unix],
+            **{key: [1] for key in weather.HOURLY_VARIABLES},
+        },
+    }
+    captured = {}
+    def fake_get(_url, params, **kwargs):
+        captured.update(params)
+        return response
+
+    monkeypatch.setattr(weather.requests, "get", fake_get)
+    result = weather.fetch_match_forecast(
+        {"latitude": 48.0, "longitude": 2.0}, kickoff, now
+    )
+
+    assert captured["forecast_days"] == 5
+    assert captured["hourly"] == ",".join(weather.HOURLY_VARIABLES)
+    assert result["forecast_days_requested"] == 5
+    assert result["forecast_hour"]["time_utc"] == kickoff.isoformat()
