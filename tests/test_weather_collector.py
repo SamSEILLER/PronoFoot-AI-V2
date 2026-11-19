@@ -148,6 +148,85 @@ def test_resolve_stadium_uses_verified_external_match_venue_registry_entry():
     assert result["latitude"] == 49.1
 
 
+
+def test_run_collection_uses_nested_verified_match_venue_override(tmp_path, monkeypatch):
+    import json
+    import pronofoot.weather_collector as weather
+
+    fixtures_dir = tmp_path / "fixtures"
+    weather_dir = tmp_path / "weather"
+    reference_dir = tmp_path / "reference"
+    past_dir = tmp_path / "past"
+    for directory in (fixtures_dir, weather_dir, reference_dir, past_dir):
+        directory.mkdir()
+
+    match_id = "m_3FjwuH"
+    kickoff = datetime(2026, 11, 25, 20, tzinfo=UTC)
+    (fixtures_dir / "competition.json").write_text(json.dumps([{
+        "provider_match_id": match_id,
+        "match_category": "future",
+        "kickoff_utc": kickoff.isoformat(),
+        "home_team_id": "t_shakhtar",
+        "home_team": "Shakhtar Donetsk",
+        "away_team": "Fenerbahçe",
+        "competition": "UEFA Champions League",
+        "competition_slug": "uefa-champions-league",
+    }]), encoding="utf-8")
+
+    stadiums_path = reference_dir / "stadiums.json"
+    stadiums_path.write_text(json.dumps({"provider": "Static project registry", "teams": {
+        "t_shakhtar": {"team_name": "Shakhtar Donetsk", "home_stadium": {
+            "name": "Current home venue not established",
+            "coordinates": None,
+            "city_coordinates": None,
+            "status": "current_home_venue_unresolved",
+        }}
+    }}), encoding="utf-8")
+    venues_path = reference_dir / "match_venues.json"
+    venues_path.write_text(json.dumps({"schema_version": 1, "matches": {
+        match_id: {
+            "name": "Stamford Bridge",
+            "city": "London, United Kingdom",
+            "coordinates": {"latitude": 51.4817, "longitude": -0.19103},
+            "status": "verified",
+            "source": {"provider": "official club announcement"},
+        }
+    }}), encoding="utf-8")
+
+    monkeypatch.setattr(weather, "FIXTURES_DIR", fixtures_dir)
+    monkeypatch.setattr(weather, "WEATHER_DIR", weather_dir)
+    monkeypatch.setattr(weather, "STADIUMS_FILE", stadiums_path)
+    monkeypatch.setattr(weather, "MATCH_VENUES_FILE", venues_path)
+    monkeypatch.setattr(weather, "ROOT", tmp_path)
+
+    requested_stadiums = []
+    def fake_forecast(stadium, _kickoff):
+        requested_stadiums.append(stadium)
+        return {
+            "provider": "Open-Meteo",
+            "request_attempts": 1,
+            "retrieved_at_utc": "2026-11-19T12:00:00+00:00",
+            "latitude": stadium["latitude"],
+            "longitude": stadium["longitude"],
+            "forecast_hour": {"time_utc": kickoff.isoformat()},
+        }
+
+    monkeypatch.setattr(weather, "fetch_match_forecast", fake_forecast)
+    report = weather.run_collection(now=datetime(2026, 11, 19, 12, tzinfo=UTC))
+
+    assert report["status"] == "COMPLETE"
+    assert report["forecasts_saved"] == 1
+    assert report["unverified_stadiums"] == 0
+    assert requested_stadiums[0]["venue_type"] == "match_venue"
+    assert requested_stadiums[0]["stadium_name"] == "Stamford Bridge"
+    assert requested_stadiums[0]["latitude"] == 51.4817
+    assert requested_stadiums[0]["longitude"] == -0.19103
+    saved = json.loads((weather_dir / f"{match_id}.json").read_text(encoding="utf-8"))
+    assert saved["stadium"]["venue_type"] == "match_venue"
+    assert saved["latitude"] == 51.4817
+    assert saved["longitude"] == -0.19103
+
+
 def test_load_match_venue_registry_defaults_to_empty(tmp_path):
     from pronofoot.weather_collector import load_match_venue_registry
     assert load_match_venue_registry(tmp_path / "missing.json") == {"schema_version": 1, "matches": {}}
