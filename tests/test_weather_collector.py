@@ -197,6 +197,9 @@ def test_run_collection_uses_nested_verified_match_venue_override(tmp_path, monk
     monkeypatch.setattr(weather, "WEATHER_DIR", weather_dir)
     monkeypatch.setattr(weather, "STADIUMS_FILE", stadiums_path)
     monkeypatch.setattr(weather, "MATCH_VENUES_FILE", venues_path)
+    # Les chemins par défaut des fonctions de chargement sont liés à la définition.
+    monkeypatch.setattr(weather, "load_stadium_registry", lambda: json.loads(stadiums_path.read_text(encoding="utf-8")))
+    monkeypatch.setattr(weather, "load_match_venue_registry", lambda: json.loads(venues_path.read_text(encoding="utf-8")))
     monkeypatch.setattr(weather, "ROOT", tmp_path)
 
     requested_stadiums = []
