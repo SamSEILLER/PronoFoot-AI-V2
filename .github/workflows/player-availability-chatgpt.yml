@@ -1,0 +1,80 @@
+name: Disponibilités joueurs — export et import ChatGPT
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 6 * * *"
+
+concurrency:
+  group: player-availability-chatgpt
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le secret de publication
+        env:
+          INTERFACE_REPO_TOKEN: ${{ secrets.INTERFACE_REPO_TOKEN }}
+        run: |
+          test -n "$INTERFACE_REPO_TOKEN" || {
+            echo "::error::Le secret INTERFACE_REPO_TOKEN est absent."
+            exit 1
+          }
+
+      - name: Checkout du moteur
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Récupérer completed.json depuis le dépôt public
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          path: public-site
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          sparse-checkout: |
+            data/player-availability/completed.json
+
+      - name: Installer le moteur
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
+
+      - name: Importer et valider les disponibilités ChatGPT
+        run: |
+          test -s public-site/data/player-availability/completed.json || {
+            echo "::error::completed.json est absent ou vide dans le dépôt public."
+            exit 1
+          }
+          mkdir -p data/processed/player-availability
+          cp public-site/data/player-availability/completed.json data/processed/player-availability/completed.json
+          python -m pytest -q tests/test_player_availability.py
+          python -m pronofoot.player_availability import
+          python -m pronofoot.player_availability export
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          completed = json.loads(Path("data/processed/player-availability/completed.json").read_text(encoding="utf-8"))
+          latest = json.loads(Path("data/processed/player-availability/chatgpt-latest.json").read_text(encoding="utf-8"))
+          pending = json.loads(Path("data/processed/player-availability/pending.json").read_text(encoding="utf-8"))
+          print("Matchs complétés reçus :", len(completed.get("matches", [])))
+          print("Matchs dans latest :", len(latest.get("records", [])))
+          print("Matchs en attente :", len(pending.get("matches", [])))
+          PY
+
+      - name: Versionner les données importées
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/player-availability/completed.json data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json data/processed/player-availability/pending.json
+          if git diff --cached --quiet; then
+            echo "Aucune nouvelle observation à importer."
+          else
+            git commit -m "data: import ChatGPT player availability"
+            git push origin HEAD:main
+          fi
