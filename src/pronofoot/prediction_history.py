@@ -103,8 +103,12 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
     created = 0
     for match_id, item in (payload.get("matches") or {}).items():
         kickoff = _dt(item.get("kickoff_utc"))
-        if kickoff is None or kickoff <= current or (kickoff.date() - timedelta(days=2)) != current.date():
+        if kickoff is None or kickoff <= current:
             continue
+        days_before = (kickoff.date() - current.date()).days
+        if days_before not in (1, 2):
+            continue
+        snapshot_stage = "J-2" if days_before == 2 else "J-1_RECOVERY"
         key = str(match_id)
         if key in indexed:
             continue
@@ -120,7 +124,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
             "match_id": key, "competition": item.get("competition_slug"), "season": season,
             "kickoff_utc": item.get("kickoff_utc"), "home_team": item.get("home_team"),
             "away_team": item.get("away_team"), "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"),
-            "snapshot_stage": "J-2", "prediction": {
+            "snapshot_stage": snapshot_stage, "prediction": {
                 "over_1_5": {**markets["over_1_5"], "pick": probability >= 0.70 if probability is not None else None,
                              "probability": round(probability, 6) if probability is not None else None},
                 "over_2_5": markets["over_2_5"], "btts": markets["btts"],
@@ -147,7 +151,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots immuables J-2 des expérimentations +1,5, +2,5 et BTTS.",
+              "description": "Snapshots immuables J-2, avec récupération explicitement marquée à J-1 si le passage J-2 a été manqué, des expérimentations +1,5, +2,5 et BTTS.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
