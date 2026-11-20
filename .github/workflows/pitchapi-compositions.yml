@@ -2,6 +2,8 @@ name: Collecte des compositions PitchAPI
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
   workflow_run:
     workflows: ["Collecte météo Open-Meteo - J-7 et J-2"]
     types: [completed]
@@ -16,7 +18,7 @@ concurrency:
 
 jobs:
   collect:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'workflow_run' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -34,7 +36,7 @@ jobs:
       - name: Collecter les compositions PitchAPI
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
-          PITCHAPI_PROBE_RECENT: ${{ github.event_name == 'push' }}
+          PITCHAPI_PROBE_RECENT: ${{ github.event_name == 'workflow_dispatch' }}
         run: python -m pronofoot.compositions
       - name: Vérifier les fichiers
         run: |
