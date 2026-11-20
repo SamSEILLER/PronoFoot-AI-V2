@@ -1,4 +1,4 @@
-"""Collecte les prévisions Open-Meteo à J-7 et J-2 pour les matchs PitchAPI."""
+"""Collecte les prévisions Open-Meteo à J-7, J-2 et J-1 pour les matchs PitchAPI."""
 from __future__ import annotations
 
 import json
@@ -136,10 +136,10 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any], match_venue:
 
 
 def target_stage(kickoff: datetime, now: datetime) -> str | None:
-    # J-7 est la collecte initiale, J-2 l'actualisation. Entre les deux,
-    # on accepte uniquement les matchs qui n'ont encore aucune prévision.
+    # J-7 est la collecte initiale, J-2 et J-1 sont les actualisations.
+    # Entre J-7 et J-3, on rattrape uniquement les matchs sans prévision.
     days = (kickoff.date() - now.date()).days
-    if 2 <= days <= 7:
+    if 1 <= days <= 7:
         return f"J-{days}"
     return None
 
@@ -294,6 +294,7 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
         "http_retries": 0,
         "j7_created": 0,
         "j2_replaced": 0,
+        "j1_replaced": 0,
         "intermediate_created": 0,
         "already_forecasted_skipped": 0,
         "archived_to_past": 0,
@@ -331,10 +332,9 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     existing = json.loads(destination.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     existing = {}
-            # J-2 actualise toujours. Entre J-7 et J-3, on ne collecte que
-            # les matchs sans fichier météo : cela rattrape les absents sans
-            # remplacer une prévision déjà enregistrée.
-            if stage != "J-2" and existing:
+            # J-2 et J-1 actualisent toujours. Entre J-7 et J-3, on ne
+            # collecte que les matchs sans fichier météo pour éviter les appels inutiles.
+            if stage not in {"J-2", "J-1"} and existing:
                 report["already_forecasted_skipped"] += 1
                 continue
             candidates.append((match, kickoff, stage, match_id))
@@ -396,6 +396,8 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
                     report["j7_created"] += 1
                 elif stage == "J-2":
                     report["j2_replaced"] += 1
+                elif stage == "J-1":
+                    report["j1_replaced"] += 1
                 else:
                     report["intermediate_created"] += 1
             except (requests.RequestException, ValueError, KeyError) as exc:
