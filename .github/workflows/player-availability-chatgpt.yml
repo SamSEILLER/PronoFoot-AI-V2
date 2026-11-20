@@ -3,7 +3,7 @@ name: Disponibilités joueurs — export et import ChatGPT
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 6 * * *"
+    - cron: "10 * * * *"
 
 concurrency:
   group: player-availability-chatgpt
@@ -40,17 +40,30 @@ jobs:
           sparse-checkout: |
             data/player-availability/completed.json
 
-      - name: Installer le moteur
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install ".[dev]"
-
-      - name: Importer et valider les disponibilités ChatGPT
+      - name: Détecter une nouvelle version de completed.json
+        id: source
         run: |
           test -s public-site/data/player-availability/completed.json || {
             echo "::error::completed.json est absent ou vide dans le dépôt public."
             exit 1
           }
+          if [ -f data/processed/player-availability/completed.json ] && cmp -s public-site/data/player-availability/completed.json data/processed/player-availability/completed.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Aucune modification de completed.json depuis le dernier import."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Nouvelle version de completed.json détectée."
+          fi
+
+      - name: Installer le moteur
+        if: steps.source.outputs.changed == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
+
+      - name: Importer et valider les disponibilités ChatGPT
+        if: steps.source.outputs.changed == 'true'
+        run: |
           mkdir -p data/processed/player-availability
           cp public-site/data/player-availability/completed.json data/processed/player-availability/completed.json
           python -m pytest -q tests/test_player_availability.py
@@ -68,6 +81,7 @@ jobs:
           PY
 
       - name: Versionner les données importées
+        if: steps.source.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
