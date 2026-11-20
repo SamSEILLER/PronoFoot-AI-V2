@@ -12,32 +12,40 @@ def test_tier_thresholds_and_minimum_sample():
     assert _tier(100, 100, 4, 10) is None
 
 
-def test_snapshot_is_immutable_and_settled_from_final_match(tmp_path):
-    (tmp_path / "data/processed/matches").mkdir(parents=True)
-    (tmp_path / "data/processed").mkdir(exist_ok=True)
-    (tmp_path / "data/processed/matches/test.json").write_text(json.dumps([
-        {"match_id":"h1","kickoff_utc":"2026-08-01T12:00:00Z","home_team_id":"a","away_team_id":"x","home_score":2,"away_score":0,"status":"finished"},
-        {"match_id":"h2","kickoff_utc":"2026-08-02T12:00:00Z","home_team_id":"a","away_team_id":"y","home_score":1,"away_score":1,"status":"finished"},
-        {"match_id":"h3","kickoff_utc":"2026-08-03T12:00:00Z","home_team_id":"a","away_team_id":"z","home_score":0,"away_score":1,"status":"finished"},
-        {"match_id":"h4","kickoff_utc":"2026-08-04T12:00:00Z","home_team_id":"a","away_team_id":"w","home_score":2,"away_score":1,"status":"finished"},
-        {"match_id":"h5","kickoff_utc":"2026-08-05T12:00:00Z","home_team_id":"a","away_team_id":"v","home_score":1,"away_score":0,"status":"finished"},
-        {"match_id":"h6","kickoff_utc":"2026-08-06T12:00:00Z","home_team_id":"b","away_team_id":"q","home_score":1,"away_score":0,"status":"finished"},
-        {"match_id":"h7","kickoff_utc":"2026-08-07T12:00:00Z","home_team_id":"b","away_team_id":"r","home_score":0,"away_score":0,"status":"finished"},
-        {"match_id":"h8","kickoff_utc":"2026-08-08T12:00:00Z","home_team_id":"b","away_team_id":"s","home_score":2,"away_score":0,"status":"finished"},
-        {"match_id":"h9","kickoff_utc":"2026-08-09T12:00:00Z","home_team_id":"b","away_team_id":"t","home_score":0,"away_score":1,"status":"finished"},
-        {"match_id":"h10","kickoff_utc":"2026-08-10T12:00:00Z","home_team_id":"b","away_team_id":"u","home_score":1,"away_score":0,"status":"finished"},
-    ]), encoding="utf-8")
-    pred={"matches":{"f1":{"match_id":"f1","competition_slug":"test","season":"2026/2027","kickoff_utc":"2026-08-12T12:00:00Z","home_team":"Alpha","home_team_id":"a","away_team":"Beta","away_team_id":"b","expected_goals":{"status":"estimated","lambda_home":1.2,"lambda_away":0.8}}}}
-    (tmp_path / "data/processed/goal-predictions.json").write_text(json.dumps(pred), encoding="utf-8")
-    now=datetime(2026,8,11,tzinfo=UTC)
-    first=build_prediction_history(tmp_path,now)
-    record=first["records"][0]
-    assert record["prediction"]["over_1_5_tier"] is not None
-    original=record["prediction"]["over_1_5_tier"]
-    matches=json.loads((tmp_path/"data/processed/matches/test.json").read_text())
-    matches.append({"match_id":"f1","kickoff_utc":"2026-08-12T12:00:00Z","home_team_id":"a","away_team_id":"b","home_score":1,"away_score":1,"status":"finished"})
-    (tmp_path/"data/processed/matches/test.json").write_text(json.dumps(matches),encoding="utf-8")
-    second=build_prediction_history(tmp_path,datetime(2026,8,13,tzinfo=UTC))
-    assert second["records"][0]["prediction"]["over_1_5_tier"]==original
-    assert second["records"][0]["actual"]["over_1_5"] is True
-    assert second["records"][0]["evaluation_status"]=="evaluated"
+def test_only_j_minus_two_snapshot_is_archived_and_immutable(tmp_path):
+    matches_dir = tmp_path / "data/processed/matches"
+    matches_dir.mkdir(parents=True)
+    rows = []
+    for i in range(10):
+        rows.append({
+            "match_id": f"h{i}", "kickoff_utc": f"2026-08-{i+1:02d}T12:00:00Z",
+            "home_team_id": "a", "away_team_id": f"x{i}", "home_score": 2 if i % 2 == 0 else 0,
+            "away_score": 1 if i % 3 == 0 else 0, "status": "finished", "season": "2026/2027"
+        })
+        rows.append({
+            "match_id": f"b{i}", "kickoff_utc": f"2026-08-{i+1:02d}T13:00:00Z",
+            "home_team_id": "b", "away_team_id": f"y{i}", "home_score": 1 if i % 2 == 0 else 0,
+            "away_score": 1 if i % 3 == 0 else 0, "status": "finished", "season": "2026/2027"
+        })
+    (matches_dir / "test.json").write_text(json.dumps(rows), encoding="utf-8")
+    pred = {"matches": {"f1": {
+        "match_id": "f1", "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": "2026-08-12T12:00:00Z", "home_team": "Alpha", "home_team_id": "a",
+        "away_team": "Beta", "away_team_id": "b",
+        "expected_goals": {"status": "estimated", "lambda_home": 1.2, "lambda_away": 0.8}
+    }}}
+    processed = tmp_path / "data/processed"
+    (processed / "goal-predictions.json").write_text(json.dumps(pred), encoding="utf-8")
+
+    early = build_prediction_history(tmp_path, datetime(2026, 8, 9, tzinfo=UTC))
+    assert early["records"] == []
+    first = build_prediction_history(tmp_path, datetime(2026, 8, 10, tzinfo=UTC))
+    record = first["records"][0]
+    assert record["snapshot_stage"] == "J-2"
+    assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
+    original = json.dumps(record["prediction"], sort_keys=True)
+
+    later = build_prediction_history(tmp_path, datetime(2026, 8, 13, tzinfo=UTC))
+    assert json.dumps(later["records"][0]["prediction"], sort_keys=True) == original
+    assert later["records"][0]["evaluation_status"] == "evaluated"
+    assert later["records"][0]["actual"] == {"home_score": 1, "away_score": 1}
