@@ -67,3 +67,73 @@ def test_import_rejects_fact_without_source(tmp_path):
     }]}))
     with pytest.raises(ValueError, match="source_url"):
         import_completed(completed, tmp_path / "history.json", tmp_path / "latest.json")
+
+
+def test_empty_latest_observation_preserves_previous_sourced_facts(tmp_path):
+    completed = tmp_path / "completed.json"
+    history = tmp_path / "history.json"
+    latest = tmp_path / "latest.json"
+    older = {
+        "match_id": "m1", "research_status": "partial",
+        "checked_at_utc": "2026-11-16T10:00:00Z",
+        "coverage": {"home": "issues_found", "away": "partial"},
+        "facts": [{
+            "player_name": "Test Player", "team_side": "home",
+            "category": "injury", "status": "unavailable",
+            "confidence": "probable", "source_url": "https://club.example/injury",
+        }],
+        "sources": [{"url": "https://club.example/injury", "title": "Club"}],
+    }
+    newer_empty = {
+        "match_id": "m1", "research_status": "partial",
+        "checked_at_utc": "2026-11-19T10:00:00Z",
+        "coverage": {"home": "not_checked", "away": "not_checked"},
+        "facts": [], "sources": [],
+    }
+    history.write_text(json.dumps({"schema_version": 1, "records": [older]}))
+    completed.write_text(json.dumps({"schema_version": 1, "matches": [newer_empty]}))
+
+    result = import_completed(completed, history, latest)
+    current = json.loads(latest.read_text())["records"][0]
+    assert result["added"] == 1
+    assert current["checked_at_utc"] == newer_empty["checked_at_utc"]
+    assert current["coverage"]["home"] == "not_checked"
+    assert current["facts"][0]["player_name"] == "Test Player"
+    assert current["facts"][0]["fact_checked_at_utc"] == older["checked_at_utc"]
+    assert current["facts_preserved_from_history"] is True
+
+
+def test_newer_return_replaces_older_injury_fact(tmp_path):
+    completed = tmp_path / "completed.json"
+    history = tmp_path / "history.json"
+    latest = tmp_path / "latest.json"
+    older = {
+        "match_id": "m1", "research_status": "partial",
+        "checked_at_utc": "2026-11-16T10:00:00Z",
+        "coverage": {"home": "issues_found", "away": "partial"},
+        "facts": [{
+            "player_name": "Test Player", "team_side": "home",
+            "category": "injury", "status": "unavailable",
+            "confidence": "confirmed", "source_url": "https://club.example/injury",
+        }],
+        "sources": [{"url": "https://club.example/injury", "title": "Club"}],
+    }
+    newer_return = {
+        "match_id": "m1", "research_status": "completed",
+        "checked_at_utc": "2026-11-19T10:00:00Z",
+        "coverage": {"home": "issues_found", "away": "checked_no_issue"},
+        "facts": [{
+            "player_name": "Test Player", "team_side": "home",
+            "category": "return", "status": "available",
+            "confidence": "confirmed", "source_url": "https://club.example/return",
+        }],
+        "sources": [{"url": "https://club.example/return", "title": "Club"}],
+    }
+    history.write_text(json.dumps({"schema_version": 1, "records": [older]}))
+    completed.write_text(json.dumps({"schema_version": 1, "matches": [newer_return]}))
+
+    import_completed(completed, history, latest)
+    facts = json.loads(latest.read_text())["records"][0]["facts"]
+    assert len(facts) == 1
+    assert facts[0]["category"] == "return"
+    assert facts[0]["status"] == "available"
