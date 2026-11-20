@@ -7,7 +7,9 @@ def test_pitchapi_snapshot_windows():
     assert _snapshot_for(168) == "J-7"
     assert _snapshot_for(48) == "J-2"
     assert _snapshot_for(24) == "J-1"
-    assert _snapshot_for(8) is None
+    assert _snapshot_for(8) == "J0"
+    assert _snapshot_for(1) == "J0"
+    assert _snapshot_for(0) is None
 
 
 def test_parse_kickoff_normalizes_to_utc():
