@@ -72,8 +72,13 @@ jobs:
       - name: Générer les buts attendus des matchs à venir
         run: python -m pronofoot.goal_model
 
-      - name: Vérifier les changements
-        run: git diff --check
+      - name: Créer et mettre à jour les snapshots pré-match +1,5
+        run: python -m pronofoot.prediction_history
+
+      - name: Valider les données et les snapshots
+        run: |
+          python -m json.tool data/processed/prediction-history.json > /dev/null
+          git diff --check
 
       - name: Enregistrer les données dans main
         if: always()
@@ -91,6 +96,7 @@ jobs:
           [ ! -e data/processed/head-to-head.json ] || git add -A -- data/processed/head-to-head.json
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
+          [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
           [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
@@ -122,8 +128,31 @@ jobs:
             data/processed/head-to-head.json
             data/processed/season-goals.json
             data/processed/goal-predictions.json
+            data/processed/prediction-history.json
             data/processed/match-analytics.json
             data/processed/collection_report.json
             data/processed/site-status.json
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Récupérer le dépôt interface
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          path: interface
+
+      - name: Publier l'archive des pronostics dans le site
+        run: |
+          mkdir -p interface/data
+          cp data/processed/prediction-history.json interface/data/prediction-history.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/prediction-history.json
+          if git -C interface diff --cached --quiet; then
+            echo "Archive publique déjà à jour."
+          else
+            git -C interface commit -m "data: publish over 1.5 prediction history"
+            git -C interface push origin HEAD:main
+          fi
