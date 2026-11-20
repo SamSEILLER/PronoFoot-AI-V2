@@ -84,10 +84,13 @@ def export_pending(
         if key in seen:
             continue
         seen.add(key)
-        prior = sorted(
-            previous.get(key, []),
-            key=lambda x: x.get("checked_at_utc", ""),
-        )[-5:]
+        prior = [
+            {field: value for field, value in record.items() if field != "previous_observations"}
+            for record in sorted(
+                previous.get(key, []),
+                key=lambda x: x.get("checked_at_utc", ""),
+            )[-5:]
+        ]
         matches.append({
             "match_id": key,
             "provider_match_id": key,
