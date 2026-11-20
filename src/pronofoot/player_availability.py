@@ -84,7 +84,10 @@ def export_pending(
         if key in seen:
             continue
         seen.add(key)
-        prior = sorted(previous.get(key, []), key=lambda x: x.get("checked_at_utc", ""))[-1:]
+        prior = sorted(
+            previous.get(key, []),
+            key=lambda x: x.get("checked_at_utc", ""),
+        )[-5:]
         matches.append({
             "match_id": key,
             "provider_match_id": key,
@@ -209,15 +212,41 @@ def import_completed(
         known.add(observation_id)
         added += 1
 
-    latest_by_id: dict[str, dict[str, Any]] = {}
+    observations_by_id: dict[str, list[dict[str, Any]]] = {}
     for record in records:
         match_id = str(record.get("match_id", ""))
-        if not match_id:
-            continue
-        previous = latest_by_id.get(match_id)
-        # L'heure de vérification prime ; une observation plus ancienne ne remplace pas la récente.
-        if previous is None or str(record.get("checked_at_utc", "")) >= str(previous.get("checked_at_utc", "")):
-            latest_by_id[match_id] = record
+        if match_id:
+            observations_by_id.setdefault(match_id, []).append(record)
+
+    latest_by_id: dict[str, dict[str, Any]] = {}
+    for match_id, observations in observations_by_id.items():
+        ordered = sorted(observations, key=lambda x: str(x.get("checked_at_utc", "")))
+        latest_record = dict(ordered[-1])
+        # Une recherche vide ou non effectuée ne supprime jamais un fait sourcé antérieur.
+        # Un fait plus récent sur le même joueur (ex. retour) remplace le signalement ancien.
+        facts_by_player: dict[tuple[str, str], dict[str, Any]] = {}
+        for observation in ordered:
+            checked_at = observation.get("checked_at_utc")
+            for fact in observation.get("facts", []) or []:
+                if not isinstance(fact, dict):
+                    continue
+                player_key = " ".join(str(fact.get("player_name", "")).casefold().split())
+                side = str(fact.get("team_side", ""))
+                if not player_key or side not in {"home", "away"}:
+                    continue
+                enriched = dict(fact)
+                enriched["fact_checked_at_utc"] = checked_at
+                enriched["fact_observation_id"] = observation.get("observation_id")
+                facts_by_player[(side, player_key)] = enriched
+        latest_record["facts"] = sorted(
+            facts_by_player.values(),
+            key=lambda fact: (fact.get("team_side", ""), fact.get("player_name", "")),
+        )
+        latest_record["facts_preserved_from_history"] = any(
+            fact.get("fact_checked_at_utc") != latest_record.get("checked_at_utc")
+            for fact in latest_record["facts"]
+        )
+        latest_by_id[match_id] = latest_record
     history_path.parent.mkdir(parents=True, exist_ok=True)
     history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     latest = {
