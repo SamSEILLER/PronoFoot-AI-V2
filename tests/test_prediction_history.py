@@ -45,7 +45,9 @@ def test_only_j_minus_two_snapshot_is_archived_and_immutable(tmp_path):
     assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
     original = json.dumps(record["prediction"], sort_keys=True)
 
-    rows.append({"match_id":"f1","kickoff_utc":"2026-08-12T12:00:00Z","home_team_id":"a","away_team_id":"b","home_score":1,"away_score":1,"status":"finished","season":"2026/2027"})\n    (matches_dir / "test.json").write_text(json.dumps(rows), encoding="utf-8")\n    later = build_prediction_history(tmp_path, datetime(2026, 8, 13, tzinfo=UTC))
+    rows.append({"match_id":"f1","kickoff_utc":"2026-08-12T12:00:00Z","home_team_id":"a","away_team_id":"b","home_score":1,"away_score":1,"status":"finished","season":"2026/2027"})
+    (matches_dir / "test.json").write_text(json.dumps(rows), encoding="utf-8")
+    later = build_prediction_history(tmp_path, datetime(2026, 8, 13, tzinfo=UTC))
     assert json.dumps(later["records"][0]["prediction"], sort_keys=True) == original
     assert later["records"][0]["evaluation_status"] == "evaluated"
     assert later["records"][0]["actual"] == {"home_score": 1, "away_score": 1}
