@@ -28,13 +28,16 @@ def _parse_kickoff(value: Any) -> datetime | None:
 
 
 def _snapshot_for(hours: float) -> str | None:
-    # Fenêtres larges pour ne pas manquer une échéance avec une collecte tri-quotidienne.
+    # J-7/J-2/J-1 restent des instantanés historiques. J0 est rafraîchi
+    # régulièrement jusqu'au coup d'envoi pour suivre l'arrivée des titulaires.
     if 156 <= hours < 180:
         return "J-7"
     if 36 <= hours < 60:
         return "J-2"
-    if 12 <= hours < 36:
+    if 12 < hours < 36:
         return "J-1"
+    if 0 < hours <= 12:
+        return "J0"
     return None
 
 
@@ -163,14 +166,14 @@ def collect_pitchapi_compositions(
             continue
 
         destination = output_root / str(match_id) / f"{snapshot}.json"
+        previous_j0 = {}
         if destination.exists():
             report["already_collected"] += 1
             try:
                 previous = json.loads(destination.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 previous = {}
-            # Migration de la première collecte : une enveloppe de métadonnées
-            # ne doit pas être confondue avec une composition contenant des joueurs.
+            # Migration : une réponse sans listes de joueurs reste metadata_only.
             if previous.get("status") == "provided" and previous.get("lineups") is not None:
                 if not _has_lineup_players(previous.get("lineups")):
                     previous["status"] = "metadata_only"
@@ -178,11 +181,15 @@ def collect_pitchapi_compositions(
                     destination.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     report["migrated_records"] += 1
                     report["metadata_only"] += 1
-            elif previous.get("status") == "metadata_only":
-                report["metadata_only"] += 1
-            elif previous.get("status") == "provided":
-                report["snapshots_with_players"] += 1
-            continue
+            # J-7/J-2/J-1 sont immuables. J0 seul est re-sondé à chaque exécution
+            # tant que PitchAPI ne renvoie pas de titulaires/remplaçants.
+            if snapshot != "J0" or _has_lineup_players(previous.get("lineups")):
+                if previous.get("status") == "metadata_only":
+                    report["metadata_only"] += 1
+                elif previous.get("status") == "provided":
+                    report["snapshots_with_players"] += 1
+                continue
+            previous_j0 = previous
 
         record: dict[str, Any] = {
             "schema_version": 1,
@@ -236,12 +243,25 @@ def collect_pitchapi_compositions(
                 "detail": str(exc),
             })
 
+        # En cas d'erreur temporaire pendant un rafraîchissement J0, conserver
+        # la dernière réponse exploitable plutôt que la remplacer par un état vide.
+        if snapshot == "J0" and record["status"] == "collection_error" and previous_j0:
+            report["errors"].append({
+                "match_id": str(match_id),
+                "snapshot": snapshot,
+                "error": record["status"],
+                "detail": record.get("message"),
+            })
+            continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(
             json.dumps(record, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
-        report["snapshots_created"] += 1
+        if previous_j0:
+            report["j0_refreshed"] = report.get("j0_refreshed", 0) + 1
+        else:
+            report["snapshots_created"] += 1
 
     if report["errors"] or report["metadata_only"] or report["not_provided"]:
         report["status"] = "PARTIAL"
