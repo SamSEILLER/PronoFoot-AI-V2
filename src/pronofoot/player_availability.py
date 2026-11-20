@@ -116,6 +116,7 @@ def export_pending(
             "fact_fields": ["player_name", "team_side", "category", "status", "confidence", "details", "source_url", "source_title", "published_at_utc"],
             "source_rule": "Chaque fait doit être appuyé par une URL consultable. Sans source, ne pas ajouter le fait.",
             "empty_rule": "Si rien n'est trouvé, utiliser coverage=partial ou not_checked, jamais checked_no_issue sans vérification explicite.",
+            "history_rule": "Les faits sourcés des observations précédentes restent documentés tant qu'aucune source plus récente ne les contredit explicitement. Une recherche vide, partielle ou not_checked ne supprime jamais ces faits. Conserver leur date et leur source ; un retour ou une disponibilité explicitement documenté(e) peut remplacer un ancien signalement pour le même joueur.",
         },
         "matches": matches,
     }
