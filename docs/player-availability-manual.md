@@ -36,7 +36,9 @@ L'import :
 - refuse les faits sans URL HTTP(S), les identifiants dupliqués et les valeurs hors schéma ;
 - est idempotent grâce à une empreinte de chaque observation ;
 - ajoute les observations à `chatgpt-history.json` sans supprimer les anciennes ;
-- met à jour `chatgpt-latest.json` en retenant, pour chaque match, la vérification la plus récente.
+- met à jour `chatgpt-latest.json` avec la dernière vérification, tout en conservant les derniers faits sourcés par joueur ; une observation vide ou `not_checked` ne les efface pas ;
+- remplace un ancien signalement uniquement lorsqu'un fait plus récent documente explicitement une nouvelle situation pour le même joueur ;
+- transmet jusqu'à cinq observations précédentes à ChatGPT afin de préserver le contexte et les sources.
 
 Les informations PitchAPI ne sont jamais modifiées par cet import. Les données ChatGPT ne remplacent pas les compositions officielles.
 
