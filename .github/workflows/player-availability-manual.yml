@@ -1,135 +1,121 @@
-name: Disponibilités joueurs — export et import ChatGPT
+name: Disponibilités joueurs — ChatGPT
 
 on:
-  schedule:
-    - cron: "15 6 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "data/processed/player-availability/completed.json"
+  schedule:
+    - cron: "10 * * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: player-availability-manual
+  group: player-availability
   cancel-in-progress: false
 
 jobs:
   import:
-    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Vérifier le secret de publication
+        env:
+          INTERFACE_REPO_TOKEN: ${{ secrets.INTERFACE_REPO_TOKEN }}
+        run: |
+          test -n "$INTERFACE_REPO_TOKEN" || {
+            echo "::error::Le secret INTERFACE_REPO_TOKEN est absent."
+            exit 1
+          }
+
+      - name: Récupérer le moteur
+        uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - name: Installer le projet
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install .
+
       - name: Récupérer completed.json du dépôt public
-        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         id: public_completed
         env:
           PUBLIC_COMPLETED_URL: https://raw.githubusercontent.com/SamSEILLER/PronoFoot-AI-interface/main/data/player-availability/completed.json
         run: |
           status=$(curl --location --silent --show-error --output /tmp/player-availability-completed.json --write-out "%{http_code}" "$PUBLIC_COMPLETED_URL")
           if [ "$status" = "200" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
             python -m json.tool /tmp/player-availability-completed.json > /dev/null
-            echo "Fichier public récupéré et JSON syntaxiquement valide."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "completed.json public récupéré et JSON valide."
           elif [ "$status" = "404" ]; then
             echo "exists=false" >> "$GITHUB_OUTPUT"
             echo "Aucun completed.json public : import ignoré."
           else
-            echo "Échec de récupération du fichier public (HTTP $status)." >&2
+            echo "Échec de récupération de completed.json (HTTP $status)." >&2
             exit 1
           fi
-      - name: Valider et importer le fichier public
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && steps.public_completed.outputs.exists == 'true' }}
-        run: python -m pronofoot.player_availability import --completed /tmp/player-availability-completed.json
-      - name: Valider et importer le fichier privé
-        if: ${{ github.event_name == 'push' }}
-        run: python -m pronofoot.player_availability import
+
+      - name: Installer Python et le moteur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
+
+      - name: Importer et valider les disponibilités ChatGPT
+        if: steps.public_completed.outputs.exists == 'true'
+        run: |
+          mkdir -p data/processed/player-availability
+          cp /tmp/player-availability-completed.json data/processed/player-availability/completed.json
+          python -m pytest -q tests/test_player_availability.py
+          python -m pronofoot.player_availability import
+          echo "Import terminé."
+
+      - name: Générer les prochains matchs à compléter
+        run: python -m pronofoot.player_availability export --days 7
+
       - name: Valider les fichiers résultants
         run: |
           python -m json.tool data/processed/player-availability/chatgpt-history.json > /dev/null
           python -m json.tool data/processed/player-availability/chatgpt-latest.json > /dev/null
+          python -m json.tool data/processed/player-availability/pending.json > /dev/null
           git diff --check
-      - name: Enregistrer l'historique et la dernière version
+
+      - name: Publier les données traitées et pending.json dans le moteur
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json
+          git add data/processed/player-availability/completed.json data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json data/processed/player-availability/pending.json
           if git diff --cached --quiet; then
-            echo "Aucune nouvelle observation."
+            echo "Aucune modification des données du moteur."
           else
-            git commit -m "data: import ChatGPT player availability"
+            git commit -m "data: sync ChatGPT player availability"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
 
-  export:
-    needs: import
-    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - name: Installer le projet
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install .
-      - name: Générer les matchs des 7 prochains jours
-        run: python -m pronofoot.player_availability export --days 7
-      - name: Valider le JSON exporté
-        run: |
-          python -m json.tool data/processed/player-availability/pending.json > /dev/null
-          git diff --check
-      - name: Publier le fichier à compléter
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/player-availability/pending.json
-          if git diff --cached --quiet; then
-            echo "Export inchangé."
-          else
-            git commit -m "data: export player availability for ChatGPT"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
-      - name: Synchroniser pending.json vers le site PronoFoot AI
+      - name: Récupérer le dépôt interface
         uses: actions/checkout@v4
         with:
           repository: SamSEILLER/PronoFoot-AI-interface
           ref: main
           token: ${{ secrets.INTERFACE_REPO_TOKEN }}
           path: interface
-      - name: Publier la copie publique de pending.json
+
+      - name: Synchroniser les données vers le site
         run: |
           mkdir -p interface/data/player-availability
+          cp data/processed/player-availability/chatgpt-latest.json interface/data/player-availability/chatgpt-latest.json
           cp data/processed/player-availability/pending.json interface/data/player-availability/pending.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/player-availability/pending.json
+          git -C interface add data/player-availability/chatgpt-latest.json data/player-availability/pending.json
           if git -C interface diff --cached --quiet; then
-            echo "Copie publique déjà à jour."
+            echo "Données publiques déjà à jour."
           else
-            git -C interface commit -m "data: sync player availability pending"
+            git -C interface commit -m "data: sync ChatGPT player availability"
             git -C interface push origin HEAD:main
           fi
-      - name: Archiver le fichier à compléter
+
+      - name: Archiver pending.json
         uses: actions/upload-artifact@v4
         with:
           name: player-availability-pending
