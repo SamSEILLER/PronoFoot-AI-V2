@@ -13,6 +13,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 concurrency:
   group: publish-public-interface
@@ -59,6 +61,7 @@ jobs:
           python -m pronofoot.match_history
           python -m pronofoot.season_stats
           python -m pronofoot.goal_model
+          python -m pronofoot.prediction_history
           # Les fixtures publiques ne sont pas générées par un module séparé.
           # La publication porte sur les données réelles validées ci-dessous.
           test -s data/processed/site-status.json
@@ -166,6 +169,7 @@ jobs:
           cp data/processed/weather.json public-site/data/weather.json
           cp data/processed/season-goals.json public-site/data/season-goals.json
           cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
+          cp data/processed/prediction-history.json public-site/data/prediction-history.json
           cp data/processed/odds_latest.json public-site/data/odds_latest.json
           if [ -s data/processed/match-analytics.json ]; then
             cp data/processed/match-analytics.json public-site/data/match-analytics.json
@@ -180,7 +184,7 @@ jobs:
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/odds_latest.json data/compositions.json data/player-availability.json
+          git add data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/prediction-history.json data/odds_latest.json data/compositions.json data/player-availability.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
           if [ -f data/match-analytics.json ]; then git add data/match-analytics.json; fi
           if git diff --cached --quiet; then
