@@ -15,8 +15,8 @@ Une absence n'est jamais déduite d'une information manquante. Chaque fait ChatG
 3. Joindre le fichier à ChatGPT et demander une recherche match par match, équipe par équipe.
 4. ChatGPT complète les champs `checked_at_utc`, `research_status`, `coverage`, `facts` et `sources`. Il ne modifie jamais les identifiants, équipes, compétition ou coup d'envoi.
 5. Coller le JSON final validé dans `data/player-availability/completed.json` du dépôt public `SamSEILLER/PronoFoot-AI-interface`, puis valider le commit.
-6. Dans le dépôt moteur privé, lancer **Actions → Disponibilités joueurs — export et import ChatGPT → Run workflow**. Le workflow récupère le JSON public, le valide, l'importe et historise les observations avant de régénérer `pending.json`.
-7. Le même import public est également tenté au début de l'exécution quotidienne de 06:15 UTC. Un fichier public absent est ignoré ; une erreur réseau ou HTTP autre que 404 fait échouer le workflow plutôt que de masquer le problème.
+6. Dans le dépôt moteur privé, lancer **Actions → Disponibilités joueurs — export et import ChatGPT → Run workflow** (`.github/workflows/player-availability-chatgpt.yml`). Le workflow récupère `data/player-availability/completed.json` depuis le dépôt public, le valide, l'importe et historise les observations avant de régénérer `pending.json`.
+7. Le workflow s'exécute également chaque jour à 06:15 UTC. À la fin de l'import, le workflow **Publication des données du site public** est déclenché automatiquement pour mettre à jour `data/player-availability.json` sur l'interface.
 
 ## Schéma des observations
 
