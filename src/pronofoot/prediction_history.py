@@ -140,10 +140,12 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
         for row in matches_by_comp.get(str(record.get("competition") or ""), []):
             if str(row.get("match_id") or row.get("provider_match_id") or "") != str(record["match_id"]):
                 continue
-            hs, aws = row.get("home_score"), row.get("away_score")
-            status = str(row.get("status") or "").lower().replace("-", "_")
-            if (status in {"finished", "ft", "full_time", "fulltime", "ended", "completed"}
-                    and isinstance(hs, int) and not isinstance(hs, bool) and hs >= 0
+            provider = row.get("provider_record") if isinstance(row.get("provider_record"), dict) else {}
+            hs = row.get("home_score", provider.get("score_home"))
+            aws = row.get("away_score", provider.get("score_away"))
+            status = str(row.get("status") or provider.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+            finished = status in {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
+            if (finished and isinstance(hs, int) and not isinstance(hs, bool) and hs >= 0
                     and isinstance(aws, int) and not isinstance(aws, bool) and aws >= 0):
                 record["actual"] = {"home_score": hs, "away_score": aws}
                 record["evaluation_status"] = "evaluated"
