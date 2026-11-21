@@ -1,25 +1,54 @@
 {
   "provider": "Open-Meteo",
-  "generated_at_utc": "2026-11-20T20:57:00.985520+00:00",
-  "status": "COMPLETE",
-  "fixtures_considered": 64,
-  "forecasts_saved": 64,
-  "http_requests": 64,
-  "http_retries": 0,
-  "j7_created": 0,
-  "j2_replaced": 22,
-  "j1_replaced": 42,
+  "generated_at_utc": "2026-11-21T07:54:44.179565+00:00",
+  "status": "PARTIAL",
+  "fixtures_considered": 67,
+  "forecasts_saved": 63,
+  "http_requests": 81,
+  "http_retries": 14,
+  "j7_created": 39,
+  "j2_replaced": 6,
+  "j1_replaced": 18,
   "intermediate_created": 0,
-  "already_forecasted_skipped": 58,
-  "archived_to_past": 0,
-  "temporary_files_deleted": 0,
+  "already_forecasted_skipped": 52,
+  "archived_to_past": 13,
+  "temporary_files_deleted": 13,
   "unverified_stadiums": 0,
   "timings_seconds": {
-    "identification": 0.009,
+    "identification": 0.005,
     "localisation": 0.0,
-    "previsions_open_meteo": 5.23,
-    "archivage": 0.098,
-    "total": 5.354
+    "previsions_open_meteo": 305.548,
+    "archivage": 0.289,
+    "total": 305.855
   },
-  "errors": []
+  "errors": [
+    {
+      "match_id": "m_0pIsi0",
+      "stage": "J-1",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_0FYEVK",
+      "stage": "J-1",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_10jYg0",
+      "stage": "J-1",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "match_id": "m_2SxIxt",
+      "stage": "J-1",
+      "status": "WEATHER_FETCH_FAILED",
+      "attempts": 4,
+      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+    }
+  ]
 }
