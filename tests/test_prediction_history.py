@@ -12,7 +12,7 @@ def test_tier_thresholds_and_minimum_sample():
     assert _tier(100, 100, 4, 10) is None
 
 
-def test_only_j_minus_two_snapshot_is_archived_and_immutable(tmp_path):
+def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     matches_dir = tmp_path / "data/processed/matches"
     matches_dir.mkdir(parents=True)
     rows = []
@@ -39,9 +39,9 @@ def test_only_j_minus_two_snapshot_is_archived_and_immutable(tmp_path):
 
     early = build_prediction_history(tmp_path, datetime(2026, 8, 9, tzinfo=UTC))
     assert early["records"] == []
-    first = build_prediction_history(tmp_path, datetime(2026, 8, 10, tzinfo=UTC))
+    first = build_prediction_history(tmp_path, datetime(2026, 8, 11, tzinfo=UTC))
     record = first["records"][0]
-    assert record["snapshot_stage"] == "J-2"
+    assert record["snapshot_stage"] == "J-1"
     assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
     original = json.dumps(record["prediction"], sort_keys=True)
 
