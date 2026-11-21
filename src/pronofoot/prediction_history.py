@@ -1,4 +1,4 @@
-"""Snapshots immuables J-2 des trois expérimentations de buts."""
+"""Snapshots immuables créés la veille des matchs pour trois expérimentations de buts."""
 from __future__ import annotations
 
 import json
@@ -96,9 +96,9 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
 
     archive_path = base / ARCHIVE_PATH
     archive = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
-    # Les anciens snapshots sans marqueur J-2 ne sont pas réutilisés : leur date de capture est trop précoce.
+    # Conserver tous les snapshots déjà publiés : ils ne doivent jamais être écrasés.
     indexed = {str(r.get("match_id")): r for r in archive.get("records", [])
-               if isinstance(r, dict) and r.get("snapshot_stage") == "J-2" and r.get("match_id")}
+               if isinstance(r, dict) and r.get("match_id")}
 
     created = 0
     for match_id, item in (payload.get("matches") or {}).items():
@@ -106,9 +106,9 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
         if kickoff is None or kickoff <= current:
             continue
         days_before = (kickoff.date() - current.date()).days
-        if days_before not in (1, 2):
+        if days_before != 1:
             continue
-        snapshot_stage = "J-2" if days_before == 2 else "J-1_RECOVERY"
+        snapshot_stage = "J-1"
         key = str(match_id)
         if key in indexed:
             continue
@@ -153,7 +153,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots immuables J-2, avec récupération explicitement marquée à J-1 si le passage J-2 a été manqué, des expérimentations +1,5, +2,5 et BTTS.",
+              "description": "Snapshots immuables créés à J-1 (la veille du coup d'envoi) pour les expérimentations +1,5, +2,5 et BTTS. Les matchs terminés sont évalués puis archivés.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -164,7 +164,7 @@ def main() -> None:
     result = build_prediction_history()
     pending = sum(r.get("evaluation_status") == "pending" for r in result["records"])
     evaluated = sum(r.get("evaluation_status") == "evaluated" for r in result["records"])
-    print(f"Archive J-2 : {len(result['records'])} matchs, {pending} en attente, {evaluated} évalués; "
+    print(f"Historique des pronostics : {len(result['records'])} matchs, {pending} en attente, {evaluated} évalués; "
           f"{result.get('created_this_run', 0)} nouveaux snapshots")
 
 
