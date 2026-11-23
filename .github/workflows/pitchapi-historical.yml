@@ -146,9 +146,39 @@ jobs:
       - name: Publier l'archive des pronostics dans le site
         run: |
           mkdir -p interface/data
-          cp data/processed/prediction-history.json interface/data/prediction-history.json
-          # L'archive V1 publique reste la source sélectionnée par le catalogue history.
-          cp data/processed/prediction-history.json interface/data/prediction-history-v1.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          source = json.loads(Path("data/processed/prediction-history.json").read_text(encoding="utf-8"))
+          target_path = Path("interface/data/prediction-history-v1.json")
+          target = json.loads(target_path.read_text(encoding="utf-8")) if target_path.exists() else {}
+          indexed = {
+              str(row["match_id"]): row
+              for row in target.get("records", [])
+              if isinstance(row, dict) and row.get("match_id")
+          }
+          for row in source.get("records", []):
+              if not isinstance(row, dict) or not row.get("match_id"):
+                  continue
+              key = str(row["match_id"])
+              if key not in indexed:
+                  indexed[key] = row
+              elif row.get("evaluation_status") == "evaluated":
+                  # Mettre à jour uniquement le résultat, jamais le snapshot pré-match.
+                  indexed[key]["actual"] = row.get("actual")
+                  indexed[key]["evaluation_status"] = "evaluated"
+          merged = {
+              **target,
+              "schema_version": 2,
+              "generated_at_utc": source.get("generated_at_utc"),
+              "description": source.get("description", target.get("description", "")),
+              "records": sorted(indexed.values(), key=lambda row: str(row.get("kickoff_utc") or ""), reverse=True),
+          }
+          serialized = json.dumps(merged, ensure_ascii=False, indent=2) + "\\n"
+          target_path.write_text(serialized, encoding="utf-8")
+          Path("interface/data/prediction-history.json").write_text(serialized, encoding="utf-8")
+          PY
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C interface add data/prediction-history.json data/prediction-history-v1.json
