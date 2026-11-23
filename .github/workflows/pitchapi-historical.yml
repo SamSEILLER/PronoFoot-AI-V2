@@ -197,8 +197,12 @@ jobs:
                       existing_prediction = existing.setdefault("prediction", {})
                       source_prediction = row.get("prediction") or {}
                       for market in ("over_2_5", "btts"):
-                          if market not in existing_prediction and market in source_prediction:
-                              existing_prediction[market] = source_prediction[market]
+                          source_market = source_prediction.get(market)
+                          existing_market = existing_prediction.get(market)
+                          source_has_pick = isinstance(source_market, dict) and isinstance(source_market.get("pick"), bool)
+                          existing_has_pick = isinstance(existing_market, dict) and isinstance(existing_market.get("pick"), bool)
+                          if source_has_pick and not existing_has_pick:
+                              existing_prediction[market] = source_market
           merged = {
               **target,
               "schema_version": 2,
