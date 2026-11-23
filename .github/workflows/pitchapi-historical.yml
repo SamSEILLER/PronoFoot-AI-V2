@@ -147,9 +147,11 @@ jobs:
         run: |
           mkdir -p interface/data
           cp data/processed/prediction-history.json interface/data/prediction-history.json
+          # L'archive V1 publique reste la source sélectionnée par le catalogue history.
+          cp data/processed/prediction-history.json interface/data/prediction-history-v1.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-history.json
+          git -C interface add data/prediction-history.json data/prediction-history-v1.json
           if git -C interface diff --cached --quiet; then
             echo "Archive publique déjà à jour."
           else
