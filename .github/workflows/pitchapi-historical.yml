@@ -175,7 +175,7 @@ jobs:
               "description": source.get("description", target.get("description", "")),
               "records": sorted(indexed.values(), key=lambda row: str(row.get("kickoff_utc") or ""), reverse=True),
           }
-          serialized = json.dumps(merged, ensure_ascii=False, indent=2) + "\\n"
+          serialized = json.dumps(merged, ensure_ascii=False, indent=2) + "\n"
           target_path.write_text(serialized, encoding="utf-8")
           Path("interface/data/prediction-history.json").write_text(serialized, encoding="utf-8")
           PY
