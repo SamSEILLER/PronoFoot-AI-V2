@@ -139,8 +139,6 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
             continue
         snapshot_stage = "J-1"
         key = str(match_id)
-        if key in indexed:
-            continue
         home_id, away_id = item.get("home_team_id"), item.get("away_team_id")
         season = str(item.get("season") or "")
         if not home_id or not away_id or not season:
@@ -149,6 +147,24 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
         markets = {name: _market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
                    for name, predicate in MARKETS.items()}
         probabilities = _poisson_market_probabilities(item.get("expected_goals") or {})
+
+        if key in indexed:
+            # V1 complète ses propres picks sur les snapshots futurs existants.
+            # Aucun snapshot d'un match commencé/terminé n'est recalculé.
+            existing = indexed[key]
+            if existing.get("evaluation_status") == "pending" and probabilities is not None:
+                prediction = existing.setdefault("prediction", {})
+                for market_name in MARKETS:
+                    current_market = prediction.get(market_name)
+                    has_pick = isinstance(current_market, dict) and isinstance(current_market.get("pick"), bool)
+                    if not has_pick:
+                        prediction[market_name] = _model_market_snapshot(
+                            markets[market_name], probabilities[market_name]
+                        )
+                prediction["probability_model"] = "independent_poisson_from_expected_goals_v1"
+                prediction["pick_threshold"] = PICK_THRESHOLD
+                prediction["calibration_status"] = "not_calibrated"
+            continue
         indexed[key] = {
             "match_id": key, "competition": item.get("competition_slug"), "season": season,
             "kickoff_utc": item.get("kickoff_utc"), "home_team": item.get("home_team"),
