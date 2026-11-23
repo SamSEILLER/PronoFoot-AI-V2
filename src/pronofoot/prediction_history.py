@@ -57,7 +57,7 @@ def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
     sample = prior[:10]
     n = len(sample)
     hits = sum(1 for _, hit in sample if hit)
-    return {"matches": n, "count": hits, "percentage": round(hits * 100 / n, 2) if n else None}
+    return {"matches": n, "count": hits, "percentage": round(hits * 100 / n) if n else None}
 
 
 def _market_snapshot(rows: list[dict[str, Any]], home_id: str, away_id: str,
