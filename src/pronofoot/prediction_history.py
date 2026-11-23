@@ -109,7 +109,7 @@ def _model_market_snapshot(market: dict[str, Any], probability: float | None) ->
     }
 
 
-def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
+def build_prediction_history(root: Path = ROOT, now: datetime | None = None, archive_path: Path | None = None) -> dict[str, Any]:
     base = Path(root)
     current = (now or datetime.now(UTC)).astimezone(UTC)
     prediction_path = base / "data/processed/goal-predictions.json"
@@ -123,7 +123,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
         if isinstance(rows, list):
             matches_by_comp[file.stem] = [r for r in rows if isinstance(r, dict)]
 
-    archive_path = base / ARCHIVE_PATH
+    archive_path = base / (archive_path or ARCHIVE_PATH)
     archive = json.loads(archive_path.read_text(encoding="utf-8")) if archive_path.exists() else {}
     # Conserver tous les snapshots déjà publiés : ils ne doivent jamais être écrasés.
     indexed = {str(r.get("match_id")): r for r in archive.get("records", [])
