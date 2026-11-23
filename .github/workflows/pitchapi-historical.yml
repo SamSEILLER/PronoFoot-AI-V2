@@ -177,6 +177,10 @@ jobs:
               if key not in indexed:
                   indexed[key] = row
               existing = indexed[key]
+              # Reprendre les niveaux/fréquences V1 produits par le générateur.
+              # Les fréquences des snapshots déjà archivés restent inchangées.
+              if isinstance(row.get("prediction"), dict):
+                  existing["prediction"] = row["prediction"]
               if row.get("evaluation_status") == "evaluated":
                   # Mettre à jour uniquement le résultat, jamais le snapshot pré-match.
                   existing["actual"] = row.get("actual")
