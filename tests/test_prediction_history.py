@@ -1,9 +1,8 @@
 import json
-import math
 import pytest
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history import _poisson_market_probabilities, _tier, build_prediction_history
+from pronofoot.prediction_history import _tier, build_prediction_history
 
 
 def test_tier_thresholds_and_minimum_sample():
@@ -46,9 +45,11 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     assert record["snapshot_stage"] == "J-1"
     assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
     for market in ("over_1_5", "over_2_5", "btts"):
-        assert isinstance(record["prediction"][market]["probability"], float)
-        assert isinstance(record["prediction"][market]["pick"], bool)
-        assert record["prediction"][market]["pick_threshold"] == 0.70
+        prediction = record["prediction"][market]
+        assert prediction["tier"] in (1, 2, 3, 4, None)
+        assert "pick" not in prediction
+        assert "probability" not in prediction
+        assert "pick_threshold" not in prediction
     original = json.dumps(record["prediction"], sort_keys=True)
 
     rows.append({"match_id":"f1","kickoff_utc":"2026-08-12T12:00:00Z","home_team_id":"a","away_team_id":"b","home_score":1,"away_score":1,"status":"finished","season":"2026/2027"})
@@ -58,15 +59,3 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     assert later["records"][0]["evaluation_status"] == "evaluated"
     assert later["records"][0]["actual"] == {"home_score": 1, "away_score": 1}
 
-
-def test_poisson_probabilities_cover_all_goal_markets():
-    probabilities = _poisson_market_probabilities({
-        "status": "estimated", "lambda_home": 1.2, "lambda_away": 0.8
-    })
-    assert probabilities is not None
-    assert probabilities["over_1_5"] == pytest.approx(1 - math.exp(-2.0) * 3.0)
-    assert probabilities["over_2_5"] == pytest.approx(1 - math.exp(-2.0) * 5.0)
-    assert probabilities["btts"] == pytest.approx(
-        (1 - math.exp(-1.2)) * (1 - math.exp(-0.8))
-    )
-    assert _poisson_market_probabilities({"status": "unavailable"}) is None
