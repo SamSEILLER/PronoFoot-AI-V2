@@ -1,4 +1,6 @@
 import json
+import math
+import pytest
 from datetime import UTC, datetime
 
 from pronofoot.prediction_history import _poisson_market_probabilities, _tier, build_prediction_history
@@ -62,9 +64,9 @@ def test_poisson_probabilities_cover_all_goal_markets():
         "status": "estimated", "lambda_home": 1.2, "lambda_away": 0.8
     })
     assert probabilities is not None
-    assert probabilities["over_1_5"] == round(1 - __import__("math").exp(-2.0) * 3.0, 12)
-    assert probabilities["over_2_5"] == round(1 - __import__("math").exp(-2.0) * 5.0, 12)
-    assert probabilities["btts"] == round(
-        (1 - __import__("math").exp(-1.2)) * (1 - __import__("math").exp(-0.8)), 12
+    assert probabilities["over_1_5"] == pytest.approx(1 - math.exp(-2.0) * 3.0)
+    assert probabilities["over_2_5"] == pytest.approx(1 - math.exp(-2.0) * 5.0)
+    assert probabilities["btts"] == pytest.approx(
+        (1 - math.exp(-1.2)) * (1 - math.exp(-0.8))
     )
     assert _poisson_market_probabilities({"status": "unavailable"}) is None
