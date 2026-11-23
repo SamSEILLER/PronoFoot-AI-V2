@@ -75,13 +75,9 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Créer et mettre à jour les snapshots indépendants du moteur V2
-        run: python -m pronofoot.prediction_history_v2
-
       - name: Valider les données et les snapshots
         run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v2.json > /dev/null
           git diff --check
 
       - name: Enregistrer les données dans main
@@ -101,7 +97,6 @@ jobs:
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
-          [ ! -e data/processed/prediction-history-v2.json ] || git add -A -- data/processed/prediction-history-v2.json
           [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
@@ -156,12 +151,6 @@ jobs:
           from pathlib import Path
 
           source = json.loads(Path("data/processed/prediction-history.json").read_text(encoding="utf-8"))
-          v2_source = json.loads(Path("data/processed/prediction-history-v2.json").read_text(encoding="utf-8"))
-          v2_by_id = {
-              str(row["match_id"]): row
-              for row in v2_source.get("records", [])
-              if isinstance(row, dict) and row.get("match_id")
-          }
           target_path = Path("interface/data/prediction-history-v1.json")
           target = json.loads(target_path.read_text(encoding="utf-8")) if target_path.exists() else {}
           indexed = {
@@ -193,24 +182,6 @@ jobs:
                   existing["actual"] = row.get("actual")
                   existing["evaluation_status"] = "evaluated"
 
-              # Compléter +2,5 et BTTS depuis les calculs V2 identiques,
-              # uniquement pour les matchs futurs. Ne jamais réécrire le passé.
-              kickoff = as_utc(row.get("kickoff_utc"))
-              if (publication_time is not None and kickoff is not None
-                      and kickoff > publication_time
-                      and row.get("evaluation_status") == "pending"):
-                  existing_prediction = existing.setdefault("prediction", {})
-                  source_prediction = row.get("prediction") or {}
-                  v2_prediction = (v2_by_id.get(key) or {}).get("prediction") or {}
-                  for market in ("over_2_5", "btts"):
-                      source_market = source_prediction.get(market)
-                      if not isinstance(source_market, dict) or not isinstance(source_market.get("pick"), bool):
-                          source_market = v2_prediction.get(market)
-                      existing_market = existing_prediction.get(market)
-                      existing_has_pick = isinstance(existing_market, dict) and isinstance(existing_market.get("pick"), bool)
-                      source_has_pick = isinstance(source_market, dict) and isinstance(source_market.get("pick"), bool)
-                      if source_has_pick and not existing_has_pick:
-                          existing_prediction[market] = source_market
           merged = {
               **target,
               "schema_version": 2,
@@ -222,17 +193,8 @@ jobs:
           target_path.write_text(serialized, encoding="utf-8")
           Path("interface/data/prediction-history.json").write_text(serialized, encoding="utf-8")
           PY
-          # Publier V2 dans un fichier séparé : aucune modification de l'archive V1.
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          source = json.loads(Path("data/processed/prediction-history-v2.json").read_text(encoding="utf-8"))
-          target = Path("interface/data/prediction-history-v2.json")
-          target.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          PY
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-history.json data/prediction-history-v1.json data/prediction-history-v2.json
           if git -C interface diff --cached --quiet; then
             echo "Archive publique déjà à jour."
           else
