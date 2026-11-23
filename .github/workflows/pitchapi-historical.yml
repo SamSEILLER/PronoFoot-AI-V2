@@ -72,7 +72,7 @@ jobs:
       - name: Générer les buts attendus des matchs à venir
         run: python -m pronofoot.goal_model
 
-      - name: Créer et mettre à jour les snapshots pré-match +1,5
+      - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
       - name: Valider les données et les snapshots
@@ -185,6 +185,6 @@ jobs:
           if git -C interface diff --cached --quiet; then
             echo "Archive publique déjà à jour."
           else
-            git -C interface commit -m "data: publish over 1.5 prediction history"
+            git -C interface commit -m "data: publish complete goal market prediction history"
             git -C interface push origin HEAD:main
           fi
