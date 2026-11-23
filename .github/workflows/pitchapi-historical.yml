@@ -156,6 +156,12 @@ jobs:
           from pathlib import Path
 
           source = json.loads(Path("data/processed/prediction-history.json").read_text(encoding="utf-8"))
+          v2_source = json.loads(Path("data/processed/prediction-history-v2.json").read_text(encoding="utf-8"))
+          v2_by_id = {
+              str(row["match_id"]): row
+              for row in v2_source.get("records", [])
+              if isinstance(row, dict) and row.get("match_id")
+          }
           target_path = Path("interface/data/prediction-history-v1.json")
           target = json.loads(target_path.read_text(encoding="utf-8")) if target_path.exists() else {}
           indexed = {
@@ -181,28 +187,30 @@ jobs:
               key = str(row["match_id"])
               if key not in indexed:
                   indexed[key] = row
-              else:
-                  existing = indexed[key]
-                  if row.get("evaluation_status") == "evaluated":
-                      # Mettre à jour uniquement le résultat, jamais le snapshot pré-match.
-                      existing["actual"] = row.get("actual")
-                      existing["evaluation_status"] = "evaluated"
+              existing = indexed[key]
+              if row.get("evaluation_status") == "evaluated":
+                  # Mettre à jour uniquement le résultat, jamais le snapshot pré-match.
+                  existing["actual"] = row.get("actual")
+                  existing["evaluation_status"] = "evaluated"
 
-                  # Compléter +2,5 et BTTS uniquement pour les matchs encore à venir.
-                  # Les snapshots déjà joués et les picks historiques restent intacts.
-                  kickoff = as_utc(row.get("kickoff_utc"))
-                  if (publication_time is not None and kickoff is not None
-                          and kickoff > publication_time
-                          and row.get("evaluation_status") == "pending"):
-                      existing_prediction = existing.setdefault("prediction", {})
-                      source_prediction = row.get("prediction") or {}
-                      for market in ("over_2_5", "btts"):
-                          source_market = source_prediction.get(market)
-                          existing_market = existing_prediction.get(market)
-                          source_has_pick = isinstance(source_market, dict) and isinstance(source_market.get("pick"), bool)
-                          existing_has_pick = isinstance(existing_market, dict) and isinstance(existing_market.get("pick"), bool)
-                          if source_has_pick and not existing_has_pick:
-                              existing_prediction[market] = source_market
+              # Compléter +2,5 et BTTS depuis les calculs V2 identiques,
+              # uniquement pour les matchs futurs. Ne jamais réécrire le passé.
+              kickoff = as_utc(row.get("kickoff_utc"))
+              if (publication_time is not None and kickoff is not None
+                      and kickoff > publication_time
+                      and row.get("evaluation_status") == "pending"):
+                  existing_prediction = existing.setdefault("prediction", {})
+                  source_prediction = row.get("prediction") or {}
+                  v2_prediction = (v2_by_id.get(key) or {}).get("prediction") or {}
+                  for market in ("over_2_5", "btts"):
+                      source_market = source_prediction.get(market)
+                      if not isinstance(source_market, dict) or not isinstance(source_market.get("pick"), bool):
+                          source_market = v2_prediction.get(market)
+                      existing_market = existing_prediction.get(market)
+                      existing_has_pick = isinstance(existing_market, dict) and isinstance(existing_market.get("pick"), bool)
+                      source_has_pick = isinstance(source_market, dict) and isinstance(source_market.get("pick"), bool)
+                      if source_has_pick and not existing_has_pick:
+                          existing_prediction[market] = source_market
           merged = {
               **target,
               "schema_version": 2,
