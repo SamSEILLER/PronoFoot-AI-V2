@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import math
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -70,45 +69,6 @@ def _market_snapshot(rows: list[dict[str, Any]], home_id: str, away_id: str,
             "home_frequency": home, "away_frequency": away}
 
 
-PICK_THRESHOLD = 0.70
-
-
-def _poisson_market_probabilities(expected_goals: dict[str, Any]) -> dict[str, float] | None:
-    """Probabilités marginales des marchés buts sous hypothèse Poisson indépendante."""
-    if not isinstance(expected_goals, dict) or expected_goals.get("status") != "estimated":
-        return None
-    lh, la = expected_goals.get("lambda_home"), expected_goals.get("lambda_away")
-    if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
-               and math.isfinite(float(v)) and v >= 0 for v in (lh, la)):
-        return None
-
-    lambda_home, lambda_away = float(lh), float(la)
-    total = lambda_home + lambda_away
-    p_over_1_5 = 1 - math.exp(-total) * (1 + total)
-    p_over_2_5 = 1 - math.exp(-total) * (1 + total + (total * total / 2))
-    p_btts = (1 - math.exp(-lambda_home)) * (1 - math.exp(-lambda_away))
-    return {
-        "over_1_5": min(1.0, max(0.0, p_over_1_5)),
-        "over_2_5": min(1.0, max(0.0, p_over_2_5)),
-        "btts": min(1.0, max(0.0, p_btts)),
-    }
-
-
-def _poisson_over15(expected_goals: dict[str, Any]) -> float | None:
-    """Compatibilité avec les appels historiques : probabilité du +1,5."""
-    probabilities = _poisson_market_probabilities(expected_goals)
-    return probabilities["over_1_5"] if probabilities is not None else None
-
-
-def _model_market_snapshot(market: dict[str, Any], probability: float | None) -> dict[str, Any]:
-    return {
-        **market,
-        "pick": probability >= PICK_THRESHOLD if probability is not None else None,
-        "probability": round(probability, 6) if probability is not None else None,
-        "pick_threshold": PICK_THRESHOLD,
-    }
-
-
 def build_prediction_history(root: Path = ROOT, now: datetime | None = None, archive_path: Path | None = None) -> dict[str, Any]:
     base = Path(root)
     current = (now or datetime.now(UTC)).astimezone(UTC)
@@ -146,39 +106,38 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
         rows = matches_by_comp.get(str(item.get("competition_slug") or ""), [])
         markets = {name: _market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
                    for name, predicate in MARKETS.items()}
-        probabilities = _poisson_market_probabilities(item.get("expected_goals") or {})
-
         if key in indexed:
-            # V1 complète ses propres picks sur les snapshots futurs existants.
-            # Aucun snapshot d'un match commencé/terminé n'est recalculé.
-            existing = indexed[key]
-            if existing.get("evaluation_status") == "pending" and probabilities is not None:
-                prediction = existing.setdefault("prediction", {})
-                for market_name in MARKETS:
-                    current_market = prediction.get(market_name)
-                    has_pick = isinstance(current_market, dict) and isinstance(current_market.get("pick"), bool)
-                    if not has_pick:
-                        prediction[market_name] = _model_market_snapshot(
-                            markets[market_name], probabilities[market_name]
-                        )
-                prediction["probability_model"] = "independent_poisson_from_expected_goals_v1"
-                prediction["pick_threshold"] = PICK_THRESHOLD
-                prediction["calibration_status"] = "not_calibrated"
+            # Les snapshots existants restent figés : on ne recalcule pas leurs fréquences.
             continue
         indexed[key] = {
             "match_id": key, "competition": item.get("competition_slug"), "season": season,
             "kickoff_utc": item.get("kickoff_utc"), "home_team": item.get("home_team"),
             "away_team": item.get("away_team"), "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"),
-            "snapshot_stage": snapshot_stage, "prediction": {
-                "over_1_5": _model_market_snapshot(markets["over_1_5"], probabilities["over_1_5"] if probabilities else None),
-                "over_2_5": _model_market_snapshot(markets["over_2_5"], probabilities["over_2_5"] if probabilities else None),
-                "btts": _model_market_snapshot(markets["btts"], probabilities["btts"] if probabilities else None),
-                "probability_model": "independent_poisson_from_expected_goals_v1",
-                "pick_threshold": PICK_THRESHOLD,
-                "calibration_status": "not_calibrated"},
+            "snapshot_stage": snapshot_stage, "prediction": markets,
             "actual": {"home_score": None, "away_score": None},
             "evaluation_status": "pending"}
         created += 1
+
+    for record in indexed.values():
+        prediction = record.get("prediction")
+        if not isinstance(prediction, dict):
+            continue
+        # Migration d'affichage : les fréquences archivées deviennent la seule source
+        # des niveaux. Aucun score historique ni fréquence n'est recalculé.
+        for market_name in MARKETS:
+            market = prediction.get(market_name)
+            if not isinstance(market, dict):
+                continue
+            home = market.get("home_frequency") or {}
+            away = market.get("away_frequency") or {}
+            tier = _tier(home.get("percentage"), away.get("percentage"),
+                         int(home.get("matches") or 0), int(away.get("matches") or 0))
+            market["tier"] = tier
+            market["tier_label"] = TIER_LABELS.get(tier)
+            for obsolete in ("pick", "probability", "pick_threshold"):
+                market.pop(obsolete, None)
+        for obsolete in ("probability_model", "pick_threshold", "calibration_status"):
+            prediction.pop(obsolete, None)
 
     for record in indexed.values():
         if record.get("evaluation_status") != "pending":
@@ -199,7 +158,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots immuables créés à J-1 (la veille du coup d'envoi) pour les expérimentations +1,5, +2,5 et BTTS. Les matchs terminés sont évalués puis archivés.",
+              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. Niveaux 1 à 4 identiques à l'interface Matchs; minimum 5 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
