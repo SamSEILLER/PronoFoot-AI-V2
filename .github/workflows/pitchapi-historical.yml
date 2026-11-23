@@ -81,6 +81,7 @@ jobs:
       - name: Valider les données et les snapshots
         run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
+          python -m json.tool data/processed/prediction-history-v2.json > /dev/null
           git diff --check
 
       - name: Enregistrer les données dans main
