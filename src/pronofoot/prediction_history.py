@@ -70,14 +70,43 @@ def _market_snapshot(rows: list[dict[str, Any]], home_id: str, away_id: str,
             "home_frequency": home, "away_frequency": away}
 
 
-def _poisson_over15(expected_goals: dict[str, Any]) -> float | None:
-    if expected_goals.get("status") != "estimated":
+PICK_THRESHOLD = 0.70
+
+
+def _poisson_market_probabilities(expected_goals: dict[str, Any]) -> dict[str, float] | None:
+    """Probabilités marginales des marchés buts sous hypothèse Poisson indépendante."""
+    if not isinstance(expected_goals, dict) or expected_goals.get("status") != "estimated":
         return None
     lh, la = expected_goals.get("lambda_home"), expected_goals.get("lambda_away")
-    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 for v in (lh, la)):
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+               and math.isfinite(float(v)) and v >= 0 for v in (lh, la)):
         return None
-    lam = float(lh) + float(la)
-    return 1 - math.exp(-lam) * (1 + lam)
+
+    lambda_home, lambda_away = float(lh), float(la)
+    total = lambda_home + lambda_away
+    p_over_1_5 = 1 - math.exp(-total) * (1 + total)
+    p_over_2_5 = 1 - math.exp(-total) * (1 + total + (total * total / 2))
+    p_btts = (1 - math.exp(-lambda_home)) * (1 - math.exp(-lambda_away))
+    return {
+        "over_1_5": min(1.0, max(0.0, p_over_1_5)),
+        "over_2_5": min(1.0, max(0.0, p_over_2_5)),
+        "btts": min(1.0, max(0.0, p_btts)),
+    }
+
+
+def _poisson_over15(expected_goals: dict[str, Any]) -> float | None:
+    """Compatibilité avec les appels historiques : probabilité du +1,5."""
+    probabilities = _poisson_market_probabilities(expected_goals)
+    return probabilities["over_1_5"] if probabilities is not None else None
+
+
+def _model_market_snapshot(market: dict[str, Any], probability: float | None) -> dict[str, Any]:
+    return {
+        **market,
+        "pick": probability >= PICK_THRESHOLD if probability is not None else None,
+        "probability": round(probability, 6) if probability is not None else None,
+        "pick_threshold": PICK_THRESHOLD,
+    }
 
 
 def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
@@ -119,16 +148,17 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None) -> 
         rows = matches_by_comp.get(str(item.get("competition_slug") or ""), [])
         markets = {name: _market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
                    for name, predicate in MARKETS.items()}
-        probability = _poisson_over15(item.get("expected_goals") or {})
+        probabilities = _poisson_market_probabilities(item.get("expected_goals") or {})
         indexed[key] = {
             "match_id": key, "competition": item.get("competition_slug"), "season": season,
             "kickoff_utc": item.get("kickoff_utc"), "home_team": item.get("home_team"),
             "away_team": item.get("away_team"), "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"),
             "snapshot_stage": snapshot_stage, "prediction": {
-                "over_1_5": {**markets["over_1_5"], "pick": probability >= 0.70 if probability is not None else None,
-                             "probability": round(probability, 6) if probability is not None else None},
-                "over_2_5": markets["over_2_5"], "btts": markets["btts"],
+                "over_1_5": _model_market_snapshot(markets["over_1_5"], probabilities["over_1_5"] if probabilities else None),
+                "over_2_5": _model_market_snapshot(markets["over_2_5"], probabilities["over_2_5"] if probabilities else None),
+                "btts": _model_market_snapshot(markets["btts"], probabilities["btts"] if probabilities else None),
                 "probability_model": "independent_poisson_from_expected_goals_v1",
+                "pick_threshold": PICK_THRESHOLD,
                 "calibration_status": "not_calibrated"},
             "actual": {"home_score": None, "away_score": None},
             "evaluation_status": "pending"}
