@@ -66,3 +66,18 @@ def test_ambiguous_or_missing_fixture_is_unavailable(tmp_path):
     result = build_prediction_history_v2(tmp_path)
     assert result["records"][0]["mapping_status"] == "unavailable"
     assert all(m["status"] == "unavailable" for m in result["records"][0]["prediction"].values())
+
+
+
+def test_v2_archive_is_valid_json_with_real_trailing_newline(tmp_path):
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "prediction-history.json").write_text(json.dumps({"records": []}), encoding="utf-8")
+
+    build_prediction_history_v2(tmp_path, datetime(2026, 8, 13, tzinfo=UTC))
+
+    archive_path = processed / "prediction-history-v2.json"
+    content = archive_path.read_text(encoding="utf-8")
+    assert content.endswith("\n")
+    assert not content.endswith("\\n")
+    assert json.loads(content)["records"] == []
