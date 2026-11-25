@@ -9,8 +9,8 @@ from typing import Any
 from .status import ROOT
 
 ARCHIVE_PATH = Path("data/processed/prediction-history.json")
-MIN_SAMPLE = 5
-TIER_LABELS = {1: "Très favorable", 2: "Favorable", 3: "Mitigé", 4: "Défavorable"}
+MIN_SAMPLE = 2
+THRESHOLD_V1 = 70
 MARKETS = {
     "over_1_5": lambda hs, aws: hs + aws >= 2,
     "over_2_5": lambda hs, aws: hs + aws >= 3,
@@ -28,17 +28,10 @@ def _dt(value: Any) -> datetime | None:
         return None
 
 
-def _tier(home_pct: float | None, away_pct: float | None, home_n: int, away_n: int) -> int | None:
+def _status(home_pct: float | None, away_pct: float | None, home_n: int, away_n: int, threshold: int = THRESHOLD_V1) -> str:
     if home_pct is None or away_pct is None or min(home_n, away_n) < MIN_SAMPLE:
-        return None
-    if home_pct >= 80 and away_pct >= 80:
-        return 1
-    if home_pct >= 70 and away_pct >= 70:
-        return 2
-    if home_pct >= 60 or away_pct >= 60:
-        return 3
-    return 4
-
+        return "unavailable"
+    return "yes" if home_pct >= threshold and away_pct >= threshold else "no"
 
 def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
           season: str, predicate: Any) -> dict[str, Any]:
@@ -64,8 +57,8 @@ def _market_snapshot(rows: list[dict[str, Any]], home_id: str, away_id: str,
                      kickoff: datetime, season: str, predicate: Any) -> dict[str, Any]:
     home = _rate(rows, home_id, kickoff, season, predicate)
     away = _rate(rows, away_id, kickoff, season, predicate)
-    tier = _tier(home["percentage"], away["percentage"], home["matches"], away["matches"])
-    return {"tier": tier, "tier_label": TIER_LABELS.get(tier),
+    status = _status(home["percentage"], away["percentage"], home["matches"], away["matches"])
+    return {"status": status, "threshold": THRESHOLD_V1,
             "home_frequency": home, "away_frequency": away}
 
 
@@ -122,18 +115,18 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
         prediction = record.get("prediction")
         if not isinstance(prediction, dict):
             continue
-        # Migration d'affichage : les fréquences archivées deviennent la seule source
-        # des niveaux. Aucun score historique ni fréquence n'est recalculé.
+        # Migration des archives : conserver les fréquences originales, supprimer les niveaux.
         for market_name in MARKETS:
             market = prediction.get(market_name)
             if not isinstance(market, dict):
                 continue
             home = market.get("home_frequency") or {}
             away = market.get("away_frequency") or {}
-            tier = _tier(home.get("percentage"), away.get("percentage"),
-                         int(home.get("matches") or 0), int(away.get("matches") or 0))
-            market["tier"] = tier
-            market["tier_label"] = TIER_LABELS.get(tier)
+            market["status"] = _status(home.get("percentage"), away.get("percentage"),
+                                       int(home.get("matches") or 0), int(away.get("matches") or 0))
+            market["threshold"] = THRESHOLD_V1
+            market.pop("tier", None)
+            market.pop("tier_label", None)
             for obsolete in ("pick", "probability", "pick_threshold"):
                 market.pop(obsolete, None)
         for obsolete in ("probability_model", "pick_threshold", "calibration_status"):
@@ -158,7 +151,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. Niveaux 1 à 4 identiques à l'interface Matchs; minimum 5 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
+              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
