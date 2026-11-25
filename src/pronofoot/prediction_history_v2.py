@@ -91,7 +91,17 @@ def build_prediction_history_v2(root: Path = ROOT, now: datetime | None = None,
                 rows_by_comp.setdefault(file.stem, []).extend(r for r in data if isinstance(r, dict))
 
     output_path = base / archive_path
-    old = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() else {}
+    old = {}
+    if output_path.exists():
+        raw_archive = output_path.read_text(encoding="utf-8")
+        try:
+            old = json.loads(raw_archive)
+        except json.JSONDecodeError:
+            # Migration: older runs appended the literal characters "\\n".
+            cleaned_archive = raw_archive.rstrip()
+            if cleaned_archive.endswith("\\\\n"):
+                cleaned_archive = cleaned_archive[:-2].rstrip()
+            old = json.loads(cleaned_archive)
     indexed = {str(r.get("match_id")): r for r in old.get("records", []) if isinstance(r, dict) and r.get("match_id")}
     created = 0
     for target in source.get("records", []):
