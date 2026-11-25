@@ -78,7 +78,8 @@ jobs:
       - name: Générer l'archive rétroactive indépendante V2 (seuil 80 %)
         run: python -m pronofoot.prediction_history_v2
 
-      - name: Valider les données et les snapshots\n        run: |
+      - name: Valider les données et les snapshots
+        run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
           python -m json.tool data/processed/prediction-history-v2.json > /dev/null
           git diff --check
