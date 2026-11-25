@@ -80,6 +80,7 @@ jobs:
 
       - name: Valider les données et les snapshots\n        run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
+          python -m json.tool data/processed/prediction-history-v2.json > /dev/null
           git diff --check
 
       - name: Enregistrer les données dans main
@@ -99,6 +100,7 @@ jobs:
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
+          [ ! -e data/processed/prediction-history-v2.json ] || git add -A -- data/processed/prediction-history-v2.json
           [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
@@ -131,6 +133,7 @@ jobs:
             data/processed/season-goals.json
             data/processed/goal-predictions.json
             data/processed/prediction-history.json
+            data/processed/prediction-history-v2.json
             data/processed/match-analytics.json
             data/processed/collection_report.json
             data/processed/site-status.json
@@ -144,6 +147,20 @@ jobs:
           ref: main
           token: ${{ secrets.INTERFACE_REPO_TOKEN }}
           path: interface
+
+      - name: Publier l'archive indépendante V2 dans le site
+        run: |
+          mkdir -p interface/data
+          cp data/processed/prediction-history-v2.json interface/data/prediction-history-v2.json
+          git -C interface add data/prediction-history-v2.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git -C interface diff --cached --quiet; then
+            echo "Archive V2 publique déjà à jour."
+          else
+            git -C interface commit -m "data: publish independent V2 prediction history"
+            git -C interface push origin HEAD:main
+          fi
 
       - name: Publier l'archive des pronostics dans le site
         run: |
