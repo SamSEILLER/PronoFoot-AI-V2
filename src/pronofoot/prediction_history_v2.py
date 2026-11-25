@@ -99,8 +99,9 @@ def build_prediction_history_v2(root: Path = ROOT, now: datetime | None = None,
         except json.JSONDecodeError:
             # Older versions appended a literal backslash+n after the JSON object.
             cleaned_archive = raw_archive.rstrip()
-            if cleaned_archive.endswith("\\\\n"):
-                cleaned_archive = cleaned_archive[:-2].rstrip()
+            legacy_suffix = chr(92) + "n"
+            if cleaned_archive.endswith(legacy_suffix):
+                cleaned_archive = cleaned_archive[:-len(legacy_suffix)].rstrip()
                 old = json.loads(cleaned_archive)
             else:
                 raise
