@@ -1,4 +1,4 @@
-name: Synchronisation des matchs PitchAPI
+name: Synchronisation historique PitchAPI et archives pronostics
 
 on:
   workflow_dispatch:
@@ -218,6 +218,7 @@ jobs:
           PY
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/prediction-history-v1.json data/prediction-history.json
           if git -C interface diff --cached --quiet; then
             echo "Archive publique déjà à jour."
           else
