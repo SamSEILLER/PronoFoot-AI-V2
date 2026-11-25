@@ -97,11 +97,13 @@ def build_prediction_history_v2(root: Path = ROOT, now: datetime | None = None,
         try:
             old = json.loads(raw_archive)
         except json.JSONDecodeError:
-            # Migration: older runs appended the literal characters "\\n".
+            # Older versions appended a literal backslash+n after the JSON object.
             cleaned_archive = raw_archive.rstrip()
             if cleaned_archive.endswith("\\\\n"):
                 cleaned_archive = cleaned_archive[:-2].rstrip()
-            old = json.loads(cleaned_archive)
+                old = json.loads(cleaned_archive)
+            else:
+                raise
     indexed = {str(r.get("match_id")): r for r in old.get("records", []) if isinstance(r, dict) and r.get("match_id")}
     created = 0
     for target in source.get("records", []):
