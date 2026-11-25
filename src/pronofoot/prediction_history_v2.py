@@ -43,7 +43,7 @@ def _target_match(record: dict[str, Any], rows: list[dict[str, Any]]) -> dict[st
     home, away = _norm(record.get("home_team")), _norm(record.get("away_team"))
     candidates = [r for r in rows if _norm(r.get("home_team")) == home
                  and _norm(r.get("away_team")) == away
-                 and (_dt(r.get("kickoff_utc") or r.get("date")) or kickoff).date() == kickoff.date()]
+                 and _dt(r.get("kickoff_utc") or r.get("date")) is not None\n                 and _dt(r.get("kickoff_utc") or r.get("date")).date() == kickoff.date()]
     return candidates[0] if len(candidates) == 1 else None
 
 
