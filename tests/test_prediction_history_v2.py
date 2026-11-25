@@ -90,7 +90,7 @@ def test_v2_archive_recovers_legacy_literal_backslash_n(tmp_path):
     (processed / "prediction-history.json").write_text(json.dumps({"records": []}), encoding="utf-8")
     legacy = {"schema_version": 1, "records": [{"match_id": "legacy"}]}
     (processed / "prediction-history-v2.json").write_text(
-        json.dumps(legacy, indent=2) + r"\\n", encoding="utf-8"
+        json.dumps(legacy, indent=2) + (chr(92) + "n"), encoding="utf-8"
     )
 
     result = build_prediction_history_v2(tmp_path, datetime(2026, 8, 13, tzinfo=UTC))
@@ -98,5 +98,5 @@ def test_v2_archive_recovers_legacy_literal_backslash_n(tmp_path):
     assert result["records"][0]["match_id"] == "legacy"
     content = (processed / "prediction-history-v2.json").read_text(encoding="utf-8")
     assert json.loads(content)["records"][0]["match_id"] == "legacy"
-    assert content.endswith("\\n")
-    assert not content.endswith(r"\\\\n")
+    assert content.endswith("\n")
+    assert not content.endswith(chr(92) + "n")
