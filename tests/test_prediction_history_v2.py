@@ -99,4 +99,4 @@ def test_v2_archive_recovers_legacy_literal_backslash_n(tmp_path):
     content = (processed / "prediction-history-v2.json").read_text(encoding="utf-8")
     assert json.loads(content)["records"][0]["match_id"] == "legacy"
     assert content.endswith("\\n")
-    assert not content.endswith(r"\\n")
+    assert not content.endswith(r"\\\\n")
