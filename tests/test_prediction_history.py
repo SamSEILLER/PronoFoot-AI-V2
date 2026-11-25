@@ -2,15 +2,15 @@ import json
 import pytest
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history import _tier, build_prediction_history
+from pronofoot.prediction_history import _status, build_prediction_history
 
 
-def test_tier_thresholds_and_minimum_sample():
-    assert _tier(80, 80, 5, 5) == 1
-    assert _tier(70, 79, 5, 10) == 2
-    assert _tier(60, 59, 5, 5) == 3
-    assert _tier(59, 59, 5, 5) == 4
-    assert _tier(100, 100, 4, 10) is None
+def test_binary_v1_threshold_and_minimum_sample():
+    assert _status(70, 70, 2, 2) == "yes"
+    assert _status(80, 70, 2, 10) == "yes"
+    assert _status(70, 69, 10, 10) == "no"
+    assert _status(59, 59, 2, 2) == "no"
+    assert _status(100, 100, 1, 10) == "unavailable"
 
 
 def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
@@ -46,7 +46,10 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
     for market in ("over_1_5", "over_2_5", "btts"):
         prediction = record["prediction"][market]
-        assert prediction["tier"] in (1, 2, 3, 4, None)
+        assert prediction["status"] in ("yes", "no", "unavailable")
+        assert prediction["threshold"] == 70
+        assert "tier" not in prediction
+        assert "tier_label" not in prediction
         assert "pick" not in prediction
         assert "probability" not in prediction
         assert "pick_threshold" not in prediction
