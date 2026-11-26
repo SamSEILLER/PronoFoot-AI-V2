@@ -45,15 +45,13 @@ def predict_expected_goals(
     features: dict[str, Any],
     prior_matches: float = DEFAULT_PRIOR_MATCHES,
 ) -> dict[str, Any]:
-    """Estimate home/away lambdas with competition-venue shrinkage.
+    """Estimate lambdas with method C: arithmetic mean of attack and defence.
 
-    Formula:
-      lambda_home = league_home_goals * home_attack_ratio * away_defence_ratio
-      lambda_away = league_away_goals * away_attack_ratio * home_defence_ratio
+    lambda_home = (home attack rate + away venue defence rate) / 2
+    lambda_away = (away attack rate + home venue defence rate) / 2
 
-    Team rates are shrunk toward the matching competition venue average using
-    a five-match prior by default. This is a transparent baseline model, not a
-    calibrated forecast; probabilities/value require later validation.
+    Rates come from pre-match features in the same competition/season, using
+    strictly prior matches. This estimate is not calibrated.
     """
     if not isinstance(features, dict):
         raise TypeError("features doit être un dictionnaire.")
@@ -83,40 +81,33 @@ def predict_expected_goals(
     if home.get("selected_source") == "unavailable" or away.get("selected_source") == "unavailable":
         return {"status": "unavailable", "reason": "insufficient_history"}
 
-    home_attack = _attack_defence_ratio(
-        home_selected, "goals_for_per_match", home_baseline, float(prior_matches)
-    )
-    away_defence = _attack_defence_ratio(
-        away_selected, "goals_against_per_match", home_baseline, float(prior_matches)
-    )
-    away_attack = _attack_defence_ratio(
-        away_selected, "goals_for_per_match", away_baseline, float(prior_matches)
-    )
-    home_defence = _attack_defence_ratio(
-        home_selected, "goals_against_per_match", away_baseline, float(prior_matches)
-    )
-    ratios = (home_attack, away_defence, away_attack, home_defence)
-    if any(value is None for value in ratios):
+    home_attack_rate = home_selected.get("goals_for_per_match")
+    away_defence_rate = away_selected.get("goals_against_per_match")
+    away_attack_rate = away_selected.get("goals_for_per_match")
+    home_defence_rate = home_selected.get("goals_against_per_match")
+    rates = (home_attack_rate, away_defence_rate, away_attack_rate, home_defence_rate)
+    if any(not _valid_rate(value) for value in rates):
         return {"status": "unavailable", "reason": "invalid_team_rates"}
 
-    lambda_home = round(home_baseline * home_attack * away_defence, 4)
-    lambda_away = round(away_baseline * away_attack * home_defence, 4)
+    # Method C: average each venue-specific attack rate with opposing defence rate.
+    lambda_home = round((float(home_attack_rate) + float(away_defence_rate)) / 2, 4)
+    lambda_away = round((float(away_attack_rate) + float(home_defence_rate)) / 2, 4)
     home_n = int(home_selected.get("played", 0))
     away_n = int(away_selected.get("played", 0))
     return {
         "status": "estimated",
-        "model": "venue_attack_defence_poisson_baseline_v1",
+        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
         "lambda_home": lambda_home,
         "lambda_away": lambda_away,
         "total_expected_goals": round(lambda_home + lambda_away, 4),
-        "prior_matches": float(prior_matches),
+        "prior_matches": None,
         "samples": {"home": home_n, "away": away_n},
         "sample_level": _sample_level(home_n, away_n),
         "sources": {
             "home": home.get("selected_source"),
             "away": away.get("selected_source"),
         },
-        "formula": "competition_venue_average × shrunk_attack_ratio × shrunk_opponent_defence_ratio",
+        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
         "calibration_status": "not_calibrated",
     }
 
