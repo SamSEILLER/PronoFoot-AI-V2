@@ -31,7 +31,6 @@ def test_expected_goals_use_attack_defence_and_competition_baselines():
     assert result["status"] == "estimated"
     assert result["lambda_home"] == 1.75
     assert result["lambda_away"] == 1.0
-    assert result["expected_goals"]["unused"] if False else True
     assert result["formula"] == "(team_venue_attack_rate + opponent_venue_defence_rate) / 2"
     assert result["model"] == "method_c_venue_attack_defence_arithmetic_mean_v1"
     assert result["total_expected_goals"] == round(
