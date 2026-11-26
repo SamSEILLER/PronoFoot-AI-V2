@@ -16,6 +16,18 @@
 
 Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-interface. Les prédictions restent inchangées ; les scores finaux sont complétés à mesure de leur disponibilité.
 
+## V3 — expérimentation Over 1.5 (26 novembre 2026)
+
+- Identifiant : v3
+- Méthode : OVER15-EXPERIMENT-V3.
+- Marché : Over 1.5 buts.
+- Fréquence Over 1.5 : ≥ 85 % pour chacune des équipes, sur les 10 derniers matchs de même compétition et saison; minimum 2 matchs disponibles.
+- Buts marqués / match : > 1.5 pour chacune des équipes, calcul sur les 5 derniers matchs de même compétition et saison.
+- Buts encaissés / match : > 1.0 pour chacune des équipes, calcul sur les 5 derniers matchs de même compétition et saison.
+- Toutes les conditions sont obligatoires; sinon NON sélectionné. Données insuffisantes ou mapping ambigu : INDISPONIBLE.
+- Les prédictions sont pré-match uniquement et archivées séparément.
+- Aucun tableau ni comparaison automatique entre moteurs; l'utilisateur consultera chaque historique indépendamment.
+
 ## Créer une V2 ou ultérieure
 
 1. Créer un commit identifiable sur main et noter son SHA.
