@@ -39,7 +39,7 @@ def test_expected_goals_use_attack_defence_and_competition_baselines():
     assert result["calibration_status"] == "not_calibrated"
 
 
-def test_expected_goals_shrink_small_samples_toward_competition_average():
+def test_expected_goals_method_c_works_with_small_sample_rates():
     features = _features()
     features["home"]["selected"]["played"] = 1
     features["home"]["selected"]["goals_for_per_match"] = 4.0
@@ -48,14 +48,13 @@ def test_expected_goals_shrink_small_samples_toward_competition_average():
     assert result["sample_level"] == "low"
 
 
-def test_expected_goals_return_unavailable_without_competition_baseline():
+def test_expected_goals_method_c_does_not_require_competition_baseline():
     features = _features()
     features["competition"]["home"]["goals_for_per_match"] = None
     result = predict_expected_goals(features)
-    assert result == {
-        "status": "unavailable",
-        "reason": "missing_competition_baseline",
-    }
+    assert result["status"] == "estimated"
+    assert result["lambda_home"] == 1.75
+    assert result["lambda_away"] == 1.0
 
 
 def test_expected_goals_return_unavailable_without_team_history():
