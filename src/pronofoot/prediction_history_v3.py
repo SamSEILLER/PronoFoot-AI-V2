@@ -149,7 +149,11 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
     for target in source.get("records", []):
         key = str(target.get("match_id") or "")
         kickoff = _dt(target.get("kickoff_utc"))
-        if not key or key in indexed or not kickoff or kickoff <= current:
+        if not key or not kickoff:
+            continue
+        # Keep completed/started historical records for evaluation, but rebuild every
+        # future record so stale predictions from previous V3 methods are replaced.
+        if kickoff <= current and key in indexed:
             continue
         comp, season = str(target.get("competition") or ""), str(target.get("season") or "")
         rows = rows_by_comp.get(comp, [])
