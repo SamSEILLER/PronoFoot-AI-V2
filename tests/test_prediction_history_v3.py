@@ -1,29 +1,33 @@
-from pronofoot.prediction_history_v3 import _evaluate, _team_metrics
+import math
+
+from pronofoot.prediction_history_v3 import _evaluate, _poisson_over15, _team_metrics
 
 
-def test_v3_all_conditions_required():
-    good = {"matches_frequency": 10, "over_1_5_count": 9, "over_1_5_percentage": 90,
-            "matches_team_stats": 5, "goals_for_per_match": 1.6, "goals_against_per_match": 1.1,
-            "frequency_window": 10, "team_stats_window": 5}
-    assert _evaluate(good, good) == ("yes", [])
+def test_v3_poisson_over15_probability_formula():
+    lam = 2.2
+    expected = 1 - math.exp(-lam) * (1 + lam)
+    assert _poisson_over15(lam) == expected
 
 
-def test_v3_strict_thresholds():
-    boundary = {"matches_frequency": 10, "over_1_5_count": 8, "over_1_5_percentage": 80,
-                "matches_team_stats": 5, "goals_for_per_match": 1.5, "goals_against_per_match": 1.0,
-                "frequency_window": 10, "team_stats_window": 5}
-    status, reasons = _evaluate(boundary, boundary)
-    assert status == "no"
-    assert "home_over_1_5_below_85" in reasons
-    assert "home_goals_for_not_above_1_5" in reasons
-    assert "home_goals_against_not_above_1" in reasons
+def test_v3_estimate_status_and_probability():
+    goals = {"status": "estimated", "lambda_home": 1.0, "lambda_away": 1.2}
+    result = _evaluate(goals)
+    assert result["status"] == "estimated"
+    assert result["lambda_total"] == 2.2
+    assert result["probability_over_1_5_pct"] == round((1 - math.exp(-2.2) * 3.2) * 100, 2)
 
 
-def test_team_stats_and_frequency_use_distinct_windows():
-    history = [(None, 2, 1, True)] * 5 + [(None, 0, 0, False)] * 5
+def test_v3_unavailable_when_poisson_inputs_missing():
+    result = _evaluate({"status": "unavailable", "reason": "insufficient_recent_samples"})
+    assert result == {"status": "unavailable", "reason": "insufficient_recent_samples"}
+
+
+def test_team_metrics_capped_to_recent_10():
+    history = [{"kickoff": None, "gf": 2, "ga": 1, "over_1_5": True}] * 5 + [
+        {"kickoff": None, "gf": 0, "ga": 0, "over_1_5": False}
+    ] * 5
     metrics = _team_metrics(history)
-    assert metrics["matches_frequency"] == 10
+    assert metrics["matches_recent"] == 10
     assert metrics["over_1_5_percentage"] == 50
-    assert metrics["matches_team_stats"] == 5
-    assert metrics["goals_for_per_match"] == 2
-    assert metrics["goals_against_per_match"] == 1
+    assert metrics["goals_for_per_match"] == 1
+    assert metrics["goals_against_per_match"] == 0.5
