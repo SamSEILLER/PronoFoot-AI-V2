@@ -1,22 +1,21 @@
-"""Experimental V3 archive for Over 1.5 with strict frequency and team-goal filters."""
+"""Experimental V3 archive using recent-10 Poisson expected-goals estimates."""
 from __future__ import annotations
 
 import json
+import math
 import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from .goal_model import predict_expected_goals
 from .status import ROOT
 
 SOURCE_ARCHIVE = Path("data/processed/prediction-history-v2.json")
 ARCHIVE_PATH = Path("data/processed/prediction-history-v3.json")
-THRESHOLD = 85
+RECENT_WINDOW = 10
 MIN_SAMPLE = 2
-FREQUENCY_WINDOW = 10
-TEAM_STATS_WINDOW = 5
-GOALS_FOR_MIN = 1.5
-GOALS_AGAINST_MIN = 1.0
+PRIOR_MATCHES = 5.0
 
 
 def _dt(value: Any) -> datetime | None:
@@ -64,40 +63,65 @@ def _team_history(rows: list[dict[str, Any]], team_id: str, kickoff: datetime, s
         is_home = str(row.get("home_team_id") or "") == team_id
         gf = row["home_score"] if is_home else row["away_score"]
         ga = row["away_score"] if is_home else row["home_score"]
-        prior.append((when, gf, ga, row["home_score"] + row["away_score"] >= 2))
-    prior.sort(key=lambda item: item[0], reverse=True)
-    return prior
+        prior.append({"kickoff": when, "gf": gf, "ga": ga,
+                     "over_1_5": row["home_score"] + row["away_score"] >= 2})
+    prior.sort(key=lambda item: item["kickoff"], reverse=True)
+    return prior[:RECENT_WINDOW]
 
 
-def _team_metrics(history: list[tuple[Any, int, int, bool]]) -> dict[str, Any]:
-    freq_sample = history[:FREQUENCY_WINDOW]
-    stats_sample = history[:TEAM_STATS_WINDOW]
-    n_freq, n_stats = len(freq_sample), len(stats_sample)
-    over_count = sum(1 for item in freq_sample if item[3])
+def _team_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
+    n = len(history)
+    over = sum(row["over_1_5"] for row in history)
     return {
-        "matches_frequency": n_freq,
-        "over_1_5_count": over_count,
-        "over_1_5_percentage": round(100 * over_count / n_freq, 2) if n_freq else None,
-        "matches_team_stats": n_stats,
-        "goals_for_per_match": round(sum(item[1] for item in stats_sample) / n_stats, 2) if n_stats else None,
-        "goals_against_per_match": round(sum(item[2] for item in stats_sample) / n_stats, 2) if n_stats else None,
-        "frequency_window": FREQUENCY_WINDOW,
-        "team_stats_window": TEAM_STATS_WINDOW,
+        "matches_recent": n,
+        "over_1_5_count": over,
+        "over_1_5_percentage": round(100 * over / n, 2) if n else None,
+        "goals_for_per_match": round(sum(row["gf"] for row in history) / n, 4) if n else None,
+        "goals_against_per_match": round(sum(row["ga"] for row in history) / n, 4) if n else None,
+        "recent_window": RECENT_WINDOW,
     }
 
 
-def _evaluate(home: dict[str, Any], away: dict[str, Any]) -> tuple[str, list[str]]:
-    reasons = []
-    for side, metrics in (("home", home), ("away", away)):
-        if metrics["matches_frequency"] < MIN_SAMPLE or metrics["matches_team_stats"] < MIN_SAMPLE:
-            reasons.append(f"{side}_insufficient_sample")
-        if metrics["over_1_5_percentage"] is None or metrics["over_1_5_percentage"] < THRESHOLD:
-            reasons.append(f"{side}_over_1_5_below_85")
-        if metrics["goals_for_per_match"] is None or metrics["goals_for_per_match"] <= GOALS_FOR_MIN:
-            reasons.append(f"{side}_goals_for_not_above_1_5")
-        if metrics["goals_against_per_match"] is None or metrics["goals_against_per_match"] <= GOALS_AGAINST_MIN:
-            reasons.append(f"{side}_goals_against_not_above_1")
-    return ("yes" if not reasons else "no"), reasons
+def _competition_baseline(rows: list[dict[str, Any]], kickoff: datetime, season: str) -> dict[str, Any]:
+    prior = [row for row in rows if str(row.get("season") or "") == season
+        and _dt(row.get("kickoff_utc") or row.get("date")) is not None
+        and _dt(row.get("kickoff_utc") or row.get("date")) < kickoff and _valid_score(row)]
+    prior.sort(key=lambda row: _dt(row.get("kickoff_utc") or row.get("date")), reverse=True)
+    prior = prior[:RECENT_WINDOW]
+    if not prior:
+        return {"home": {"goals_for_per_match": None}, "away": {"goals_for_per_match": None}, "sample": 0}
+    return {
+        "home": {"goals_for_per_match": round(sum(r["home_score"] for r in prior) / len(prior), 4)},
+        "away": {"goals_for_per_match": round(sum(r["away_score"] for r in prior) / len(prior), 4)},
+        "sample": len(prior),
+    }
+
+
+def _poisson_over15(lambda_total: float) -> float:
+    return max(0.0, min(1.0, 1 - math.exp(-lambda_total) * (1 + lambda_total)))
+
+
+def _evaluate(expected_goals: dict[str, Any]) -> dict[str, Any]:
+    if expected_goals.get("status") != "estimated":
+        return {"status": "unavailable", "reason": expected_goals.get("reason", "poisson_estimate_unavailable")}
+    total = float(expected_goals["lambda_home"]) + float(expected_goals["lambda_away"])
+    probability = _poisson_over15(total)
+    return {
+        "status": "estimated",
+        "probability_over_1_5": round(probability, 6),
+        "probability_over_1_5_pct": round(probability * 100, 2),
+        "lambda_total": round(total, 4),
+    }
+
+
+def _model_features(home: dict[str, Any], away: dict[str, Any], baseline: dict[str, Any]) -> dict[str, Any]:
+    def team(metrics: dict[str, Any]) -> dict[str, Any]:
+        n = metrics["matches_recent"]
+        return {"selected_source": "recent_10" if n else "unavailable",
+                "selected": {"played": n, "goals_for_per_match": metrics["goals_for_per_match"],
+                             "goals_against_per_match": metrics["goals_against_per_match"]}}
+    return {"home": team(home), "away": team(away),
+            "competition": {"home": baseline["home"], "away": baseline["away"]}}
 
 
 def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
@@ -132,33 +156,47 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
         fixture = _fixture_match(target, rows)
         unavailable = not fixture or not season or not fixture.get("home_team_id") or not fixture.get("away_team_id")
         if unavailable:
-            empty = {"matches_frequency": 0, "over_1_5_count": 0, "over_1_5_percentage": None,
-                "matches_team_stats": 0, "goals_for_per_match": None, "goals_against_per_match": None,
-                "frequency_window": FREQUENCY_WINDOW, "team_stats_window": TEAM_STATS_WINDOW}
+            empty = {"matches_recent": 0, "over_1_5_count": 0, "over_1_5_percentage": None,
+                "goals_for_per_match": None, "goals_against_per_match": None, "recent_window": RECENT_WINDOW}
             home = away = empty.copy()
-            status, reasons = "unavailable", ["fixture_mapping_or_team_ids_unavailable"]
+            expected = {"status": "unavailable", "reason": "fixture_mapping_or_team_ids_unavailable"}
+            prediction = {"status": "unavailable", "reason": expected["reason"]}
+            baseline = {"home": {}, "away": {}, "sample": 0}
         else:
-            home = _team_metrics(_team_history(rows, str(fixture["home_team_id"]), kickoff, season))
-            away = _team_metrics(_team_history(rows, str(fixture["away_team_id"]), kickoff, season))
-            status, reasons = _evaluate(home, away)
+            home_hist = _team_history(rows, str(fixture["home_team_id"]), kickoff, season)
+            away_hist = _team_history(rows, str(fixture["away_team_id"]), kickoff, season)
+            home, away = _team_metrics(home_hist), _team_metrics(away_hist)
+            baseline = _competition_baseline(rows, kickoff, season)
+            if min(home["matches_recent"], away["matches_recent"], baseline["sample"]) < MIN_SAMPLE:
+                expected = {"status": "unavailable", "reason": "insufficient_recent_samples"}
+            else:
+                expected = predict_expected_goals(_model_features(home, away, baseline), prior_matches=PRIOR_MATCHES)
+            prediction = _evaluate(expected)
         indexed[key] = {
             "match_id": key, "competition": comp, "season": season,
             "kickoff_utc": target.get("kickoff_utc"), "home_team": target.get("home_team"),
             "away_team": target.get("away_team"), "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"),
-            "snapshot_stage": "pre_match", "prediction": {"over_1_5": status},
-            "criteria": {"threshold_frequency_pct": THRESHOLD, "frequency_window": FREQUENCY_WINDOW,
-                "team_stats_window": TEAM_STATS_WINDOW, "minimum_sample_per_team": MIN_SAMPLE,
-                "home": home, "away": away, "all_conditions_met": status == "yes",
-                "reasons_not_selected": reasons},
+            "snapshot_stage": "pre_match",
+            "prediction": {"over_1_5": prediction["status"], **{k: v for k, v in prediction.items() if k != "status"}},
+            "model": {"id": "recent10_poisson_attack_defence_v1", "calibration_status": "not_calibrated",
+                "prior_matches": PRIOR_MATCHES, "recent_window": RECENT_WINDOW,
+                "lambda_home": expected.get("lambda_home"), "lambda_away": expected.get("lambda_away"),
+                "lambda_total": expected.get("total_expected_goals"),
+                "probability_over_1_5_pct": prediction.get("probability_over_1_5_pct"),
+                "competition_baseline_sample": baseline.get("sample", 0)},
+            "criteria": {"home": home, "away": away, "minimum_sample_per_team": MIN_SAMPLE,
+                "recent_window": RECENT_WINDOW, "all_conditions_met": None,
+                "reasons_not_selected": [prediction.get("reason")] if prediction["status"] == "unavailable" else []},
             "actual": target.get("actual", {"home_score": None, "away_score": None}),
             "evaluation_status": target.get("evaluation_status", "pending"),
             "mapping_status": "matched" if fixture else "unavailable",
         }
         created += 1
     ordered = sorted(indexed.values(), key=lambda row: str(row.get("kickoff_utc") or ""), reverse=True)
-    result = {"schema_version": 1, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "method_id": "OVER15-EXPERIMENT-V3", "created_this_run": created,
-        "description": "V3 pré-match : fréquence Over 1.5 >= 85 % pour chaque équipe sur les 10 derniers matchs (minimum 2), buts marqués/match > 1.5 et buts encaissés/match > 1.0 pour chaque équipe sur les 5 derniers matchs de même compétition et saison. Toutes les conditions sont obligatoires. Données pré-match uniquement.",
+    result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "method_id": "OVER15-EXPERIMENT-V3-RECENT10-POISSON",
+        "created_this_run": created,
+        "description": "V3 expérimental : estimation Poisson basée sur les 10 derniers matchs antérieurs de chaque équipe, même compétition/saison, et référence compétition sur les 10 derniers matchs antérieurs. Probabilité Over 1.5 affichée sans seuil de sélection; modèle non calibré.",
         "records": ordered}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -167,8 +205,8 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
 
 def main() -> None:
     result = build_prediction_history_v3()
-    selected = sum(r.get("prediction", {}).get("over_1_5") == "yes" for r in result["records"])
-    print(f"Archive V3 : {len(result['records'])} matchs, {selected} sélections +1.5, {result.get('created_this_run', 0)} créés")
+    estimated = sum(r.get("prediction", {}).get("over_1_5") == "estimated" for r in result["records"])
+    print(f"Archive V3 : {len(result['records'])} matchs, {estimated} estimations Poisson, {result.get('created_this_run', 0)} créés")
 
 
 if __name__ == "__main__":
