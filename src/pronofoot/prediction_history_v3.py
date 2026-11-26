@@ -82,6 +82,42 @@ def _team_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+
+TREND_WINDOW = 5
+TREND_THRESHOLD = 0.20  # expected-goal trend proxy, goals/match
+
+def _trend_metrics(history: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compare the latest 5 completed matches with the preceding 5, strictly pre-match."""
+    if len(history) < RECENT_WINDOW:
+        return {"status": "unavailable", "label": "indeterminate", "reason": "less_than_10_prior_matches",
+                "matches_recent": min(len(history), TREND_WINDOW), "matches_previous": max(0, len(history) - TREND_WINDOW),
+                "delta_goals_for": None, "delta_goals_against": None}
+    recent = history[:TREND_WINDOW]
+    previous = history[TREND_WINDOW:RECENT_WINDOW]
+    recent_gf = sum(r["gf"] for r in recent) / len(recent)
+    previous_gf = sum(r["gf"] for r in previous) / len(previous)
+    recent_ga = sum(r["ga"] for r in recent) / len(recent)
+    previous_ga = sum(r["ga"] for r in previous) / len(previous)
+    delta_gf, delta_ga = recent_gf - previous_gf, recent_ga - previous_ga
+    proxy = (delta_gf + delta_ga) / 2
+    label = "up" if proxy >= TREND_THRESHOLD else "down" if proxy <= -TREND_THRESHOLD else "stable"
+    return {"status": "estimated", "label": label, "matches_recent": len(recent), "matches_previous": len(previous),
+            "recent_goals_for_per_match": round(recent_gf, 4), "previous_goals_for_per_match": round(previous_gf, 4),
+            "recent_goals_against_per_match": round(recent_ga, 4), "previous_goals_against_per_match": round(previous_ga, 4),
+            "delta_goals_for": round(delta_gf, 4), "delta_goals_against": round(delta_ga, 4),
+            "trend_proxy_goals_per_match": round(proxy, 4), "threshold": TREND_THRESHOLD}
+
+
+def _match_trend(home_trend: dict[str, Any], away_trend: dict[str, Any]) -> dict[str, Any]:
+    if home_trend.get("status") != "estimated" or away_trend.get("status") != "estimated":
+        return {"status": "unavailable", "label": "indeterminate", "reason": "team_trend_samples_insufficient"}
+    # Aggregate both teams' recent scoring and conceding changes into a match-level trend proxy.
+    value = (float(home_trend["trend_proxy_goals_per_match"]) + float(away_trend["trend_proxy_goals_per_match"])) / 2
+    label = "up" if value >= TREND_THRESHOLD else "down" if value <= -TREND_THRESHOLD else "stable"
+    return {"status": "estimated", "label": label, "trend_proxy_goals_per_match": round(value, 4),
+            "threshold": TREND_THRESHOLD, "method": "average_team_recent5_vs_previous5_goal_rates"}
+
+
 def _competition_baseline(rows: list[dict[str, Any]], kickoff: datetime, season: str) -> dict[str, Any]:
     prior = [row for row in rows if str(row.get("season") or "") == season
         and _dt(row.get("kickoff_utc") or row.get("date")) is not None
@@ -163,6 +199,8 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
             empty = {"matches_recent": 0, "over_1_5_count": 0, "over_1_5_percentage": None,
                 "goals_for_per_match": None, "goals_against_per_match": None, "recent_window": RECENT_WINDOW}
             home = away = empty.copy()
+            home_trend = away_trend = {"status": "unavailable", "label": "indeterminate", "reason": "fixture_mapping_or_team_ids_unavailable"}
+            match_trend = {"status": "unavailable", "label": "indeterminate", "reason": "fixture_mapping_or_team_ids_unavailable"}
             expected = {"status": "unavailable", "reason": "fixture_mapping_or_team_ids_unavailable"}
             prediction = {"status": "unavailable", "reason": expected["reason"]}
             baseline = {"home": {}, "away": {}, "sample": 0}
@@ -170,6 +208,8 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
             home_hist = _team_history(rows, str(fixture["home_team_id"]), kickoff, season)
             away_hist = _team_history(rows, str(fixture["away_team_id"]), kickoff, season)
             home, away = _team_metrics(home_hist), _team_metrics(away_hist)
+            home_trend, away_trend = _trend_metrics(home_hist), _trend_metrics(away_hist)
+            match_trend = _match_trend(home_trend, away_trend)
             baseline = _competition_baseline(rows, kickoff, season)
             if min(home["matches_recent"], away["matches_recent"], baseline["sample"]) < MIN_SAMPLE:
                 expected = {"status": "unavailable", "reason": "insufficient_recent_samples"}
@@ -188,6 +228,7 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
                 "lambda_total": expected.get("total_expected_goals"),
                 "probability_over_1_5_pct": prediction.get("probability_over_1_5_pct"),
                 "competition_baseline_sample": baseline.get("sample", 0)},
+            "trend": {"match": match_trend, "home": home_trend, "away": away_trend},
             "criteria": {"home": home, "away": away, "minimum_sample_per_team": MIN_SAMPLE,
                 "recent_window": RECENT_WINDOW, "all_conditions_met": None,
                 "reasons_not_selected": [prediction.get("reason")] if prediction["status"] == "unavailable" else []},
@@ -200,7 +241,7 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "method_id": "OVER15-EXPERIMENT-V3-RECENT10-POISSON",
         "created_this_run": created,
-        "description": "V3 expérimental : estimation Poisson basée sur les 10 derniers matchs antérieurs de chaque équipe, même compétition/saison, et référence compétition sur les 10 derniers matchs antérieurs. Probabilité Over 1.5 affichée sans seuil de sélection; modèle non calibré.",
+        "description": "V3 expérimental : Poisson sur les 10 derniers matchs antérieurs et tendance comparant les 5 derniers aux 5 précédents; même compétition/saison, données strictement pré-match. Probabilité Over 1.5 sans seuil; modèle non calibré. Tendance indicative et non calibrée.",
         "records": ordered}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
