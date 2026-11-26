@@ -64,16 +64,6 @@ def predict_expected_goals(
     if not all(isinstance(item, dict) for item in (home, away, competition)):
         return {"status": "unavailable", "reason": "invalid_features"}
 
-    league_home = competition.get("home", {})
-    league_away = competition.get("away", {})
-    home_baseline = league_home.get("goals_for_per_match")
-    away_baseline = league_away.get("goals_for_per_match")
-    if not _valid_rate(home_baseline) or not _valid_rate(away_baseline):
-        return {"status": "unavailable", "reason": "missing_competition_baseline"}
-    home_baseline, away_baseline = float(home_baseline), float(away_baseline)
-    if home_baseline <= 0 or away_baseline <= 0:
-        return {"status": "unavailable", "reason": "zero_competition_baseline"}
-
     home_selected = home.get("selected", {})
     away_selected = away.get("selected", {})
     if not isinstance(home_selected, dict) or not isinstance(away_selected, dict):
