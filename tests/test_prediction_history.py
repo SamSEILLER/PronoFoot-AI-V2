@@ -120,3 +120,46 @@ def test_over_2_5_requires_both_teams_and_minimum_sample():
     assert _status(100, 100, 1, 10) == "unavailable"
     assert _status(100, 100, 10, 1) == "unavailable"
     assert _status(None, 100, 0, 10) == "unavailable"
+
+@pytest.mark.parametrize(
+    "scores,expected_btts",
+    [
+        ((1, 1), True),
+        ((2, 1), True),
+        ((1, 2), True),
+        ((3, 2), True),
+        ((1, 0), False),
+        ((0, 1), False),
+        ((0, 0), False),
+    ],
+)
+def test_btts_historical_event_definition(scores, expected_btts):
+    hs, aws = scores
+    rows = [{
+        "match_id": "btts-boundary",
+        "kickoff_utc": "2026-08-20T12:00:00Z",
+        "season": "2026/2027",
+        "home_team_id": "team",
+        "away_team_id": "opponent",
+        "home_score": hs,
+        "away_score": aws,
+        "status": "finished",
+    }]
+    result = _rate(
+        rows,
+        "team",
+        datetime(2026, 9, 1, tzinfo=UTC),
+        "2026/2027",
+        lambda h, a: h >= 1 and a >= 1,
+    )
+    assert result["matches"] == 1
+    assert result["count"] == int(expected_btts)
+    assert result["percentage"] == (100 if expected_btts else 0)
+
+
+def test_btts_v1_uses_70_percent_threshold_and_minimum_two_matches():
+    assert _status(70, 70, 2, 2) == "yes"
+    assert _status(70, 69, 2, 2) == "no"
+    assert _status(69, 70, 2, 2) == "no"
+    assert _status(100, 100, 1, 2) == "unavailable"
+    assert _status(100, 100, 2, 1) == "unavailable"
