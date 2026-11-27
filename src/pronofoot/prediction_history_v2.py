@@ -12,7 +12,7 @@ from .goal_model import predict_expected_goals
 from .season_stats import build_pre_match_features
 from .status import ROOT
 
-SOURCE_ARCHIVE = Path("data/processed/prediction-history-v2.json")
+SOURCE_ARCHIVE = Path("data/processed/prediction-history.json")
 ARCHIVE_PATH = Path("data/processed/prediction-history-v2.json")
 RECENT_WINDOW = 10
 MIN_SAMPLE = 2
@@ -196,8 +196,7 @@ def build_prediction_history_v2(root: Path = ROOT, now: datetime | None = None,
         kickoff = _dt(target.get("kickoff_utc"))
         if not key or not kickoff:
             continue
-        # Keep completed/started historical records for evaluation, but rebuild every
-        # future record so stale predictions from previous V2 methods are replaced.
+        # Keep existing completed snapshots only; never create retroactive predictions.
         if kickoff <= current:
             # Do not manufacture retroactive pre-match snapshots for past matches.
             if key in indexed:
