@@ -32,7 +32,7 @@ def test_team_metrics_capped_to_recent_10():
     assert metrics["goals_for_per_match"] == 1
     assert metrics["goals_against_per_match"] == 0.5
 
-\n\ndef test_v3_method_c_venue_attack_defence_lambda_calculation():
+def test_v3_method_c_venue_attack_defence_lambda_calculation():
     features = {
         "home": {"selected_source": "venue", "selected": {
             "played": 3, "goals_for_per_match": 1.5, "goals_against_per_match": 1.0}},
