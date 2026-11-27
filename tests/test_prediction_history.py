@@ -82,3 +82,41 @@ def test_rate_only_uses_finished_matches():
     ]
     result = _rate(rows, "team", kickoff, "2026/2027", lambda hs, aws: hs + aws >= 2)
     assert result == {"matches": 1, "count": 1, "percentage": 100}
+
+
+
+@pytest.mark.parametrize(
+    "scores,expected_hit",
+    [
+        ((1, 1), False),  # 2 goals: under 2.5
+        ((2, 1), True),   # exactly 3 goals: over 2.5
+        ((3, 0), True),
+        ((0, 3), True),
+    ],
+)
+def test_over_2_5_boundary(scores, expected_hit):
+    hs, aws = scores
+    rows = [{
+        "match_id": "m1", "kickoff_utc": "2026-08-20T12:00:00Z",
+        "season": "2026/2027", "home_team_id": "team", "away_team_id": "opponent",
+        "home_score": hs, "away_score": aws, "status": "finished",
+    }]
+    result = _rate(rows, "team", datetime(2026, 9, 1, tzinfo=UTC),
+                   "2026/2027", lambda h, a: h + a >= 3)
+    assert result["matches"] == 1
+    assert result["count"] == int(expected_hit)
+    assert result["percentage"] == (100 if expected_hit else 0)
+
+
+def test_over_2_5_exact_70_percent_threshold_and_below():
+    assert _status(70, 70, 10, 10) == "yes"
+    assert _status(70, 69, 10, 10) == "no"
+    assert _status(69, 70, 10, 10) == "no"
+
+
+def test_over_2_5_requires_both_teams_and_minimum_sample():
+    assert _status(80, 70, 2, 2) == "yes"
+    assert _status(80, 69, 2, 2) == "no"
+    assert _status(100, 100, 1, 10) == "unavailable"
+    assert _status(100, 100, 10, 1) == "unavailable"
+    assert _status(None, 100, 0, 10) == "unavailable"
