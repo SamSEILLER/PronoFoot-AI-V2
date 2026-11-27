@@ -16,17 +16,18 @@
 
 Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-interface. Les prédictions restent inchangées ; les scores finaux sont complétés à mesure de leur disponibilité.
 
-## V3 — expérimentation Over 1.5 (26 novembre 2026)
+## V3 — expérimentation Over 1.5 avec Method C (27 novembre 2026)
 
 - Identifiant : v3
-- Méthode : OVER15-EXPERIMENT-V3.
-- Marché : Over 1.5 buts.
-- Fréquence Over 1.5 : ≥ 85 % pour chacune des équipes, sur les 10 derniers matchs de même compétition et saison; minimum 2 matchs disponibles.
-- Buts marqués / match : > 1.5 pour chacune des équipes, calcul sur les 5 derniers matchs de même compétition et saison.
-- Buts encaissés / match : > 1.0 pour chacune des équipes, calcul sur les 5 derniers matchs de même compétition et saison.
-- Toutes les conditions sont obligatoires; sinon NON sélectionné. Données insuffisantes ou mapping ambigu : INDISPONIBLE.
-- Les prédictions sont pré-match uniquement et archivées séparément.
-- Aucun tableau ni comparaison automatique entre moteurs; l'utilisateur consultera chaque historique indépendamment.
+- Méthode xG : Method C, moyenne arithmétique entre le taux d'attaque de l'équipe au lieu du match et le taux de défense adverse au même lieu.
+- Lambda domicile : (attaque domicile équipe à domicile + défense extérieur adversaire) / 2.
+- Lambda extérieur : (attaque extérieur équipe à l'extérieur + défense domicile adversaire) / 2.
+- Statistiques : même compétition et même saison, strictement pré-match; sélection venue-specific avec fallback global puis compétition si nécessaire, comme le moteur de buts.
+- Probabilité +1,5 : conservée, calcul Poisson indépendant sur lambda_total = lambda_domicile + lambda_extérieur.
+- Fréquences récentes et tendance 5 derniers vs 5 précédents : conservées comme données descriptives/diagnostiques, elles ne déterminent plus les lambdas.
+- Minimum : 2 matchs disponibles dans les statistiques sélectionnées pour chaque équipe; sinon INDISPONIBLE.
+- Probabilité expérimentale non calibrée; aucune garantie de performance.
+- Les prédictions restent pré-match et archivées séparément.
 
 ## Créer une V2 ou ultérieure
 
