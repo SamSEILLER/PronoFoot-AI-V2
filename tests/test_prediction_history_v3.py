@@ -1,6 +1,6 @@
 import math
 
-from pronofoot.prediction_history_v3 import _evaluate, _poisson_over15, _team_metrics
+from pronofoot.prediction_history_v3 import _evaluate, _method_c_expected_goals, _poisson_over15, _team_metrics
 
 
 def test_v3_poisson_over15_probability_formula():
@@ -31,3 +31,26 @@ def test_team_metrics_capped_to_recent_10():
     assert metrics["over_1_5_percentage"] == 50
     assert metrics["goals_for_per_match"] == 1
     assert metrics["goals_against_per_match"] == 0.5
+
+\n\ndef test_v3_method_c_venue_attack_defence_lambda_calculation():
+    features = {
+        "home": {"selected_source": "venue", "selected": {
+            "played": 3, "goals_for_per_match": 1.5, "goals_against_per_match": 1.0}},
+        "away": {"selected_source": "venue", "selected": {
+            "played": 4, "goals_for_per_match": 1.2, "goals_against_per_match": 1.4}},
+        "competition": {"home": {}, "away": {}},
+    }
+    result = _method_c_expected_goals(features)
+    assert result["status"] == "estimated"
+    assert result["lambda_home"] == 1.45
+    assert result["lambda_away"] == 1.1
+    assert result["total_expected_goals"] == 2.55
+
+
+def test_v3_method_c_unavailable_below_minimum_venue_sample():
+    features = {
+        "home": {"selected": {"played": 1, "goals_for_per_match": 2.0, "goals_against_per_match": 1.0}},
+        "away": {"selected": {"played": 2, "goals_for_per_match": 1.0, "goals_against_per_match": 1.0}},
+    }
+    result = _method_c_expected_goals(features)
+    assert result == {"status": "unavailable", "reason": "insufficient_venue_samples"}
