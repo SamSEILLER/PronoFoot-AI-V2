@@ -2,7 +2,7 @@ import json
 import pytest
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history import _status, build_prediction_history
+from pronofoot.prediction_history import _rate, _status, build_prediction_history
 
 
 def test_binary_v1_threshold_and_minimum_sample():
@@ -62,3 +62,23 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     assert later["records"][0]["evaluation_status"] == "evaluated"
     assert later["records"][0]["actual"] == {"home_score": 1, "away_score": 1}
 
+
+
+def test_rate_only_uses_finished_matches():
+    kickoff = datetime(2026, 9, 1, tzinfo=UTC)
+    rows = [
+        {"match_id": "finished", "kickoff_utc": "2026-08-20T12:00:00Z",
+         "season": "2026/2027", "home_team_id": "team", "away_team_id": "x",
+         "home_score": 2, "away_score": 1, "status": "finished"},
+        {"match_id": "scheduled", "kickoff_utc": "2026-08-21T12:00:00Z",
+         "season": "2026/2027", "home_team_id": "team", "away_team_id": "y",
+         "home_score": 3, "away_score": 0, "status": "scheduled"},
+        {"match_id": "live", "kickoff_utc": "2026-08-22T12:00:00Z",
+         "season": "2026/2027", "home_team_id": "team", "away_team_id": "z",
+         "home_score": 1, "away_score": 0, "status": "live"},
+        {"match_id": "unknown", "kickoff_utc": "2026-08-23T12:00:00Z",
+         "season": "2026/2027", "home_team_id": "team", "away_team_id": "q",
+         "home_score": 4, "away_score": 2, "status": "unknown"},
+    ]
+    result = _rate(rows, "team", kickoff, "2026/2027", lambda hs, aws: hs + aws >= 2)
+    assert result == {"matches": 1, "count": 1, "percentage": 100}
