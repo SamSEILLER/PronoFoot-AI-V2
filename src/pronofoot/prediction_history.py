@@ -11,6 +11,7 @@ from .status import ROOT
 ARCHIVE_PATH = Path("data/processed/prediction-history.json")
 MIN_SAMPLE = 2
 THRESHOLD_V1 = 70
+FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 MARKETS = {
     "over_1_5": lambda hs, aws: hs + aws >= 2,
     "over_2_5": lambda hs, aws: hs + aws >= 3,
@@ -42,6 +43,9 @@ def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
         if when is None or when >= kickoff or str(row.get("season") or "") != season:
             continue
         if team_id not in (str(row.get("home_team_id") or ""), str(row.get("away_team_id") or "")):
+            continue
+        status = str(row.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+        if status not in FINISHED_STATUSES:
             continue
         hs, aws = row.get("home_score"), row.get("away_score")
         if (isinstance(hs, int) and not isinstance(hs, bool) and hs >= 0
