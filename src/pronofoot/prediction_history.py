@@ -36,6 +36,7 @@ def _status(home_pct: float | None, away_pct: float | None, home_n: int, away_n:
 def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
           season: str, predicate: Any) -> dict[str, Any]:
     prior = []
+    seen_match_ids: set[str] = set()
     for row in rows:
         when = _dt(row.get("kickoff_utc") or row.get("date"))
         if when is None or when >= kickoff or str(row.get("season") or "") != season:
@@ -45,6 +46,13 @@ def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
         hs, aws = row.get("home_score"), row.get("away_score")
         if (isinstance(hs, int) and not isinstance(hs, bool) and hs >= 0
                 and isinstance(aws, int) and not isinstance(aws, bool) and aws >= 0):
+            # Deduplicate valid historical matches by match_id (provider ID fallback).
+            # Rows without an identifier cannot be safely deduplicated.
+            match_id = str(row.get("match_id") or row.get("provider_match_id") or "").strip()
+            if match_id and match_id in seen_match_ids:
+                continue
+            if match_id:
+                seen_match_ids.add(match_id)
             prior.append((when, predicate(hs, aws)))
     prior.sort(key=lambda item: item[0], reverse=True)
     sample = prior[:10]
