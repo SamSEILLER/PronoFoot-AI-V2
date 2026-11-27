@@ -7,8 +7,8 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Workflow | Déclenchement | Rôle |
 |---|---|---|
 | Synchronisation des matchs PitchAPI | Cron quotidien (garde-fou 02:00 Europe/Paris) ou manuel | Collecte les matchs passés/futurs, calcule statistiques et prévisions de buts, versionne les données dans le dépôt moteur |
-| Collecte des cotes - matchs prochaines 48H | Après la fin de PitchAPI ou manuel | Collecte les marchés Unibet et versionne snapshots et rapports dans V2 |
-| Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
+| Collecte des cotes - matchs prochaines 48H | Après la fin de PitchAPI ou manuel | Collecte les marchés Unibet et versionne snapshots et rapports dans le dépôt moteur |
+| Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans le dépôt moteur |
 | Publication des données du site public | Après la collecte des compositions PitchAPI (`workflow_run`) ; manuel | Publie les JSON utiles dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
 | Collecte des compositions PitchAPI | Après la fin de la météo ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
@@ -46,7 +46,7 @@ Données principales :
 
 ## 3. Collecte des cotes Unibet
 
-Fichier : `.github/workflows/odds-unibet-collection.yml`. Le workflow démarre après la fin de `Synchronisation des matchs PitchAPI` et peut aussi être lancé manuellement. Il lit les matchs futurs présents dans V2, filtre les coups d'envoi dans les 48 prochaines heures, interroge Odds-API.io pour Unibet, rapproche les événements puis versionne les réponses brutes, snapshots et rapports.
+Fichier : `.github/workflows/odds-unibet-collection.yml`. Le workflow démarre après la fin de `Synchronisation des matchs PitchAPI` et peut aussi être lancé manuellement. Il lit les matchs futurs présents dans le dépôt moteur, filtre les coups d'envoi dans les 48 prochaines heures, interroge Odds-API.io pour Unibet, rapproche les événements puis versionne les réponses brutes, snapshots et rapports.
 
 Le budget interne est limité à 20 requêtes par exécution, découverte comprise. Les réponses sont conservées telles que fournies ; un marché absent ou une cote manquante n'est jamais reconstitué.
 
@@ -76,7 +76,7 @@ Les exécutions source terminées en succès ou en échec déclenchent la public
 
 Le workflow vérifie `PUBLIC_INTERFACE_TOKEN`, récupère les deux dépôts, régénère le statut, les classements, les historiques récents, les confrontations, les statistiques de saison et les prévisions de buts, agrège les matchs futurs et la météo, puis construit `odds_latest.json` depuis le snapshot Unibet le plus récent. Il publie les fichiers dans `data/` du dépôt de l'interface et commit uniquement en cas de différence.
 
-Jeux publiés : `site-status.json`, `standings.json`, `matches_future.json`, `recent-form.json`, `head-to-head.json`, `weather.json`, `season-goals.json`, `goal-predictions.json`, `odds_latest.json`, `compositions.json`, et `match-analytics.json` si ce dernier fichier existe dans V2.
+Jeux publiés : `site-status.json`, `standings.json`, `matches_future.json`, `recent-form.json`, `head-to-head.json`, `weather.json`, `season-goals.json`, `goal-predictions.json`, `odds_latest.json`, `compositions.json`, et `match-analytics.json` si ce dernier fichier existe dans le dépôt moteur.
 
 Le workflow central ne lance aucune collecte fournisseur et ne consomme aucun quota PitchAPI, Odds-API.io ou Open-Meteo.
 
@@ -92,9 +92,9 @@ Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin
 
 ## 8. Secrets et stockage
 
-Secrets du dépôt V2 :
+Secrets du dépôt moteur :
 - `PITCHAPI_KEY` : collecte PitchAPI, compositions et audit catalogue ;
 - `ODDS_API_KEY` : collecte Odds-API.io ;
 - `PUBLIC_INTERFACE_TOKEN` : écriture dans le dépôt de l'interface.
 
-Les JSON commités dans V2 constituent le stockage permanent. Les artifacts GitHub Actions sont des copies de diagnostic temporaires, conservées 30 jours.
+Les JSON commités dans le dépôt moteur constituent le stockage permanent. Les artifacts GitHub Actions sont des copies de diagnostic temporaires, conservées 30 jours.
