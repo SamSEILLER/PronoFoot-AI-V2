@@ -71,3 +71,27 @@ def test_v2_does_not_create_retroactive_snapshots_for_past_matches(tmp_path):
     result = build_prediction_history_v2(tmp_path, datetime(2026, 11, 27, tzinfo=UTC))
     assert result["records"] == []
     assert (processed / "prediction-history-v2.json").exists()
+
+
+def test_v2_existing_prediction_is_immutable_but_actual_result_updates(tmp_path):
+    import json
+    from datetime import UTC, datetime
+    from pronofoot.prediction_history_v2 import build_prediction_history_v2
+
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    target = {"match_id": "future", "competition": "test", "season": "2026/2027",
+              "kickoff_utc": "2026-12-01T12:00:00Z", "home_team": "Alpha", "away_team": "Beta",
+              "actual": {"home_score": 2, "away_score": 1}, "evaluation_status": "evaluated"}
+    (processed / "prediction-history.json").write_text(json.dumps({"records": [target]}), encoding="utf-8")
+    old = {"match_id": "future", "kickoff_utc": target["kickoff_utc"],
+           "prediction": {"over_1_5": "estimated", "probability_over_1_5_pct": 64.2},
+           "model": {"lambda_home": 0.8, "lambda_away": 0.9},
+           "actual": {"home_score": None, "away_score": None}, "evaluation_status": "pending"}
+    (processed / "prediction-history-v2.json").write_text(json.dumps({"records": [old]}), encoding="utf-8")
+    result = build_prediction_history_v2(tmp_path, datetime(2026, 11, 27, tzinfo=UTC))
+    record = result["records"][0]
+    assert record["prediction"]["probability_over_1_5_pct"] == 64.2
+    assert record["model"]["lambda_home"] == 0.8
+    assert record["actual"] == target["actual"]
+    assert record["evaluation_status"] == "evaluated"
