@@ -29,6 +29,12 @@ Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-
 - Probabilité expérimentale non calibrée; aucune garantie de performance.
 - Les prédictions restent pré-match et archivées séparément.
 
+### Transition de version du 27 novembre 2026
+
+- L'ancien moteur V2 à fréquences +1,5/+2,5/BTTS et son archive sont supprimés.
+- Method C devient V2; l'archive V2 est initialisée proprement et ne reçoit aucun snapshot rétroactif.
+- L'ancienne archive V3 Poisson est conservée sous `prediction-history-legacy-poisson.json`, hors catalogue et hors affichage. Elle ne doit pas être utilisée comme historique de la nouvelle V2.
+
 ## Créer une version ultérieure
 
 1. Créer un commit identifiable sur main et noter son SHA.
