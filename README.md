@@ -1,4 +1,4 @@
-# PronoFoot-AI-V2
+# PronoFoot-AI-le dépôt moteur
 
 Socle de collecte et de normalisation des matchs de football via PitchAPI et des cotes via Odds-API.io.
 
@@ -21,7 +21,7 @@ Le paramètre match_futur de config/competitions.json contrôle la récupératio
 
 ## Collecte des cotes Unibet
 
-Le collecteur Odds-API.io réutilise les matchs futurs déjà stockés dans V2. Il filtre les coups d'envoi sur les 48 prochaines heures, demande uniquement Unibet et récupère tous les marchés et toutes les lignes renvoyés, sans filtre de marchés.
+Le collecteur Odds-API.io réutilise les matchs futurs déjà stockés dans le dépôt moteur. Il filtre les coups d'envoi sur les 48 prochaines heures, demande uniquement Unibet et récupère tous les marchés et toutes les lignes renvoyés, sans filtre de marchés.
 
 Pour limiter le quota, il effectue une découverte d'événements, puis regroupe les demandes de prix par lots de dix via /v3/odds/multi. Le budget par exécution est fixé à 20 requêtes (découverte comprise). Un HTTP 429 provoque l'arrêt immédiat des appels restants. Détails : [Collecte des cotes Unibet](docs/odds-unibet.md) et [Collecte météo Open-Meteo](docs/open-meteo-weather.md).
 
@@ -54,7 +54,7 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 - **Audit catalogue PitchAPI** : lancement manuel ; publie le catalogue et son rapport dans un artifact temporaire sans modifier `main`.
 - **Compositions d'équipe** : PitchAPI est l'unique source active ; collecte quotidienne après la météo dans la chaîne automatisée.
 
-La publication centrale régénère les vues publiques à partir des données versionnées dans V2, puis synchronise le dépôt du site. Elle ne déclenche aucune collecte et n'appelle aucun fournisseur de données. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
+La publication centrale régénère les vues publiques à partir des données versionnées dans le dépôt moteur, puis synchronise le dépôt du site. Elle ne déclenche aucune collecte et n'appelle aucun fournisseur de données. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
 
 ## Versions du moteur de pronostic
 
