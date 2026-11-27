@@ -69,6 +69,9 @@ jobs:
             cp public-site/data/prediction-history.json data/processed/prediction-history.json
           fi
           python -m pronofoot.prediction_history
+          if [ -s public-site/data/prediction-history-v2.json ]; then
+            cp public-site/data/prediction-history-v2.json data/processed/prediction-history-v2.json
+          fi
           python -m pronofoot.prediction_history_v2
           # Publier l'archive V1 dans un fichier versionné distinct.
           cp data/processed/prediction-history.json public-site/data/prediction-history-v1.json
