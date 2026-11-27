@@ -16,9 +16,9 @@
 - Snapshots J-1 conservés; les prédictions archivées ne sont pas recalculées. Les scores finaux sont complétés à mesure de leur disponibilité.
 
 Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-interface.
-## V3 — expérimentation Over 1.5 avec Method C (27 novembre 2026)
+## V2 — expérimentation Over 1.5 avec Method C (27 novembre 2026)
 
-- Identifiant : v3
+- Identifiant : v2
 - Méthode xG : Method C, moyenne arithmétique entre le taux d'attaque de l'équipe au lieu du match et le taux de défense adverse au même lieu.
 - Lambda domicile : (attaque domicile équipe à domicile + défense extérieur adversaire) / 2.
 - Lambda extérieur : (attaque extérieur équipe à l'extérieur + défense domicile adversaire) / 2.
@@ -29,15 +29,15 @@ Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-
 - Probabilité expérimentale non calibrée; aucune garantie de performance.
 - Les prédictions restent pré-match et archivées séparément.
 
-## Créer une V2 ou ultérieure
+## Créer une version ultérieure
 
 1. Créer un commit identifiable sur main et noter son SHA.
-2. Changer l'identifiant de version dans le workflow de publication (ex. v2).
-3. Restaurer uniquement l'archive de cette version (prediction-history-v2.json), ou démarrer une archive vide. Ne jamais réutiliser les snapshots V1 pour les prédictions V2.
+2. Changer l'identifiant de version dans le workflow de publication (ex. v3).
+3. Restaurer uniquement l'archive de cette version (prediction-history-v3.json), ou démarrer une archive vide. Ne jamais réutiliser les snapshots V1 pour les prédictions V2.
 4. Publier le fichier versionné correspondant.
 5. Ajouter l'entrée correspondante dans data/prediction-history-index.json du dépôt interface : identifiant, libellé, archive, commit, date, modèle, seuils et différences.
 6. Conserver toutes les archives précédentes. Ne jamais recalculer leurs prédictions.
-7. Comparer V1 et V2 sur les mêmes matchs évalués, par marché et compétition.
+7. Comparer V1 et V2 sur les mêmes matchs évalués, selon les métriques pertinentes pour chaque version.
 
 ## Règles de comparaison
 
