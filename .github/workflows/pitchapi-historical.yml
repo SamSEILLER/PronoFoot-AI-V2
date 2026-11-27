@@ -78,7 +78,7 @@ jobs:
       - name: Générer l'archive rétroactive indépendante V2 (seuil 80 %)
         run: python -m pronofoot.prediction_history_v2
 
-      - name: Générer l'archive expérimentale V3 Over 1.5 (seuil 85 % + statistiques équipes)
+      - name: Générer l'archive expérimentale V3 Method C + probabilité Over 1.5
         run: python -m pronofoot.prediction_history_v3
 
       - name: Valider les données et les snapshots
