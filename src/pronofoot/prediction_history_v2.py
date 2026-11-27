@@ -196,11 +196,15 @@ def build_prediction_history_v2(root: Path = ROOT, now: datetime | None = None,
         kickoff = _dt(target.get("kickoff_utc"))
         if not key or not kickoff:
             continue
-        # Keep existing completed snapshots only; never create retroactive predictions.
+        # Existing snapshots are immutable: only refresh actual result/evaluation metadata.
+        if key in indexed:
+            existing = indexed[key]
+            existing["actual"] = target.get("actual", existing.get("actual", {"home_score": None, "away_score": None}))
+            existing["evaluation_status"] = target.get("evaluation_status", existing.get("evaluation_status", "pending"))
+            indexed[key] = existing
+            continue
+        # Never create retroactive predictions for matches whose kickoff has passed.
         if kickoff <= current:
-            # Do not manufacture retroactive pre-match snapshots for past matches.
-            if key in indexed:
-                continue
             continue
         comp, season = str(target.get("competition") or ""), str(target.get("season") or "")
         rows = rows_by_comp.get(comp, [])
