@@ -5,17 +5,17 @@
 - Identifiant : v1
 - Commit de référence initiale : ab9f804b89849100f08b72f6c64be68287b57d37
 - État du dépôt au gel de l'archive : 6fcc7318669cdd143cc65aa37410fa0f6f43ce09
-- Modèle xG : venue_attack_defence_poisson_baseline_v1.
-- Probabilité +1,5 : Poisson indépendant à partir de la somme des buts attendus.
-- Sélection +1,5 : pick = probability >= 0.70.
-- Marchés archivés : +1,5, +2,5 et BTTS.
-- Fréquences : jusqu'aux 10 derniers matchs antérieurs, même compétition et même saison.
-- Minimum d'échantillon pour les niveaux : 5 matchs par équipe.
-- Lissage xG : prior de 5 matchs sur les moyennes domicile/extérieur de la compétition.
-- Calibration : non calibré ; probabilités expérimentales, non validées.
+- **Aucun modèle xG ou Poisson n'est utilisé pour les critères de sélection V1.**
+- Marché principal +1,5 : fréquence historique des matchs Over 1,5 de chacune des deux équipes.
+- Fenêtre : jusqu'aux 10 derniers matchs valides strictement antérieurs au match à prédire.
+- Filtrage : même compétition et même saison.
+- Minimum : 2 matchs valides par équipe; sinon données insuffisantes.
+- Seuil +1,5 : 70 % pour chacune des deux équipes.
+- Sélection +1,5 : les deux équipes doivent atteindre ou dépasser 70 %.
+- Marchés également calculés et archivés : +2,5 et BTTS, selon leurs fréquences historiques.
+- Snapshots J-1 conservés; les prédictions archivées ne sont pas recalculées. Les scores finaux sont complétés à mesure de leur disponibilité.
 
-Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-interface. Les prédictions restent inchangées ; les scores finaux sont complétés à mesure de leur disponibilité.
-
+Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-interface.
 ## V3 — expérimentation Over 1.5 avec Method C (27 novembre 2026)
 
 - Identifiant : v3
