@@ -161,6 +161,14 @@ def _model_features(home: dict[str, Any], away: dict[str, Any], baseline: dict[s
             "competition": {"home": baseline["home"], "away": baseline["away"]}}
 
 
+def _method_c_expected_goals(features: dict[str, Any]) -> dict[str, Any]:
+    home_selected = features.get("home", {}).get("selected", {})
+    away_selected = features.get("away", {}).get("selected", {})
+    if min(int(home_selected.get("played") or 0), int(away_selected.get("played") or 0)) < MIN_SAMPLE:
+        return {"status": "unavailable", "reason": "insufficient_venue_samples"}
+    return predict_expected_goals(features, prior_matches=PRIOR_MATCHES)
+
+
 def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
                                 source_archive: Path = SOURCE_ARCHIVE,
                                 archive_path: Path = ARCHIVE_PATH) -> dict[str, Any]:
@@ -218,14 +226,7 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
             if not isinstance(fixture_features, dict):
                 expected = {"status": "unavailable", "reason": "prematch_features_unavailable"}
             else:
-                home_selected = fixture_features.get("home", {}).get("selected", {})
-                away_selected = fixture_features.get("away", {}).get("selected", {})
-                home_n = int(home_selected.get("played") or 0)
-                away_n = int(away_selected.get("played") or 0)
-                if min(home_n, away_n) < MIN_SAMPLE:
-                    expected = {"status": "unavailable", "reason": "insufficient_venue_samples"}
-                else:
-                    expected = predict_expected_goals(fixture_features, prior_matches=PRIOR_MATCHES)
+                expected = _method_c_expected_goals(fixture_features)
             prediction = _evaluate(expected)
         indexed[key] = {
             "match_id": key, "competition": comp, "season": season,
