@@ -75,17 +75,9 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Générer l'archive rétroactive indépendante V2 (seuil 80 %)
-        run: python -m pronofoot.prediction_history_v2
-
-      - name: Générer l'archive expérimentale V3 Method C + probabilité Over 1.5
-        run: python -m pronofoot.prediction_history_v3
-
       - name: Valider les données et les snapshots
         run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v2.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v3.json > /dev/null
           git diff --check
 
       - name: Enregistrer les données dans main
