@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .goal_model import predict_expected_goals
+from .season_stats import build_pre_match_features
 from .status import ROOT
 
 SOURCE_ARCHIVE = Path("data/processed/prediction-history-v2.json")
@@ -211,10 +212,20 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
             home_trend, away_trend = _trend_metrics(home_hist), _trend_metrics(away_hist)
             match_trend = _match_trend(home_trend, away_trend)
             baseline = _competition_baseline(rows, kickoff, season)
-            if min(home["matches_recent"], away["matches_recent"], baseline["sample"]) < MIN_SAMPLE:
-                expected = {"status": "unavailable", "reason": "insufficient_recent_samples"}
+            prematch_features = build_pre_match_features(rows)
+            fixture_key = str(fixture.get("match_id") or fixture.get("provider_match_id") or "")
+            fixture_features = prematch_features.get("matches", {}).get(fixture_key)
+            if not isinstance(fixture_features, dict):
+                expected = {"status": "unavailable", "reason": "prematch_features_unavailable"}
             else:
-                expected = predict_expected_goals(_model_features(home, away, baseline), prior_matches=PRIOR_MATCHES)
+                home_selected = fixture_features.get("home", {}).get("selected", {})
+                away_selected = fixture_features.get("away", {}).get("selected", {})
+                home_n = int(home_selected.get("played") or 0)
+                away_n = int(away_selected.get("played") or 0)
+                if min(home_n, away_n) < MIN_SAMPLE:
+                    expected = {"status": "unavailable", "reason": "insufficient_venue_samples"}
+                else:
+                    expected = predict_expected_goals(fixture_features, prior_matches=PRIOR_MATCHES)
             prediction = _evaluate(expected)
         indexed[key] = {
             "match_id": key, "competition": comp, "season": season,
@@ -239,9 +250,9 @@ def build_prediction_history_v3(root: Path = ROOT, now: datetime | None = None,
         created += 1
     ordered = sorted(indexed.values(), key=lambda row: str(row.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "method_id": "OVER15-EXPERIMENT-V3-RECENT10-POISSON",
+        "method_id": "OVER15-EXPERIMENT-V3-METHOD-C-POISSON",
         "created_this_run": created,
-        "description": "V3 expérimental : Poisson sur les 10 derniers matchs antérieurs et tendance comparant les 5 derniers aux 5 précédents; même compétition/saison, données strictement pré-match. Probabilité Over 1.5 sans seuil; modèle non calibré. Tendance indicative et non calibrée.",
+        "description": "V3 expérimental : lambdas Method C (moyenne arithmétique des taux attaque/défense selon le lieu), mêmes compétition/saison et données strictement pré-match. Probabilité Over 1.5 calculée par Poisson sur lambda total, sans seuil; modèle non calibré. Tendance 5 derniers vs 5 précédents conservée à titre indicatif.",
         "records": ordered}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
