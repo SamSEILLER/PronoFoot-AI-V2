@@ -6,7 +6,7 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 
 | Workflow | Déclenchement | Rôle |
 |---|---|---|
-| Synchronisation des matchs PitchAPI | Cron quotidien (garde-fou 02:00 Europe/Paris) ou manuel | Collecte les matchs passés/futurs, calcule statistiques et prévisions de buts, versionne les données dans V2 |
+| Synchronisation des matchs PitchAPI | Cron quotidien (garde-fou 02:00 Europe/Paris) ou manuel | Collecte les matchs passés/futurs, calcule statistiques et prévisions de buts, versionne les données dans le dépôt moteur |
 | Collecte des cotes - matchs prochaines 48H | Après la fin de PitchAPI ou manuel | Collecte les marchés Unibet et versionne snapshots et rapports dans V2 |
 | Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
 | Publication des données du site public | Après la collecte des compositions PitchAPI (`workflow_run`) ; manuel | Publie les JSON utiles dans `SamSEILLER/PronoFoot-AI-interface` |
@@ -15,11 +15,11 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 
 Les horaires cron GitHub Actions sont exprimés en UTC. 05:30 UTC correspond à 06:30 à Paris en hiver et 07:30 en été ; 06:00 UTC correspond à 07:00 à Paris en hiver et 08:00 en été.
 
-V2 est la source de vérité. La chaîne quotidienne est séquentielle : PitchAPI → Odds / Unibet → Open-Meteo → compositions PitchAPI → publication publique. Chaque étape démarre à la fin de la précédente ; les workflows aval continuent même si une étape intermédiaire se termine en échec, afin que les statuts et les données disponibles puissent être publiés. Les déclenchements manuels suivent le même enchaînement.
+Le dépôt moteur privé est la source de vérité. La chaîne quotidienne est séquentielle : PitchAPI → Odds / Unibet → Open-Meteo → compositions PitchAPI → publication publique. Chaque étape démarre à la fin de la précédente ; les workflows aval continuent même si une étape intermédiaire se termine en échec, afin que les statuts et les données disponibles puissent être publiés. Les déclenchements manuels suivent le même enchaînement.
 
 ## 2. Collecte PitchAPI
 
-Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow initialise ou répare uniquement les saisons historiques absentes/incomplètes, puis récupère les nouveaux résultats via l'endpoint documenté PitchAPI `/v1/date/{date}?status=played`. Les réponses quotidiennes sont filtrées par ID de compétition et fusionnées dans les historiques normalisés par identifiant de match. Les saisons déjà complètes ne sont donc plus retéléchargées à chaque exécution. Les fixtures `upcoming` sont actualisées séparément pour la saison courante. Le workflow calcule ensuite les statistiques descriptives de saison et les estimations pré-match de buts attendus. Les changements sont commités dans V2. Un artifact de diagnostic est conservé 30 jours.
+Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow initialise ou répare uniquement les saisons historiques absentes/incomplètes, puis récupère les nouveaux résultats via l'endpoint documenté PitchAPI `/v1/date/{date}?status=played`. Les réponses quotidiennes sont filtrées par ID de compétition et fusionnées dans les historiques normalisés par identifiant de match. Les saisons déjà complètes ne sont donc plus retéléchargées à chaque exécution. Les fixtures `upcoming` sont actualisées séparément pour la saison courante. Le workflow calcule ensuite les statistiques descriptives de saison et les estimations pré-match de buts attendus. Les changements sont commités dans le dépôt moteur. Un artifact de diagnostic est conservé 30 jours.
 
 Le cron est unique : `01:00 UTC` chaque jour, soit 02:00 à Paris en hiver et 03:00 en été. Le lancement manuel reste disponible. Cette exécution unique évite de déclencher deux fois la chaîne aval avec deux événements cron.
 
