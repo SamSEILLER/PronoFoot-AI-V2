@@ -54,3 +54,20 @@ def test_v2_method_c_unavailable_below_minimum_venue_sample():
     }
     result = _method_c_expected_goals(features)
     assert result == {"status": "unavailable", "reason": "insufficient_venue_samples"}
+
+
+def test_v2_does_not_create_retroactive_snapshots_for_past_matches(tmp_path):
+    import json
+    from datetime import UTC, datetime
+    from pronofoot.prediction_history_v2 import build_prediction_history_v2
+
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    source = processed / "prediction-history.json"
+    source.write_text(json.dumps({"records": [{
+        "match_id": "past", "competition": "test", "season": "2026/2027",
+        "kickoff_utc": "2026-08-01T12:00:00Z", "home_team": "Alpha", "away_team": "Beta"
+    }]}), encoding="utf-8")
+    result = build_prediction_history_v2(tmp_path, datetime(2026, 11, 27, tzinfo=UTC))
+    assert result["records"] == []
+    assert (processed / "prediction-history-v2.json").exists()
