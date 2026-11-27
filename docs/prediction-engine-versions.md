@@ -48,9 +48,9 @@ Archive publique : data/prediction-history-v1.json dans le dépôt PronoFoot-AI-
 ## Règles de comparaison
 
 - Comparer les mêmes matchs et les mêmes fenêtres temporelles.
-- Garder les définitions de marchés et règles de règlement identiques.
+- Pour une comparaison V1/V2, comparer uniquement l'événement commun Over 1.5 sur les mêmes matchs; V1 est une fréquence catégorielle et V2 une probabilité Poisson.
 - Distinguer probabilités annoncées et fréquences empiriques.
-- Mesurer taux de réussite, calibration (Brier/log loss si probabilités disponibles), couverture et résultats par compétition.
+- Mesurer la couverture et le taux de réussite de V1; pour V2, mesurer Brier score, log loss, calibration, couverture et résultats par compétition.
 - Ne pas conclure à une amélioration sur un petit échantillon.
 - Une nouvelle version s'ajoute à la référence, elle ne la remplace pas.
 
