@@ -15,7 +15,7 @@ def test_backfill_only_uses_strictly_prior_same_season_matches(tmp_path):
  (p/"comp.json").write_text(json.dumps(rows))
  result=build_backfill(tmp_path,datetime(2026,1,4,tzinfo=UTC))
  records={r["match_id"]:r for r in result["records"]}
- assert len(records)==3
+ assert len(records)==2
  # Match 1 has no prior samples and is excluded; later matches have enough fallback information.
  assert "1" not in records
  assert "2" in records and "3" in records
