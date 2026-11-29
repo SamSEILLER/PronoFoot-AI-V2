@@ -54,19 +54,14 @@ jobs:
           python -m pip install ".[dev]"
           python -m pytest -q tests/test_match_history.py
           python -m pytest -q tests/test_prediction_history_v2_poisson.py
-          python -m pytest -q tests/test_prediction_history_v2_poisson_backfill.py
           python -m pronofoot.status
           python -m pronofoot.standings
           python -m pronofoot.match_history
           python -m pronofoot.season_stats
           python -m pronofoot.goal_model
           python -m pronofoot.over_under_model_v2
-          # Restaurer l'archive V2 Poisson indépendante avant de compléter les résultats.
-          if [ -s public-site/data/prediction-history-v2-poisson.json ]; then
-            cp public-site/data/prediction-history-v2-poisson.json data/processed/prediction-history-v2-poisson.json
-          fi
-          python -m pronofoot.prediction_history_v2_poisson
-          python -m pronofoot.prediction_history_v2_poisson_backfill
+          # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
+          test -s data/processed/prediction-history-v2-poisson.json
           # Restaurer l'archive V1 dédiée avant génération pour conserver ses snapshots et compléter les scores.
           mkdir -p data/processed public-site/data
           if [ -s public-site/data/prediction-history-v1.json ]; then
