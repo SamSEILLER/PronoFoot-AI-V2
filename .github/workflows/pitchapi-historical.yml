@@ -75,17 +75,9 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Générer l'archive rétroactive indépendante V2 (seuil 80 %)
-        run: python -m pronofoot.prediction_history_v2
-
-      - name: Générer l'archive expérimentale V3 Method C + probabilité Over 1.5
-        run: python -m pronofoot.prediction_history_v3
-
-      - name: Valider les données et les snapshots
+      - name: Valider les données et les snapshots V1
         run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v2.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v3.json > /dev/null
           git diff --check
 
       - name: Enregistrer les données dans main
@@ -105,8 +97,6 @@ jobs:
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
-          [ ! -e data/processed/prediction-history-v2.json ] || git add -A -- data/processed/prediction-history-v2.json
-          [ ! -e data/processed/prediction-history-v3.json ] || git add -A -- data/processed/prediction-history-v3.json
           [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
@@ -139,7 +129,6 @@ jobs:
             data/processed/season-goals.json
             data/processed/goal-predictions.json
             data/processed/prediction-history.json
-            data/processed/prediction-history-v2.json
             data/processed/match-analytics.json
             data/processed/collection_report.json
             data/processed/site-status.json
