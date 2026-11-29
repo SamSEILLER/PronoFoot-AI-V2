@@ -3,7 +3,7 @@ name: Collecte des cotes - matchs prochaines 48H
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Synchronisation des matchs PitchAPI"]
+    workflows: ["Synchronisation historique PitchAPI et archives pronostics"]
     types: [completed]
     branches: [main]
 
