@@ -172,6 +172,67 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Synchroniser l'archive V2 vers l'interface
+        env:
+          INTERFACE_REPO_TOKEN: ${{ secrets.INTERFACE_REPO_TOKEN }}
+        run: |
+          python - <<'PY'
+          import base64, json, os, urllib.request, urllib.error
+          from pathlib import Path
+
+          token = os.environ.get("INTERFACE_REPO_TOKEN")
+          if not token:
+              raise SystemExit("::error::Secret INTERFACE_REPO_TOKEN manquant. Ajouter un token avec accès Contents au dépôt PronoFoot-AI-interface.")
+          source = Path("data/processed/prediction-history-v2-poisson.json")
+          raw = source.read_bytes()
+          archive = json.loads(raw)
+          records = archive.get("records", [])
+          if not isinstance(records, list) or not records:
+              raise SystemExit("::error::Archive V2 vide ou invalide, synchronisation annulée.")
+          evaluated = sum(r.get("evaluation_status") == "evaluated" for r in records)
+          pending = sum(r.get("evaluation_status") == "pending" for r in records)
+          if len(records) != evaluated + pending:
+              raise SystemExit("::error::Statuts V2 incohérents, synchronisation annulée.")
+
+          repo = "SamSEILLER/PronoFoot-AI-interface"
+          path = "data/prediction-history-v2-poisson.json"
+          api = f"https://api.github.com/repos/{repo}/contents/{path}"
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "PronoFoot-AI-V2-history-sync"
+          }
+
+          def request(url, method="GET", body=None):
+              req = urllib.request.Request(url, headers=headers, method=method)
+              if body is not None:
+                  req.add_header("Content-Type", "application/json")
+                  body = json.dumps(body).encode()
+              try:
+                  with urllib.request.urlopen(req, data=body, timeout=60) as response:
+                      return response.status, json.loads(response.read())
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode(errors="replace")
+
+          status, current = request(api)
+          sha = current.get("sha") if status == 200 and isinstance(current, dict) else None
+          if status not in (200, 404):
+              raise SystemExit(f"::error::Lecture archive interface impossible (HTTP {status}): {current}")
+          payload = {
+              "message": f"data: sync V2 Poisson archive ({len(records)} records)",
+              "content": base64.b64encode(raw).decode(),
+              "branch": "main"
+          }
+          if sha:
+              payload["sha"] = sha
+          status, result = request(api, "PUT", payload)
+          if status not in (200, 201):
+              raise SystemExit(f"::error::Publication archive interface échouée (HTTP {status}): {result}")
+          print(f"Archive V2 synchronisée vers interface: {len(records)} records, {evaluated} évalués, {pending} en attente.")
+          print(f"Commit interface: {result.get('commit', {}).get('sha')}")
+          PY
+
       - name: Publier une copie de diagnostic
         if: always()
         uses: actions/upload-artifact@v4
