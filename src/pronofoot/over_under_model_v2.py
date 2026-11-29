@@ -17,7 +17,7 @@ def over_probability(lambda_total: float, threshold_goals: int) -> float:
     return max(0.0, min(1.0, 1.0 - math.exp(-lambda_total) * cumulative))
 def _market(probability_yes: float) -> dict[str, Any]:
     yes = round(probability_yes * 100, 2); no = round(100 - yes, 2)
-    prediction = "OUI" if yes >= THRESHOLD_PERCENT else "NON"
+    prediction = "OUI" if probability_yes * 100 >= THRESHOLD_PERCENT else "NON"
     return {"probability_yes": yes, "probability_no": no, "prediction": prediction, "prediction_probability": yes if prediction == "OUI" else no, "threshold": THRESHOLD_PERCENT}
 def predict_markets(lambda_home: Any, lambda_away: Any) -> dict[str, Any]:
     if not _valid_lambda(lambda_home) or not _valid_lambda(lambda_away): return {"status": "unavailable", "reason": "invalid_or_missing_lambda"}
@@ -39,7 +39,7 @@ def write_predictions(root: Path | str | None = None, now: datetime | None = Non
     base = Path(root) if root is not None else ROOT
     source_path = base / "data/processed/goal-predictions.json"; output_path = base / "data/processed/over-under-v2-predictions.json"
     source = json.loads(source_path.read_text(encoding="utf-8")); payload = build_predictions(source, now=now)
-    output_path.parent.mkdir(parents=True, exist_ok=True); output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True); output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
 def main() -> None:
     payload = write_predictions(); available = sum(item.get("status") == "available" for item in payload["matches"].values())
