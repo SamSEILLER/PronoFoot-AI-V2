@@ -102,22 +102,24 @@ jobs:
           )
           from datetime import datetime, timezone
           now = datetime.now(timezone.utc)
-          future_available = sum(
-              isinstance(item, dict)
+          future_available_ids = {
+              str(mid)
+              for mid, item in predictions.items()
+              if isinstance(item, dict)
               and item.get("status") == "available"
               and isinstance(item.get("kickoff_utc"), str)
               and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
-              for item in predictions.values()
-          )
+          }
           live_ids = {r.get("match_id") for r in records if r.get("source_type") != "historical_backfill"}
           print(
-              f"V2: {available} prédictions disponibles; {future_available} matchs futurs; "
+              f"V2: {available} prédictions disponibles; {len(future_available_ids)} matchs futurs; "
               f"{len(live_ids)} snapshots réels; {evaluated} évalués; {pending} en attente."
           )
-          if len(live_ids) != future_available:
+          missing_snapshot_ids = future_available_ids - live_ids
+          if missing_snapshot_ids:
               raise SystemExit(
-                  f"Archive V2 incomplète: {len(live_ids)} snapshots réels pour "
-                  f"{future_available} matchs futurs disponibles."
+                  f"Archive V2 incomplète: {len(missing_snapshot_ids)} matchs futurs "
+                  f"disponibles sans snapshot."
               )
           if len(records) != evaluated + pending:
               raise SystemExit("Statuts d'évaluation V2 incohérents.")
