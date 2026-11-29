@@ -58,7 +58,7 @@ La publication centrale régénère les vues publiques à partir des données ve
 
 ## Versions du moteur de pronostic
 
-Les archives de pronostics sont séparées par version du moteur. La référence V1 et la procédure pour créer et comparer les versions suivantes sont documentées dans [docs/prediction-engine-versions.md](docs/prediction-engine-versions.md). Les archives publiques correspondantes sont consultables dans l'onglet Historique du dépôt interface.
+L’archive de pronostics conservée est V1. Les moteurs V2 et V3 ont été retirés et seront reconstruits ultérieurement. La documentation de la version conservée est disponible dans [docs/prediction-engine-versions.md](docs/prediction-engine-versions.md). L’archive V1 est consultable dans l’onglet Historique du dépôt interface.
 
 ## Architecture
 
