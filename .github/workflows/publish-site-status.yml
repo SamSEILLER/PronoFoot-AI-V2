@@ -3,11 +3,8 @@ name: Publication des données du site public
 on:
   workflow_run:
     workflows:
-      - Synchronisation des matchs PitchAPI
-      - Collecte météo Open-Meteo - J-7 et J-2
-      - Collecte des compositions PitchAPI
-      - Disponibilités joueurs — export et import ChatGPT
-      - Tests Python
+      - Synchronisation historique PitchAPI et archives pronostics
+      - Collecte météo Open-Meteo - J-7, J-2 et J-1
     types:
       - completed
     branches:
