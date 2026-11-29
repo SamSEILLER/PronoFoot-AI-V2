@@ -56,9 +56,9 @@ Le flux PitchAPI played confirme qu'un match doit être classé dans l'historiqu
 
 La publication centrale régénère les vues publiques à partir des données versionnées dans V2, puis synchronise le dépôt du site. Elle ne déclenche aucune collecte et n'appelle aucun fournisseur de données. Le stockage historique est déjà initialisé dans `main`. Consulter [la documentation des workflows](docs/workflows.md), [la collecte Unibet](docs/odds-unibet.md) et [l'audit de l'étape 1 de l'onglet Analyse](docs/analysis-season-goals.md).
 
-## Versions du moteur de pronostic
+## Moteurs de pronostic
 
-Les archives de pronostics sont séparées par version du moteur. La référence V1 et la procédure pour créer et comparer les versions suivantes sont documentées dans [docs/prediction-engine-versions.md](docs/prediction-engine-versions.md). Les archives publiques correspondantes sont consultables dans l'onglet Historique du dépôt interface.
+Les anciens moteurs de pronostic V2 et V3 ont été supprimés. Leur reconstruction est reportée ; ce dépôt conserve actuellement le socle de collecte, de normalisation, de statistiques, de données de match, de cotes, de météo et de publication.
 
 ## Architecture
 
