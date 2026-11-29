@@ -94,7 +94,33 @@ jobs:
           records = p.get("records", [])
           evaluated = sum(r.get("evaluation_status") == "evaluated" for r in records)
           pending = sum(r.get("evaluation_status") == "pending" for r in records)
-          print(f"Archive V2 Poisson: {len(records)} records; {evaluated} évalués; {pending} en attente.")
+          source = json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8"))
+          predictions = source.get("matches", {})
+          available = sum(
+              isinstance(item, dict) and item.get("status") == "available"
+              for item in predictions.values()
+          )
+          from datetime import datetime, timezone
+          now = datetime.now(timezone.utc)
+          future_available = sum(
+              isinstance(item, dict)
+              and item.get("status") == "available"
+              and isinstance(item.get("kickoff_utc"), str)
+              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
+              for item in predictions.values()
+          )
+          live_ids = {r.get("match_id") for r in records if r.get("source_type") != "historical_backfill"}
+          print(
+              f"V2: {available} prédictions disponibles; {future_available} matchs futurs; "
+              f"{len(live_ids)} snapshots réels; {evaluated} évalués; {pending} en attente."
+          )
+          if len(live_ids) != future_available:
+              raise SystemExit(
+                  f"Archive V2 incomplète: {len(live_ids)} snapshots réels pour "
+                  f"{future_available} matchs futurs disponibles."
+              )
+          if len(records) != evaluated + pending:
+              raise SystemExit("Statuts d'évaluation V2 incohérents.")
           PY
           git diff --check
 
@@ -125,10 +151,22 @@ jobs:
             echo "Aucune donnée modifiée."
           else
             git commit -m "data: synchronize PitchAPI past and future matches"
-            # Récupérer les commits éventuellement publiés après checkout, conserver
-            # les changements de ce job, puis pousser en fast-forward.
+            # Les collecteurs météo/cotes peuvent mettre à jour site-status.json
+            # pendant ce job. Ce statut agrégé est régénérable : en cas de conflit,
+            # conserver la version déjà publiée sur main plutôt que bloquer toutes
+            # les archives de matchs et de pronostics.
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              if git diff --name-only --diff-filter=U | grep -qx 'data/processed/site-status.json'; then
+                git checkout --ours -- data/processed/site-status.json
+                git add data/processed/site-status.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                echo "::error::Conflit Git inattendu pendant la publication des données."
+                git rebase --abort || true
+                exit 1
+              fi
+            fi
             git push origin HEAD:main
           fi
 
