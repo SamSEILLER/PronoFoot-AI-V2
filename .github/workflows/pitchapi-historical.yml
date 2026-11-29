@@ -75,9 +75,6 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Générer les prédictions de buts attendus
-        run: python -m pronofoot.goal_model
-
       - name: Calculer les marchés V2 Poisson Over 1.5 et Over 2.5
         run: python -m pronofoot.over_under_model_v2
 
@@ -118,7 +115,6 @@ jobs:
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
-          [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
           [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
           [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
@@ -153,7 +149,6 @@ jobs:
             data/processed/season-goals.json
             data/processed/goal-predictions.json
             data/processed/prediction-history.json
-            data/processed/goal-predictions.json
             data/processed/over-under-v2-predictions.json
             data/processed/prediction-history-v2-poisson.json
             data/processed/match-analytics.json
