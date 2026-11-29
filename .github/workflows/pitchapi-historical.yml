@@ -75,9 +75,30 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Valider les données et les snapshots V1
+      - name: Générer les prédictions de buts attendus
+        run: python -m pronofoot.goal_model
+
+      - name: Calculer les marchés V2 Poisson Over 1.5 et Over 2.5
+        run: python -m pronofoot.over_under_model_v2
+
+      - name: Enregistrer et évaluer les snapshots V2 Poisson
+        run: python -m pronofoot.prediction_history_v2_poisson
+
+      - name: Valider les données et les snapshots V1/V2
         run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
+          python -m json.tool data/processed/goal-predictions.json > /dev/null
+          python -m json.tool data/processed/over-under-v2-predictions.json > /dev/null
+          python -m json.tool data/processed/prediction-history-v2-poisson.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("data/processed/prediction-history-v2-poisson.json").read_text(encoding="utf-8"))
+          records = p.get("records", [])
+          evaluated = sum(r.get("evaluation_status") == "evaluated" for r in records)
+          pending = sum(r.get("evaluation_status") == "pending" for r in records)
+          print(f"Archive V2 Poisson: {len(records)} records; {evaluated} évalués; {pending} en attente.")
+          PY
           git diff --check
 
       - name: Enregistrer les données dans main
@@ -97,6 +118,9 @@ jobs:
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
+          [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
+          [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
+          [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
           [ ! -e data/processed/match-analytics.json ] || git add -A -- data/processed/match-analytics.json
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
@@ -129,6 +153,9 @@ jobs:
             data/processed/season-goals.json
             data/processed/goal-predictions.json
             data/processed/prediction-history.json
+            data/processed/goal-predictions.json
+            data/processed/over-under-v2-predictions.json
+            data/processed/prediction-history-v2-poisson.json
             data/processed/match-analytics.json
             data/processed/collection_report.json
             data/processed/site-status.json
