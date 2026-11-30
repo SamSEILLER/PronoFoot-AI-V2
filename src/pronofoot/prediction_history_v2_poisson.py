@@ -104,7 +104,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         "markets": ["over_1_5", "over_2_5"], "threshold": 70, "calibration_status": "not_calibrated",
         "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now}
     archive_file.parent.mkdir(parents=True, exist_ok=True)
-    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
 
 def main():
