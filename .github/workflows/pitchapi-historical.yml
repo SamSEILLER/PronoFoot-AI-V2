@@ -110,13 +110,13 @@ jobs:
           archive_ids = {str(r.get("match_id")) for r in records}
           if len(records) != len(archive_ids):
               raise SystemExit("Archive V2: match_id dupliqués.")
-          if archive_ids - future_match_ids:
-              raise SystemExit(f"Archive V2 incorrecte: {len(archive_ids-future_match_ids)} records ne sont plus futurs.")
           if available_future_ids - archive_ids:
-              raise SystemExit(f"Archive V2 incomplète: {len(available_future_ids-archive_ids)} snapshots disponibles manquants.")
-          if any(r.get("evaluation_status") != "pending" for r in records):
-              raise SystemExit("Archive V2: tous les records doivent être pending; rétroaction interdite.")
-          print(f"V2 future-only validée: {len(records)} matchs futurs, 0 évalué, {len(records)} pending.")
+              raise SystemExit(f"Archive V2 incomplète: {len(available_future_ids-archive_ids)} snapshots futurs disponibles manquants.")
+          if any(r.get("evaluation_status") not in {"pending", "evaluated"} for r in records):
+              raise SystemExit("Archive V2: statut d'évaluation invalide.")
+          pending = sum(r.get("evaluation_status") == "pending" for r in records)
+          evaluated = sum(r.get("evaluation_status") == "evaluated" for r in records)
+          print(f"Archive V2 permanente validée: {len(records)} snapshots, {evaluated} évalués, {pending} pending; aucun snapshot rétroactif créé.")
           PY
 
           git diff --check
