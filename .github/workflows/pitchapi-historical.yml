@@ -75,7 +75,7 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Calculer les marchés V2 Poisson Over 1.5 et Over 2.5
+      - name: Calculer les marchés V2 Poisson Over 1.5, Over 2.5 et BTTS
         run: python -m pronofoot.over_under_model_v2
 
       - name: Maintenir l'archive permanente V2 Poisson (snapshots et évaluations)
