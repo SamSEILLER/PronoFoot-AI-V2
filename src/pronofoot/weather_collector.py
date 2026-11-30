@@ -135,6 +135,20 @@ def resolve_stadium(team: dict[str, Any], registry: dict[str, Any], match_venue:
     }
 
 
+
+def fixture_has_unresolved_participant(match: dict[str, Any]) -> bool:
+    """True when a fixture participant is a playoff/placeholder composite, not a confirmed club."""
+    participant_names = (match.get("home_team"), match.get("away_team"))
+    for name in participant_names:
+        if not isinstance(name, str):
+            continue
+        normalized = name.strip().lower()
+        if "/" in normalized or normalized in {"tbd", "to be determined", "winner", "loser"}:
+            return True
+        if any(token in normalized for token in ("winner of", "loser of", "playoff winner", "playoff loser")):
+            return True
+    return False
+
 def target_stage(kickoff: datetime, now: datetime) -> str | None:
     # J-7 est la collecte initiale, J-2 et J-1 sont les actualisations.
     # Entre J-7 et J-3, on rattrape uniquement les matchs sans prévision.
@@ -300,6 +314,8 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
         "archived_to_past": 0,
         "temporary_files_deleted": 0,
         "unverified_stadiums": 0,
+        "unresolved_fixtures_skipped": 0,
+        "unresolved_fixture_details": [],
         "timings_seconds": {},
         "errors": [],
     }
@@ -316,6 +332,15 @@ def run_collection(now: datetime | None = None) -> dict[str, Any]:
             continue
         for match in records:
             if not isinstance(match, dict) or match.get("match_category") != "future":
+                continue
+            if fixture_has_unresolved_participant(match):
+                report["unresolved_fixtures_skipped"] += 1
+                report["unresolved_fixture_details"].append({
+                    "match_id": match.get("provider_match_id"),
+                    "home_team": match.get("home_team"),
+                    "away_team": match.get("away_team"),
+                    "reason": "playoff_placeholder_or_composite_participant; venue cannot be verified yet",
+                })
                 continue
             kickoff = parse_datetime(match.get("kickoff_utc"))
             stage = target_stage(kickoff, current) if kickoff else None
