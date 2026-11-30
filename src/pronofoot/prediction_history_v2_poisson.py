@@ -7,7 +7,7 @@ from typing import Any
 
 ARCHIVE = Path("data/processed/prediction-history-v2-poisson.json")
 FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
-MARKETS = {"over_1_5": lambda hs, a: hs + a >= 2, "over_2_5": lambda hs, a: hs + a >= 3}
+MARKETS = {"over_1_5": lambda hs, a: hs + a >= 2, "over_2_5": lambda hs, a: hs + a >= 3, "btts": lambda hs, a: hs >= 1 and a >= 1}
 
 def _read(path: Path, default: Any):
     try:
@@ -114,7 +114,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     payload = {"schema_version": 4, "engine": "V2", "model": "independent_poisson_total_goals_v1",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
-        "markets": ["over_1_5", "over_2_5"], "threshold": 70, "calibration_status": "not_calibrated",
+        "markets": ["over_1_5", "over_2_5", "btts"], "threshold": 70, "calibration_status": "not_calibrated",
         "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now, "legacy_invalid_removed_this_run": legacy_invalid_removed}
     archive_file.parent.mkdir(parents=True, exist_ok=True)
     archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
