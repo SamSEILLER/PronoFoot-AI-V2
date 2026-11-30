@@ -156,15 +156,14 @@ jobs:
           archive=json.loads(Path("data/processed/prediction-history-v2-poisson.json").read_text(encoding="utf-8"))
           predictions=json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8")).get("matches", {})
           now=datetime.now(timezone.utc)
-          future_ids={str(mid) for mid,item in predictions.items() if isinstance(item,dict) and isinstance(item.get("kickoff_utc"),str) and datetime.fromisoformat(item["kickoff_utc"].replace("Z","+00:00"))>now}
-          available_future_ids={str(mid) for mid,item in predictions.items() if isinstance(item,dict) and item.get("status")=="available" and isinstance(item.get("kickoff_utc"),str) and datetime.fromisoformat(item["kickoff_utc"].replace("Z","+00:00"))>now}
+          j1_ids={str(mid) for mid,item in predictions.items() if isinstance(item,dict) and item.get("status")=="available" and isinstance(item.get("kickoff_utc"),str) and (datetime.fromisoformat(item["kickoff_utc"].replace("Z","+00:00")).date()-now.date()).days==1}
           records=archive.get("records",[])
           ids={str(r.get("match_id")) for r in records}
           if len(ids)!=len(records): raise SystemExit("Archive V2 publiée: doublons match_id.")
-          if ids-future_ids: raise SystemExit(f"Archive V2 publiée incohérente: {len(ids-future_ids)} records non futurs.")
-          if available_future_ids-ids: raise SystemExit(f"Archive V2 publiée incomplète: {len(available_future_ids-ids)} snapshots disponibles manquants.")
+          if ids-j1_ids: raise SystemExit(f"Archive V2 publiée incohérente: {len(ids-j1_ids)} records hors J-1.")
+          if j1_ids-ids: raise SystemExit(f"Archive V2 publiée incomplète: {len(j1_ids-ids)} snapshots J-1 disponibles manquants.")
           if any(r.get("evaluation_status")!="pending" for r in records): raise SystemExit("Archive V2: statut non-pending détecté.")
-          print(f"Archive V2 publication validée: {len(records)} matchs futurs uniquement.")
+          print(f"Archive V2 publication validée: {len(records)} snapshots J-1 uniquement.")
           PY
 
       - name: Publier les données sur le site
