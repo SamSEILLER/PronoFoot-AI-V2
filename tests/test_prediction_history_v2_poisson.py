@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from pronofoot.prediction_history_v2_poisson import build_archive
 
 def _match(kickoff, prediction="OUI"):
-    return {"match_id":"m1","competition_slug":"test","season":"2026/27","kickoff_utc":kickoff,"home_team":"A","away_team":"B","status":"available","lambda_home":1.2,"lambda_away":.8,"lambda_total":2,"threshold":70,"calibration_status":"not_calibrated","markets":{"over_1_5":{"prediction":prediction,"probability_yes":59.4,"probability_no":40.6,"prediction_probability":59.4},"over_2_5":{"prediction":"NON","probability_yes":32.3,"probability_no":67.7,"prediction_probability":67.7}}}
+    return {"match_id":"m1","competition_slug":"test","season":"2026/27","kickoff_utc":kickoff,"home_team":"A","away_team":"B","status":"available","lambda_home":1.2,"lambda_away":.8,"lambda_total":2,"threshold":70,"calibration_status":"not_calibrated","markets":{"over_1_5":{"prediction":prediction,"probability_yes":59.4,"probability_no":40.6,"prediction_probability":59.4},"over_2_5":{"prediction":"NON","probability_yes":32.3,"probability_no":67.7,"prediction_probability":67.7},"btts":{"prediction":"OUI","probability_yes":60.0,"probability_no":40.0,"prediction_probability":60.0}}}
 
 def test_archive_keeps_past_snapshots_and_evaluates_scores(tmp_path):
     p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
@@ -16,7 +16,7 @@ def test_archive_keeps_past_snapshots_and_evaluates_scores(tmp_path):
     rec=result["records"][0]
     assert rec["evaluation_status"]=="evaluated" and rec["actual"]=={"home_score":2,"away_score":1}
     assert rec["evaluation"]["over_1_5"]["success"] is True
-    assert rec["evaluation"]["over_2_5"]["success"] is False
+    assert rec["evaluation"]["over_2_5"]["success"] is False\n    assert rec["evaluation"]["btts"]["actual"]=="OUI"\n    assert rec["evaluation"]["btts"]["success"] is True
 
 def test_archive_does_not_retroactively_create_past_snapshots(tmp_path):
     p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
