@@ -8,7 +8,7 @@ def _match(kickoff, prediction="OUI"):
 def test_archive_keeps_past_snapshots_and_evaluates_scores(tmp_path):
     p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
     (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{}}))
-    old={"records":[{"match_id":"past","competition_slug":"test","kickoff_utc":"2026-08-10T12:00:00Z","home_team":"A","away_team":"B","prediction":{"over_1_5":{"prediction":"OUI","probability_yes":80},"over_2_5":{"prediction":"NON","probability_yes":40}},"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}]}
+    old={"records":[{"match_id":"past","competition_slug":"test","kickoff_utc":"2026-08-10T12:00:00Z","home_team":"A","away_team":"B","prediction":{"over_1_5":{"prediction":"OUI","probability_yes":80},"over_2_5":{"prediction":"NON","probability_yes":40},"btts":{"prediction":"OUI","probability_yes":60,"probability_no":40}},"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}]}
     (p/"prediction-history-v2-poisson.json").write_text(json.dumps(old))
     (p/"matches/test.json").write_text(json.dumps([{"match_id":"past","status":"finished","home_score":2,"away_score":1}]))
     result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
