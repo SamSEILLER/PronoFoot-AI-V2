@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 THRESHOLD_PERCENT = 70
-MODEL_NAME = "independent_poisson_total_goals_v1"
+MODEL_NAME = "independent_poisson_total_goals_btts_v1"
 MARKETS = ("over_1_5", "over_2_5", "btts")
 def _valid_lambda(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
@@ -49,5 +49,5 @@ def write_predictions(root: Path | str | None = None, now: datetime | None = Non
     return payload
 def main() -> None:
     payload = write_predictions(); available = sum(item.get("status") == "available" for item in payload["matches"].values())
-    print(f"Pronostics V2 Over 1.5 / Over 2.5 : {available}/{len(payload['matches'])} matchs calculés.")
+    print(f"Pronostics V2 Over 1.5 / Over 2.5 / BTTS : {available}/{len(payload['matches'])} matchs calculés.")
 if __name__ == "__main__": main()
