@@ -374,3 +374,11 @@ def test_fetch_match_forecast_requests_only_adapted_window_and_keeps_hourly_vari
     assert captured["hourly"] == ",".join(weather.HOURLY_VARIABLES)
     assert result["forecast_days_requested"] == 5
     assert result["forecast_hour"]["time_utc"] == kickoff.isoformat()
+
+
+def test_fixture_has_unresolved_playoff_participant():
+    from pronofoot.weather_collector import fixture_has_unresolved_participant
+
+    assert fixture_has_unresolved_participant({"home_team": "New England Revolution/Philadelphia Union", "away_team": "Columbus Crew"})
+    assert fixture_has_unresolved_participant({"home_team": "TBD", "away_team": "Columbus Crew"})
+    assert not fixture_has_unresolved_participant({"home_team": "New England Revolution", "away_team": "Columbus Crew"})
