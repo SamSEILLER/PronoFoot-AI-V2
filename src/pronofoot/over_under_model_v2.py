@@ -15,7 +15,13 @@ def over_probability(lambda_total: float, threshold_goals: int) -> float:
     if threshold_goals not in (1, 2): raise ValueError("Seuls les seuils 1 et 2 sont pris en charge.")
     cumulative = sum((lambda_total ** k) / math.factorial(k) for k in range(threshold_goals + 1))
     return max(0.0, min(1.0, 1.0 - math.exp(-lambda_total) * cumulative))
-def btts_probability(lambda_home: float, lambda_away: float) -> float:\n    """BTTS probability from independent home/away Poisson lambdas."""\n    if not _valid_lambda(lambda_home) or not _valid_lambda(lambda_away):\n        raise ValueError("Les lambdas domicile/extérieur doivent être finis et positifs ou nuls.")\n    return (1.0 - math.exp(-float(lambda_home))) * (1.0 - math.exp(-float(lambda_away)))\n\ndef _market(probability_yes: float) -> dict[str, Any]:
+def btts_probability(lambda_home: float, lambda_away: float) -> float:
+    """BTTS probability from independent home/away Poisson lambdas."""
+    if not _valid_lambda(lambda_home) or not _valid_lambda(lambda_away):
+        raise ValueError("Les lambdas domicile/extérieur doivent être finis et positifs ou nuls.")
+    return (1.0 - math.exp(-float(lambda_home))) * (1.0 - math.exp(-float(lambda_away)))
+
+def _market(probability_yes: float) -> dict[str, Any]:
     yes = round(probability_yes * 100, 2); no = round(100 - yes, 2)
     prediction = "OUI" if probability_yes * 100 >= THRESHOLD_PERCENT else "NON"
     return {"probability_yes": yes, "probability_no": no, "prediction": prediction, "prediction_probability": yes if prediction == "OUI" else no, "threshold": THRESHOLD_PERCENT}
