@@ -61,3 +61,16 @@ def test_archive_prunes_legacy_snapshots_captured_before_j1(tmp_path):
     result=build_archive(tmp_path,datetime(2026,11,30,12,tzinfo=UTC))
     assert [r["match_id"] for r in result["records"]]==["valid"]
     assert result["legacy_invalid_removed_this_run"]==1
+
+
+def test_backfills_missing_btts_from_archived_lambdas(tmp_path):
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
+    (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{}}))
+    old_record={"match_id":"legacy","lambda_home":1.6,"lambda_away":1.25,"threshold":70,"prediction":{"over_1_5":{"prediction":"OUI"},"over_2_5":{"prediction":"NON"}},"actual":{"home_score":2,"away_score":1},"evaluation_status":"evaluated","evaluation":{"over_1_5":{"actual":"OUI","prediction":"OUI","success":True}}}
+    (p/"prediction-history-v2-poisson.json").write_text(json.dumps({"records":[old_record]}))
+    result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
+    record=result["records"][0]
+    assert record["prediction"]["btts"]["retrocalculated"] is True
+    assert record["btts_backfill_status"]=="retrocalculated_from_archived_lambdas"
+    assert record["prediction"]["btts"]["probability_yes"]==51.07
+    assert record["evaluation"]["btts"]=={"actual":"OUI","prediction":"NON","success":False}
