@@ -33,3 +33,16 @@ def test_archive_preserves_first_snapshot_for_future_match(tmp_path):
     (p/"over-under-v2-predictions.json").write_text(json.dumps(pred))
     second=build_archive(tmp_path,datetime(2026,8,11,1,tzinfo=UTC))
     assert second["records"][0]["prediction"]["over_1_5"]["prediction"]=="OUI"
+
+
+def test_v2_snapshots_only_on_calendar_j_minus_one(tmp_path):
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
+    matches={
+        "j1": _match("2026-08-12T12:00:00Z"),
+        "j2": _match("2026-08-13T12:00:00Z"),
+    }
+    matches["j2"]["match_id"]="j2"
+    (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":matches}))
+    result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
+    assert [r["match_id"] for r in result["records"]]==["j1"]
+    assert result["records"][0]["snapshot_stage"]=="J-1"
