@@ -3,7 +3,7 @@
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
   "generated_at_utc": "2026-11-30T09:44:23.243922Z",
-  "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
+  "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé. BTTS rétrocalculé pour les anciens snapshots manquants à partir des lambdas archivés, avec marqueur rétrocalculation.",
   "markets": [
     "over_1_5",
     "over_2_5",
@@ -85,6 +85,14 @@
           "prediction": "NON",
           "prediction_probability": 45.76,
           "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 56.94,
+          "probability_no": 43.06,
+          "prediction": "NON",
+          "prediction_probability": 56.94,
+          "threshold": 70,
+          "retrocalculated": true
         }
       },
       "actual": {
@@ -92,7 +100,8 @@
         "away_score": null
       },
       "evaluation_status": "pending",
-      "evaluation": {}
+      "evaluation": {},
+      "btts_backfill_status": "retrocalculated_from_archived_lambdas"
     },
     {
       "match_id": "m_3QYAxM",
@@ -123,6 +132,14 @@
           "prediction": "NON",
           "prediction_probability": 56.97,
           "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 33.46,
+          "probability_no": 66.54,
+          "prediction": "NON",
+          "prediction_probability": 66.54,
+          "threshold": 70,
+          "retrocalculated": true
         }
       },
       "actual": {
@@ -130,7 +147,8 @@
         "away_score": null
       },
       "evaluation_status": "pending",
-      "evaluation": {}
+      "evaluation": {},
+      "btts_backfill_status": "retrocalculated_from_archived_lambdas"
     },
     {
       "match_id": "m_3iTvoj",
@@ -161,6 +179,14 @@
           "prediction": "NON",
           "prediction_probability": 60.93,
           "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 35.85,
+          "probability_no": 64.15,
+          "prediction": "NON",
+          "prediction_probability": 64.15,
+          "threshold": 70,
+          "retrocalculated": true
         }
       },
       "actual": {
@@ -168,7 +194,8 @@
         "away_score": null
       },
       "evaluation_status": "pending",
-      "evaluation": {}
+      "evaluation": {},
+      "btts_backfill_status": "retrocalculated_from_archived_lambdas"
     },
     {
       "match_id": "m_2TYAqN",
@@ -199,6 +226,14 @@
           "prediction": "NON",
           "prediction_probability": 66.76,
           "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 39.03,
+          "probability_no": 60.97,
+          "prediction": "NON",
+          "prediction_probability": 60.97,
+          "threshold": 70,
+          "retrocalculated": true
         }
       },
       "actual": {
@@ -206,7 +241,8 @@
         "away_score": null
       },
       "evaluation_status": "pending",
-      "evaluation": {}
+      "evaluation": {},
+      "btts_backfill_status": "retrocalculated_from_archived_lambdas"
     },
     {
       "match_id": "m_0fP1BP",
@@ -237,6 +273,14 @@
           "prediction": "NON",
           "prediction_probability": 37.99,
           "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 62.89,
+          "probability_no": 37.11,
+          "prediction": "NON",
+          "prediction_probability": 62.89,
+          "threshold": 70,
+          "retrocalculated": true
         }
       },
       "actual": {
@@ -244,7 +288,8 @@
         "away_score": null
       },
       "evaluation_status": "pending",
-      "evaluation": {}
+      "evaluation": {},
+      "btts_backfill_status": "retrocalculated_from_archived_lambdas"
     }
   ],
   "snapshots_created_this_run": 0,
