@@ -174,7 +174,7 @@ jobs:
           if (ids-j1_ids)- (ids-future_ids): raise SystemExit("Archive V2: snapshot futur hors J-1 détecté.")
           for record in records:
               markets = record.get("prediction", {})
-              if str(record.get("match_id")) in j1_ids and "btts" not in markets:
+              if "btts" not in markets:
                   raise SystemExit(f"Archive V2: marché BTTS absent du snapshot J-1 {record.get('match_id')}.")
           if any(r.get("evaluation_status")!="pending" for r in records if str(r.get("match_id")) in j1_ids): raise SystemExit("Archive V2: statut non-pending détecté sur snapshot J-1.")
           print(f"Archive V2 publication validée: {len(records)} records historiques conservés, snapshots J-1 vérifiés avec BTTS.")
