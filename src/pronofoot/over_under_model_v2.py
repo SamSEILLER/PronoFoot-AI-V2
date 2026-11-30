@@ -1,4 +1,4 @@
-"""Independent V2 binary predictions for Over 1.5 and Over 2.5 goals."""
+"""Independent V2 Poisson predictions for Over 1.5, Over 2.5 and BTTS."""
 from __future__ import annotations
 import json, math
 from datetime import UTC, datetime
