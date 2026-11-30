@@ -101,17 +101,17 @@ jobs:
               if isinstance(item, dict) and isinstance(item.get("kickoff_utc"), str)
               and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
           }
-          available_future_ids = {
+          j_minus_one_ids = {
               str(mid) for mid, item in predictions.items()
               if isinstance(item, dict) and item.get("status") == "available"
               and isinstance(item.get("kickoff_utc"), str)
-              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
+              and (datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")).date() - now.date()).days == 1
           }
           archive_ids = {str(r.get("match_id")) for r in records}
           if len(records) != len(archive_ids):
               raise SystemExit("Archive V2: match_id dupliqués.")
-          if available_future_ids - archive_ids:
-              raise SystemExit(f"Archive V2 incomplète: {len(available_future_ids-archive_ids)} snapshots futurs disponibles manquants.")
+          if j_minus_one_ids - archive_ids:
+              raise SystemExit(f"Archive V2 J-1 incomplète: {len(j_minus_one_ids-archive_ids)} snapshots futurs disponibles manquants.")
           if any(r.get("evaluation_status") not in {"pending", "evaluated"} for r in records):
               raise SystemExit("Archive V2: statut d'évaluation invalide.")
           pending = sum(r.get("evaluation_status") == "pending" for r in records)
