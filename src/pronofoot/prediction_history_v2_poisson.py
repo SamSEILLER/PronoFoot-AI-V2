@@ -111,7 +111,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         if _evaluate(record, match_rows.get(slug, [])):
             evaluated_now += 1
     records = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
-    payload = {"schema_version": 4, "engine": "V2", "model": "independent_poisson_total_goals_v1",
+    payload = {"schema_version": 4, "engine": "V2", "model": "independent_poisson_total_goals_btts_v1",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
         "markets": ["over_1_5", "over_2_5", "btts"], "threshold": 70, "calibration_status": "not_calibrated",
