@@ -10,81 +10,108 @@ FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "comple
 MARKETS = {"over_1_5": lambda hs, a: hs + a >= 2, "over_2_5": lambda hs, a: hs + a >= 3}
 
 def _read(path: Path, default: Any):
-    try: return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError): return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
 
 def _dt(value: Any) -> datetime | None:
-    if not isinstance(value, str): return None
+    if not isinstance(value, str):
+        return None
     try:
-        parsed=datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
         return parsed if parsed.tzinfo else None
-    except ValueError: return None
+    except ValueError:
+        return None
 
 def _valid_score(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 def _evaluate(record: dict, rows: list[dict]) -> bool:
-    if record.get("evaluation_status") == "evaluated": return False
-    match_id=str(record.get("match_id") or "")
+    if record.get("evaluation_status") == "evaluated":
+        return False
+    match_id = str(record.get("match_id") or "")
     for row in rows:
-        if str(row.get("match_id") or row.get("provider_match_id") or "") != match_id: continue
-        provider=row.get("provider_record") if isinstance(row.get("provider_record"), dict) else {}
-        hs=row.get("home_score", provider.get("score_home")); away=row.get("away_score", provider.get("score_away"))
-        status=str(row.get("status") or provider.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
-        if status not in FINISHED_STATUSES or not (_valid_score(hs) and _valid_score(away)): return False
-        record["actual"]={"home_score":hs,"away_score":away}; record["evaluation_status"]="evaluated"
-        results={}
-        for market,predicate in MARKETS.items():
-            pred=record.get("prediction",{}).get(market,{})
-            choice=str(pred.get("prediction", "")).upper()
-            actual=predicate(hs,away)
-            results[market]={"actual":"OUI" if actual else "NON","prediction":choice,
-              "success":choice in {"OUI","NON"} and choice == ("OUI" if actual else "NON")}
-        record["evaluation"]=results
+        if str(row.get("match_id") or row.get("provider_match_id") or "") != match_id:
+            continue
+        provider = row.get("provider_record") if isinstance(row.get("provider_record"), dict) else {}
+        hs = row.get("home_score", provider.get("score_home"))
+        away = row.get("away_score", provider.get("score_away"))
+        status = str(row.get("status") or provider.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+        if status not in FINISHED_STATUSES or not (_valid_score(hs) and _valid_score(away)):
+            return False
+        record["actual"] = {"home_score": hs, "away_score": away}
+        record["evaluation_status"] = "evaluated"
+        results = {}
+        for market, predicate in MARKETS.items():
+            pred = record.get("prediction", {}).get(market, {})
+            choice = str(pred.get("prediction", "")).upper()
+            actual = predicate(hs, away)
+            results[market] = {"actual": "OUI" if actual else "NON", "prediction": choice,
+                "success": choice in {"OUI", "NON"} and choice == ("OUI" if actual else "NON")}
+        record["evaluation"] = results
         return True
     return False
 
 def build_archive(root: Path | str | None = None, now: datetime | None = None, archive_path: Path | None = None) -> dict:
     from pronofoot.status import ROOT
-    base=Path(root) if root is not None else ROOT; current=(now or datetime.now(UTC)).astimezone(UTC)
-    predictions=_read(base/"data/processed/over-under-v2-predictions.json", {})
-    archive_file = (base / archive_path) if archive_path is not None else (base / ARCHIVE)\n    old=_read(archive_file, {})
-    indexed={}
-    for record in old.get("records",[]) if isinstance(old,dict) else []:
-        if isinstance(record,dict) and record.get("match_id"): indexed[str(record["match_id"])]=record
-    source_matches=predictions.get("matches",{}) if isinstance(predictions,dict) else {}
-    created=0
-    for mid,item in source_matches.items():
-        if not isinstance(item,dict) or item.get("status")!="available": continue
-        kickoff=_dt(item.get("kickoff_utc"))
-        if kickoff is None or kickoff<=current: continue
-        markets=item.get("markets")
-        if not isinstance(markets,dict): continue
-        if str(mid) not in indexed:\n            indexed[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),"season":item.get("season"),
-          "kickoff_utc":item.get("kickoff_utc"),"home_team":item.get("home_team"),"away_team":item.get("away_team"),
-          "snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"first_available_before_kickoff",
-          "model":item.get("model") or predictions.get("model"),"lambda_home":item.get("lambda_home"),"lambda_away":item.get("lambda_away"),
-          "lambda_total":item.get("lambda_total"),"threshold":item.get("threshold",70),"calibration_status":item.get("calibration_status","not_calibrated"),
-          "prediction":markets,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"})
-        if str(mid) not in old.get("records",[]): created+=0 # immutable setdefault intentionally
-    match_rows={}
-    for file in (base/"data/processed/matches").glob("*.json"):
-        rows=_read(file,[])
-        if isinstance(rows,list): match_rows[file.stem]=[r for r in rows if isinstance(r,dict)]
-    evaluated_now=0
+    base = Path(root) if root is not None else ROOT
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    predictions = _read(base / "data/processed/over-under-v2-predictions.json", {})
+    archive_file = base / archive_path if archive_path is not None else base / ARCHIVE
+    old = _read(archive_file, {})
+    indexed = {}
+    old_records = old.get("records", []) if isinstance(old, dict) else []
+    for record in old_records:
+        if isinstance(record, dict) and record.get("match_id"):
+            indexed[str(record["match_id"])] = record
+    source_matches = predictions.get("matches", {}) if isinstance(predictions, dict) else {}
+    created = 0
+    for mid, item in source_matches.items():
+        if not isinstance(item, dict) or item.get("status") != "available":
+            continue
+        kickoff = _dt(item.get("kickoff_utc"))
+        if kickoff is None or kickoff <= current:
+            continue
+        markets = item.get("markets")
+        if not isinstance(markets, dict):
+            continue
+        key = str(mid)
+        if key not in indexed:
+            indexed[key] = {"match_id": key, "competition_slug": item.get("competition_slug"), "season": item.get("season"),
+                "kickoff_utc": item.get("kickoff_utc"), "home_team": item.get("home_team"), "away_team": item.get("away_team"),
+                "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"), "snapshot_stage": "first_available_before_kickoff",
+                "model": item.get("model") or predictions.get("model"), "lambda_home": item.get("lambda_home"),
+                "lambda_away": item.get("lambda_away"), "lambda_total": item.get("lambda_total"),
+                "threshold": item.get("threshold", 70), "calibration_status": item.get("calibration_status", "not_calibrated"),
+                "prediction": json.loads(json.dumps(markets)), "actual": {"home_score": None, "away_score": None},
+                "evaluation_status": "pending"}
+            created += 1
+    match_rows = {}
+    for file in (base / "data/processed/matches").glob("*.json"):
+        rows = _read(file, [])
+        if isinstance(rows, list):
+            match_rows[file.stem] = [r for r in rows if isinstance(r, dict)]
+    evaluated_now = 0
     for record in indexed.values():
-        slug=str(record.get("competition_slug") or record.get("competition") or "")
-        if _evaluate(record,match_rows.get(slug,[])): evaluated_now+=1
-    records=sorted(indexed.values(),key=lambda r:str(r.get("kickoff_utc") or ""),reverse=True)
-    payload={"schema_version":4,"engine":"V2","model":"independent_poisson_total_goals_v1",
-      "generated_at_utc":current.isoformat().replace("+00:00","Z"),
-      "description":"Archive permanente des snapshots Poisson V2 réellement enregistrés avant match. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
-      "markets":["over_1_5","over_2_5"],"threshold":70,"calibration_status":"not_calibrated","records":records,
-      "evaluated_this_run":evaluated_now}
-    out=archive_file;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        slug = str(record.get("competition_slug") or record.get("competition") or "")
+        if _evaluate(record, match_rows.get(slug, [])):
+            evaluated_now += 1
+    records = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
+    payload = {"schema_version": 4, "engine": "V2", "model": "independent_poisson_total_goals_v1",
+        "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "description": "Archive permanente des snapshots Poisson V2 réellement enregistrés avant match. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
+        "markets": ["over_1_5", "over_2_5"], "threshold": 70, "calibration_status": "not_calibrated",
+        "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now}
+    archive_file.parent.mkdir(parents=True, exist_ok=True)
+    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     return payload
 
 def main():
-    payload=build_archive(); pending=sum(r.get("evaluation_status")=="pending" for r in payload["records"]); evaluated=sum(r.get("evaluation_status")=="evaluated" for r in payload["records"])
-    print(f"Archive V2 Poisson permanente: {len(payload['records'])} matchs, {pending} en attente, {evaluated} évalués; {payload.get('evaluated_this_run',0)} évalués ce run.")
-if __name__=="__main__": main()
+    payload = build_archive()
+    pending = sum(r.get("evaluation_status") == "pending" for r in payload["records"])
+    evaluated = sum(r.get("evaluation_status") == "evaluated" for r in payload["records"])
+    print(f"Archive V2 Poisson permanente: {len(payload['records'])} matchs, {pending} en attente, {evaluated} évalués; {payload.get('evaluated_this_run', 0)} évalués ce run.")
+
+if __name__ == "__main__":
+    main()
