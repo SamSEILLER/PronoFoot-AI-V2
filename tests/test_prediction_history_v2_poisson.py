@@ -3,30 +3,29 @@ from datetime import UTC, datetime
 from pronofoot.prediction_history_v2_poisson import build_archive
 
 def _match(kickoff, prediction="OUI"):
-    return {
-      "match_id":"m1","competition_slug":"test","season":"2026/27","kickoff_utc":kickoff,
-      "home_team":"A","away_team":"B","status":"available","lambda_home":1.2,"lambda_away":.8,"lambda_total":2,
-      "threshold":70,"calibration_status":"not_calibrated","markets":{
-       "over_1_5":{"prediction":prediction,"probability_yes":59.4,"probability_no":40.6,"prediction_probability":59.4},
-       "over_2_5":{"prediction":"NON","probability_yes":32.3,"probability_no":67.7,"prediction_probability":67.7}}}
+    return {"match_id":"m1","competition_slug":"test","season":"2026/27","kickoff_utc":kickoff,"home_team":"A","away_team":"B","status":"available","lambda_home":1.2,"lambda_away":.8,"lambda_total":2,"threshold":70,"calibration_status":"not_calibrated","markets":{"over_1_5":{"prediction":prediction,"probability_yes":59.4,"probability_no":40.6,"prediction_probability":59.4},"over_2_5":{"prediction":"NON","probability_yes":32.3,"probability_no":67.7,"prediction_probability":67.7}}}
 
-def test_archive_contains_only_future_available_matches_pending(tmp_path):
-    p=tmp_path/"data/processed";p.mkdir(parents=True)
-    pred={"model":"independent_poisson_total_goals_v1","matches":{
-      "m1":_match("2026-08-12T12:00:00Z"),
-      "past":{**_match("2026-08-10T12:00:00Z"),"match_id":"past"}}}
-    (p/"over-under-v2-predictions.json").write_text(json.dumps(pred))
-    (p/"prediction-history-v2-poisson.json").write_text(json.dumps({"records":[
-      {"match_id":"past","kickoff_utc":"2026-08-10T12:00:00Z","evaluation_status":"evaluated"},
-      {"match_id":"old","kickoff_utc":"2026-08-09T12:00:00Z","evaluation_status":"pending"}]}))
+def test_archive_keeps_past_snapshots_and_evaluates_scores(tmp_path):
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
+    (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{}}))
+    old={"records":[{"match_id":"past","competition_slug":"test","kickoff_utc":"2026-08-10T12:00:00Z","home_team":"A","away_team":"B","prediction":{"over_1_5":{"prediction":"OUI","probability_yes":80},"over_2_5":{"prediction":"NON","probability_yes":40}},"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}]}
+    (p/"prediction-history-v2-poisson.json").write_text(json.dumps(old))
+    (p/"matches/test.json").write_text(json.dumps([{"match_id":"past","status":"finished","home_score":2,"away_score":1}]))
     result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
-    assert [r["match_id"] for r in result["records"]]==["m1"]
-    assert result["records"][0]["evaluation_status"]=="pending"
-    assert result["records"][0]["actual"]=={"home_score":None,"away_score":None}
-    assert result["schema_version"]==3
+    assert len(result["records"])==1
+    rec=result["records"][0]
+    assert rec["evaluation_status"]=="evaluated" and rec["actual"]=={"home_score":2,"away_score":1}
+    assert rec["evaluation"]["over_1_5"]["success"] is True
+    assert rec["evaluation"]["over_2_5"]["success"] is False
+
+def test_archive_does_not_retroactively_create_past_snapshots(tmp_path):
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
+    (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{"past":_match("2026-08-10T12:00:00Z")}}))
+    result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
+    assert result["records"]==[]
 
 def test_archive_preserves_first_snapshot_for_future_match(tmp_path):
-    p=tmp_path/"data/processed";p.mkdir(parents=True)
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
     pred={"matches":{"m1":_match("2026-08-12T12:00:00Z")}}
     (p/"over-under-v2-predictions.json").write_text(json.dumps(pred))
     build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
