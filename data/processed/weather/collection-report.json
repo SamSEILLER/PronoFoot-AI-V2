@@ -1,13 +1,13 @@
 {
   "provider": "Open-Meteo",
-  "generated_at_utc": "2026-11-30T09:32:33.039457+00:00",
-  "status": "PARTIAL",
+  "generated_at_utc": "2026-11-30T09:45:27.592453+00:00",
+  "status": "COMPLETE",
   "fixtures_considered": 11,
-  "forecasts_saved": 9,
-  "http_requests": 19,
-  "http_retries": 8,
+  "forecasts_saved": 11,
+  "http_requests": 11,
+  "http_retries": 0,
   "j7_created": 0,
-  "j2_replaced": 8,
+  "j2_replaced": 10,
   "j1_replaced": 1,
   "intermediate_created": 0,
   "already_forecasted_skipped": 81,
@@ -42,26 +42,11 @@
     }
   ],
   "timings_seconds": {
-    "identification": 0.005,
+    "identification": 0.01,
     "localisation": 0.0,
-    "previsions_open_meteo": 166.838,
-    "archivage": 0.094,
-    "total": 166.99
+    "previsions_open_meteo": 1.04,
+    "archivage": 0.076,
+    "total": 1.141
   },
-  "errors": [
-    {
-      "match_id": "m_0fuQ35",
-      "stage": "J-2",
-      "status": "WEATHER_FETCH_FAILED",
-      "attempts": 4,
-      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
-    },
-    {
-      "match_id": "m_44JFxH",
-      "stage": "J-2",
-      "status": "WEATHER_FETCH_FAILED",
-      "attempts": 4,
-      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
-    }
-  ]
+  "errors": []
 }
