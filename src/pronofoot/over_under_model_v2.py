@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 THRESHOLD_PERCENT = 70
 MODEL_NAME = "independent_poisson_total_goals_v1"
-MARKETS = ("over_1_5", "over_2_5")
+MARKETS = ("over_1_5", "over_2_5", "btts")
 def _valid_lambda(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0
 def over_probability(lambda_total: float, threshold_goals: int) -> float:
@@ -15,14 +15,14 @@ def over_probability(lambda_total: float, threshold_goals: int) -> float:
     if threshold_goals not in (1, 2): raise ValueError("Seuls les seuils 1 et 2 sont pris en charge.")
     cumulative = sum((lambda_total ** k) / math.factorial(k) for k in range(threshold_goals + 1))
     return max(0.0, min(1.0, 1.0 - math.exp(-lambda_total) * cumulative))
-def _market(probability_yes: float) -> dict[str, Any]:
+def btts_probability(lambda_home: float, lambda_away: float) -> float:\n    """BTTS probability from independent home/away Poisson lambdas."""\n    if not _valid_lambda(lambda_home) or not _valid_lambda(lambda_away):\n        raise ValueError("Les lambdas domicile/extérieur doivent être finis et positifs ou nuls.")\n    return (1.0 - math.exp(-float(lambda_home))) * (1.0 - math.exp(-float(lambda_away)))\n\ndef _market(probability_yes: float) -> dict[str, Any]:
     yes = round(probability_yes * 100, 2); no = round(100 - yes, 2)
     prediction = "OUI" if probability_yes * 100 >= THRESHOLD_PERCENT else "NON"
     return {"probability_yes": yes, "probability_no": no, "prediction": prediction, "prediction_probability": yes if prediction == "OUI" else no, "threshold": THRESHOLD_PERCENT}
 def predict_markets(lambda_home: Any, lambda_away: Any) -> dict[str, Any]:
     if not _valid_lambda(lambda_home) or not _valid_lambda(lambda_away): return {"status": "unavailable", "reason": "invalid_or_missing_lambda"}
     total = float(lambda_home) + float(lambda_away)
-    return {"status": "available", "model": MODEL_NAME, "lambda_home": round(float(lambda_home), 4), "lambda_away": round(float(lambda_away), 4), "lambda_total": round(total, 4), "threshold": THRESHOLD_PERCENT, "markets": {"over_1_5": _market(over_probability(total, 1)), "over_2_5": _market(over_probability(total, 2))}, "calibration_status": "not_calibrated"}
+    return {"status": "available", "model": MODEL_NAME, "lambda_home": round(float(lambda_home), 4), "lambda_away": round(float(lambda_away), 4), "lambda_total": round(total, 4), "threshold": THRESHOLD_PERCENT, "markets": {"over_1_5": _market(over_probability(total, 1)), "over_2_5": _market(over_probability(total, 2)), "btts": _market(btts_probability(float(lambda_home), float(lambda_away)))}, "calibration_status": "not_calibrated"}
 def build_predictions(goal_predictions: dict[str, Any], now: datetime | None = None) -> dict[str, Any]:
     source_matches = goal_predictions.get("matches") if isinstance(goal_predictions, dict) else None
     if not isinstance(source_matches, dict): source_matches = {}
