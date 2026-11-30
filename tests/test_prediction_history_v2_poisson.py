@@ -46,3 +46,16 @@ def test_v2_snapshots_only_on_calendar_j_minus_one(tmp_path):
     result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
     assert [r["match_id"] for r in result["records"]]==["j1"]
     assert result["records"][0]["snapshot_stage"]=="J-1"
+
+
+def test_archive_prunes_legacy_snapshots_captured_before_j1(tmp_path):
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
+    (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{}}))
+    legacy=[
+      {"match_id":"valid","kickoff_utc":"2026-11-30T20:00:00Z","snapshot_at_utc":"2026-11-29T14:00:00Z","snapshot_stage":"first_available_before_kickoff","evaluation_status":"pending"},
+      {"match_id":"invalid","kickoff_utc":"2026-12-05T20:00:00Z","snapshot_at_utc":"2026-11-29T14:00:00Z","snapshot_stage":"first_available_before_kickoff","evaluation_status":"pending"},
+    ]
+    (p/"prediction-history-v2-poisson.json").write_text(json.dumps({"records":legacy}))
+    result=build_archive(tmp_path,datetime(2026,11,30,12,tzinfo=UTC))
+    assert [r["match_id"] for r in result["records"]]==["valid"]
+    assert result["legacy_invalid_removed_this_run"]==1
