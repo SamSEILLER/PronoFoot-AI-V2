@@ -16,7 +16,9 @@ def test_archive_keeps_past_snapshots_and_evaluates_scores(tmp_path):
     rec=result["records"][0]
     assert rec["evaluation_status"]=="evaluated" and rec["actual"]=={"home_score":2,"away_score":1}
     assert rec["evaluation"]["over_1_5"]["success"] is True
-    assert rec["evaluation"]["over_2_5"]["success"] is False\n    assert rec["evaluation"]["btts"]["actual"]=="OUI"\n    assert rec["evaluation"]["btts"]["success"] is True
+    assert rec["evaluation"]["over_2_5"]["success"] is False
+    assert rec["evaluation"]["btts"]["actual"]=="OUI"
+    assert rec["evaluation"]["btts"]["success"] is True
 
 def test_archive_does_not_retroactively_create_past_snapshots(tmp_path):
     p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
