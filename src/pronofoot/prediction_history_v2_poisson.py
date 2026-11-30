@@ -73,6 +73,9 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         kickoff = _dt(item.get("kickoff_utc"))
         if kickoff is None or kickoff <= current:
             continue
+        # Match V1: create snapshots only on calendar J-1 (local date in UTC here).
+        if (kickoff.date() - current.date()).days != 1:
+            continue
         markets = item.get("markets")
         if not isinstance(markets, dict):
             continue
@@ -80,7 +83,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         if key not in indexed:
             indexed[key] = {"match_id": key, "competition_slug": item.get("competition_slug"), "season": item.get("season"),
                 "kickoff_utc": item.get("kickoff_utc"), "home_team": item.get("home_team"), "away_team": item.get("away_team"),
-                "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"), "snapshot_stage": "first_available_before_kickoff",
+                "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"), "snapshot_stage": "J-1",
                 "model": item.get("model") or predictions.get("model"), "lambda_home": item.get("lambda_home"),
                 "lambda_away": item.get("lambda_away"), "lambda_total": item.get("lambda_total"),
                 "threshold": item.get("threshold", 70), "calibration_status": item.get("calibration_status", "not_calibrated"),
@@ -100,7 +103,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     records = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     payload = {"schema_version": 4, "engine": "V2", "model": "independent_poisson_total_goals_v1",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "description": "Archive permanente des snapshots Poisson V2 réellement enregistrés avant match. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
+        "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
         "markets": ["over_1_5", "over_2_5"], "threshold": 70, "calibration_status": "not_calibrated",
         "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now}
     archive_file.parent.mkdir(parents=True, exist_ok=True)
