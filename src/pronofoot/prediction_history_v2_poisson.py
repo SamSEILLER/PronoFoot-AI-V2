@@ -27,6 +27,31 @@ def _dt(value: Any) -> datetime | None:
 def _valid_score(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
+def _backfill_btts(record: dict) -> bool:
+    """Add BTTS to legacy records using preserved lambdas, never re-fit them."""
+    prediction = record.setdefault("prediction", {})
+    if "btts" in prediction:
+        return False
+    try:
+        lh, la = float(record["lambda_home"]), float(record["lambda_away"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    if lh < 0 or la < 0:
+        return False
+    import math
+    probability_yes = (1 - math.exp(-lh)) * (1 - math.exp(-la))
+    yes, no = round(probability_yes * 100, 2), round((1 - probability_yes) * 100, 2)
+    threshold = record.get("threshold", 70)
+    choice = "OUI" if yes >= threshold else "NON"
+    prediction["btts"] = {"probability_yes": yes, "probability_no": no, "prediction": choice, "prediction_probability": max(yes, no), "threshold": threshold, "retrocalculated": True}
+    record["btts_backfill_status"] = "retrocalculated_from_archived_lambdas"
+    if record.get("evaluation_status") == "evaluated" and isinstance(record.get("actual"), dict):
+        hs, away = record["actual"].get("home_score"), record["actual"].get("away_score")
+        if _valid_score(hs) and _valid_score(away):
+            actual = "OUI" if hs >= 1 and away >= 1 else "NON"
+            record.setdefault("evaluation", {})["btts"] = {"actual": actual, "prediction": choice, "success": choice == actual}
+    return True
+
 def _evaluate(record: dict, rows: list[dict]) -> bool:
     if record.get("evaluation_status") == "evaluated":
         return False
@@ -75,6 +100,10 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                 legacy_invalid_removed += 1
                 continue
         indexed[str(record["match_id"])] = record
+    backfilled = 0
+    for record in indexed.values():
+        if _backfill_btts(record):
+            backfilled += 1
     source_matches = predictions.get("matches", {}) if isinstance(predictions, dict) else {}
     created = 0
     for mid, item in source_matches.items():
@@ -115,7 +144,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
         "markets": ["over_1_5", "over_2_5", "btts"], "threshold": 70, "calibration_status": "not_calibrated",
-        "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now, "legacy_invalid_removed_this_run": legacy_invalid_removed}
+        "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now, "btts_backfilled_this_run": backfilled, "legacy_invalid_removed_this_run": legacy_invalid_removed}
     archive_file.parent.mkdir(parents=True, exist_ok=True)
     archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
