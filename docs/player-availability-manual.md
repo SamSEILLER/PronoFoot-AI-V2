@@ -2,21 +2,49 @@
 
 ## Principe
 
-Le workflow conserve deux sources indépendantes :
+Le système conserve deux sources indépendantes :
+
 - **PitchAPI** : données et instantanés collectés automatiquement par le module compositions existant.
-- **ChatGPT** : recherches documentées, déclenchées manuellement à partir du fichier exporté.
+- **ChatGPT** : recherches documentées sur les disponibilités, effectuées manuellement à partir du fichier exporté.
 
 Une absence n'est jamais déduite d'une information manquante. Chaque fait ChatGPT doit contenir une URL source, un niveau de confiance et une date de vérification.
 
-## Cycle quotidien
+Les données ChatGPT ne remplacent pas les compositions officielles PitchAPI.
 
-1. L'exporteur quotidien produit `data/processed/player-availability/pending.json` avec les matchs dont le coup d'envoi se situe dans les 7 prochains jours.
-2. Télécharger ce fichier depuis le dépôt moteur privé ou récupérer l'artefact `player-availability-pending`.
-3. Joindre le fichier à ChatGPT et demander une recherche match par match, équipe par équipe.
-4. ChatGPT complète les champs `checked_at_utc`, `research_status`, `coverage`, `facts` et `sources`. Il ne modifie jamais les identifiants, équipes, compétition ou coup d'envoi.
-5. Coller le JSON final validé dans `data/player-availability/completed.json` du dépôt public `SamSEILLER/PronoFoot-AI-interface`, puis valider le commit.
-6. Dans le dépôt moteur privé, lancer **Actions → Disponibilités joueurs — export et import ChatGPT → Run workflow** (`.github/workflows/player-availability-chatgpt.yml`). Le workflow récupère `data/player-availability/completed.json` depuis le dépôt public, le valide, l'importe et historise les observations avant de régénérer `pending.json`.
-7. Le workflow vérifie automatiquement chaque heure (à la minute 10) si `completed.json` a changé. Il n'exécute l'import que lorsqu'une nouvelle version est détectée. À la fin de l'import, le workflow **Publication des données du site public** est déclenché automatiquement pour mettre à jour `data/player-availability.json` sur l'interface.
+## Workflow GitHub Actions
+
+Le workflow réel s'appelle **Disponibilités joueurs — ChatGPT** et se trouve dans :
+
+`.github/workflows/player-availability-manual.yml`
+
+Il est exécuté :
+- automatiquement toutes les heures, à la minute 10 ;
+- manuellement via **Actions → Disponibilités joueurs — ChatGPT → Run workflow** dans le dépôt moteur privé.
+
+Le workflow :
+
+1. Vérifie la présence du secret `INTERFACE_REPO_TOKEN`.
+2. Récupère le fichier public `data/player-availability/completed.json` du dépôt `SamSEILLER/PronoFoot-AI-interface`, s'il existe.
+3. Valide le JSON et importe les observations dans le moteur. L'import est idempotent : les observations déjà importées sont reconnues et ignorées, sans créer de doublons.
+4. Génère `data/processed/player-availability/pending.json` pour les matchs dont le coup d'envoi se situe dans les 7 prochains jours.
+5. Valide les fichiers JSON et les changements Git.
+6. Publie sur `main` du dépôt moteur les données traitées modifiées.
+7. Synchronise directement vers le dépôt interface les deux fichiers publics :
+   - `data/player-availability/chatgpt-latest.json`
+   - `data/player-availability/pending.json`
+8. Archive `pending.json` dans l'artifact GitHub Actions `player-availability-pending` (conservation 14 jours).
+
+Ce workflow ne déclenche pas la publication centrale du site : il synchronise directement les fichiers ci-dessus vers le dépôt interface.
+
+## Cycle de recherche ChatGPT
+
+1. Récupérer `data/processed/player-availability/pending.json` dans le dépôt moteur privé ou télécharger l'artifact `player-availability-pending` du workflow.
+2. Joindre le JSON à ChatGPT et demander une recherche match par match, équipe par équipe.
+3. ChatGPT complète les champs `checked_at_utc`, `research_status`, `coverage`, `facts` et `sources`. Il ne doit pas modifier les identifiants, équipes, compétition, saison ni coup d'envoi.
+4. Vérifier que le JSON retourné est valide et complet, puis le déposer dans `data/player-availability/completed.json` du dépôt public `SamSEILLER/PronoFoot-AI-interface` et valider le commit.
+5. Le workflow horaire ou son lancement manuel récupère ce fichier, l'importe et synchronise les données traitées et les prochains matchs à compléter.
+
+Le fichier `completed.json` est l'entrée des recherches ChatGPT. Les fichiers `chatgpt-history.json` et `chatgpt-latest.json` sont les données historisées et consolidées côté moteur. Le fichier `pending.json` est la liste des matchs à rechercher ou compléter.
 
 ## Schéma des observations
 
@@ -32,6 +60,7 @@ Une absence n'est jamais déduite d'une information manquante. Chaque fait ChatG
 ## Historisation et sécurité
 
 L'import :
+
 - valide l'ensemble du fichier avant toute écriture ;
 - refuse les faits sans URL HTTP(S), les identifiants dupliqués et les valeurs hors schéma ;
 - est idempotent grâce à une empreinte de chaque observation ;
@@ -40,7 +69,7 @@ L'import :
 - remplace un ancien signalement uniquement lorsqu'un fait plus récent documente explicitement une nouvelle situation pour le même joueur ;
 - transmet jusqu'à cinq observations précédentes à ChatGPT afin de préserver le contexte et les sources.
 
-Les informations PitchAPI ne sont jamais modifiées par cet import. Les données ChatGPT ne remplacent pas les compositions officielles.
+Les informations PitchAPI ne sont jamais modifiées par cet import.
 
 ## Prompt à utiliser avec le fichier exporté
 
