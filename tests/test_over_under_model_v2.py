@@ -1,5 +1,5 @@
 import pytest
-from pronofoot.over_under_model_v2 import over_probability, predict_markets, build_predictions, _market
+from pronofoot.over_under_model_v2 import over_probability, btts_probability, predict_markets, build_predictions, _market
 
 def test_over_15_probability_known_value():
     assert over_probability(2.6, 1) == pytest.approx(0.7326, abs=0.0001)
@@ -19,3 +19,18 @@ def test_invalid_lambda_unavailable():
 def test_build_predictions_preserves_unavailable():
     payload = build_predictions({"matches": {"x": {"expected_goals": {"status": "unavailable"}}}})
     assert payload["matches"]["x"]["status"] == "unavailable"
+
+
+def test_btts_probability_from_home_and_away_lambdas():
+    assert btts_probability(1.45, 1.10) == pytest.approx(0.5107, abs=0.001)
+    assert btts_probability(0.0, 1.1) == 0.0
+    with pytest.raises(ValueError):
+        btts_probability(-0.1, 1.0)
+
+
+def test_btts_market_added_and_complementary():
+    result = predict_markets(1.45, 1.10)
+    market = result["markets"]["btts"]
+    assert market["probability_yes"] == pytest.approx(51.07, abs=0.1)
+    assert market["probability_yes"] + market["probability_no"] == pytest.approx(100)
+    assert market["prediction"] == "NON"
