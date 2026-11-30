@@ -78,7 +78,7 @@ jobs:
       - name: Calculer les marchés V2 Poisson Over 1.5 et Over 2.5
         run: python -m pronofoot.over_under_model_v2
 
-      - name: Générer l'archive des seuls matchs futurs V2 Poisson
+      - name: Maintenir l'archive permanente V2 Poisson (snapshots et évaluations)
         run: python -m pronofoot.prediction_history_v2_poisson
 
       - name: Valider les données et les snapshots V1/V2
