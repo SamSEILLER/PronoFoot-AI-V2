@@ -48,7 +48,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     from pronofoot.status import ROOT
     base=Path(root) if root is not None else ROOT; current=(now or datetime.now(UTC)).astimezone(UTC)
     predictions=_read(base/"data/processed/over-under-v2-predictions.json", {})
-    old=_read(base/(archive_path or ARCHIVE), {})
+    archive_file = (base / archive_path) if archive_path is not None else (base / ARCHIVE)\n    old=_read(archive_file, {})
     indexed={}
     for record in old.get("records",[]) if isinstance(old,dict) else []:
         if isinstance(record,dict) and record.get("match_id"): indexed[str(record["match_id"])]=record
@@ -60,7 +60,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         if kickoff is None or kickoff<=current: continue
         markets=item.get("markets")
         if not isinstance(markets,dict): continue
-        indexed.setdefault(str(mid),{"match_id":str(mid),"competition_slug":item.get("competition_slug"),"season":item.get("season"),
+        if str(mid) not in indexed:\n            indexed[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),"season":item.get("season"),
           "kickoff_utc":item.get("kickoff_utc"),"home_team":item.get("home_team"),"away_team":item.get("away_team"),
           "snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"first_available_before_kickoff",
           "model":item.get("model") or predictions.get("model"),"lambda_home":item.get("lambda_home"),"lambda_away":item.get("lambda_away"),
@@ -81,7 +81,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
       "description":"Archive permanente des snapshots Poisson V2 réellement enregistrés avant match. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
       "markets":["over_1_5","over_2_5"],"threshold":70,"calibration_status":"not_calibrated","records":records,
       "evaluated_this_run":evaluated_now}
-    out=base/(archive_path or ARCHIVE);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    out=archive_file;out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     return payload
 
 def main():
