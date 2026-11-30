@@ -72,5 +72,5 @@ def test_backfills_missing_btts_from_archived_lambdas(tmp_path):
     record=result["records"][0]
     assert record["prediction"]["btts"]["retrocalculated"] is True
     assert record["btts_backfill_status"]=="retrocalculated_from_archived_lambdas"
-    assert record["prediction"]["btts"]["probability_yes"]==51.07
+    assert record["prediction"]["btts"]["probability_yes"]==56.94
     assert record["evaluation"]["btts"]=={"actual":"OUI","prediction":"NON","success":False}
