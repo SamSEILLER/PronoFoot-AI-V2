@@ -1,6 +1,14 @@
 name: Publication des données du site public
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish-site-status.yml
+      - src/pronofoot/over_under_model_v2.py
+      - src/pronofoot/prediction_history_v2_poisson.py
+      - data/processed/prediction-history-v2-poisson.json
   workflow_run:
     workflows:
       - Synchronisation historique PitchAPI et archives pronostics
