@@ -230,9 +230,9 @@ def collect_recent_match_analytics(
 def write_match_analytics_partitions(
     analytics: dict[str, Any],
     output_root: Path = Path("data/processed/match-analytics"),
-    manifestPath: Path = Path("data/processed/match-analytics-manifest.json"),
-    maxMatchesPerChunk: int = 50,
-    maxBytesPerChunk: int = 450_000,
+    manifest_path: Path = Path("data/processed/match-analytics-manifest.json"),
+    max_matches_per_chunk: int = 50,
+    max_bytes_per_chunk: int = 450_000,
 ) -> dict[str, Any]:
     """Write season/competition partitions with bounded chunks and a manifest.
 
@@ -241,11 +241,11 @@ def write_match_analytics_partitions(
     import re
     import shutil
 
-    if maxMatchesPerChunk < 1 or maxBytesPerChunk < 10_000:
+    if max_matches_per_chunk < 1 or max_bytes_per_chunk < 10_000:
         raise ValueError("Chunk limits are too small or invalid.")
-    if outputRoot.exists():
-        shutil.rmtree(outputRoot)
-    outputRoot.mkdir(parents=True, exist_ok=True)
+    if output_root.exists():
+        shutil.rmtree(output_root)
+    output_root.mkdir(parents=True, exist_ok=True)
 
     partitions = []
     totalFiles = 0
@@ -269,13 +269,13 @@ def write_match_analytics_partitions(
                     seasonTeams.append({**team, "recent_match_ids": recentIds})
             slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", compId).strip("-") or "unknown"
             seasonSlug = re.sub(r"[^a-zA-Z0-9._-]+", "-", season).strip("-") or "unknown"
-            base = outputRoot / seasonSlug / slug
+            base = output_root / seasonSlug / slug
             chunks, current = [], []
             for record in seasonMatches:
                 trial = current + [record]
                 trialPayload = {"schema_version": 1, "competition": {"id": compId, "name": compName}, "season": season, "teams": seasonTeams, "matches": trial}
                 trialSize = len(json.dumps(trialPayload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-                if current and (len(trial) > maxMatchesPerChunk or trialSize > maxBytesPerChunk):
+                if current and (len(trial) > max_matches_per_chunk or trialSize > max_bytes_per_chunk):
                     chunks.append(current)
                     current = [record]
                 else:
@@ -285,7 +285,7 @@ def write_match_analytics_partitions(
             files = []
             for index, chunk in enumerate(chunks, start=1):
                 relative = Path(seasonSlug) / slug / f"chunk-{index:03d}.json"
-                destination = outputRoot / relative
+                destination = output_root / relative
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 payload = {"schema_version": 1, "competition": {"id": compId, "name": compName}, "season": season, "teams": seasonTeams, "matches": chunk}
                 destination.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -296,6 +296,6 @@ def write_match_analytics_partitions(
             if files:
                 partitions.append({"season": season, "competition_id": compId, "competition_name": compName, "files": files})
     manifest = {"schema_version": 1, "provider": analytics.get("provider"), "generated_at_utc": analytics.get("generated_at_utc"), "total_matches": totalMatches, "total_files": totalFiles, "partitions": partitions}
-    manifestPath.parent.mkdir(parents=True, exist_ok=True)
-    manifestPath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
