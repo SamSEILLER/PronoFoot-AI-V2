@@ -43,7 +43,7 @@ def test_archive_imports_existing_v3_and_evaluates_final_scores(tmp_path):
     assert record["evaluation_status"] == "evaluated"
     assert record["actual"] == {"home_score": 2, "away_score": 1}
     assert record["evaluation"]["over_1_5"]["success"] is True
-    assert record["evaluation"]["over_2_5"]["success"] is True
+    assert record["evaluation"]["over_2_5"]["success"] is False
     assert record["evaluation"]["btts"]["success"] is True
 
 
