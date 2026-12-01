@@ -47,6 +47,19 @@ def test_archive_imports_existing_v3_and_evaluates_final_scores(tmp_path):
     assert record["evaluation"]["btts"]["success"] is True
 
 
+def test_imported_already_evaluated_v3_record_gets_market_evaluations(tmp_path):
+    p = tmp_path / "data/processed"
+    (p / "matches").mkdir(parents=True)
+    source = _source_record(status="evaluated", actual={"home_score": 1, "away_score": 1})
+    (p / "prediction-history-v3.json").write_text(json.dumps({"records": [source]}))
+    result = build_archive(tmp_path, datetime(2026, 8, 11, tzinfo=UTC))
+    record = result["records"][0]
+    assert record["evaluation_status"] == "evaluated"
+    assert record["evaluation"]["over_1_5"]["actual"] == "OUI"
+    assert record["evaluation"]["over_2_5"]["actual"] == "NON"
+    assert record["evaluation"]["btts"]["actual"] == "OUI"
+
+
 def test_archive_preserves_existing_snapshot_predictions(tmp_path):
     p = tmp_path / "data/processed"
     (p / "matches").mkdir(parents=True)
