@@ -12,15 +12,15 @@ Date: 2026-12-01
 
 ## Consumer and publication links verified
 1. Producer: `src/pronofoot/match_analytics.py` now writes partitions and manifest.
-2. Orchestrator: `src/pronofoot/cli.py` calls the partition writer after legacy collection.
-3. Historical workflow: `.github/workflows/pitchapi-historical.yml` stages the manifest and partition directory alongside legacy JSON.
-4. Public publication: `.github/workflows/publish-site-status.yml` copies manifest and chunk directory into the interface repository and stages them for publication.
-5. Frontend consumer: `PronoFoot-AI-interface/scripts/display/matches.js` loads manifest/chunks first, reconstructs the legacy in-memory shape used by the existing renderer, and falls back to `data/match-analytics.json` if partition load fails.
+2. Orchestrator: `src/pronofoot/cli.py` collects analytics in memory and writes partitions/manifest only.
+3. Historical workflow: `.github/workflows/pitchapi-historical.yml` stages only the manifest and partition directory.
+4. Public publication: `.github/workflows/publish-site-status.yml` copies manifest and chunk directory into the interface repository and stages them for publication; the aggregate JSON copy/stage is removed.
+5. Frontend consumer: `PronoFoot-AI-interface/scripts/display/matches.js` loads manifest/chunks and reconstructs the in-memory shape used by the existing renderer. No monolithic fallback remains; partition-load failures are logged and analytics return unavailable.
 6. Existing renderer index continues consuming the normalized `competitions` shape; statistics and Tirs accordion remain connected.
 
 ## Migration safety
-- Legacy JSON remains generated and published.
-- Frontend supports new format and legacy fallback.
+- Manifest and partitions are the sole analytics data source.
+- Frontend fails gracefully when partition data is unavailable.
 - No analytics records are intentionally deleted; chunks are rebuilt from current aggregate on each collection.
 - Stale chunk directory is removed before rebuild to avoid orphan chunk files.
 
