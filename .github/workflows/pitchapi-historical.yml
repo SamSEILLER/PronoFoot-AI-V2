@@ -80,6 +80,8 @@ jobs:
 
       - name: Maintenir l'archive permanente V2 Poisson (snapshots et évaluations)
         run: python -m pronofoot.prediction_history_v2_poisson
+      - name: Maintenir l'archive permanente V3 Poisson (snapshots et évaluations)
+        run: python -m pronofoot.prediction_history_v3_poisson
 
       - name: Valider les données et les snapshots V1/V2
         run: |
@@ -87,6 +89,7 @@ jobs:
           python -m json.tool data/processed/goal-predictions.json > /dev/null
           python -m json.tool data/processed/over-under-v2-predictions.json > /dev/null
           python -m json.tool data/processed/prediction-history-v2-poisson.json > /dev/null
+          python -m json.tool data/processed/prediction-history-v3-poisson.json > /dev/null
           python - <<'PY'
           import json
           from datetime import datetime, timezone
@@ -140,6 +143,7 @@ jobs:
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
           [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
           [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
+          [ ! -e data/processed/prediction-history-v3-poisson.json ] || git add -A -- data/processed/prediction-history-v3-poisson.json
           git add -A -- data/processed/match-analytics.json data/processed/match-analytics-manifest.json data/processed/match-analytics/
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
           test -s data/processed/site-status.json || { echo "::error::site-status.json absent avant commit."; exit 1; }
