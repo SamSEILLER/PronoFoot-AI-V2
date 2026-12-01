@@ -288,7 +288,7 @@ def write_match_analytics_partitions(
                 destination = outputRoot / relative
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 payload = {"schema_version": 1, "competition": {"id": compId, "name": compName}, "season": season, "teams": seasonTeams, "matches": chunk}
-                destination.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+                destination.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
                 size = destination.stat().st_size
                 files.append({"path": relative.as_posix(), "matches": len(chunk), "size_bytes": size})
                 totalFiles += 1
