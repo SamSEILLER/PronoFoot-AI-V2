@@ -6,7 +6,7 @@ Date: 2026-12-01
 - Chunks capped at 50 matches, with a target max JSON payload of 450,000 bytes (single match payload can exceed target).
 - Manifest: `data/processed/match-analytics-manifest.json`.
 - Partition root: `data/processed/match-analytics/<season>/<competition>/chunk-NNN.json`.
-- Legacy aggregate `data/processed/match-analytics.json` remains generated for compatibility during migration.
+- The legacy aggregate `data/processed/match-analytics.json` is no longer generated or published; the manifest and partitions are the only analytics source.
 - Each chunk contains schema_version, competition id/name, season, team summaries (recent match IDs filtered to the partition), and match records.
 - Manifest records partition season/competition, paths, match counts and file sizes.
 
