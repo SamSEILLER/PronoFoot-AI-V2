@@ -94,6 +94,16 @@ jobs:
           import json
           from datetime import datetime, timezone
           from pathlib import Path
+          v3_archive = json.loads(Path("data/processed/prediction-history-v3-poisson.json").read_text(encoding="utf-8"))
+          v3_records = v3_archive.get("records", [])
+          if any(r.get("context_adjustments_archived") is not True or r.get("probability_stage") != "final_after_context_adjustments" for r in v3_records):
+              raise SystemExit("Archive V3: snapshot sans ajustements contextuels finaux.")
+          for record in v3_records:
+              for market, prediction in record.get("prediction", {}).items():
+                  yes, no = prediction.get("probability_yes"), prediction.get("probability_no")
+                  if not isinstance(yes, (int, float)) or not isinstance(no, (int, float)) or round(yes + no, 2) != 100:
+                      raise SystemExit("Archive V3: probabilités invalides {} {}.".format(record.get("match_id"), market))
+          print("Archive V3 contextuelle validée: {} snapshots.".format(len(v3_records)))
           archive = json.loads(Path("data/processed/prediction-history-v2-poisson.json").read_text(encoding="utf-8"))
           records = archive.get("records", [])
           source = json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8"))
