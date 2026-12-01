@@ -1,6 +1,6 @@
 import json
 
-from pronofoot.match_analytics import collect_recent_match_analytics, _standings_positions_before
+from pronofoot.match_analytics import collect_recent_match_analytics, _standings_positions_before, writeMatchAnalyticsPartitions
 
 
 class FakeClient:
@@ -149,3 +149,38 @@ def test_historical_positions_use_only_matches_before_target_kickoff():
     }
 
     assert _standings_positions_before(target, history) == (1, 4)
+
+
+def test_partition_writer_chunks_matches_and_builds_manifest(tmp_path):
+    matches = [
+        {"match_id": f"m_{i:03d}", "season": "2026/2027", "home_team_id": "A", "away_team_id": "B"}
+        for i in range(51)
+    ]
+    analytics = {
+        "provider": "pitchapi",
+        "generated_at_utc": "2026-12-01T00:00:00Z",
+        "competitions": [{
+            "id": "fr-ligue-1",
+            "name": "Ligue 1",
+            "teams": [
+                {"team_id": "A", "team_name": "Team A", "recent_match_ids": [m["match_id"] for m in matches]},
+                {"team_id": "B", "team_name": "Team B", "recent_match_ids": [m["match_id"] for m in matches]},
+            ],
+            "matches": matches,
+        }],
+    }
+    root = tmp_path / "partitions"
+    manifest_path = tmp_path / "manifest.json"
+    manifest = writeMatchAnalyticsPartitions(analytics, outputRoot=root, manifestPath=manifest_path)
+
+    assert manifest["total_matches"] == 51
+    assert manifest["total_files"] == 2
+    listed = manifest["partitions"][0]["files"]
+    assert [file["matches"] for file in listed] == [50, 1]
+    recovered = []
+    for file in listed:
+        payload = json.loads((root / file["path"]).read_text(encoding="utf-8"))
+        recovered.extend(payload["matches"])
+        assert payload["season"] == "2026/2027"
+    assert [item["match_id"] for item in recovered] == [item["match_id"] for item in matches]
+    assert json.loads(manifest_path.read_text(encoding="utf-8"))["total_files"] == 2
