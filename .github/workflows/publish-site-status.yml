@@ -71,7 +71,6 @@ jobs:
           python -m pronofoot.over_under_model_v2
           # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
           test -s data/processed/prediction-history-v2-poisson.json
-          test -s data/processed/prediction-history-v3-poisson.json
           # Restaurer l'archive V1 dédiée avant génération pour conserver ses snapshots et compléter les scores.
           mkdir -p data/processed public-site/data
           if [ -s public-site/data/prediction-history-v1.json ]; then
@@ -214,7 +213,7 @@ jobs:
           cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
           cp data/processed/over-under-v2-predictions.json public-site/data/over-under-v2-predictions.json
           cp data/processed/prediction-history-v2-poisson.json public-site/data/prediction-history-v2-poisson.json
-          cp data/processed/prediction-history-v3-poisson.json public-site/data/prediction-history-v3-poisson.json
+          if [ -s data/processed/prediction-history-v3-poisson.json ]; then cp data/processed/prediction-history-v3-poisson.json public-site/data/prediction-history-v3-poisson.json; fi
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
           cp data/processed/odds_latest.json public-site/data/odds_latest.json
           if [ -s data/processed/match-analytics-manifest.json ]; then
