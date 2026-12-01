@@ -1,0 +1,86 @@
+name: Refresh V3 contextual prediction archive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - src/pronofoot/prediction_history_v3_poisson.py
+      - tests/test_prediction_history_v3_poisson.py
+      - .github/workflows/refresh-v3-history-context.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronofoot-data-main-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
+
+      - name: Test V3 archive builder
+        run: python -m pytest -q tests/test_prediction_history_v3_poisson.py
+
+      - name: Verify context source data
+        run: |
+          test -s data/processed/prediction-history-v2-poisson.json
+          test -s data/processed/over-under-v2-predictions.json
+          test -s data/processed/recent-form.json
+          test -s data/processed/match-analytics-manifest.json
+
+      - name: Rebuild archive with final V3 context adjustments
+        run: python -m pronofoot.prediction_history_v3_poisson
+
+      - name: Validate archive records
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          archive = json.loads(Path("data/processed/prediction-history-v3-poisson.json").read_text(encoding="utf-8"))
+          records = archive.get("records", [])
+          if any(r.get("context_adjustments_archived") is not True or r.get("probability_stage") != "final_after_context_adjustments" for r in records):
+              raise SystemExit("V3 archive contains a base-only or non-contextual snapshot.")
+          for record in records:
+              if set(record.get("prediction", {})) != {"over_1_5", "over_2_5", "btts"}:
+                  raise SystemExit("V3 archive market set is incomplete.")
+              for market, prediction in record["prediction"].items():
+                  yes, no = prediction.get("probability_yes"), prediction.get("probability_no")
+                  if not isinstance(yes, (int, float)) or not isinstance(no, (int, float)) or round(yes + no, 2) != 100:
+                      raise SystemExit("Invalid probability pair: {} {}".format(record.get("match_id"), market))
+          print("Validated contextual V3 snapshots: {}".format(len(records)))
+          PY
+          git diff --check
+
+      - name: Commit refreshed archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/prediction-history-v3-poisson.json
+          if git diff --cached --quiet; then
+            echo "V3 contextual archive already current."
+          else
+            git commit -m "data: refresh V3 contextual prediction archive"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
