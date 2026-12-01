@@ -1,6 +1,6 @@
 import json
 
-from pronofoot.match_analytics import collect_recent_match_analytics, _standings_positions_before, writeMatchAnalyticsPartitions
+from pronofoot.match_analytics import collect_recent_match_analytics, _standings_positions_before, write_match_analytics_partitions
 
 
 class FakeClient:
@@ -171,7 +171,7 @@ def test_partition_writer_chunks_matches_and_builds_manifest(tmp_path):
     }
     root = tmp_path / "partitions"
     manifest_path = tmp_path / "manifest.json"
-    manifest = writeMatchAnalyticsPartitions(analytics, outputRoot=root, manifestPath=manifest_path)
+    manifest = writeMatchAnalyticsPartitions(analytics, output_root=root, manifest_path=manifest_path)
 
     assert manifest["total_matches"] == 51
     assert manifest["total_files"] == 2
