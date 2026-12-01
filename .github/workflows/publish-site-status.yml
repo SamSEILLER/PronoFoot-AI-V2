@@ -217,6 +217,11 @@ jobs:
           if [ -s data/processed/match-analytics.json ]; then
             cp data/processed/match-analytics.json public-site/data/match-analytics.json
           fi
+          if [ -s data/processed/match-analytics-manifest.json ]; then
+            cp data/processed/match-analytics-manifest.json public-site/data/match-analytics-manifest.json
+            rm -rf public-site/data/match-analytics
+            cp -R data/processed/match-analytics public-site/data/match-analytics
+          fi
           if [ -s data/processed/compositions.json ]; then
             cp data/processed/compositions.json public-site/data/compositions.json
           fi
