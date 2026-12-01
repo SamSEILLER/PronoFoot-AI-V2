@@ -92,7 +92,7 @@ def _evaluate(record: dict, rows: list[dict]) -> bool:
     return False
 
 def build_archive(root: Path | str | None = None, now: datetime | None = None,
-                 archive_path: Path | None = None, source_path: Path | None = None) -> dict:
+                 archive_path: Path | None = None) -> dict:
     from pronofoot.status import ROOT
     base = Path(root) if root is not None else ROOT
     current = (now or datetime.now(UTC)).astimezone(UTC)
@@ -174,14 +174,14 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
         "pending_v2_matches_without_v3_prediction": missing_v3,
     }
     archive_file.parent.mkdir(parents=True, exist_ok=True)
-    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
 
 def main():
     payload = build_archive()
     pending = sum(r.get("evaluation_status") == "pending" for r in payload["records"])
     evaluated = sum(r.get("evaluation_status") == "evaluated" for r in payload["records"])
-    print(f"Archive V3 Poisson : {len(payload['records'])} matchs, {pending} pending, {evaluated} évalués; {payload.get('snapshots_imported_this_run', 0)} importés.")
+    print(f"Archive V3 Poisson : {len(payload['records'])} matchs, {pending} pending, {evaluated} évalués; {payload.get('snapshots_created_this_run', 0)} importés.")
 
 
 if __name__ == "__main__":
