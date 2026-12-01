@@ -297,5 +297,5 @@ def write_match_analytics_partitions(
                 partitions.append({"season": season, "competition_id": compId, "competition_name": compName, "files": files})
     manifest = {"schema_version": 1, "provider": analytics.get("provider"), "generated_at_utc": analytics.get("generated_at_utc"), "total_matches": totalMatches, "total_files": totalFiles, "partitions": partitions}
     manifestPath.parent.mkdir(parents=True, exist_ok=True)
-    manifestPath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    manifestPath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return manifest
