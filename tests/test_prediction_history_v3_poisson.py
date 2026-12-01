@@ -101,3 +101,37 @@ def test_archive_evaluates_final_score_for_same_v2_fixture(tmp_path):
     assert record["evaluation"]["over_1_5"]["success"] is True
     assert record["evaluation"]["over_2_5"]["success"] is False
     assert record["evaluation"]["btts"]["success"] is False
+
+
+def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
+    kickoff = "2026-12-02T20:00:00Z"
+    v2 = [_v2_record("m-context", kickoff=kickoff)]
+    goals = {"m-context": _goal_prediction("m-context", 1.5, 1.0)}
+    p = _write_inputs(tmp_path, v2, goals)
+    recent_form = {
+        "teams": {
+            "home m-context": {"matches": [{"date": "2026-12-01T20:00:00Z"}]},
+            "away m-context": {"matches": [{"date": "2026-12-01T20:00:00Z"}]},
+        }
+    }
+    (p / "recent-form.json").write_text(json.dumps(recent_form))
+    weather_dir = p / "weather"
+    weather_dir.mkdir()
+    (weather_dir / "m-context.json").write_text(json.dumps({
+        "match_id": "m-context", "stadium": {"status": "verified"},
+        "retrieved_at_utc": "2026-12-01T12:00:00Z",
+        "forecast_hour": {
+            "time_utc": kickoff, "precipitation": 6, "rain": 6,
+            "wind_speed_10m": 0, "wind_gusts_10m": 0, "snowfall": 0,
+            "weather_code": 0, "temperature_2m": 15, "apparent_temperature": 15,
+        }
+    }))
+    result = build_archive(tmp_path, datetime(2026, 12, 1, 13, tzinfo=UTC))
+    record = result["records"][0]
+    assert record["context_adjustments"]["over_1_5"]["fatigue_adjustment"] == -6
+    assert record["context_adjustments"]["over_1_5"]["weather_adjustment"] == -2
+    assert record["context_adjustments"]["over_1_5"]["total_adjustment"] == -8
+    assert record["context_adjustments"]["over_2_5"]["total_adjustment"] == -10
+    assert record["prediction"]["over_1_5"]["probability_yes"] == max(
+        1, min(99, round(record["base_prediction"]["over_1_5"]["probability_yes"] - 8, 2))
+    )
