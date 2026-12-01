@@ -80,7 +80,14 @@ def test_missing_v3_prediction_is_not_fabricated(tmp_path):
     assert result["pending_v2_matches_without_v3_prediction"] == 1
 
 
-def test_finished_v3_record_market_evaluations():
-    markets = _probabilities(1.5, 1.0)
-    actuals = {"over_1_5": "OUI", "over_2_5": "OUI", "btts": "OUI"}
-    assert set(markets) == set(actuals)
+def test_archive_evaluates_final_score_for_same_v2_fixture(tmp_path):
+    p = _write_inputs(tmp_path, [_v2_record("m1")], {"m1": _goal_prediction("m1", 1.5, 1.0)})
+    (p / "matches/test.json").write_text(json.dumps([
+        {"match_id": "m1", "status": "finished", "home_score": 2, "away_score": 1}
+    ]))
+    result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
+    record = result["records"][0]
+    assert record["evaluation_status"] == "evaluated"
+    assert record["evaluation"]["over_1_5"]["success"] is True
+    assert record["evaluation"]["over_2_5"]["success"] is False
+    assert record["evaluation"]["btts"]["success"] is False
