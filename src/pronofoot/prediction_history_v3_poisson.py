@@ -83,9 +83,10 @@ def _team_stats(match: dict, side: str) -> tuple[float | None, float | None]:
         if xg is not None:
             break
     opponent = "away" if side == "home" else "home"
+    opponent_id = str(match.get(opponent+"_team_id") or "")
     shots = (match.get("shots") or {}).get("periods") or []
     opp_shots = [shot for period in shots for shot in (period.get("shots") or [])
-                 if str(shot.get("team_id") or "") != str((match.get(side+"_team_id") or ""))]
+                 if opponent_id and str(shot.get("team_id") or "") == opponent_id]
     known = [float(shot["expected_goals"]) for shot in opp_shots
              if _finite(shot.get("expected_goals"))]
     xga = sum(known) if opp_shots and known else None
