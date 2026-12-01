@@ -111,8 +111,8 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
         rec for rec in v2_records
         if isinstance(rec, dict) and rec.get("evaluation_status") == "pending"
     ]
-    goal_payload = _read(base / "data/processed/goal-predictions.json", {})
-    goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
+    v3_payload = _read(base / "data/processed/over-under-v2-predictions.json", {})
+    v3_matches = v3_payload.get("matches", {}) if isinstance(v3_payload, dict) else {}
     created = 0
     missing_v3 = 0
 
@@ -120,15 +120,31 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
         mid = str(v2_rec.get("match_id") or "")
         if not mid:
             continue
-        v3 = goal_matches.get(mid)
-        expected = v3.get("expected_goals") if isinstance(v3, dict) else None
-        if not isinstance(expected, dict) or expected.get("status") != "estimated":
+        v3 = v3_matches.get(mid)
+        if not isinstance(v3, dict) or v3.get("status") != "available":
             missing_v3 += 1
             continue
-        lh, la = expected.get("lambda_home"), expected.get("lambda_away")
+        lh, la = v3.get("lambda_home"), v3.get("lambda_away")
+        markets = v3.get("markets") if isinstance(v3.get("markets"), dict) else {}
+        prediction = {}
         try:
-            prediction = _probabilities(lh, la)
-        except (TypeError, ValueError, OverflowError):
+            # Snapshot exact live-engine base probabilities before contextual adjustments.
+            for market in ("over_1_5", "over_2_5", "btts"):
+                item = markets.get(market)
+                if not isinstance(item, dict):
+                    raise ValueError("Missing V3 market")
+                yes, no = float(item["probability_yes"]), float(item["probability_no"])
+                if not math.isfinite(yes) or not math.isfinite(no):
+                    raise ValueError("Invalid V3 market probabilities")
+                prediction[market] = {
+                    "probability_yes": round(yes, 2), "probability_no": round(no, 2),
+                    "prediction": str(item.get("prediction") or ("OUI" if yes >= THRESHOLD else "NON")),
+                    "prediction_probability": float(item.get("prediction_probability", max(yes, no))),
+                    "threshold": int(item.get("threshold", THRESHOLD)),
+                }
+            if not math.isfinite(float(lh)) or not math.isfinite(float(la)):
+                raise ValueError("Invalid V3 lambdas")
+        except (TypeError, ValueError, KeyError, OverflowError):
             missing_v3 += 1
             continue
         if mid in indexed:
@@ -139,10 +155,12 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
             "home_team": v2_rec.get("home_team"), "away_team": v2_rec.get("away_team"),
             "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"),
             "snapshot_stage": v2_rec.get("snapshot_stage") or "J-1",
-            "source_type": "v3_goal_predictions_same_fixtures_as_v2",
-            "model": expected.get("model"), "lambda_home": lh, "lambda_away": la,
-            "lambda_total": expected.get("total_expected_goals", float(lh) + float(la)),
-            "threshold": THRESHOLD, "calibration_status": expected.get("calibration_status", "not_calibrated"),
+            "source_type": "v3_live_base_probabilities_same_fixtures_as_v2",
+            "probability_stage": "base_before_context_adjustments",
+            "context_adjustments_archived": False,
+            "model": v3.get("model"), "lambda_home": lh, "lambda_away": la,
+            "lambda_total": v3.get("lambda_total", float(lh) + float(la)),
+            "threshold": THRESHOLD, "calibration_status": v3.get("calibration_status", "not_calibrated"),
             "prediction": prediction,
             "actual": {"home_score": None, "away_score": None},
             "evaluation_status": "pending",
@@ -164,7 +182,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
     payload = {
         "schema_version": 2, "engine": "V3", "model": "v3_snapshot_lambdas_poisson_markets_v1",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "description": "Archive V3 lancée le 2026-12-01 : aucune évaluation rétroactive importée; matchs suivis identiques à l'archive V2 J-1. Lambdas Method C issues de goal-predictions. Marchés +1,5, +2,5 et BTTS, décisions OUI/NON seuil 70 %, modèle non calibré.",
+        "description": "Archive V3 lancée le 2026-12-01 : aucune évaluation rétroactive importée; matchs suivis identiques à l'archive V2 J-1. Lambdas et probabilités de base issus du JSON utilisé par le moteur V3 live. Marchés +1,5, +2,5 et BTTS, décisions OUI/NON seuil 70 %. Les ajustements contextuels (dynamique, repos/fatigue, météo) ne sont pas archivés : les valeurs affichées sont les probabilités de base, non les probabilités V3 finales. Modèle non calibré.",
         "markets": ["over_1_5", "over_2_5", "btts"], "threshold": THRESHOLD,
         "calibration_status": "not_calibrated", "records": records,
         "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now,
