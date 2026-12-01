@@ -129,7 +129,7 @@ def probe_recent_pitchapi_lineups(
             }
             latest_path = output_path.parent / "pitchapi" / match_id / "LATEST.json"
             latest_path.parent.mkdir(parents=True, exist_ok=True)
-            latest_path.write_text(json.dumps(latest_record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            latest_path.write_text(json.dumps(latest_record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         except Exception as exc:
             item.update({
                 "status": "collection_error",
