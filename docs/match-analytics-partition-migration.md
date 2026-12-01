@@ -1,0 +1,31 @@
+# Migration match-analytics — Option C
+Date: 2026-12-01
+
+## Architecture implemented
+- Partition by season and competition.
+- Chunks capped at 50 matches, with a target max JSON payload of 450,000 bytes (single match payload can exceed target).
+- Manifest: `data/processed/match-analytics-manifest.json`.
+- Partition root: `data/processed/match-analytics/<season>/<competition>/chunk-NNN.json`.
+- Legacy aggregate `data/processed/match-analytics.json` remains generated for compatibility during migration.
+- Each chunk contains schema_version, competition id/name, season, team summaries (recent match IDs filtered to the partition), and match records.
+- Manifest records partition season/competition, paths, match counts and file sizes.
+
+## Consumer and publication links verified
+1. Producer: `src/pronofoot/match_analytics.py` now writes partitions and manifest.
+2. Orchestrator: `src/pronofoot/cli.py` calls the partition writer after legacy collection.
+3. Historical workflow: `.github/workflows/pitchapi-historical.yml` stages the manifest and partition directory alongside legacy JSON.
+4. Public publication: `.github/workflows/publish-site-status.yml` copies manifest and chunk directory into the interface repository and stages them for publication.
+5. Frontend consumer: `PronoFoot-AI-interface/scripts/display/matches.js` loads manifest/chunks first, reconstructs the legacy in-memory shape used by the existing renderer, and falls back to `data/match-analytics.json` if partition load fails.
+6. Existing renderer index continues consuming the normalized `competitions` shape; statistics and Tirs accordion remain connected.
+
+## Migration safety
+- Legacy JSON remains generated and published.
+- Frontend supports new format and legacy fallback.
+- No analytics records are intentionally deleted; chunks are rebuilt from current aggregate on each collection.
+- Stale chunk directory is removed before rebuild to avoid orphan chunk files.
+
+## Verification limitations
+- Changes are committed to GitHub, but this environment cannot execute the private repository's pytest suite or browser tests directly.
+- A pytest test was added to verify 51 matches split into 50+1, manifest counts, season data, and no loss/duplication in reconstructed match IDs.
+- GitHub Actions tests are expected to run on push; final validation requires checking the Actions run.
+- Browser validation remains required after publication.
