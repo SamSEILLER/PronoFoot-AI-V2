@@ -96,46 +96,61 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
     from pronofoot.status import ROOT
     base = Path(root) if root is not None else ROOT
     current = (now or datetime.now(UTC)).astimezone(UTC)
-    source_file = base / (source_path or SOURCE)
-    source = _read(source_file, {})
     archive_file = base / (archive_path or ARCHIVE)
     old = _read(archive_file, {})
     indexed = {}
+
+    # Preserve evaluated V3 history, but remove stale pending snapshots from
+    # the experimental source. Upcoming fixtures must match V2's J-1 archive.
     for rec in old.get("records", []) if isinstance(old, dict) else []:
-        if isinstance(rec, dict) and rec.get("match_id"):
+        if not isinstance(rec, dict) or not rec.get("match_id"):
+            continue
+        if rec.get("evaluation_status") == "evaluated":
             indexed[str(rec["match_id"])] = rec
 
-    imported = 0
-    source_records = source.get("records", []) if isinstance(source, dict) else []
-    for src in source_records:
-        if not isinstance(src, dict) or not src.get("match_id"):
+    v2_archive = _read(base / "data/processed/prediction-history-v2-poisson.json", {})
+    v2_records = v2_archive.get("records", []) if isinstance(v2_archive, dict) else []
+    v2_pending = [
+        rec for rec in v2_records
+        if isinstance(rec, dict) and rec.get("evaluation_status") == "pending"
+    ]
+    goal_payload = _read(base / "data/processed/goal-predictions.json", {})
+    goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
+    created = 0
+    missing_v3 = 0
+
+    for v2_rec in v2_pending:
+        mid = str(v2_rec.get("match_id") or "")
+        if not mid:
             continue
-        mid = str(src["match_id"])
-        if mid in indexed:
+        v3 = goal_matches.get(mid)
+        expected = v3.get("expected_goals") if isinstance(v3, dict) else None
+        if not isinstance(expected, dict) or expected.get("status") != "estimated":
+            missing_v3 += 1
             continue
-        model = src.get("model") if isinstance(src.get("model"), dict) else {}
-        lh, la = model.get("lambda_home"), model.get("lambda_away")
-        if lh is None or la is None:
-            continue
+        lh, la = expected.get("lambda_home"), expected.get("lambda_away")
         try:
             prediction = _probabilities(lh, la)
         except (TypeError, ValueError, OverflowError):
+            missing_v3 += 1
+            continue
+        if mid in indexed:
             continue
         indexed[mid] = {
-            "match_id": mid, "competition_slug": src.get("competition"),
-            "season": src.get("season"), "kickoff_utc": src.get("kickoff_utc"),
-            "home_team": src.get("home_team"), "away_team": src.get("away_team"),
-            "snapshot_at_utc": src.get("snapshot_at_utc"),
-            "snapshot_stage": src.get("snapshot_stage") or "pre_match",
-            "source_type": "v3_snapshot_import",
-            "model": model.get("id"), "lambda_home": lh, "lambda_away": la,
-            "lambda_total": model.get("lambda_total", float(lh) + float(la)),
-            "threshold": THRESHOLD, "calibration_status": model.get("calibration_status", "not_calibrated"),
+            "match_id": mid, "competition_slug": v2_rec.get("competition_slug"),
+            "season": v2_rec.get("season"), "kickoff_utc": v2_rec.get("kickoff_utc"),
+            "home_team": v2_rec.get("home_team"), "away_team": v2_rec.get("away_team"),
+            "snapshot_at_utc": current.isoformat().replace("+00:00", "Z"),
+            "snapshot_stage": v2_rec.get("snapshot_stage") or "J-1",
+            "source_type": "v3_goal_predictions_same_fixtures_as_v2",
+            "model": expected.get("model"), "lambda_home": lh, "lambda_away": la,
+            "lambda_total": expected.get("total_expected_goals", float(lh) + float(la)),
+            "threshold": THRESHOLD, "calibration_status": expected.get("calibration_status", "not_calibrated"),
             "prediction": prediction,
-            "actual": src.get("actual") or {"home_score": None, "away_score": None},
-            "evaluation_status": src.get("evaluation_status") or "pending",
+            "actual": {"home_score": None, "away_score": None},
+            "evaluation_status": "pending",
         }
-        imported += 1
+        created += 1
 
     match_rows = {}
     for file in (base / "data/processed/matches").glob("*.json"):
@@ -150,17 +165,17 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None,
 
     records = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     payload = {
-        "schema_version": 1, "engine": "V3", "model": "v3_snapshot_lambdas_poisson_markets_v1",
+        "schema_version": 2, "engine": "V3", "model": "v3_snapshot_lambdas_poisson_markets_v1",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "description": "Archive V3 : import des snapshots V3 existants, calcul Poisson des marchés +1,5, +2,5 et BTTS avec seuil binaire 70 %. Snapshots pré-match préservés; modèle non calibré.",
+        "description": "Archive V3 : résultats historiques évalués conservés; matchs à venir strictement identiques à l'archive V2 J-1. Lambdas Method C issues de goal-predictions. Marchés +1,5, +2,5 et BTTS, décisions OUI/NON seuil 70 %, modèle non calibré.",
         "markets": ["over_1_5", "over_2_5", "btts"], "threshold": THRESHOLD,
         "calibration_status": "not_calibrated", "records": records,
-        "snapshots_imported_this_run": imported, "evaluated_this_run": evaluated_now,
+        "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now,
+        "pending_v2_matches_without_v3_prediction": missing_v3,
     }
     archive_file.parent.mkdir(parents=True, exist_ok=True)
-    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     return payload
-
 
 def main():
     payload = build_archive()
