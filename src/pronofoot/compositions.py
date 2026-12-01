@@ -75,15 +75,19 @@ def probe_recent_pitchapi_lineups(
     matches_root: Path = Path("data/processed/matches_future"),
     output_path: Path = Path("data/processed/compositions/pitchapi-recent-probe.json"),
     now: datetime | None = None,
-    limit: int = 10,
+    limit: int = 25,
+    max_hours: float = 72,
 ) -> dict[str, Any]:
-    """Sonde les matchs futurs les plus proches sans créer d'instantanés."""
+    """Sonde les matchs proches et conserve une observation LATEST distincte."""
     current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     candidates = []
     for match in _read_future_matches(matches_root):
         match_id = match.get("provider_match_id") or match.get("match_id")
         kickoff = _parse_kickoff(match.get("kickoff_utc"))
         if match_id is None or kickoff is None or kickoff <= current:
+            continue
+        hours_to_kickoff = (kickoff - current).total_seconds() / 3600
+        if hours_to_kickoff > max_hours:
             continue
         candidates.append((kickoff, str(match_id), match))
     candidates.sort(key=lambda item: item[0])
@@ -101,11 +105,31 @@ def probe_recent_pitchapi_lineups(
             payload = client.get_match_lineups(match_id)
             data = _extract_lineup_data(payload)
             has_players = _has_lineup_players(data)
+            status = "players_provided" if has_players else "metadata_only" if data not in (None, [], {}) else "not_provided"
             item.update({
-                "status": "players_provided" if has_players else "metadata_only" if data not in (None, [], {}) else "not_provided",
+                "status": status,
                 "has_players": has_players,
                 "response_data": data,
             })
+            # Dernière observation séparée : aucun instantané historique n'est écrasé.
+            latest_record = {
+                "schema_version": 1,
+                "provider": "PitchAPI",
+                "match_id": match_id,
+                "snapshot": "LATEST",
+                "kickoff_utc": kickoff.isoformat(),
+                "collected_at_utc": current.isoformat(),
+                "competition": match.get("competition"),
+                "home_team": match.get("home_team"),
+                "away_team": match.get("away_team"),
+                "status": "provided" if has_players else status,
+                "lineups": data,
+                "message": None if has_players else "Dernière observation : PitchAPI ne fournit pas encore de listes de joueurs.",
+                "raw_response": payload,
+            }
+            latest_path = output_path.parent / "pitchapi" / match_id / "LATEST.json"
+            latest_path.parent.mkdir(parents=True, exist_ok=True)
+            latest_path.write_text(json.dumps(latest_record, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
         except Exception as exc:
             item.update({
                 "status": "collection_error",
@@ -316,8 +340,8 @@ def build_public_compositions(
 
 def main() -> None:
     probe_report = None
-    if os.getenv("PITCHAPI_PROBE_RECENT", "").strip().lower() in {"1", "true", "yes"}:
-        probe_report = probe_recent_pitchapi_lineups()
+    # La sonde proche du coup d'envoi est activée à chaque collecte automatisée.
+    probe_report = probe_recent_pitchapi_lineups()
     report = collect_pitchapi_compositions()
     public = build_public_compositions()
     print(json.dumps({
