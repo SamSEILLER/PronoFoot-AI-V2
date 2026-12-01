@@ -70,7 +70,8 @@ def test_v3_discards_legacy_evaluated_and_stale_pending_records(tmp_path):
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     ids = {r["match_id"] for r in result["records"]}
     assert ids == {"new"}
-    assert "stale-pending" not in ids\n    assert "old-evaluated" not in ids
+    assert "stale-pending" not in ids
+    assert "old-evaluated" not in ids
 
 
 def test_missing_v3_prediction_is_not_fabricated(tmp_path):
