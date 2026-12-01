@@ -247,11 +247,9 @@ def run_historical_collection(
         resolved,
         matches_root=processed_root,
         future_root=future_processed_root,
-        output_path=processed_root.parent / "match-analytics.json",
         matches_per_team=10,
     )
     report["match_analytics"] = analytics["summary"]
-    report["match_analytics_file"] = str(processed_root.parent / "match-analytics.json")
     partition_manifest = write_match_analytics_partitions(analytics, output_root=processed_root.parent / "match-analytics", manifest_path=processed_root.parent / "match-analytics-manifest.json")
     report["match_analytics_partitions"] = {"files": partition_manifest["total_files"], "matches": partition_manifest["total_matches"], "manifest_file": str(processed_root.parent / "match-analytics-manifest.json")}
 
