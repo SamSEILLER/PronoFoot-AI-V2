@@ -225,3 +225,77 @@ def collect_recent_match_analytics(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
+
+
+def write_match_analytics_partitions(
+    analytics: dict[str, Any],
+    output_root: Path = Path("data/processed/match-analytics"),
+    manifestPath: Path = Path("data/processed/match-analytics-manifest.json"),
+    maxMatchesPerChunk: int = 50,
+    maxBytesPerChunk: int = 450_000,
+) -> dict[str, Any]:
+    """Write season/competition partitions with bounded chunks and a manifest.
+
+    The legacy aggregate remains untouched for backward compatibility.
+    """
+    import re
+    import shutil
+
+    if maxMatchesPerChunk < 1 or maxBytesPerChunk < 10_000:
+        raise ValueError("Chunk limits are too small or invalid.")
+    if outputRoot.exists():
+        shutil.rmtree(outputRoot)
+    outputRoot.mkdir(parents=True, exist_ok=True)
+
+    partitions = []
+    totalFiles = 0
+    totalMatches = 0
+    competitions = analytics.get("competitions", [])
+    for competition in competitions if isinstance(competitions, list) else []:
+        compId = str(competition.get("id") or "unknown")
+        compName = str(competition.get("name") or compId)
+        matches = competition.get("matches", [])
+        if not isinstance(matches, list):
+            continue
+        seasons = sorted({str(item.get("season") or "unknown") for item in matches if isinstance(item, dict)})
+        teams = competition.get("teams", [])
+        for season in seasons:
+            seasonMatches = [item for item in matches if isinstance(item, dict) and str(item.get("season") or "unknown") == season]
+            matchIds = {str(item.get("match_id")) for item in seasonMatches if item.get("match_id") is not None}
+            seasonTeams = []
+            for team in teams if isinstance(teams, list) else []:
+                recentIds = [str(mid) for mid in team.get("recent_match_ids", []) if str(mid) in matchIds]
+                if recentIds:
+                    seasonTeams.append({**team, "recent_match_ids": recentIds})
+            slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", compId).strip("-") or "unknown"
+            seasonSlug = re.sub(r"[^a-zA-Z0-9._-]+", "-", season).strip("-") or "unknown"
+            base = outputRoot / seasonSlug / slug
+            chunks, current = [], []
+            for record in seasonMatches:
+                trial = current + [record]
+                trialPayload = {"schema_version": 1, "competition": {"id": compId, "name": compName}, "season": season, "teams": seasonTeams, "matches": trial}
+                trialSize = len(json.dumps(trialPayload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+                if current and (len(trial) > maxMatchesPerChunk or trialSize > maxBytesPerChunk):
+                    chunks.append(current)
+                    current = [record]
+                else:
+                    current = trial
+            if current:
+                chunks.append(current)
+            files = []
+            for index, chunk in enumerate(chunks, start=1):
+                relative = Path(seasonSlug) / slug / f"chunk-{index:03d}.json"
+                destination = outputRoot / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                payload = {"schema_version": 1, "competition": {"id": compId, "name": compName}, "season": season, "teams": seasonTeams, "matches": chunk}
+                destination.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+                size = destination.stat().st_size
+                files.append({"path": relative.as_posix(), "matches": len(chunk), "size_bytes": size})
+                totalFiles += 1
+                totalMatches += len(chunk)
+            if files:
+                partitions.append({"season": season, "competition_id": compId, "competition_name": compName, "files": files})
+    manifest = {"schema_version": 1, "provider": analytics.get("provider"), "generated_at_utc": analytics.get("generated_at_utc"), "total_matches": totalMatches, "total_files": totalFiles, "partitions": partitions}
+    manifestPath.parent.mkdir(parents=True, exist_ok=True)
+    manifestPath.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return manifest
