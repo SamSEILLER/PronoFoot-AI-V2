@@ -184,3 +184,16 @@ def test_partition_writer_chunks_matches_and_builds_manifest(tmp_path):
         assert payload["season"] == "2026/2027"
     assert [item["match_id"] for item in recovered] == [item["match_id"] for item in matches]
     assert json.loads(manifest_path.read_text(encoding="utf-8"))["total_files"] == 2
+
+
+
+def test_collect_analytics_does_not_write_aggregate_by_default(tmp_path):
+    past_root = tmp_path / "past"
+    future_root = tmp_path / "future"
+    past_root.mkdir()
+    future_root.mkdir()
+    result = collect_recent_match_analytics(
+        FakeClient(), [], matches_root=past_root, future_root=future_root,
+    )
+    assert result["competitions"] == []
+    assert not (tmp_path / "match-analytics.json").exists()
