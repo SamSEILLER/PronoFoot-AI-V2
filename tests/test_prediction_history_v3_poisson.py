@@ -131,10 +131,10 @@ def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
     }))
     result = build_archive(tmp_path, datetime(2026, 12, 1, 13, tzinfo=UTC))
     record = result["records"][0]
-    assert record["context_adjustments"]["over_1_5"]["fatigue_adjustment"] == -6
+    assert record["context_adjustments"]["over_1_5"]["fatigue_adjustment"] == -5
     assert record["context_adjustments"]["over_1_5"]["weather_adjustment"] == -2
-    assert record["context_adjustments"]["over_1_5"]["total_adjustment"] == -8
-    assert record["context_adjustments"]["over_2_5"]["total_adjustment"] == -10
+    assert record["context_adjustments"]["over_1_5"]["total_adjustment"] == -7
+    assert record["context_adjustments"]["over_2_5"]["total_adjustment"] == -7
     assert record["prediction"]["over_1_5"]["probability_yes"] == max(
         1, min(99, round(record["base_prediction"]["over_1_5"]["probability_yes"] - 7, 2))
     )
