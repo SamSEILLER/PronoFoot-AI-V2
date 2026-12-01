@@ -57,6 +57,24 @@ def _probabilities(lambda_home: Any, lambda_away: Any) -> dict[str, dict[str, fl
 
 
 def _evaluate(record: dict, rows: list[dict]) -> bool:
+    actual = record.get("actual") if isinstance(record.get("actual"), dict) else {}
+    hs, away = actual.get("home_score"), actual.get("away_score")
+    # Imported V3 snapshots may already contain final scores; calculate market
+    # evaluations from those scores without changing the original snapshot.
+    if _valid_score(hs) and _valid_score(away):
+        results = {
+            "over_1_5": "OUI" if hs + away >= 2 else "NON",
+            "over_2_5": "OUI" if hs + away >= 3 else "NON",
+            "btts": "OUI" if hs >= 1 and away >= 1 else "NON",
+        }
+        record["evaluation"] = {
+            market: {"actual": outcome, "prediction": record["prediction"][market]["prediction"],
+                     "success": record["prediction"][market]["prediction"] == outcome}
+            for market, outcome in results.items()
+        }
+        record["evaluation_status"] = "evaluated"
+        return True
+
     if record.get("evaluation_status") == "evaluated":
         return False
     mid = str(record.get("match_id") or "")
@@ -70,20 +88,8 @@ def _evaluate(record: dict, rows: list[dict]) -> bool:
         if status not in FINISHED_STATUSES or not (_valid_score(hs) and _valid_score(away)):
             return False
         record["actual"] = {"home_score": hs, "away_score": away}
-        record["evaluation_status"] = "evaluated"
-        actuals = {
-            "over_1_5": "OUI" if hs + away >= 2 else "NON",
-            "over_2_5": "OUI" if hs + away >= 3 else "NON",
-            "btts": "OUI" if hs >= 1 and away >= 1 else "NON",
-        }
-        record["evaluation"] = {
-            market: {"actual": actual, "prediction": record["prediction"][market]["prediction"],
-                     "success": record["prediction"][market]["prediction"] == actual}
-            for market, actual in actuals.items()
-        }
-        return True
+        return _evaluate(record, [])
     return False
-
 
 def build_archive(root: Path | str | None = None, now: datetime | None = None,
                  archive_path: Path | None = None, source_path: Path | None = None) -> dict:
