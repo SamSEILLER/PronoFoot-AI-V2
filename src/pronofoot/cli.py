@@ -251,7 +251,8 @@ def run_historical_collection(
         matches_per_team=10,
     )
     report["match_analytics"] = analytics["summary"]
-    report["match_analytics_file"] = str(processed_root.parent / "match-analytics.json")\n    partition_manifest = write_match_analytics_partitions(analytics, output_root=processed_root.parent / "match-analytics", manifest_path=processed_root.parent / "match-analytics-manifest.json")\n    report["match_analytics_partitions"] = {"files": partition_manifest["total_files"], "matches": partition_manifest["total_matches"], "manifest_file": str(processed_root.parent / "match-analytics-manifest.json")}
+    report["match_analytics_file"] = str(processed_root.parent / "match-analytics.json")
+    partition_manifest = write_match_analytics_partitions(analytics, output_root=processed_root.parent / "match-analytics", manifest_path=processed_root.parent / "match-analytics-manifest.json")\n    report["match_analytics_partitions"] = {"files": partition_manifest["total_files"], "matches": partition_manifest["total_matches"], "manifest_file": str(processed_root.parent / "match-analytics-manifest.json")}
 
     summary_path = processed_root.parent / "collection_report.json"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
