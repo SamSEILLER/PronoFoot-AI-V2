@@ -92,7 +92,7 @@ def collect_recent_match_analytics(
     competitions: list[dict[str, Any]],
     matches_root: Path = Path("data/processed/matches"),
     future_root: Path = Path("data/processed/matches_future"),
-    output_path: Path = Path("data/processed/match-analytics.json"),
+    output_path: Path | None = None,
     matches_per_team: int = 10,
 ) -> dict[str, Any]:
     """Collecte stats et tirs pour les 10 derniers matchs de chaque équipe à venir.
@@ -222,8 +222,9 @@ def collect_recent_match_analytics(
             "matches": match_results,
         })
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if output_path is not None:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     return result
 
 
@@ -234,10 +235,7 @@ def write_match_analytics_partitions(
     max_matches_per_chunk: int = 50,
     max_bytes_per_chunk: int = 450_000,
 ) -> dict[str, Any]:
-    """Write season/competition partitions with bounded chunks and a manifest.
-
-    The legacy aggregate remains untouched for backward compatibility.
-    """
+    """Write season/competition partitions with bounded chunks and a manifest."""
     import re
     import shutil
 
