@@ -114,7 +114,9 @@ def _load_analytics(base: Path) -> dict[str, dict]:
             for team in chunk.get("teams", []):
                 tid = str(team.get("team_id") or "")
                 if tid:
-                    teams[tid] = {"name": team.get("team_name") or team.get("name"), "recent_match_ids": team.get("recent_match_ids") or []}
+                    existing = teams.get(tid) or {"name": team.get("team_name") or team.get("name"), "recent_match_ids": []}
+                    existing["recent_match_ids"] = list(dict.fromkeys([*(existing.get("recent_match_ids") or []), *(team.get("recent_match_ids") or [])]))
+                    teams[tid] = existing
             for match in chunk.get("matches", []):
                 mid = str(match.get("match_id") or "")
                 if mid:
