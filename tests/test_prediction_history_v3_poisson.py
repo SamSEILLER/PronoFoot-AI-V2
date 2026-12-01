@@ -62,7 +62,10 @@ def test_v3_pending_fixture_set_matches_v2_exactly(tmp_path):
     pending = [r for r in result["records"] if r["evaluation_status"] == "pending"]
     assert {r["match_id"] for r in pending} == set(ids)
     assert result["snapshots_created_this_run"] == 3
-    assert all(set(r["prediction"]) == {"over_1_5", "over_2_5", "btts"} for r in pending)\n    assert all(r["context_adjustments_archived"] is True for r in pending)\n    assert all(r["probability_stage"] == "final_after_context_adjustments" for r in pending)\n    assert all(r["context_adjustments"][market]["total_adjustment"] == 0 for r in pending for market in ("over_1_5", "over_2_5", "btts"))
+    assert all(set(r["prediction"]) == {"over_1_5", "over_2_5", "btts"} for r in pending)
+    assert all(r["context_adjustments_archived"] is True for r in pending)
+    assert all(r["probability_stage"] == "final_after_context_adjustments" for r in pending)
+    assert all(r["context_adjustments"][market]["total_adjustment"] == 0 for r in pending for market in ("over_1_5", "over_2_5", "btts"))
 
 
 def test_v3_discards_legacy_evaluated_and_stale_pending_records(tmp_path):
