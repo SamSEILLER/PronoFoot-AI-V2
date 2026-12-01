@@ -214,9 +214,6 @@ jobs:
           cp data/processed/prediction-history-v2-poisson.json public-site/data/prediction-history-v2-poisson.json
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
           cp data/processed/odds_latest.json public-site/data/odds_latest.json
-          if [ -s data/processed/match-analytics.json ]; then
-            cp data/processed/match-analytics.json public-site/data/match-analytics.json
-          fi
           if [ -s data/processed/match-analytics-manifest.json ]; then
             cp data/processed/match-analytics-manifest.json public-site/data/match-analytics-manifest.json
             rm -rf public-site/data/match-analytics
@@ -234,7 +231,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json data/compositions.json data/player-availability.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
-          if [ -f data/match-analytics.json ]; then git add data/match-analytics.json; fi
           if [ -f data/match-analytics-manifest.json ]; then git add data/match-analytics-manifest.json data/match-analytics/; fi
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
