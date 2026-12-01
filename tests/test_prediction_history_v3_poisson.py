@@ -29,6 +29,15 @@ def _write_inputs(tmp_path, v2_records, goal_matches):
     (p / "matches").mkdir(parents=True)
     (p / "prediction-history-v2-poisson.json").write_text(json.dumps({"records": v2_records}))
     (p / "goal-predictions.json").write_text(json.dumps({"matches": goal_matches}))
+    live_matches = {}
+    for mid, record in goal_matches.items():
+        expected = record.get("expected_goals", {})
+        if expected.get("status") != "estimated":
+            continue
+        lh, la = expected.get("lambda_home", 1.5), expected.get("lambda_away", 1.0)
+        markets = _probabilities(lh, la)
+        live_matches[mid] = {"status": "available", "model": "method_c_test", "lambda_home": lh, "lambda_away": la, "lambda_total": expected.get("total_expected_goals", lh + la), "calibration_status": "not_calibrated", "markets": markets}
+    (p / "over-under-v2-predictions.json").write_text(json.dumps({"matches": live_matches}))
     return p
 
 
