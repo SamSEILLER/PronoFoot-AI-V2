@@ -187,17 +187,17 @@ def test_v3_bootstraps_all_missing_v2_history_once_with_explicit_provenance(tmp_
 
 
 
-def test_dynamic_points_apply_revised_over_scale_after_defense_inversion():
+def test_dynamic_points_apply_common_market_oriented_scale():
     # The stored defense describes actual defensive quality; Over interprets it inversely.
     cases = [
-        ("favorable", "défavorable", 4),   # weak defense favors goal totals
+        ("favorable", "favorable", 4),   # weak defense favors goal totals
         ("favorable", "neutre", 2),
-        ("neutre", "défavorable", 2),
-        ("défavorable", "favorable", -4),  # strong defense hurts goal totals
+        ("neutre", "favorable", 2),
+        ("défavorable", "défavorable", -4),  # strong defense hurts goal totals
         ("défavorable", "neutre", -2),
-        ("neutre", "favorable", -2),
-        ("favorable", "favorable", -1),
-        ("défavorable", "défavorable", -1),
+        ("neutre", "défavorable", -2),
+        ("favorable", "défavorable", -1),
+        ("défavorable", "favorable", -1),
         ("neutre", "neutre", 0),
     ]
     for offense, stored_defense, expected in cases:
@@ -208,14 +208,14 @@ def test_dynamic_points_apply_revised_over_scale_after_defense_inversion():
 
 def test_dynamic_points_use_same_scale_for_all_markets_and_insufficient_signals():
     cases = [
-        ("favorable", "défavorable", 4),
+        ("favorable", "favorable", 4),
         ("favorable", "neutre", 2),
-        ("neutre", "défavorable", 2),
-        ("défavorable", "favorable", -4),
+        ("neutre", "favorable", 2),
+        ("défavorable", "défavorable", -4),
         ("défavorable", "neutre", -2),
-        ("neutre", "favorable", -2),
-        ("favorable", "favorable", -1),
-        ("défavorable", "défavorable", -1),
+        ("neutre", "défavorable", -2),
+        ("favorable", "défavorable", -1),
+        ("défavorable", "favorable", -1),
         ("neutre", "neutre", 0),
     ]
     insufficient = {"status": "insufficient", "offense": "favorable", "defense": "défavorable"}
@@ -246,12 +246,13 @@ def test_shared_offense_diagnostic_neutralizes_conflicting_goals_and_xg():
     assert _shared_signal(0.40, 0.30, 0.25, 0.20) == "favorable"
 
 
-def test_shared_defense_diagnostic_uses_conceded_goals_and_xga_consistently():
-    # Defense is intrinsically favorable when both conceded goals and xGA fall.
-    assert _shared_signal(-0.20, -0.30, 0.15, 0.15, inverse=True) == "favorable"
-    assert _shared_signal(0.30, 0.25, 0.15, 0.15, inverse=True) == "défavorable"
+def test_shared_defense_diagnostic_is_market_oriented():
+    # Falling conceded goals and xGA mean a stronger defense: unfavorable to goals.
+    assert _shared_signal(-0.20, -0.30, 0.15, 0.15) == "défavorable"
+    # Rising conceded goals and xGA mean a leakier defense: favorable to goals.
+    assert _shared_signal(0.30, 0.25, 0.15, 0.15) == "favorable"
     # Conflicting defensive indicators are neutral.
-    assert _shared_signal(-0.30, 0.25, 0.15, 0.15, inverse=True) == "neutre"
+    assert _shared_signal(-0.30, 0.25, 0.15, 0.15) == "neutre"
 
 
 def test_shared_diagnostic_uses_single_available_indicator_and_neutral_band():
