@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -115,16 +116,23 @@ def _dynamic_points(diag: dict, market: str = "btts") -> int:
     return common_scale.get((offense, defense), 0)
 
 
+def _normalize_team_key(value: str) -> str:
+    normalized = unicodedata.normalize("NFKD", str(value or "").casefold())
+    return " ".join("".join(ch for ch in normalized if not unicodedata.combining(ch)).split())
+
+
 def _fatigue(team_name: str, kickoff: datetime, recent_form: dict) -> dict:
-    rows = (recent_form.get("teams") or {}).get(team_name.lower(), {}).get("matches") or []
+    teams = recent_form.get("teams") or {}
+    target = _normalize_team_key(team_name)
+    team_data = next((value for key, value in teams.items() if _normalize_team_key(key) == target), {})
+    rows = team_data.get("matches") or []
     dates = [d for row in rows if (d:=_dt(row.get("date"))) and d<kickoff]
     last = max(dates) if dates else None
     rest = (kickoff-last).days if last else None
     n7 = sum(1 for d in dates if (kickoff-d).total_seconds()<=7*86400)
-    n14 = sum(1 for d in dates if (kickoff-d).total_seconds()<=14*86400)
-    category = "indisponible" if rest is None else "élevée" if rest<=2 or n7>=3 or n14>=4 else "réduite" if rest<=4 or n7>=2 or n14>=3 else "repos favorable" if 5<=rest<=7 and n7<=1 and n14<=2 else "normal"
+    category = "indisponible" if rest is None else "élevée" if rest<=2 or n7>=3 else "réduite" if rest<=4 or n7>=2 else "repos favorable" if 5<=rest<=7 and n7<=1 else "normal"
     points = -3 if category=="élevée" else -2 if category=="réduite" else 1.5 if category=="repos favorable" and rest>=6 else 1 if category=="repos favorable" else 0
-    return {"category":category,"rest_days":rest,"matches_7d":n7,"matches_14d":n14,"points":points}
+    return {"category":category,"rest_days":rest,"matches_7d":n7,"points":points}
 
 
 def _weather_adjustment(match_id: str, kickoff: datetime, market: str, base: Path, now: datetime) -> dict:
