@@ -86,13 +86,6 @@ def _historical_records(base: Path) -> dict[str, dict]:
             }
             if record.get("actual"):
                 target["actual"] = record["actual"]
-    for target in combined.values():
-        for engine in ("v1", "v2", "v3"):
-            target["engines"].setdefault(engine, {
-                "prediction": None,
-                "calculation_status": "unavailable",
-                "reason": "no_historical_snapshot_for_engine",
-            })
     return combined
 
 
@@ -209,6 +202,14 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                                            "reason": "v2_base_probabilities_unavailable"}
 
         created_future += 1
+
+    for record in records.values():
+        for engine in ("v1", "v2", "v3"):
+            record["engines"].setdefault(engine, {
+                "prediction": None,
+                "calculation_status": "unavailable",
+                "reason": "no_historical_snapshot_or_future_source",
+            })
 
     ordered = sorted(records.values(), key=lambda item: str(item.get("kickoff_utc") or ""), reverse=False)
     payload = {
