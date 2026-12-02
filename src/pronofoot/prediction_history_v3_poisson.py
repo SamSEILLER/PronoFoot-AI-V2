@@ -149,24 +149,23 @@ def _weather_adjustment(match_id: str, kickoff: datetime, market: str, base: Pat
         nonlocal points
         points+=amount; reasons.append({"reason":reason,"points":amount})
     precip=hour.get("precipitation",hour.get("rain",0))
-    if _finite(precip): add("Pluie forte",-2) if float(precip)>=5 else add("Pluie significative",-1) if float(precip)>=2 else None
+    if _finite(precip): add("Pluie forte",-4) if float(precip)>=5 else add("Pluie significative",-2) if float(precip)>=2 else None
     wind,gust=hour.get("wind_speed_10m"),hour.get("wind_gusts_10m")
-    if _finite(wind) and float(wind)>=30:add("Vent soutenu",-1.5)
-    if _finite(gust) and float(gust)>=50:add("Rafales fortes",-2)
+    if _finite(wind) and float(wind)>=30:add("Vent soutenu",-2)
+    if _finite(gust) and float(gust)>=50:add("Rafales fortes",-4)
     snow=hour.get("snowfall")
-    if _finite(snow) and float(snow)>0:add("Neige",-1.5)
+    if _finite(snow) and float(snow)>0:add("Neige",-4)
     code=hour.get("weather_code")
-    if _finite(code) and int(code) in (45,48):add("Brouillard dense",-0.75)
-    if _finite(code) and int(code)>=95:add("Orage sévère",-2)
+    if _finite(code) and int(code) in (45,48):add("Brouillard dense",-2)
+    if _finite(code) and int(code)>=95:add("Orage sévère",-4)
     temps=[float(v) for v in (hour.get("temperature_2m"),hour.get("apparent_temperature")) if _finite(v)]
     if temps:
         heat=max(temps); cold=min(temps)
-        if heat>=35:add("Chaleur extrême",-1 if market=="over_1_5" else -2 if market=="over_2_5" else -1.5)
-        elif heat>=30:add("Forte chaleur",-0.5 if market=="over_1_5" else -1)
-        if cold<=0:add("Froid extrême",-1 if market=="over_1_5" else -1.5 if market=="over_2_5" else -1)
-        elif cold<=4:add("Froid marqué",-0.5)
-    cap={"over_1_5":2,"over_2_5":4,"btts":3.5}[market]
-    return {"valid":True,"points":max(-cap,min(0,points)),"reasons":reasons,"forecast_hour":hour}
+        if heat>=35:add("Chaleur extrême",-4)
+        elif heat>=30:add("Forte chaleur",-2)
+        if cold<=0:add("Froid extrême",-4)
+        elif cold<=4:add("Froid marqué",-2)
+    return {"valid":True,"points":max(-8,min(0,points)),"reasons":reasons,"forecast_hour":hour}
 
 
 def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: datetime, base: Path, now: datetime,
