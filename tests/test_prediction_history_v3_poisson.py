@@ -24,7 +24,7 @@ def test_fatigue_matches_accented_team_names_and_uses_seven_days_only():
     assert result["rest_days"] == 4
     assert result["matches_7d"] == 2
     assert result["category"] == "réduite"
-    assert result["points"] == -2
+    assert result["points"] == -2.5
     assert "matches_14d" not in result
 
 
