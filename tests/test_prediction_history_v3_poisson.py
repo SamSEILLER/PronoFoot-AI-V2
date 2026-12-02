@@ -2,7 +2,8 @@ import json
 import math
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _shared_signal
+from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points
+from pronofoot.team_diagnostics import shared_signal
 
 
 def test_dynamic_points_uses_canonical_goal_potential_defense_signal():
@@ -258,7 +259,7 @@ def test_dynamic_adjustment_cap_is_plus_or_minus_eight_for_all_markets():
 
 def test_shared_offense_diagnostic_neutralizes_conflicting_goals_and_xg():
     # Real Sociedad / Real Madrid example: goals down, xG up.
-    assert _shared_signal(-1.20, 0.44, 0.25, 0.20) == "neutre"
+    assert shared_signal(-1.20, 0.44, 0.25, 0.20) == "neutre"
     assert _shared_signal(-0.40, 0.72, 0.25, 0.20) == "neutre"
     assert _shared_signal(-0.40, -0.30, 0.25, 0.20) == "défavorable"
     assert _shared_signal(0.40, 0.30, 0.25, 0.20) == "favorable"
