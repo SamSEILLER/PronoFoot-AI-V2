@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from .team_diagnostics import calculate_team_diagnostic, shared_signal
+from .team_diagnostics import shared_signal
 
 ARCHIVE = Path("data/processed/prediction-history-v3-poisson.json")
 SOURCE = Path("data/processed/prediction-history-v3.json")
@@ -135,12 +135,6 @@ def _shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_
     if inverse and result in {"favorable", "défavorable"}:
         return "défavorable" if result == "favorable" else "favorable"
     return result
-
-
-def _team_context(team_id: str, team_name: str, competition: str, season: str, kickoff: datetime,
-                  analytics: dict[str, dict]) -> dict:
-    """Compatibilité historique ; le calcul est externalisé dans team_diagnostics."""
-    return calculate_team_diagnostic(team_id, team_name, competition, season, kickoff, analytics)
 
 
 def _dynamic_points(diag: dict, market: str = "btts") -> int:
