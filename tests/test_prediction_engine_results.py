@@ -23,9 +23,35 @@ def test_historical_engine_statuses_are_normalized(tmp_path):
     assert engines["v2"]["calculation_status"] == "available"
     assert engines["v3"]["calculation_status"] == "available"
     assert engines["v3"]["prediction"] == probabilities
+    assert engines["v3"]["team_diagnostics"] is None
 
 
 def test_prediction_status_marks_partial_and_unavailable():
     one_market = {"over_1_5": {"probability_yes": 70, "probability_no": 30}}
     assert _prediction_status(one_market, "v2") == "partial"
     assert _prediction_status({}, "v3") == "unavailable"
+
+
+def test_historical_v3_team_diagnostics_are_exposed_from_archived_context(tmp_path):
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    diagnostics = [
+        {"status": "ok", "offense": "neutre", "defense": "favorable"},
+        {"status": "ok", "offense": "défavorable", "defense": "neutre"},
+    ]
+    record = {
+        "match_id": "match-v3",
+        "kickoff_utc": "2026-01-01T12:00:00Z",
+        "home_team": "Home",
+        "away_team": "Away",
+        "prediction": {},
+        "context_adjustments": {
+            market: {"team_diagnostics": diagnostics}
+            for market in ("over_1_5", "over_2_5", "btts")
+        },
+    }
+    (processed / "prediction-history-v3-poisson.json").write_text(
+        json.dumps({"records": [record]}), encoding="utf-8"
+    )
+    result = _historical_records(tmp_path)["match-v3"]["engines"]["v3"]
+    assert result["team_diagnostics"] == diagnostics
