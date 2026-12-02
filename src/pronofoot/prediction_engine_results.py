@@ -143,6 +143,11 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     diagnostics_by_match = diagnostics_payload.get("matches", {}) if isinstance(diagnostics_payload, dict) else {}
 
     records = _historical_records(base, diagnostics_by_match)
+    # "historical" describes the match date, not which archive supplied it.
+    # A pending J-1 V3 snapshot remains a future match until kickoff.
+    for record in records.values():
+        kickoff = _dt(record.get("kickoff_utc"))
+        record["historical"] = bool(kickoff and kickoff <= current)
     future_ids: set[str] = set()
     for mid, item in goal_matches.items():
         kickoff = _dt(item.get("kickoff_utc")) if isinstance(item, dict) else None
