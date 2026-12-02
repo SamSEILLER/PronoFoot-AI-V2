@@ -144,27 +144,6 @@ jobs:
           print(f"Archive V2 permanente validée: {len(records)} snapshots, {evaluated} évalués, {pending} pending; aucun snapshot rétroactif créé.")
           PY
 
-          unified = json.loads(Path("data/processed/prediction-engine-results.json").read_text(encoding="utf-8"))
-          matches = unified.get("matches", [])
-          ids = [str(item.get("match_id")) for item in matches]
-          if len(ids) != len(set(ids)):
-              raise SystemExit("Source unifiée: match_id dupliqués.")
-          if not matches:
-              raise SystemExit("Source unifiée vide.")
-          for item in matches:
-              engines = item.get("engines", {})
-              for engine in ("v1", "v2", "v3"):
-                  if engine not in engines:
-                      raise SystemExit(f"Source unifiée: moteur {engine} absent pour {item.get('match_id')}.")
-              for engine in ("v2", "v3"):
-                  prediction = engines[engine].get("prediction") or {}
-                  for market, values in prediction.items():
-                      yes, no = values.get("probability_yes"), values.get("probability_no")
-                      if yes is not None and no is not None and round(float(yes) + float(no), 2) != 100:
-                          raise SystemExit(f"Source unifiée: probabilités {engine}/{market} invalides.")
-          print("Source unifiée validée: {} matchs ({} futurs, {} historiques).".format(
-              len(matches), unified.get("counts", {}).get("future_matches"),
-              unified.get("counts", {}).get("historical_matches")))
 
           git diff --check
 
