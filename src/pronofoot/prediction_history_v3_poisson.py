@@ -285,13 +285,16 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     old_records=old_archive.get("records",[]) if isinstance(old_archive,dict) else []
     indexed={str(rec.get("match_id")):rec for rec in old_records
              if isinstance(rec,dict) and rec.get("match_id")}
-    v2_pending=[rec for rec in v2_records if isinstance(rec,dict) and rec.get("evaluation_status")=="pending"]
+    # Include snapshots created by V2 in this same workflow run even if V2
+    # immediately evaluated them from a final score. Otherwise V3 misses them.
+    created_v2_ids={str(mid) for mid in v2_archive.get("snapshot_ids_created_this_run", [])} if isinstance(v2_archive,dict) else set()
+    v2_candidates=[rec for rec in v2_records if isinstance(rec,dict) and (rec.get("evaluation_status")=="pending" or str(rec.get("match_id") or "") in created_v2_ids)]
     v3_payload=_read(base/"data/processed/over-under-v2-predictions.json",{})
     v3_matches=v3_payload.get("matches",{}) if isinstance(v3_payload,dict) else {}
     recent_form=_read(base/"data/processed/recent-form.json",{})
     analytics=_load_analytics(base)
     created=0; missing_v3=0
-    for v2_rec in v2_pending:
+    for v2_rec in v2_candidates:
         mid=str(v2_rec.get("match_id") or "")
         if not mid or mid in indexed:continue
         v3=v3_matches.get(mid)
