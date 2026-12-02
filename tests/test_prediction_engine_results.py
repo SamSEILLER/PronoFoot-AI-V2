@@ -53,7 +53,7 @@ def test_historical_v3_team_diagnostics_are_exposed_from_archived_context(tmp_pa
     (processed / "prediction-history-v3-poisson.json").write_text(
         json.dumps({"records": [record]}), encoding="utf-8"
     )
-    result = _historical_records(tmp_path)["match-v3"]["engines"]["v3"]
+    result = _historical_records(tmp_path, {"match-v3": {"teams": diagnostics}})["match-v3"]["engines"]["v3"]
     assert result["team_diagnostics"] == diagnostics
 
 
