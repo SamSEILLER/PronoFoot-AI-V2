@@ -115,6 +115,10 @@ def _historical_records(base: Path) -> dict[str, dict]:
                 "threshold": record.get("threshold", v1.THRESHOLD_V1),
                 "calibration_status": record.get("calibration_status", "descriptive_not_probability" if engine == "v1" else "not_calibrated"),
                 "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
+                "team_diagnostics": (
+                    record.get("context_adjustments", {}).get("over_1_5", {}).get("team_diagnostics")
+                    if engine == "v3" and isinstance(record.get("context_adjustments"), dict) else None
+                ),
                 "probability_stage": record.get("probability_stage") if engine == "v3" else None,
                 "context_adjustments_archived": record.get("context_adjustments_archived") if engine == "v3" else None,
             }
@@ -206,6 +210,14 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                                            "reason": poisson.get("reason", "prediction_not_available")}
 
         if "v3" not in record["engines"]:
+            # The single authoritative team diagnostics are computed once here
+            # and exposed to both V3 markets and the interface's team statistics.
+            team_diagnostics = [
+                v3._team_context(str(home_id or ""), str(source.get("home_team") or poisson.get("home_team") or ""),
+                                 comp, season, kickoff, analytics),
+                v3._team_context(str(away_id or ""), str(source.get("away_team") or poisson.get("away_team") or ""),
+                                 comp, season, kickoff, analytics),
+            ]
             if poisson.get("status") == "available" and isinstance(poisson.get("markets"), dict):
                 match_context = {
                     **source, **poisson,
@@ -218,10 +230,11 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 try:
                     final, breakdown = v3._contextual_predictions(
                         poisson["markets"], match_context, poisson, kickoff, base, current,
-                        recent_form, analytics,
+                        recent_form, analytics, team_diagnostics,
                     )
                     record["engines"]["v3"] = {
                         "prediction": final,
+                        "team_diagnostics": team_diagnostics,
                         "calculation_status": "available",
                         "probability_stage": "final_after_context_adjustments",
                         "context_adjustments": breakdown,
@@ -233,7 +246,8 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                                                "reason": type(exc).__name__}
             else:
                 record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
-                                           "reason": "v2_base_probabilities_unavailable"}
+                                           "reason": "v2_base_probabilities_unavailable",
+                                           "team_diagnostics": team_diagnostics}
 
         created_future += 1
 
