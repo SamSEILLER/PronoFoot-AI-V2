@@ -61,7 +61,8 @@ def test_v3_builds_its_own_j1_fixture_set_without_v2_archive(tmp_path):
     # V2 has a different pending fixture: V3 must ignore this archive queue.
     v2 = [_v2_record("v2-only")]
     goals = {mid: _goal_prediction(mid, 1.4, 1.1) for mid in ids}
-    _write_inputs(tmp_path, v2, goals)
+    p = _write_inputs(tmp_path, v2, goals)
+    (p / "over-under-v2-predictions.json").unlink()
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     pending = [r for r in result["records"] if r["evaluation_status"] == "pending"]
     assert {r["match_id"] for r in pending} == set(ids)
