@@ -188,6 +188,7 @@ jobs:
             echo "Le JSON centralisé est déjà à jour dans le dépôt V2."
           else
             git commit -m "data: recalculate unified V1 V2 V3 prediction results"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
