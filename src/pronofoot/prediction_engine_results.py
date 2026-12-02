@@ -80,12 +80,13 @@ def _prediction_status(markets: Any, engine: str) -> str:
     return "partial" if any(valid) else "unavailable"
 
 
-def _historical_records(base: Path) -> dict[str, dict]:
+def _historical_records(base: Path, diagnostics_by_match: dict | None = None) -> dict[str, dict]:
     sources = {
         "v1": _read(base / "data/processed/prediction-history.json", {}),
         "v2": _read(base / "data/processed/prediction-history-v2-poisson.json", {}),
         "v3": _read(base / "data/processed/prediction-history-v3-poisson.json", {}),
     }
+    diagnostics_by_match = diagnostics_by_match if isinstance(diagnostics_by_match, dict) else {}
     combined: dict[str, dict] = {}
     for engine, payload in sources.items():
         for record in payload.get("records", []) if isinstance(payload, dict) else []:
@@ -116,8 +117,9 @@ def _historical_records(base: Path) -> dict[str, dict]:
                 "calibration_status": record.get("calibration_status", "descriptive_not_probability" if engine == "v1" else "not_calibrated"),
                 "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
                 "team_diagnostics": (
-                    record.get("context_adjustments", {}).get("over_1_5", {}).get("team_diagnostics")
-                    if engine == "v3" and isinstance(record.get("context_adjustments"), dict) else None
+                    (diagnostics_by_match.get(mid) or {}).get("teams")
+                    if engine == "v3" and isinstance(diagnostics_by_match.get(mid), dict)
+                    else record.get("team_diagnostics")
                 ),
                 "probability_stage": record.get("probability_stage") if engine == "v3" else None,
                 "context_adjustments_archived": record.get("context_adjustments_archived") if engine == "v3" else None,
@@ -138,7 +140,8 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
     v2_matches = v2_payload.get("matches", {}) if isinstance(v2_payload, dict) else {}
     recent_form = _read(base / "data/processed/recent-form.json", {})
-    analytics = v3._load_analytics(base)
+    diagnostics_payload = _read(base / "data/processed/team-diagnostics.json", {})
+    diagnostics_by_match = diagnostics_payload.get("matches", {}) if isinstance(diagnostics_payload, dict) else {}
 
     records = _historical_records(base)
     future_ids: set[str] = set()
@@ -210,14 +213,16 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                                            "reason": poisson.get("reason", "prediction_not_available")}
 
         if "v3" not in record["engines"]:
-            # The single authoritative team diagnostics are computed once here
-            # and exposed to both V3 markets and the interface's team statistics.
-            team_diagnostics = [
-                v3._team_context(str(home_id or ""), str(source.get("home_team") or poisson.get("home_team") or ""),
-                                 comp, season, kickoff, analytics),
-                v3._team_context(str(away_id or ""), str(source.get("away_team") or poisson.get("away_team") or ""),
-                                 comp, season, kickoff, analytics),
-            ]
+            # V3 consumes the independent diagnostic feed; it never classifies teams.
+            diagnostic_record = diagnostics_by_match.get(str(mid))
+            team_diagnostics = diagnostic_record.get("teams") if isinstance(diagnostic_record, dict) else None
+            if not isinstance(team_diagnostics, list) or len(team_diagnostics) != 2:
+                team_diagnostics = [
+                    {"status": "insufficient", "offense": "neutral", "defense": "neutral",
+                     "label": "Diagnostics indépendants indisponibles"},
+                    {"status": "insufficient", "offense": "neutral", "defense": "neutral",
+                     "label": "Diagnostics indépendants indisponibles"},
+                ]
             if poisson.get("status") == "available" and isinstance(poisson.get("markets"), dict):
                 match_context = {
                     **source, **poisson,
@@ -230,7 +235,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 try:
                     final, breakdown = v3._contextual_predictions(
                         poisson["markets"], match_context, poisson, kickoff, base, current,
-                        recent_form, analytics, team_diagnostics,
+                        recent_form, {}, team_diagnostics,
                     )
                     record["engines"]["v3"] = {
                         "prediction": final,
