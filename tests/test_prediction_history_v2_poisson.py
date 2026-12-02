@@ -48,6 +48,7 @@ def test_v2_snapshots_only_on_calendar_j_minus_one(tmp_path):
     result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
     assert [r["match_id"] for r in result["records"]]==["j1"]
     assert result["records"][0]["snapshot_stage"]=="J-1"
+    assert result["snapshot_ids_created_this_run"] == ["j1"]
 
 
 def test_archive_prunes_legacy_snapshots_captured_before_j1(tmp_path):
