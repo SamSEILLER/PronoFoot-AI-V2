@@ -2,8 +2,41 @@ import json
 import math
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points
+from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _fatigue
 from pronofoot.team_diagnostics import shared_signal
+
+
+def test_fatigue_matches_accented_team_names_and_uses_seven_days_only():
+    kickoff = datetime(2026, 12, 2, 20, tzinfo=UTC)
+    recent_form = {
+        "teams": {
+            "atletico madrid": {
+                "matches": [
+                    {"date": "2026-11-28T17:30:00Z"},
+                    {"date": "2026-11-25T20:00:00Z"},
+                    {"date": "2026-11-22T20:00:00Z"},
+                    {"date": "2026-10-01T20:00:00Z"},
+                ]
+            }
+        }
+    }
+    result = _fatigue("Atlético Madrid", kickoff, recent_form)
+    assert result["rest_days"] == 4
+    assert result["matches_7d"] == 3
+    assert result["category"] == "élevée"
+    assert result["points"] == -3
+    assert "matches_14d" not in result
+
+
+def test_fatigue_is_unavailable_only_when_no_prior_match_exists():
+    kickoff = datetime(2026, 12, 2, 20, tzinfo=UTC)
+    result = _fatigue("Atlético Madrid", kickoff, {"teams": {}})
+    assert result == {
+        "category": "indisponible",
+        "rest_days": None,
+        "matches_7d": 0,
+        "points": 0,
+    }
 
 
 def test_dynamic_points_uses_canonical_goal_potential_defense_signal():
