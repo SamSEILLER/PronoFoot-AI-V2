@@ -15,7 +15,10 @@ def _v2_record(mid, status="pending", kickoff="2026-12-02T20:00:00Z"):
 
 def _goal_prediction(mid, lh=1.5, la=1.0):
     return {
+        "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": "2026-12-02T20:00:00Z",
         "home_team": f"Home {mid}", "away_team": f"Away {mid}",
+        "home_team_id": f"home-{mid}", "away_team_id": f"away-{mid}",
         "expected_goals": {
             "status": "estimated", "model": "method_c_test",
             "lambda_home": lh, "lambda_away": la,
@@ -53,7 +56,7 @@ def test_probabilities_produce_only_binary_markets():
     assert markets["over_1_5"]["probability_yes"] == round(expected_over15, 2)
 
 
-def test_v3_pending_fixture_set_matches_v2_exactly(tmp_path):
+def test_v3_builds_its_own_j1_fixture_set_without_v2_archive(tmp_path):
     ids = ["m1", "m2", "m3"]
     v2 = [_v2_record(mid) for mid in ids]
     goals = {mid: _goal_prediction(mid, 1.4, 1.1) for mid in ids}
@@ -62,6 +65,7 @@ def test_v3_pending_fixture_set_matches_v2_exactly(tmp_path):
     pending = [r for r in result["records"] if r["evaluation_status"] == "pending"]
     assert {r["match_id"] for r in pending} == set(ids)
     assert result["snapshots_created_this_run"] == 3
+    assert all(r["source_type"] == "v3_live_base_plus_context_recalculated" for r in pending)
     assert all(set(r["prediction"]) == {"over_1_5", "over_2_5", "btts"} for r in pending)
     assert all(r["context_adjustments_archived"] is True for r in pending)
     assert all(r["probability_stage"] == "final_after_context_adjustments" for r in pending)
@@ -87,10 +91,12 @@ def test_v3_preserves_old_evaluated_and_pending_snapshots(tmp_path):
 
 
 def test_missing_v3_prediction_is_not_fabricated(tmp_path):
-    _write_inputs(tmp_path, [_v2_record("missing")], {})
+    missing = _goal_prediction("missing")
+    missing["expected_goals"]["status"] = "unavailable"
+    _write_inputs(tmp_path, [], {"missing": missing})
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     assert result["records"] == []
-    assert result["pending_v2_matches_without_v3_prediction"] == 1
+    assert result["upcoming_matches_without_v3_prediction"] == 1
 
 
 def test_archive_evaluates_final_score_for_same_v2_fixture(tmp_path):
