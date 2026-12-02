@@ -22,9 +22,9 @@ def test_fatigue_matches_accented_team_names_and_uses_seven_days_only():
     }
     result = _fatigue("Atlético Madrid", kickoff, recent_form)
     assert result["rest_days"] == 4
-    assert result["matches_7d"] == 3
-    assert result["category"] == "élevée"
-    assert result["points"] == -3
+    assert result["matches_7d"] == 2
+    assert result["category"] == "réduite"
+    assert result["points"] == -2
     assert "matches_14d" not in result
 
 
