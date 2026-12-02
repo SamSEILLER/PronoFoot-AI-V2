@@ -260,22 +260,22 @@ def test_dynamic_adjustment_cap_is_plus_or_minus_eight_for_all_markets():
 def test_shared_offense_diagnostic_neutralizes_conflicting_goals_and_xg():
     # Real Sociedad / Real Madrid example: goals down, xG up.
     assert shared_signal(-1.20, 0.44, 0.25, 0.20) == "neutre"
-    assert _shared_signal(-0.40, 0.72, 0.25, 0.20) == "neutre"
-    assert _shared_signal(-0.40, -0.30, 0.25, 0.20) == "défavorable"
-    assert _shared_signal(0.40, 0.30, 0.25, 0.20) == "favorable"
+    assert shared_signal(-0.40, 0.72, 0.25, 0.20) == "neutre"
+    assert shared_signal(-0.40, -0.30, 0.25, 0.20) == "défavorable"
+    assert shared_signal(0.40, 0.30, 0.25, 0.20) == "favorable"
 
 
 def test_shared_defense_diagnostic_is_market_oriented():
     # Falling conceded goals and xGA mean a stronger defense: unfavorable to goals.
-    assert _shared_signal(-0.20, -0.30, 0.15, 0.15) == "défavorable"
+    assert shared_signal(-0.20, -0.30, 0.15, 0.15) == "défavorable"
     # Rising conceded goals and xGA mean a leakier defense: favorable to goals.
-    assert _shared_signal(0.30, 0.25, 0.15, 0.15) == "favorable"
+    assert shared_signal(0.30, 0.25, 0.15, 0.15) == "favorable"
     # Conflicting defensive indicators are neutral.
-    assert _shared_signal(-0.30, 0.25, 0.15, 0.15) == "neutre"
+    assert shared_signal(-0.30, 0.25, 0.15, 0.15) == "neutre"
 
 
 def test_shared_diagnostic_uses_single_available_indicator_and_neutral_band():
-    assert _shared_signal(-0.30, None, 0.25, 0.20) == "défavorable"
-    assert _shared_signal(None, 0.30, 0.25, 0.20) == "favorable"
-    assert _shared_signal(0.10, None, 0.25, 0.20) == "neutre"
-    assert _shared_signal(None, None, 0.25, 0.20) == "neutre"
+    assert shared_signal(-0.30, None, 0.25, 0.20) == "défavorable"
+    assert shared_signal(None, 0.30, 0.25, 0.20) == "favorable"
+    assert shared_signal(0.10, None, 0.25, 0.20) == "neutre"
+    assert shared_signal(None, None, 0.25, 0.20) == "neutre"
