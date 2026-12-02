@@ -58,12 +58,14 @@ def test_probabilities_produce_only_binary_markets():
 
 def test_v3_builds_its_own_j1_fixture_set_without_v2_archive(tmp_path):
     ids = ["m1", "m2", "m3"]
-    v2 = [_v2_record(mid) for mid in ids]
+    # V2 has a different pending fixture: V3 must ignore this archive queue.
+    v2 = [_v2_record("v2-only")]
     goals = {mid: _goal_prediction(mid, 1.4, 1.1) for mid in ids}
     _write_inputs(tmp_path, v2, goals)
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     pending = [r for r in result["records"] if r["evaluation_status"] == "pending"]
     assert {r["match_id"] for r in pending} == set(ids)
+    assert "v2-only" not in {r["match_id"] for r in result["records"]}
     assert result["snapshots_created_this_run"] == 3
     assert all(r["source_type"] == "v3_live_base_plus_context_recalculated" for r in pending)
     assert all(set(r["prediction"]) == {"over_1_5", "over_2_5", "btts"} for r in pending)
