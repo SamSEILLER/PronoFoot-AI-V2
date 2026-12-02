@@ -94,6 +94,7 @@ def _team_stats(match: dict, side: str) -> tuple[float | None, float | None]:
 
 
 def _dynamic_points(diag: dict, market: str = "btts") -> int:
+    """Apply the canonical goal-potential diagnostics without any direction inversion."""
     if not diag or diag.get("status") == "insufficient":
         return 0
     offense = diag.get("offense")
