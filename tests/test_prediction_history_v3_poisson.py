@@ -206,21 +206,32 @@ def test_dynamic_points_apply_revised_over_scale_after_defense_inversion():
         assert _dynamic_points(diag, "over_2_5") == expected
 
 
-def test_dynamic_points_keep_btts_scale_and_insufficient_signals():
-    strong_defense = {"status": "ok", "offense": "neutre", "defense": "favorable"}
-    weak_defense = {"status": "ok", "offense": "neutre", "defense": "défavorable"}
+def test_dynamic_points_use_same_scale_for_all_markets_and_insufficient_signals():
+    cases = [
+        ("favorable", "défavorable", 4),
+        ("favorable", "neutre", 2),
+        ("neutre", "défavorable", 2),
+        ("défavorable", "favorable", -4),
+        ("défavorable", "neutre", -2),
+        ("neutre", "favorable", -2),
+        ("favorable", "favorable", -1),
+        ("défavorable", "défavorable", -1),
+        ("neutre", "neutre", 0),
+    ]
     insufficient = {"status": "insufficient", "offense": "favorable", "defense": "défavorable"}
-    assert _dynamic_points(strong_defense, "btts") == 4
-    assert _dynamic_points(weak_defense, "btts") == -4
-    assert _dynamic_points(insufficient, "over_1_5") == 0
-    assert _dynamic_points(insufficient, "over_2_5") == 0
+    for offense, stored_defense, expected in cases:
+        diag = {"status": "ok", "offense": offense, "defense": stored_defense}
+        for market in ("over_1_5", "over_2_5", "btts"):
+            assert _dynamic_points(diag, market) == expected
+    for market in ("over_1_5", "over_2_5", "btts"):
+        assert _dynamic_points(insufficient, market) == 0
 
 
-def test_dynamic_over_adjustment_cap_is_plus_or_minus_eight():
-    # Two teams with a +4 signal each reach the new +8 cap.
+def test_dynamic_adjustment_cap_is_plus_or_minus_eight_for_all_markets():
+    # Two teams with a +4 signal each reach the +8 cap on every market.
     diagnostics = [
         {"status": "ok", "offense": "favorable", "defense": "défavorable"},
         {"status": "ok", "offense": "favorable", "defense": "défavorable"},
     ]
-    assert max(-8, min(8, sum(_dynamic_points(d, "over_1_5") for d in diagnostics))) == 8
-    assert max(-8, min(8, sum(_dynamic_points(d, "over_2_5") for d in diagnostics))) == 8
+    for market in ("over_1_5", "over_2_5", "btts"):
+        assert max(-8, min(8, sum(_dynamic_points(d, market) for d in diagnostics))) == 8
