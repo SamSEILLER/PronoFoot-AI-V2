@@ -9,6 +9,7 @@ on:
       - 'src/pronofoot/team_diagnostics.py'
       - 'src/pronofoot/prediction_history_v3_poisson.py'
       - 'tests/test_prediction_engine_results.py'
+      - 'tests/test_prediction_history_v3_poisson.py'
       - 'tests/test_team_diagnostics.py'
       - '.github/workflows/recalculate-prediction-engines.yml'
 
@@ -51,6 +52,7 @@ jobs:
             data/processed/prediction-history-v2-poisson.json
             data/processed/prediction-history-v3-poisson.json
             data/processed/match-analytics-manifest.json
+            data/processed/player-availability/chatgpt-latest.json
             data/processed/recent-form.json
           )
           for file in "${required_files[@]}"; do
@@ -156,7 +158,7 @@ jobs:
               context = v3.get("context_adjustments") or {}
               if v3.get("calculation_status") == "available" and context:
                   markets = ("over_1_5", "over_2_5", "btts")
-                  for field in ("dynamic_adjustment", "fatigue_adjustment", "weather_adjustment", "total_adjustment"):
+                  for field in ("dynamic_adjustment", "fatigue_adjustment", "weather_adjustment", "scorer_absence_adjustment", "total_adjustment"):
                       values = [((context.get(market) or {}).get(field)) for market in markets]
                       if len(set(values)) != 1:
                           raise SystemExit(f"Ajustement V3 non homogène pour {item.get('match_id')} / {field}.")
