@@ -94,7 +94,7 @@ def test_v3_preserves_old_evaluated_and_pending_snapshots(tmp_path):
         "prediction": _probabilities(1.5, 1.0), "lambda_home": 1.5, "lambda_away": 1.0,
     }
     stale = dict(evaluated, match_id="old-pending", evaluation_status="pending", actual={"home_score": None, "away_score": None})
-    archive.write_text(json.dumps({"records": [evaluated, stale]}))
+    archive.write_text(json.dumps({"records": [evaluated, stale], "initial_history_bootstrap_completed": True}))
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     ids = {r["match_id"] for r in result["records"]}
     assert ids == {"new", "old-evaluated", "old-pending"}
