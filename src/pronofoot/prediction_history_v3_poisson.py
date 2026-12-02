@@ -132,7 +132,7 @@ def _fatigue(team_name: str, kickoff: datetime, recent_form: dict) -> dict:
     # Fatigue is intentionally based only on the seven days preceding kickoff.
     n7 = sum(1 for d in dates if (kickoff-d).total_seconds()<=7*86400)
     category = "indisponible" if rest is None else "élevée" if rest<=2 or n7>=3 else "réduite" if rest<=4 or n7>=2 else "repos favorable" if 5<=rest<=7 and n7<=1 else "normal"
-    points = -3 if category=="élevée" else -2 if category=="réduite" else 1.5 if category=="repos favorable" and rest>=6 else 1 if category=="repos favorable" else 0
+    points = -5 if category=="élevée" else -2.5 if category=="réduite" else 1.5 if category=="repos favorable" and rest>=6 else 1 if category=="repos favorable" else 0
     return {"category":category,"rest_days":rest,"matches_7d":n7,"points":points}
 
 
