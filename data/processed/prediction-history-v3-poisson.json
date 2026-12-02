@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine": "V3",
   "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
-  "generated_at_utc": "2026-12-02T14:49:03.720959Z",
+  "generated_at_utc": "2026-12-02T22:40:15.863942Z",
   "description": "Archive V3 : import V2 strictement ponctuel pour constituer l’historique initial, puis sélection autonome des matchs J-1 depuis goal-predictions.json, probabilités Poisson propres depuis les lambdas, ajustements contextuels et évaluations V3. Les lignes importées sont explicitement marquées comme base V2 non contextualisée; aucun nouvel import V2 après le bootstrap.",
   "markets": [
     "over_1_5",
@@ -21,7 +21,7 @@
       "away_team": "Fulham",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
+      "snapshot_at_utc": "2026-12-02T22:40:15.863942Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -288,7 +288,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T22:40:15.863942Z"
     },
     {
       "match_id": "m_2z5NAl",
@@ -299,7 +299,7 @@
       "away_team": "Houston Dynamo FC",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
+      "snapshot_at_utc": "2026-12-02T22:40:15.863942Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -566,7 +566,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T22:40:15.863942Z"
     },
     {
       "match_id": "m_3xll0y",
@@ -577,7 +577,7 @@
       "away_team": "Los Angeles FC",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
+      "snapshot_at_utc": "2026-12-02T22:40:15.863942Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -844,7 +844,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T22:40:15.863942Z"
     },
     {
       "match_id": "m_0TZ0Y6",
@@ -855,7 +855,7 @@
       "away_team": "Philadelphia Union",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
+      "snapshot_at_utc": "2026-12-02T22:40:15.863942Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1137,7 +1137,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T22:40:15.863942Z"
     },
     {
       "match_id": "m_0fuQ35",
@@ -1397,10 +1397,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -1415,7 +1415,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_32EZEH",
@@ -1675,10 +1692,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -1693,7 +1710,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_2q2SV8",
@@ -1953,10 +1987,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -1971,7 +2005,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_1J5cPp",
@@ -2246,10 +2297,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2264,7 +2315,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_0clzxH",
@@ -2524,10 +2592,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2542,7 +2610,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_1mNrnL",
@@ -2817,10 +2902,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2835,7 +2920,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_45PBCV",
@@ -3137,10 +3239,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -3155,7 +3257,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_109S60",
@@ -3430,10 +3549,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -3448,7 +3567,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_2ca0e2",
@@ -3723,10 +3859,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -3741,7 +3877,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_44JFxH",
@@ -4028,10 +4181,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 4
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -4046,7 +4199,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_2auuWk",
@@ -4339,9 +4509,9 @@
     }
   ],
   "snapshots_created_this_run": 0,
-  "snapshots_refreshed_this_run": 14,
-  "snapshots_preserved": 1,
-  "evaluated_this_run": 1,
+  "snapshots_refreshed_this_run": 4,
+  "snapshots_preserved": 11,
+  "evaluated_this_run": 11,
   "upcoming_matches_without_v3_prediction": 0,
   "initial_history_bootstrap_completed": true,
   "initial_history_bootstrap_imported_this_run": 0,

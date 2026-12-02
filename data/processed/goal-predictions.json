@@ -1,786 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-02T09:12:11.380364Z",
+  "generated_at_utc": "2026-12-02T22:40:14.681298Z",
   "provider": "pitchapi_processed_history",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "model": "venue_attack_defence_poisson_baseline_v1",
   "matches": {
-    "m_1mNrnL": {
-      "match_id": "m_1mNrnL",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T19:30:00Z",
-      "home_team": "Hull City",
-      "home_team_id": "t_0HV3k6",
-      "away_team": "Nottingham Forest",
-      "away_team_id": "t_0msSwp",
-      "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z",
-      "features": {
-        "match_id": "m_1mNrnL",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T19:30:00Z",
-        "home_team_id": "t_0HV3k6",
-        "away_team_id": "t_0msSwp",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.8333
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.0833
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.8333
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.8333
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.4167
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.8333
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.6666,
-        "lambda_away": 0.9166,
-        "total_expected_goals": 2.5832,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_45PBCV": {
-      "match_id": "m_45PBCV",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T19:30:00Z",
-      "home_team": "Manchester City",
-      "home_team_id": "t_0UCNPX",
-      "away_team": "Leeds United",
-      "away_team_id": "t_19Nr9K",
-      "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z",
-      "features": {
-        "match_id": "m_45PBCV",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T19:30:00Z",
-        "home_team_id": "t_0UCNPX",
-        "away_team_id": "t_19Nr9K",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 1.0
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.4167,
-            "goals_against_per_match": 0.75
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 1.0
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.5,
-        "lambda_away": 1.25,
-        "total_expected_goals": 2.75,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_109S60": {
-      "match_id": "m_109S60",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T19:30:00Z",
-      "home_team": "Chelsea",
-      "home_team_id": "t_4R934X",
-      "away_team": "Crystal Palace",
-      "away_team_id": "t_4bz4EP",
-      "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z",
-      "features": {
-        "match_id": "m_109S60",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T19:30:00Z",
-        "home_team_id": "t_4R934X",
-        "away_team_id": "t_4bz4EP",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 2.0
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.9167
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 2.0
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 0.8333,
-            "goals_against_per_match": 2.3333
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 2.5
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 0.8333,
-            "goals_against_per_match": 2.3333
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 2.3333,
-        "lambda_away": 1.4166,
-        "total_expected_goals": 3.7499,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_2ca0e2": {
-      "match_id": "m_2ca0e2",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T19:30:00Z",
-      "home_team": "Liverpool",
-      "home_team_id": "t_0BrMnM",
-      "away_team": "Sunderland",
-      "away_team_id": "t_2xPV6y",
-      "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z",
-      "features": {
-        "match_id": "m_2ca0e2",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T19:30:00Z",
-        "home_team_id": "t_0BrMnM",
-        "away_team_id": "t_2xPV6y",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.0
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.5833,
-            "goals_against_per_match": 0.9167
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.0
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 2.1667
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5833
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 2.1667
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T19:30:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.75,
-        "lambda_away": 1.0,
-        "total_expected_goals": 2.75,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_32EZEH": {
-      "match_id": "m_32EZEH",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T20:15:00Z",
-      "home_team": "Brentford",
-      "home_team_id": "t_2ihyjC",
-      "away_team": "Arsenal",
-      "away_team_id": "t_1gkhxH",
-      "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z",
-      "features": {
-        "match_id": "m_32EZEH",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T20:15:00Z",
-        "home_team_id": "t_2ihyjC",
-        "away_team_id": "t_1gkhxH",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 0.5
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 0.9167
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 0.5
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 0.8333
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.5833,
-            "goals_against_per_match": 0.75
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 0.8333
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.5833,
-        "lambda_away": 0.8334,
-        "total_expected_goals": 2.4167,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_2q2SV8": {
-      "match_id": "m_2q2SV8",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T20:15:00Z",
-      "home_team": "AFC Bournemouth",
-      "home_team_id": "t_1iaglr",
-      "away_team": "Brighton & Hove Albion",
-      "away_team_id": "t_3eV7Ev",
-      "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z",
-      "features": {
-        "match_id": "m_2q2SV8",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T20:15:00Z",
-        "home_team_id": "t_1iaglr",
-        "away_team_id": "t_3eV7Ev",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.6667
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.6667,
-            "goals_against_per_match": 1.25
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.6667
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.3333
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.1667,
-            "goals_against_per_match": 0.8333
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.3333
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.4166,
-        "lambda_away": 1.25,
-        "total_expected_goals": 2.6666,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_1J5cPp": {
-      "match_id": "m_1J5cPp",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T20:15:00Z",
-      "home_team": "Newcastle United",
-      "home_team_id": "t_2eQl9k",
-      "away_team": "Manchester United",
-      "away_team_id": "t_2I313i",
-      "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z",
-      "features": {
-        "match_id": "m_1J5cPp",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T20:15:00Z",
-        "home_team_id": "t_2eQl9k",
-        "away_team_id": "t_2I313i",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 2.0
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 2.25
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 2.0
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.6666,
-        "lambda_away": 1.0834,
-        "total_expected_goals": 2.75,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_0clzxH": {
-      "match_id": "m_0clzxH",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T20:15:00Z",
-      "home_team": "Aston Villa",
-      "home_team_id": "t_4RqKpo",
-      "away_team": "Everton",
-      "away_team_id": "t_21IR9d",
-      "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z",
-      "features": {
-        "match_id": "m_0clzxH",
-        "competition_slug": "gb-premier-league",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T20:15:00Z",
-        "home_team_id": "t_4RqKpo",
-        "away_team_id": "t_21IR9d",
-        "home": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.1667
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5833
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.1667
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5
-          },
-          "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.0833,
-            "goals_against_per_match": 1.25
-          },
-          "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          },
-          "selected": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
-          },
-          "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T20:15:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.25,
-        "lambda_away": 0.9167,
-        "total_expected_goals": 2.1667,
-        "prior_matches": null,
-        "samples": {
-          "home": 6,
-          "away": 6
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
     "m_1sGD9w": {
       "match_id": "m_1sGD9w",
       "competition_slug": "gb-premier-league",
@@ -810,9 +34,9 @@
             "goals_against_per_match": 0.9167
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -833,9 +57,9 @@
             "goals_against_per_match": 1.25
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -846,14 +70,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-03T20:00:00Z"
@@ -897,24 +121,24 @@
         "away_team_id": "t_0BrMnM",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 2.0
+            "played": 7,
+            "goals_for_per_match": 2.2857,
+            "goals_against_per_match": 1.8571
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.9167
+            "played": 13,
+            "goals_for_per_match": 1.8462,
+            "goals_against_per_match": 1.8462
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 2.0
+            "played": 7,
+            "goals_for_per_match": 2.2857,
+            "goals_against_per_match": 1.8571
           },
           "selected_source": "venue"
         },
@@ -925,14 +149,14 @@
             "goals_against_per_match": 0.8333
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.5833,
-            "goals_against_per_match": 0.9167
+            "played": 13,
+            "goals_for_per_match": 1.6154,
+            "goals_against_per_match": 0.9231
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -943,14 +167,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T12:30:00Z"
@@ -958,12 +182,12 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.5833,
-        "lambda_away": 1.9166,
-        "total_expected_goals": 3.4999,
+        "lambda_home": 1.5595,
+        "lambda_away": 1.8452,
+        "total_expected_goals": 3.4047,
         "prior_matches": null,
         "samples": {
-          "home": 6,
+          "home": 7,
           "away": 6
         },
         "sample_level": "medium",
@@ -994,24 +218,24 @@
         "away_team_id": "t_0HV3k6",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.6667
+            "played": 7,
+            "goals_for_per_match": 1.2857,
+            "goals_against_per_match": 0.5714
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.6667,
-            "goals_against_per_match": 1.25
+            "played": 13,
+            "goals_for_per_match": 1.5385,
+            "goals_against_per_match": 1.1538
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.6667
+            "played": 7,
+            "goals_for_per_match": 1.2857,
+            "goals_against_per_match": 0.5714
           },
           "selected_source": "venue"
         },
@@ -1022,14 +246,14 @@
             "goals_against_per_match": 1.3333
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.0833
+            "played": 13,
+            "goals_for_per_match": 1.3077,
+            "goals_against_per_match": 1.0769
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -1040,14 +264,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z"
@@ -1055,12 +279,12 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.4166,
-        "lambda_away": 0.9167,
-        "total_expected_goals": 2.3333,
+        "lambda_home": 1.3095,
+        "lambda_away": 0.8691,
+        "total_expected_goals": 2.1786,
         "prior_matches": null,
         "samples": {
-          "home": 6,
+          "home": 7,
           "away": 6
         },
         "sample_level": "medium",
@@ -1096,14 +320,14 @@
             "goals_against_per_match": 2.5
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 2.25
+            "played": 13,
+            "goals_for_per_match": 1.1538,
+            "goals_against_per_match": 2.2308
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1124,9 +348,9 @@
             "goals_against_per_match": 1.8462
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -1137,14 +361,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z"
@@ -1193,14 +417,14 @@
             "goals_against_per_match": 0.5
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.4167,
-            "goals_against_per_match": 0.75
+            "played": 13,
+            "goals_for_per_match": 1.3077,
+            "goals_against_per_match": 0.8462
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1221,9 +445,9 @@
             "goals_against_per_match": 2.0
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 7,
@@ -1234,14 +458,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z"
@@ -1285,60 +509,60 @@
         "away_team_id": "t_4bz4EP",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.1667
+            "played": 7,
+            "goals_for_per_match": 1.1429,
+            "goals_against_per_match": 1.1429
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5833
+            "played": 13,
+            "goals_for_per_match": 1.3846,
+            "goals_against_per_match": 1.5385
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.1667
+            "played": 7,
+            "goals_for_per_match": 1.1429,
+            "goals_against_per_match": 1.1429
           },
           "selected_source": "venue"
         },
         "away": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 0.8333,
-            "goals_against_per_match": 2.3333
+            "played": 7,
+            "goals_for_per_match": 0.8571,
+            "goals_against_per_match": 2.2857
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 2.5
+            "played": 13,
+            "goals_for_per_match": 1.1538,
+            "goals_against_per_match": 2.4615
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 0.8333,
-            "goals_against_per_match": 2.3333
+            "played": 7,
+            "goals_for_per_match": 0.8571,
+            "goals_against_per_match": 2.2857
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z"
@@ -1346,13 +570,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.6666,
+        "lambda_home": 1.7143,
         "lambda_away": 1.0,
-        "total_expected_goals": 2.6666,
+        "total_expected_goals": 2.7143,
         "prior_matches": null,
         "samples": {
-          "home": 6,
-          "away": 6
+          "home": 7,
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -1387,14 +611,14 @@
             "goals_against_per_match": 1.0
           },
           "overall": {
-            "played": 12,
+            "played": 13,
             "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.4167
+            "goals_against_per_match": 1.3846
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1405,37 +629,37 @@
         },
         "away": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.3333
+            "played": 7,
+            "goals_for_per_match": 1.5714,
+            "goals_against_per_match": 1.1429
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.1667,
-            "goals_against_per_match": 0.8333
+            "played": 13,
+            "goals_for_per_match": 2.0,
+            "goals_against_per_match": 0.7692
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.3333
+            "played": 7,
+            "goals_for_per_match": 1.5714,
+            "goals_against_per_match": 1.1429
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T17:30:00Z"
@@ -1443,13 +667,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.1666,
-        "lambda_away": 1.4166,
-        "total_expected_goals": 2.5832,
+        "lambda_home": 1.0715,
+        "lambda_away": 1.2857,
+        "total_expected_goals": 2.3572,
         "prior_matches": null,
         "samples": {
           "home": 6,
-          "away": 6
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -1479,24 +703,24 @@
         "away_team_id": "t_0UCNPX",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 0.5
+            "played": 7,
+            "goals_for_per_match": 2.1429,
+            "goals_against_per_match": 0.5714
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 0.9167
+            "played": 13,
+            "goals_for_per_match": 1.9231,
+            "goals_against_per_match": 0.9231
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 2.3333,
-            "goals_against_per_match": 0.5
+            "played": 7,
+            "goals_for_per_match": 2.1429,
+            "goals_against_per_match": 0.5714
           },
           "selected_source": "venue"
         },
@@ -1507,14 +731,14 @@
             "goals_against_per_match": 1.3333
           },
           "overall": {
-            "played": 12,
+            "played": 13,
             "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
+            "goals_against_per_match": 1.2308
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -1525,14 +749,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T20:00:00Z"
@@ -1540,12 +764,12 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.8333,
-        "lambda_away": 1.25,
-        "total_expected_goals": 3.0833,
+        "lambda_home": 1.7381,
+        "lambda_away": 1.2857,
+        "total_expected_goals": 3.0238,
         "prior_matches": null,
         "samples": {
-          "home": 6,
+          "home": 7,
           "away": 6
         },
         "sample_level": "medium",
@@ -1581,14 +805,14 @@
             "goals_against_per_match": 1.0
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.0833,
-            "goals_against_per_match": 1.25
+            "played": 13,
+            "goals_for_per_match": 1.0769,
+            "goals_against_per_match": 1.3077
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1609,9 +833,9 @@
             "goals_against_per_match": 1.25
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -1622,14 +846,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T14:00:00Z"
@@ -1673,60 +897,60 @@
         "away_team_id": "t_2xPV6y",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
+            "played": 7,
+            "goals_for_per_match": 1.4286,
+            "goals_against_per_match": 1.4286
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
+            "played": 13,
+            "goals_for_per_match": 1.3846,
+            "goals_against_per_match": 1.4615
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
+            "played": 7,
+            "goals_for_per_match": 1.4286,
+            "goals_against_per_match": 1.4286
           },
           "selected_source": "venue"
         },
         "away": {
           "venue": {
-            "played": 6,
+            "played": 7,
             "goals_for_per_match": 1.0,
-            "goals_against_per_match": 2.1667
+            "goals_against_per_match": 2.1429
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5833
+            "played": 13,
+            "goals_for_per_match": 0.6923,
+            "goals_against_per_match": 1.6154
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
+            "played": 7,
             "goals_for_per_match": 1.0,
-            "goals_against_per_match": 2.1667
+            "goals_against_per_match": 2.1429
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T14:00:00Z"
@@ -1734,13 +958,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.75,
-        "lambda_away": 1.25,
-        "total_expected_goals": 3.0,
+        "lambda_home": 1.7858,
+        "lambda_away": 1.2143,
+        "total_expected_goals": 3.0001,
         "prior_matches": null,
         "samples": {
-          "home": 6,
-          "away": 6
+          "home": 7,
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -1780,9 +1004,9 @@
             "goals_against_per_match": 0.9167
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1793,37 +1017,37 @@
         },
         "away": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 0.8333
+            "played": 7,
+            "goals_for_per_match": 1.1429,
+            "goals_against_per_match": 0.8571
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.5833,
-            "goals_against_per_match": 0.75
+            "played": 13,
+            "goals_for_per_match": 1.5385,
+            "goals_against_per_match": 0.7692
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 0.8333
+            "played": 7,
+            "goals_for_per_match": 1.1429,
+            "goals_against_per_match": 0.8571
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T16:30:00Z"
@@ -1831,13 +1055,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.1666,
-        "lambda_away": 1.0834,
+        "lambda_home": 1.1785,
+        "lambda_away": 1.0715,
         "total_expected_goals": 2.25,
         "prior_matches": null,
         "samples": {
           "home": 6,
-          "away": 6
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -1877,9 +1101,9 @@
             "goals_against_per_match": 1.25
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1895,14 +1119,14 @@
             "goals_against_per_match": 1.3333
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 0.9167
+            "played": 13,
+            "goals_for_per_match": 1.9231,
+            "goals_against_per_match": 0.9231
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -1913,14 +1137,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z"
@@ -1974,9 +1198,9 @@
             "goals_against_per_match": 2.0
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -1992,14 +1216,14 @@
             "goals_against_per_match": 1.5
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5
+            "played": 13,
+            "goals_for_per_match": 1.3846,
+            "goals_against_per_match": 1.4615
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -2010,14 +1234,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z"
@@ -2061,60 +1285,60 @@
         "away_team_id": "t_19Nr9K",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
+            "played": 7,
+            "goals_for_per_match": 1.4286,
             "goals_against_per_match": 1.0
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.5833,
-            "goals_against_per_match": 0.9167
+            "played": 13,
+            "goals_for_per_match": 1.6154,
+            "goals_against_per_match": 0.9231
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.3333,
+            "played": 7,
+            "goals_for_per_match": 1.4286,
             "goals_against_per_match": 1.0
           },
           "selected_source": "venue"
         },
         "away": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 1.0
+            "played": 7,
+            "goals_for_per_match": 1.0,
+            "goals_against_per_match": 1.1429
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.4167,
-            "goals_against_per_match": 0.75
+            "played": 13,
+            "goals_for_per_match": 1.3077,
+            "goals_against_per_match": 0.8462
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 1.0
+            "played": 7,
+            "goals_for_per_match": 1.0,
+            "goals_against_per_match": 1.1429
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z"
@@ -2122,13 +1346,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.1666,
-        "lambda_away": 1.0834,
-        "total_expected_goals": 2.25,
+        "lambda_home": 1.2858,
+        "lambda_away": 1.0,
+        "total_expected_goals": 2.2858,
         "prior_matches": null,
         "samples": {
-          "home": 6,
-          "away": 6
+          "home": 7,
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -2158,24 +1382,24 @@
         "away_team_id": "t_4R934X",
         "home": {
           "venue": {
-            "played": 6,
+            "played": 7,
             "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
+            "goals_against_per_match": 1.1429
           },
           "overall": {
-            "played": 12,
+            "played": 13,
             "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
+            "goals_against_per_match": 1.2308
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
+            "played": 7,
             "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.3333
+            "goals_against_per_match": 1.1429
           },
           "selected_source": "venue"
         },
@@ -2186,14 +1410,14 @@
             "goals_against_per_match": 1.8333
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.8333,
-            "goals_against_per_match": 1.9167
+            "played": 13,
+            "goals_for_per_match": 1.8462,
+            "goals_against_per_match": 1.8462
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -2204,14 +1428,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T17:30:00Z"
@@ -2220,11 +1444,11 @@
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
         "lambda_home": 1.9166,
-        "lambda_away": 1.3333,
-        "total_expected_goals": 3.2499,
+        "lambda_away": 1.2381,
+        "total_expected_goals": 3.1547,
         "prior_matches": null,
         "samples": {
-          "home": 6,
+          "home": 7,
           "away": 6
         },
         "sample_level": "medium",
@@ -2260,14 +1484,14 @@
             "goals_against_per_match": 0.6667
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.5833,
-            "goals_against_per_match": 0.75
+            "played": 13,
+            "goals_for_per_match": 1.5385,
+            "goals_against_per_match": 0.7692
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -2283,14 +1507,14 @@
             "goals_against_per_match": 1.8333
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.6667,
-            "goals_against_per_match": 1.25
+            "played": 13,
+            "goals_for_per_match": 1.5385,
+            "goals_against_per_match": 1.1538
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -2301,14 +1525,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z"
@@ -2357,14 +1581,14 @@
             "goals_against_per_match": 0.3333
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 2.1667,
-            "goals_against_per_match": 0.8333
+            "played": 13,
+            "goals_for_per_match": 2.0,
+            "goals_against_per_match": 0.7692
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -2375,37 +1599,37 @@
         },
         "away": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5
+            "played": 7,
+            "goals_for_per_match": 0.7143,
+            "goals_against_per_match": 1.5714
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.0833,
-            "goals_against_per_match": 1.25
+            "played": 13,
+            "goals_for_per_match": 1.0769,
+            "goals_against_per_match": 1.3077
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5
+            "played": 7,
+            "goals_for_per_match": 0.7143,
+            "goals_against_per_match": 1.5714
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z"
@@ -2413,13 +1637,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 2.0,
-        "lambda_away": 0.5,
-        "total_expected_goals": 2.5,
+        "lambda_home": 2.0357,
+        "lambda_away": 0.5238,
+        "total_expected_goals": 2.5595,
         "prior_matches": null,
         "samples": {
           "home": 6,
-          "away": 6
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -2454,14 +1678,14 @@
             "goals_against_per_match": 1.0
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 0.6667,
-            "goals_against_per_match": 1.5833
+            "played": 13,
+            "goals_for_per_match": 0.6923,
+            "goals_against_per_match": 1.6154
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -2472,37 +1696,37 @@
         },
         "away": {
           "venue": {
-            "played": 6,
+            "played": 7,
             "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.8333
+            "goals_against_per_match": 1.7143
           },
           "overall": {
-            "played": 12,
+            "played": 13,
             "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.4167
+            "goals_against_per_match": 1.3846
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
+            "played": 7,
             "goals_for_per_match": 1.0,
-            "goals_against_per_match": 1.8333
+            "goals_against_per_match": 1.7143
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z"
@@ -2510,13 +1734,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.0833,
+        "lambda_home": 1.0238,
         "lambda_away": 1.0,
-        "total_expected_goals": 2.0833,
+        "total_expected_goals": 2.0238,
         "prior_matches": null,
         "samples": {
           "home": 6,
-          "away": 6
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -2556,9 +1780,9 @@
             "goals_against_per_match": 1.8462
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 7,
@@ -2574,14 +1798,14 @@
             "goals_against_per_match": 2.0
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.5833
+            "played": 13,
+            "goals_for_per_match": 1.3846,
+            "goals_against_per_match": 1.5385
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -2592,14 +1816,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T16:30:00Z"
@@ -2648,14 +1872,14 @@
             "goals_against_per_match": 2.6667
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 2.5
+            "played": 13,
+            "goals_for_per_match": 1.1538,
+            "goals_against_per_match": 2.4615
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
             "played": 6,
@@ -2666,37 +1890,37 @@
         },
         "away": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
+            "played": 7,
+            "goals_for_per_match": 0.7143,
             "goals_against_per_match": 2.0
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.1667,
-            "goals_against_per_match": 2.25
+            "played": 13,
+            "goals_for_per_match": 1.1538,
+            "goals_against_per_match": 2.2308
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 0.6667,
+            "played": 7,
+            "goals_for_per_match": 0.7143,
             "goals_against_per_match": 2.0
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T19:00:00Z"
@@ -2705,12 +1929,12 @@
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
         "lambda_home": 1.75,
-        "lambda_away": 1.6667,
-        "total_expected_goals": 3.4167,
+        "lambda_away": 1.6905,
+        "total_expected_goals": 3.4405,
         "prior_matches": null,
         "samples": {
           "home": 6,
-          "away": 6
+          "away": 7
         },
         "sample_level": "medium",
         "sources": {
@@ -2740,24 +1964,24 @@
         "away_team_id": "t_4A7FfD",
         "home": {
           "venue": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.8333
+            "played": 7,
+            "goals_for_per_match": 1.4286,
+            "goals_against_per_match": 0.8571
           },
           "overall": {
-            "played": 12,
-            "goals_for_per_match": 1.3333,
-            "goals_against_per_match": 1.0833
+            "played": 13,
+            "goals_for_per_match": 1.3077,
+            "goals_against_per_match": 1.0769
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "selected": {
-            "played": 6,
-            "goals_for_per_match": 1.5,
-            "goals_against_per_match": 0.8333
+            "played": 7,
+            "goals_for_per_match": 1.4286,
+            "goals_against_per_match": 0.8571
           },
           "selected_source": "venue"
         },
@@ -2773,9 +1997,9 @@
             "goals_against_per_match": 0.9167
           },
           "competition_venue": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           },
           "selected": {
             "played": 6,
@@ -2786,14 +2010,14 @@
         },
         "competition": {
           "home": {
-            "played": 121,
-            "goals_for_per_match": 1.5702,
-            "goals_against_per_match": 1.2231
+            "played": 129,
+            "goals_for_per_match": 1.5659,
+            "goals_against_per_match": 1.1938
           },
           "away": {
-            "played": 121,
-            "goals_for_per_match": 1.2231,
-            "goals_against_per_match": 1.5702
+            "played": 129,
+            "goals_for_per_match": 1.1938,
+            "goals_against_per_match": 1.5659
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-14T20:00:00Z"
@@ -2801,12 +2025,12 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.1666,
-        "lambda_away": 0.8333,
-        "total_expected_goals": 1.9999,
+        "lambda_home": 1.131,
+        "lambda_away": 0.8452,
+        "total_expected_goals": 1.9762,
         "prior_matches": null,
         "samples": {
-          "home": 6,
+          "home": 7,
           "away": 6
         },
         "sample_level": "medium",
@@ -4564,200 +3788,6 @@
         "calibration_status": "not_calibrated"
       }
     },
-    "m_44JFxH": {
-      "match_id": "m_44JFxH",
-      "competition_slug": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T18:00:00Z",
-      "home_team": "Real Sociedad",
-      "home_team_id": "t_1hKtUw",
-      "away_team": "Real Madrid",
-      "away_team_id": "t_4NZcri",
-      "history_cutoff_exclusive_utc": "2026-12-02T18:00:00Z",
-      "features": {
-        "match_id": "m_44JFxH",
-        "competition_slug": "es-la-liga",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T18:00:00Z",
-        "home_team_id": "t_1hKtUw",
-        "away_team_id": "t_4NZcri",
-        "home": {
-          "venue": {
-            "played": 7,
-            "goals_for_per_match": 1.4286,
-            "goals_against_per_match": 1.5714
-          },
-          "overall": {
-            "played": 14,
-            "goals_for_per_match": 1.7857,
-            "goals_against_per_match": 1.9286
-          },
-          "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
-          },
-          "selected": {
-            "played": 7,
-            "goals_for_per_match": 1.4286,
-            "goals_against_per_match": 1.5714
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 7,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.0
-          },
-          "overall": {
-            "played": 14,
-            "goals_for_per_match": 2.4286,
-            "goals_against_per_match": 0.9286
-          },
-          "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
-          },
-          "selected": {
-            "played": 7,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.0
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
-          },
-          "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T18:00:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.2143,
-        "lambda_away": 1.7857,
-        "total_expected_goals": 3.0,
-        "prior_matches": null,
-        "samples": {
-          "home": 7,
-          "away": 7
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
-    "m_0fuQ35": {
-      "match_id": "m_0fuQ35",
-      "competition_slug": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-02T20:30:00Z",
-      "home_team": "Barcelona",
-      "home_team_id": "t_32jSEF",
-      "away_team": "Atlético Madrid",
-      "away_team_id": "t_3NIiXl",
-      "history_cutoff_exclusive_utc": "2026-12-02T20:30:00Z",
-      "features": {
-        "match_id": "m_0fuQ35",
-        "competition_slug": "es-la-liga",
-        "season": "2026/2027",
-        "kickoff_utc": "2026-12-02T20:30:00Z",
-        "home_team_id": "t_32jSEF",
-        "away_team_id": "t_3NIiXl",
-        "home": {
-          "venue": {
-            "played": 7,
-            "goals_for_per_match": 3.8571,
-            "goals_against_per_match": 1.2857
-          },
-          "overall": {
-            "played": 14,
-            "goals_for_per_match": 4.0,
-            "goals_against_per_match": 1.1429
-          },
-          "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
-          },
-          "selected": {
-            "played": 7,
-            "goals_for_per_match": 3.8571,
-            "goals_against_per_match": 1.2857
-          },
-          "selected_source": "venue"
-        },
-        "away": {
-          "venue": {
-            "played": 8,
-            "goals_for_per_match": 2.125,
-            "goals_against_per_match": 0.875
-          },
-          "overall": {
-            "played": 14,
-            "goals_for_per_match": 2.0714,
-            "goals_against_per_match": 0.8571
-          },
-          "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
-          },
-          "selected": {
-            "played": 8,
-            "goals_for_per_match": 2.125,
-            "goals_against_per_match": 0.875
-          },
-          "selected_source": "venue"
-        },
-        "competition": {
-          "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
-          },
-          "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
-          }
-        },
-        "history_cutoff_exclusive_utc": "2026-12-02T20:30:00Z"
-      },
-      "expected_goals": {
-        "status": "estimated",
-        "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 2.366,
-        "lambda_away": 1.7054,
-        "total_expected_goals": 4.0714,
-        "prior_matches": null,
-        "samples": {
-          "home": 7,
-          "away": 8
-        },
-        "sample_level": "medium",
-        "sources": {
-          "home": "venue",
-          "away": "venue"
-        },
-        "formula": "(team_venue_attack_rate + opponent_venue_defence_rate) / 2",
-        "calibration_status": "not_calibrated"
-      }
-    },
     "m_3lOups": {
       "match_id": "m_3lOups",
       "competition_slug": "es-la-liga",
@@ -4787,9 +3817,9 @@
             "goals_against_per_match": 1.3571
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -4810,9 +3840,9 @@
             "goals_against_per_match": 1.0
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -4823,14 +3853,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-04T20:00:00Z"
@@ -4884,9 +3914,9 @@
             "goals_against_per_match": 2.3571
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -4907,9 +3937,9 @@
             "goals_against_per_match": 1.5714
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -4920,14 +3950,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T13:00:00Z"
@@ -4981,9 +4011,9 @@
             "goals_against_per_match": 1.6923
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 6,
@@ -5004,9 +4034,9 @@
             "goals_against_per_match": 1.7857
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5017,14 +4047,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T15:15:00Z"
@@ -5078,9 +4108,9 @@
             "goals_against_per_match": 1.3571
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 6,
@@ -5096,14 +4126,14 @@
             "goals_against_per_match": 2.2857
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 1.7857,
-            "goals_against_per_match": 1.9286
+            "played": 15,
+            "goals_for_per_match": 1.6667,
+            "goals_against_per_match": 2.0667
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5114,14 +4144,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T17:30:00Z"
@@ -5165,24 +4195,24 @@
         "away_team_id": "t_4aQcO7",
         "home": {
           "venue": {
-            "played": 7,
-            "goals_for_per_match": 3.8571,
-            "goals_against_per_match": 1.2857
+            "played": 8,
+            "goals_for_per_match": 3.625,
+            "goals_against_per_match": 1.25
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 4.0,
-            "goals_against_per_match": 1.1429
+            "played": 15,
+            "goals_for_per_match": 3.8667,
+            "goals_against_per_match": 1.1333
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
-            "played": 7,
-            "goals_for_per_match": 3.8571,
-            "goals_against_per_match": 1.2857
+            "played": 8,
+            "goals_for_per_match": 3.625,
+            "goals_against_per_match": 1.25
           },
           "selected_source": "venue"
         },
@@ -5198,9 +4228,9 @@
             "goals_against_per_match": 1.0
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 6,
@@ -5211,14 +4241,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-05T20:00:00Z"
@@ -5226,12 +4256,12 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 2.4285,
-        "lambda_away": 0.8095,
-        "total_expected_goals": 3.238,
+        "lambda_home": 2.3125,
+        "lambda_away": 0.7916,
+        "total_expected_goals": 3.1041,
         "prior_matches": null,
         "samples": {
-          "home": 7,
+          "home": 8,
           "away": 6
         },
         "sample_level": "medium",
@@ -5272,9 +4302,9 @@
             "goals_against_per_match": 1.7143
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -5295,9 +4325,9 @@
             "goals_against_per_match": 1.7143
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5308,14 +4338,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T13:00:00Z"
@@ -5369,9 +4399,9 @@
             "goals_against_per_match": 1.1538
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -5382,37 +4412,37 @@
         },
         "away": {
           "venue": {
-            "played": 7,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.0
+            "played": 8,
+            "goals_for_per_match": 2.25,
+            "goals_against_per_match": 0.875
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 2.4286,
-            "goals_against_per_match": 0.9286
+            "played": 15,
+            "goals_for_per_match": 2.5333,
+            "goals_against_per_match": 0.8667
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
-            "played": 7,
-            "goals_for_per_match": 2.0,
-            "goals_against_per_match": 1.0
+            "played": 8,
+            "goals_for_per_match": 2.25,
+            "goals_against_per_match": 0.875
           },
           "selected_source": "venue"
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T15:15:00Z"
@@ -5420,13 +4450,13 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.2857,
-        "lambda_away": 1.4285,
-        "total_expected_goals": 2.7142,
+        "lambda_home": 1.2232,
+        "lambda_away": 1.5535,
+        "total_expected_goals": 2.7767,
         "prior_matches": null,
         "samples": {
           "home": 7,
-          "away": 7
+          "away": 8
         },
         "sample_level": "medium",
         "sources": {
@@ -5466,9 +4496,9 @@
             "goals_against_per_match": 1.5
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -5489,9 +4519,9 @@
             "goals_against_per_match": 1.5
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 6,
@@ -5502,14 +4532,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T17:30:00Z"
@@ -5558,14 +4588,14 @@
             "goals_against_per_match": 0.8333
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 2.0714,
-            "goals_against_per_match": 0.8571
+            "played": 15,
+            "goals_for_per_match": 2.0,
+            "goals_against_per_match": 0.9333
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 6,
@@ -5586,9 +4616,9 @@
             "goals_against_per_match": 1.2143
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5599,14 +4629,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-06T20:00:00Z"
@@ -5660,9 +4690,9 @@
             "goals_against_per_match": 1.5714
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -5683,9 +4713,9 @@
             "goals_against_per_match": 2.0
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5696,14 +4726,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-07T20:00:00Z"
@@ -5757,9 +4787,9 @@
             "goals_against_per_match": 1.6923
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 6,
@@ -5780,9 +4810,9 @@
             "goals_against_per_match": 1.1538
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 6,
@@ -5793,14 +4823,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-09T19:00:00Z"
@@ -5854,9 +4884,9 @@
             "goals_against_per_match": 1.7143
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -5877,9 +4907,9 @@
             "goals_against_per_match": 1.5714
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5890,14 +4920,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-11T20:00:00Z"
@@ -5951,9 +4981,9 @@
             "goals_against_per_match": 1.7857
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -5974,9 +5004,9 @@
             "goals_against_per_match": 1.3571
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -5987,14 +5017,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T13:00:00Z"
@@ -6048,9 +5078,9 @@
             "goals_against_per_match": 1.3571
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 6,
@@ -6071,9 +5101,9 @@
             "goals_against_per_match": 1.6923
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -6084,14 +5114,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T15:15:00Z"
@@ -6145,9 +5175,9 @@
             "goals_against_per_match": 2.0
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -6163,14 +5193,14 @@
             "goals_against_per_match": 1.0
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 4.0,
-            "goals_against_per_match": 1.1429
+            "played": 15,
+            "goals_for_per_match": 3.8667,
+            "goals_against_per_match": 1.1333
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -6181,14 +5211,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T17:30:00Z"
@@ -6242,9 +5272,9 @@
             "goals_against_per_match": 1.2143
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -6265,9 +5295,9 @@
             "goals_against_per_match": 2.3571
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -6278,14 +5308,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-12T20:00:00Z"
@@ -6334,14 +5364,14 @@
             "goals_against_per_match": 0.8333
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 2.0714,
-            "goals_against_per_match": 0.8571
+            "played": 15,
+            "goals_for_per_match": 2.0,
+            "goals_against_per_match": 0.9333
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 6,
@@ -6362,9 +5392,9 @@
             "goals_against_per_match": 1.5
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 6,
@@ -6375,14 +5405,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T13:00:00Z"
@@ -6436,9 +5466,9 @@
             "goals_against_per_match": 1.5714
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -6459,9 +5489,9 @@
             "goals_against_per_match": 1.1538
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 6,
@@ -6472,14 +5502,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T15:15:00Z"
@@ -6523,24 +5553,24 @@
         "away_team_id": "t_3i7zAH",
         "home": {
           "venue": {
-            "played": 7,
-            "goals_for_per_match": 1.4286,
-            "goals_against_per_match": 1.5714
+            "played": 8,
+            "goals_for_per_match": 1.25,
+            "goals_against_per_match": 1.875
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 1.7857,
-            "goals_against_per_match": 1.9286
+            "played": 15,
+            "goals_for_per_match": 1.6667,
+            "goals_against_per_match": 2.0667
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
-            "played": 7,
-            "goals_for_per_match": 1.4286,
-            "goals_against_per_match": 1.5714
+            "played": 8,
+            "goals_for_per_match": 1.25,
+            "goals_against_per_match": 1.875
           },
           "selected_source": "venue"
         },
@@ -6556,9 +5586,9 @@
             "goals_against_per_match": 1.5
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -6569,14 +5599,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T17:30:00Z"
@@ -6584,12 +5614,12 @@
       "expected_goals": {
         "status": "estimated",
         "model": "method_c_venue_attack_defence_arithmetic_mean_v1",
-        "lambda_home": 1.7143,
-        "lambda_away": 0.7857,
-        "total_expected_goals": 2.5,
+        "lambda_home": 1.625,
+        "lambda_away": 0.9375,
+        "total_expected_goals": 2.5625,
         "prior_matches": null,
         "samples": {
-          "home": 7,
+          "home": 8,
           "away": 7
         },
         "sample_level": "medium",
@@ -6625,14 +5655,14 @@
             "goals_against_per_match": 0.8571
           },
           "overall": {
-            "played": 14,
-            "goals_for_per_match": 2.4286,
-            "goals_against_per_match": 0.9286
+            "played": 15,
+            "goals_for_per_match": 2.5333,
+            "goals_against_per_match": 0.8667
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -6653,9 +5683,9 @@
             "goals_against_per_match": 1.7143
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 7,
@@ -6666,14 +5696,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-13T20:00:00Z"
@@ -6727,9 +5757,9 @@
             "goals_against_per_match": 1.0
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "selected": {
             "played": 7,
@@ -6750,9 +5780,9 @@
             "goals_against_per_match": 1.0
           },
           "competition_venue": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           },
           "selected": {
             "played": 6,
@@ -6763,14 +5793,14 @@
         },
         "competition": {
           "home": {
-            "played": 139,
-            "goals_for_per_match": 1.5683,
-            "goals_against_per_match": 1.3669
+            "played": 141,
+            "goals_for_per_match": 1.5603,
+            "goals_against_per_match": 1.383
           },
           "away": {
-            "played": 139,
-            "goals_for_per_match": 1.3669,
-            "goals_against_per_match": 1.5683
+            "played": 141,
+            "goals_for_per_match": 1.383,
+            "goals_against_per_match": 1.5603
           }
         },
         "history_cutoff_exclusive_utc": "2026-12-14T20:00:00Z"
@@ -21153,9 +20183,9 @@
     }
   },
   "quality": {
-    "history_matches_loaded": 1994,
-    "fixtures_loaded": 218,
-    "fixtures_with_predictions": 218,
+    "history_matches_loaded": 2004,
+    "fixtures_loaded": 208,
+    "fixtures_with_predictions": 208,
     "fixtures_without_features": 0,
     "feature_builder": {
       "matches_with_features": 2212,
