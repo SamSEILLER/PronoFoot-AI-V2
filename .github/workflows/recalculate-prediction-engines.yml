@@ -50,6 +50,8 @@ jobs:
             data/processed/prediction-history.json
             data/processed/prediction-history-v2-poisson.json
             data/processed/prediction-history-v3-poisson.json
+            data/processed/match-analytics-manifest.json
+            data/processed/recent-form.json
           )
           for file in "${required_files[@]}"; do
             if [ ! -s "$file" ]; then
