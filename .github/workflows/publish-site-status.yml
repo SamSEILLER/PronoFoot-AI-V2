@@ -80,6 +80,10 @@ jobs:
             cp public-site/data/prediction-history.json data/processed/prediction-history.json
           fi
           python -m pronofoot.prediction_history
+          # Réévaluer les archives V2/V3 à chaque publication horaire avec les derniers scores collectés.
+          # Ces modules conservent les snapshots existants et ne créent de nouveaux snapshots qu'à J-1.
+          python -m pronofoot.prediction_history_v2_poisson
+          python -m pronofoot.prediction_history_v3_poisson
           # Publier l'archive V1 dans un fichier versionné distinct.
           cp data/processed/prediction-history.json public-site/data/prediction-history-v1.json
           # Les fixtures publiques ne sont pas générées par un module séparé.
