@@ -205,8 +205,6 @@ def _weather_adjustment(match_id: str, kickoff: datetime, market: str, base: Pat
 
 def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: datetime, base: Path, now: datetime,
                             recent_form: dict, analytics: dict, team_diagnostics: list[dict] | None = None) -> tuple[dict,dict]:
-    names=[str(match.get("home_team") or ""),str(match.get("away_team") or "")]
-    ids=[str(match.get("home_team_id") or ""),str(match.get("away_team_id") or "")]
     diagnostics=team_diagnostics if isinstance(team_diagnostics,list) and len(team_diagnostics)==2 else [
         {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
         {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
@@ -301,7 +299,6 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     goal_payload=_read(base/"data/processed/goal-predictions.json",{})
     goal_matches=goal_payload.get("matches",{}) if isinstance(goal_payload,dict) else {}
     recent_form=_read(base/"data/processed/recent-form.json",{})
-    analytics=_load_analytics(base)
     diagnostics_payload=_read(base/"data/processed/team-diagnostics.json",{})
     diagnostics_by_match=diagnostics_payload.get("matches",{}) if isinstance(diagnostics_payload,dict) else {}
     created=0; missing_v3=0
