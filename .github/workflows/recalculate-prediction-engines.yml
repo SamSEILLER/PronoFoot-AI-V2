@@ -1,0 +1,149 @@
+name: Recalcul indépendant des moteurs V1 V2 V3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Partage le verrou avec la synchronisation quotidienne pour éviter deux pushes concurrents sur main.
+concurrency:
+  group: pronofoot-data-main-writes
+  cancel-in-progress: false
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt V2 et les données existantes
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Vérifier la présence des données sources
+        run: |
+          set -e
+          required_files=(
+            data/processed/goal-predictions.json
+            data/processed/over-under-v2-predictions.json
+            data/processed/prediction-history.json
+            data/processed/prediction-history-v2-poisson.json
+            data/processed/prediction-history-v3-poisson.json
+          )
+          for file in "${required_files[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Fichier source absent ou vide : $file"
+              exit 1
+            fi
+            python -m json.tool "$file" > /dev/null
+          done
+
+      - name: Vérifier la syntaxe des modules Python
+        run: python -m compileall -q src/pronofoot
+
+      - name: Recalculer les résultats centralisés V1 V2 V3
+        run: python -m pronofoot.prediction_engine_results
+
+      - name: Valider le JSON recalculé
+        run: |
+          set -e
+          python -m json.tool data/processed/prediction-engine-results.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/processed/prediction-engine-results.json")
+          payload = json.loads(path.read_text(encoding="utf-8"))
+          matches = payload.get("matches")
+          if not isinstance(matches, list) or not matches:
+              raise SystemExit("Le JSON centralisé est vide ou invalide.")
+
+          ids = [str(item.get("match_id")) for item in matches]
+          if any(not value or value == "None" for value in ids):
+              raise SystemExit("Un match ne possède pas de match_id.")
+          if len(ids) != len(set(ids)):
+              raise SystemExit("Des match_id sont dupliqués.")
+
+          for item in matches:
+              engines = item.get("engines") or {}
+              for engine in ("v1", "v2", "v3"):
+                  if engine not in engines:
+                      raise SystemExit(
+                          "Moteur {} absent pour le match {}.".format(engine, item.get("match_id"))
+                      )
+                  prediction = engines[engine].get("prediction")
+                  if not isinstance(prediction, dict):
+                      continue
+                  for market, values in prediction.items():
+                      if not isinstance(values, dict):
+                          continue
+                      yes = values.get("probability_yes")
+                      no = values.get("probability_no")
+                      if yes is None or no is None:
+                          continue
+                      if round(float(yes) + float(no), 2) != 100:
+                          raise SystemExit(
+                              "Probabilités incohérentes : {}/{}/{}.".format(
+                                  engine, market, item.get("match_id")
+                              )
+                          )
+
+          counts = payload.get("counts") or {}
+          if counts.get("total_matches") != len(matches):
+              raise SystemExit("Le compteur total_matches ne correspond pas au nombre de matchs.")
+          print(
+              "JSON validé : {} matchs, {} futurs, {} historiques.".format(
+                  len(matches),
+                  counts.get("future_matches", "n/d"),
+                  counts.get("historical_matches", "n/d"),
+              )
+          )
+          PY
+          git diff --check
+
+      - name: Enregistrer le JSON recalculé dans le dépôt V2
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/prediction-engine-results.json
+          if git diff --cached --quiet; then
+            echo "Le JSON centralisé est déjà à jour dans le dépôt V2."
+          else
+            git commit -m "data: recalculate unified V1 V2 V3 prediction results"
+            git push origin HEAD:main
+          fi
+
+      - name: Récupérer le dépôt de l'interface
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          path: interface
+
+      - name: Publier le JSON recalculé dans l'interface
+        run: |
+          set -e
+          mkdir -p interface/data
+          cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/prediction-engine-results.json
+          if git -C interface diff --cached --quiet; then
+            echo "Le JSON de l'interface est déjà à jour."
+          else
+            git -C interface commit -m "data: publish recalculated V1 V2 V3 results"
+            git -C interface push origin HEAD:main
+          fi
