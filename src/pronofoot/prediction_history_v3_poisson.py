@@ -121,6 +121,117 @@ def _normalize_team_key(value: str) -> str:
     return " ".join("".join(ch for ch in normalized if not unicodedata.combining(ch)).split())
 
 
+def _normalize_player_key(value: Any) -> str:
+    normalized = unicodedata.normalize("NFKD", str(value or "").casefold())
+    return " ".join("".join(ch for ch in normalized if not unicodedata.combining(ch)).split())
+
+
+def _load_match_analytics(base: Path) -> dict[str, dict]:
+    """Load partitioned recent-match shot events indexed by competition."""
+    manifest = _read(base / "data/processed/match-analytics-manifest.json", {})
+    result: dict[str, dict] = {}
+    for partition in manifest.get("partitions", []) if isinstance(manifest, dict) else []:
+        slug = str(partition.get("competition_id") or "")
+        if not slug:
+            continue
+        teams: dict[str, dict] = {}
+        matches: dict[str, dict] = {}
+        for file_info in partition.get("files", []):
+            relative = str(file_info.get("path") or "")
+            if not relative or relative.startswith("/") or ".." in Path(relative).parts:
+                continue
+            payload = _read(base / "data/processed/match-analytics" / relative, {})
+            for team in payload.get("teams", []) if isinstance(payload, dict) else []:
+                team_id = str(team.get("team_id") or "")
+                if team_id:
+                    existing = teams.setdefault(team_id, dict(team))
+                    ids = list(dict.fromkeys([*(existing.get("recent_match_ids") or []), *(team.get("recent_match_ids") or [])]))
+                    existing["recent_match_ids"] = ids
+            for match in payload.get("matches", []) if isinstance(payload, dict) else []:
+                match_id = str(match.get("match_id") or "")
+                if match_id:
+                    matches[match_id] = match
+        result[slug] = {"teams": teams, "matches": matches}
+    return result
+
+
+def _scorer_absence_adjustment(
+    match: dict, kickoff: datetime, analytics_index: dict[str, dict],
+    availability_index: dict[str, dict],
+) -> dict:
+    """Penalize only confirmed unavailable players who scored in the team's last 10 matches."""
+    mid = str(match.get("match_id") or "")
+    availability = availability_index.get(mid)
+    competition = analytics_index.get(str(match.get("competition_slug") or ""))
+    if not availability or not competition:
+        return {"points": 0, "unavailable": [], "scorers": [], "coverage": "unavailable"}
+
+    facts: dict[tuple[str, str], dict] = {}
+    observations = list(availability.get("previous_observations") or []) + [availability]
+    for observation in observations:
+        if not isinstance(observation, dict):
+            continue
+        checked = observation.get("checked_at_utc") or ""
+        for fact in observation.get("facts") or []:
+            if not isinstance(fact, dict) or fact.get("team_side") not in {"home", "away"}:
+                continue
+            player_key = _normalize_player_key(fact.get("player_name"))
+            if not player_key:
+                continue
+            key = (str(fact["team_side"]), player_key)
+            stamp = str(fact.get("fact_checked_at_utc") or checked)
+            previous = facts.get(key)
+            if previous is None or stamp >= str(previous.get("_effective_at") or ""):
+                facts[key] = {**fact, "_effective_at": stamp}
+
+    scorers: list[dict] = []
+    unavailable: list[dict] = []
+    any_goal_data = False
+    for side in ("home", "away"):
+        team_id = str(match.get(side + "_team_id") or "")
+        if not team_id:
+            continue
+        team = competition["teams"].get(team_id) or {}
+        recent_ids = team.get("recent_match_ids") or []
+        previous_matches = []
+        for previous_id in recent_ids:
+            previous = competition["matches"].get(str(previous_id))
+            previous_kickoff = _dt(previous.get("kickoff_utc")) if isinstance(previous, dict) else None
+            if previous and previous_kickoff and previous_kickoff < kickoff:
+                previous_matches.append(previous)
+        previous_matches.sort(key=lambda item: str(item.get("kickoff_utc") or ""), reverse=True)
+        team_scorers: dict[str, dict] = {}
+        for previous in previous_matches[:10]:
+            if previous.get("shots_status") != "available":
+                continue
+            periods = (previous.get("shots") or {}).get("periods") or []
+            if not isinstance(periods, list):
+                continue
+            any_goal_data = True
+            for period in periods:
+                for shot in period.get("shots") or []:
+                    if (str(shot.get("event_type") or "").casefold() != "goal"
+                            or str(shot.get("team_id") or "") != team_id):
+                        continue
+                    player = shot.get("player") if isinstance(shot.get("player"), dict) else {}
+                    player_name = str(player.get("name") or "")
+                    player_key = _normalize_player_key(player_name)
+                    if player_key:
+                        team_scorers[player_key] = {"name": player_name, "player_id": player.get("id"), "team_side": side}
+        for player_key, player in team_scorers.items():
+            scorers.append(player)
+            fact = facts.get((side, player_key))
+            if fact and fact.get("status") == "unavailable" and fact.get("confidence") == "confirmed":
+                unavailable.append({**player, "category": fact.get("category"), "details": fact.get("details"), "source_url": fact.get("source_url")})
+
+    return {
+        "points": -5 * len(unavailable),
+        "unavailable": unavailable,
+        "scorers": scorers,
+        "coverage": "available" if any_goal_data else "unavailable",
+    }
+
+
 def _fatigue(team_name: str, kickoff: datetime, recent_form: dict) -> dict:
     teams = recent_form.get("teams") or {}
     target = _normalize_team_key(team_name)
@@ -169,7 +280,8 @@ def _weather_adjustment(match_id: str, kickoff: datetime, market: str, base: Pat
 
 
 def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: datetime, base: Path, now: datetime,
-                            recent_form: dict, analytics: dict, team_diagnostics: list[dict] | None = None) -> tuple[dict,dict]:
+                            recent_form: dict, analytics: dict, team_diagnostics: list[dict] | None = None,
+                            availability_index: dict[str, dict] | None = None) -> tuple[dict,dict]:
     names=[str(match.get("home_team") or ""),str(match.get("away_team") or "")]
     diagnostics=team_diagnostics if isinstance(team_diagnostics,list) and len(team_diagnostics)==2 else [
         {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
@@ -178,19 +290,22 @@ def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: 
     fatigue=[_fatigue(name,kickoff,recent_form) for name in names]
     raw_fatigue=sum(float(x["points"]) for x in fatigue)
     fatigue_total=max(-5,min(2.5,raw_fatigue))
+    scorer_absence=_scorer_absence_adjustment(match,kickoff,analytics,availability_index or {})
+    scorer_points=int(scorer_absence["points"])
     both_decline=all(d.get("status")!="insufficient" and d.get("offense")=="défavorable" for d in diagnostics)
     result,breakdown={},{}
     for market in MARKETS:
         raw_dyn=sum(_dynamic_points(d, market) for d in diagnostics)
         dyn=max(-8,min(8,raw_dyn))
         weather=_weather_adjustment(str(match.get("match_id") or ""),kickoff,market,base,now)
-        total=max(-13,min(10,dyn+fatigue_total+weather["points"]))
+        contextual_total=max(-13,min(10,dyn+fatigue_total+weather["points"]))
+        total=contextual_total+scorer_points
         base_yes=float(base_markets[market]["probability_yes"])
         adjusted_yes=max(1,min(99,round(base_yes+total,2)))
         adjusted_no=round(100-adjusted_yes,2)
         prediction="OUI" if adjusted_yes>=THRESHOLD else "NON"
         result[market]={"probability_yes":adjusted_yes,"probability_no":adjusted_no,"prediction":prediction,"prediction_probability":max(adjusted_yes,adjusted_no),"threshold":THRESHOLD}
-        breakdown[market]={"base_probability_yes":base_yes,"dynamic_adjustment":dyn,"fatigue_adjustment":fatigue_total,"weather_adjustment":weather["points"],"total_adjustment":total,"weather":weather,"team_diagnostics":diagnostics,"fatigue":fatigue,"both_offense_decline":both_decline,"probability_stage":"final_after_context_adjustments"}
+        breakdown[market]={"base_probability_yes":base_yes,"dynamic_adjustment":dyn,"fatigue_adjustment":fatigue_total,"weather_adjustment":weather["points"],"scorer_absence_adjustment":scorer_points,"unavailable_goal_scorers":scorer_absence["unavailable"],"scorer_absence_coverage":scorer_absence["coverage"],"contextual_adjustment_before_scorers":contextual_total,"total_adjustment":total,"weather":weather,"team_diagnostics":diagnostics,"fatigue":fatigue,"both_offense_decline":both_decline,"probability_stage":"final_after_context_adjustments"}
     return result,breakdown
 
 
@@ -267,6 +382,10 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     recent_form=_read(base/"data/processed/recent-form.json",{})
     diagnostics_payload=_read(base/"data/processed/team-diagnostics.json",{})
     diagnostics_by_match=diagnostics_payload.get("matches",{}) if isinstance(diagnostics_payload,dict) else {}
+    analytics_index=_load_match_analytics(base)
+    availability_payload=_read(base/"data/processed/player-availability/chatgpt-latest.json",{})
+    availability_index={str(item.get("match_id") or ""):item for item in availability_payload.get("records",[])
+                        if isinstance(item,dict) and item.get("match_id")} if isinstance(availability_payload,dict) else {}
     # Backfill the archive from the independent feed; never classify here.
     for mid, record in indexed.items():
         shared = diagnostics_by_match.get(mid) if isinstance(diagnostics_by_match, dict) else None
@@ -305,7 +424,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                     "model":record.get("model"),"total_expected_goals":record.get("lambda_total")}
         try:
             prediction,context=_contextual_predictions(
-                base_prediction,match,v3_context,kickoff,base,current,recent_form,{},team_diagnostics
+                base_prediction,match,v3_context,kickoff,base,current,recent_form,analytics_index,team_diagnostics,availability_index
             )
         except (TypeError,ValueError,KeyError,OverflowError):
             continue
@@ -356,7 +475,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                     {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
                     {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
                 ]
-            prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,{},team_diagnostics)
+            prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,analytics_index,team_diagnostics,availability_index)
         except (TypeError,ValueError,KeyError,OverflowError):
             missing_v3+=1;continue
         indexed[mid]={"match_id":mid,"competition_slug":goal_match.get("competition_slug"),"season":goal_match.get("season"),"kickoff_utc":goal_match.get("kickoff_utc"),"home_team":goal_match.get("home_team"),"away_team":goal_match.get("away_team"),"home_team_id":goal_match.get("home_team_id"),"away_team_id":goal_match.get("away_team_id"),"snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"J-1","source_type":"v3_live_base_plus_context_recalculated","probability_stage":"final_after_context_adjustments","context_adjustments_archived":True,"model":v3.get("model"),"lambda_home":lh,"lambda_away":la,"lambda_total":v3.get("total_expected_goals",float(lh)+float(la)),"threshold":THRESHOLD,"calibration_status":v3.get("calibration_status","not_calibrated"),"base_prediction":base_prediction,"team_diagnostics":team_diagnostics,"context_adjustments":context,"prediction":prediction,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}
