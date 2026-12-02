@@ -2,7 +2,7 @@ import json
 import math
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _fatigue
+from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _fatigue, _weather_adjustment
 from pronofoot.team_diagnostics import shared_signal
 
 
@@ -55,6 +55,56 @@ def test_dynamic_points_uses_canonical_goal_potential_defense_signal():
     for offense, defense, expected in cases:
         diagnostic = {"status": "ok", "offense": offense, "defense": defense}
         assert _dynamic_points(diagnostic, "over_1_5") == expected
+
+
+def test_weather_barreme_thresholds_and_common_minus_eight_cap(tmp_path):
+    kickoff = datetime(2026, 12, 2, 20, tzinfo=UTC)
+    now = datetime(2026, 12, 2, 13, tzinfo=UTC)
+    weather_dir = tmp_path / "data/processed/weather"
+    weather_dir.mkdir(parents=True)
+    base_hour = {
+        "time_utc": kickoff.isoformat().replace("+00:00", "Z"),
+        "precipitation": 0, "rain": 0, "wind_speed_10m": 0,
+        "wind_gusts_10m": 0, "snowfall": 0, "weather_code": 0,
+        "temperature_2m": 15, "apparent_temperature": 15,
+    }
+
+    cases = [
+        ({"precipitation": 2}, -2, "Pluie significative"),
+        ({"precipitation": 5}, -4, "Pluie forte"),
+        ({"wind_speed_10m": 30}, -2, "Vent soutenu"),
+        ({"wind_gusts_10m": 50}, -4, "Rafales fortes"),
+        ({"snowfall": 0.1}, -4, "Neige"),
+        ({"weather_code": 45}, -2, "Brouillard dense"),
+        ({"weather_code": 95}, -4, "Orage sévère"),
+        ({"temperature_2m": 30, "apparent_temperature": 30}, -2, "Forte chaleur"),
+        ({"temperature_2m": 35, "apparent_temperature": 35}, -4, "Chaleur extrême"),
+        ({"temperature_2m": 4, "apparent_temperature": 4}, -2, "Froid marqué"),
+        ({"temperature_2m": 0, "apparent_temperature": 0}, -4, "Froid extrême"),
+    ]
+    for index, (override, expected, reason) in enumerate(cases):
+        match_id = f"weather-{index}"
+        hour = {**base_hour, **override}
+        (weather_dir / f"{match_id}.json").write_text(json.dumps({
+            "match_id": match_id, "stadium": {"status": "verified"},
+            "retrieved_at_utc": now.isoformat().replace("+00:00", "Z"),
+            "forecast_hour": hour,
+        }))
+        result = _weather_adjustment(match_id, kickoff, "over_1_5", tmp_path, now)
+        assert result["points"] == expected
+        assert result["reasons"][0]["reason"] == reason
+
+    match_id = "weather-cap"
+    hour = {**base_hour, "precipitation": 5, "wind_speed_10m": 30,
+            "wind_gusts_10m": 50, "snowfall": 0.1}
+    (weather_dir / f"{match_id}.json").write_text(json.dumps({
+        "match_id": match_id, "stadium": {"status": "verified"},
+        "retrieved_at_utc": now.isoformat().replace("+00:00", "Z"),
+        "forecast_hour": hour,
+    }))
+    capped = _weather_adjustment(match_id, kickoff, "btts", tmp_path, now)
+    assert sum(item["points"] for item in capped["reasons"]) == -14
+    assert capped["points"] == -8
 
 
 def _v2_record(mid, status="pending", kickoff="2026-12-02T20:00:00Z"):
