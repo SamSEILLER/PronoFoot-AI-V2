@@ -135,6 +135,10 @@ jobs:
           ):
               raise SystemExit("Archive V3: provenance du bootstrap initial invalide.")
           for record in v3_records:
+              shared = diagnostics_by_match.get(str(record.get("match_id")))
+              if shared and record.get("source_type") != "bootstrap_from_v2_initial_history":
+                  if record.get("team_diagnostics") != shared.get("teams"):
+                      raise SystemExit("V3 archive et fichier indépendant divergent pour {}.".format(record.get("match_id")))
               for market, prediction in record.get("prediction", {}).items():
                   yes, no = prediction.get("probability_yes"), prediction.get("probability_no")
                   if not isinstance(yes, (int, float)) or not isinstance(no, (int, float)) or round(yes + no, 2) != 100:
