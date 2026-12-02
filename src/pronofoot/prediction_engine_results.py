@@ -50,6 +50,31 @@ def _enrich_v1(markets: Any) -> Any:
                 else "yes" if float(percentage) >= v1.THRESHOLD_V1 else "no"
             )
     return markets
+def _prediction_status(markets: Any, engine: str) -> str:
+    """Return one normalized engine status for both live and archived snapshots."""
+    if not isinstance(markets, dict):
+        return "unavailable"
+    valid = []
+    for market_name in MARKETS:
+        market = markets.get(market_name)
+        if not isinstance(market, dict):
+            valid.append(False)
+            continue
+        if engine == "v1":
+            home, away = market.get("home_frequency"), market.get("away_frequency")
+            valid.append(isinstance(home, dict) and isinstance(away, dict)
+                and home.get("percentage") is not None and away.get("percentage") is not None
+                and int(home.get("matches") or 0) >= v1.MIN_SAMPLE
+                and int(away.get("matches") or 0) >= v1.MIN_SAMPLE)
+        else:
+            try:
+                yes, no = float(market.get("probability_yes")), float(market.get("probability_no"))
+                valid.append(0 <= yes <= 100 and 0 <= no <= 100 and round(yes + no, 2) == 100)
+            except (TypeError, ValueError, OverflowError):
+                valid.append(False)
+    if all(valid):
+        return "available"
+    return "partial" if any(valid) else "unavailable"
 
 
 def _historical_records(base: Path) -> dict[str, dict]:
@@ -75,14 +100,20 @@ def _historical_records(base: Path) -> dict[str, dict]:
                 "engines": {},
                 "actual": record.get("actual"),
             })
+            prediction = _enrich_v1(record.get("prediction")) if engine == "v1" else record.get("prediction")
             target["engines"][engine] = {
-                "prediction": _enrich_v1(record.get("prediction")) if engine == "v1" else record.get("prediction"),
+                "prediction": prediction,
+                "calculation_status": _prediction_status(prediction, engine),
                 "evaluation_status": record.get("evaluation_status"),
                 "evaluation": record.get("evaluation"),
                 "snapshot_at_utc": record.get("snapshot_at_utc"),
                 "snapshot_stage": record.get("snapshot_stage"),
+                "model": record.get("model"),
+                "threshold": record.get("threshold", v1.THRESHOLD_V1),
+                "calibration_status": record.get("calibration_status", "descriptive_not_probability" if engine == "v1" else "not_calibrated"),
                 "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
                 "probability_stage": record.get("probability_stage") if engine == "v3" else None,
+                "context_adjustments_archived": record.get("context_adjustments_archived") if engine == "v3" else None,
             }
             if record.get("actual"):
                 target["actual"] = record["actual"]
