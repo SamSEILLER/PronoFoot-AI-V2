@@ -180,11 +180,24 @@ def _dynamic_points(diag: dict, market: str = "btts") -> int:
         return 0
     offense = diag.get("offense")
     defense = diag.get("defense")
-    # Pour les marchés Over, une défense qui concède davantage favorise le total de buts.
-    # Le diagnostic stocké reste celui de la qualité réelle de la défense ;
-    # son interprétation est inversée uniquement pour Over 1.5 et Over 2.5.
+    # Le diagnostic défensif stocké décrit la qualité réelle de la défense.
+    # Pour les marchés Over, on inverse son interprétation avant d'appliquer
+    # le barème propre au marché.
     if market in ("over_1_5", "over_2_5"):
         defense = "défavorable" if defense == "favorable" else "favorable" if defense == "défavorable" else defense
+        over_scale = {
+            ("favorable", "favorable"): 4,
+            ("favorable", "neutre"): 2,
+            ("neutre", "favorable"): 2,
+            ("défavorable", "défavorable"): -4,
+            ("défavorable", "neutre"): -2,
+            ("neutre", "défavorable"): -2,
+            ("favorable", "défavorable"): -1,
+            ("défavorable", "favorable"): -1,
+            ("neutre", "neutre"): 0,
+        }
+        return over_scale.get((offense, defense), 0)
+    # BTTS conserve strictement son ancien barème.
     signal = "mixte" if (offense=="favorable" and defense=="défavorable") or (offense=="défavorable" and defense=="favorable") else "défavorable" if "défavorable" in (offense,defense) else "favorable" if "favorable" in (offense,defense) else "neutre"
     return 4 if signal=="favorable" else -4 if signal=="défavorable" else 0
 
@@ -246,7 +259,7 @@ def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: 
     result,breakdown={},{}
     for market in MARKETS:
         raw_dyn=sum(_dynamic_points(d, market) for d in diagnostics)
-        dyn=max(-6,min(6,raw_dyn))
+        dyn=max(-8,min(8,raw_dyn)) if market in ("over_1_5", "over_2_5") else max(-6,min(6,raw_dyn))
         weather=_weather_adjustment(str(match.get("match_id") or ""),kickoff,market,base,now)
         total=max(-13,min(10,dyn+fatigue_total+weather["points"]))
         base_yes=float(base_markets[market]["probability_yes"])
