@@ -168,10 +168,34 @@ def _team_context(team_id: str, team_name: str, competition: str, season: str, k
     underlying_worse = underlying_available and xg_delta is not None and xg_delta<=-0.2
     results_better = result_delta is not None and result_delta>=0.45 and (goal_delta is None or goal_delta>=0.25) and (conceded_delta is None or conceded_delta<=0.15)
     results_worse = result_delta is not None and result_delta<=-0.45 and (goal_delta is None or goal_delta<=-0.25 or (conceded_delta is not None and conceded_delta>=0.25))
-    offense = "défavorable" if (goal_delta is not None and goal_delta<=-0.25) or (xg_delta is not None and xg_delta<=-0.2) else "favorable" if (goal_delta is not None and goal_delta>=0.25) or (xg_delta is not None and xg_delta>=0.2) else "neutre"
-    defense_goals = "indisponible" if conceded_delta is None else "neutre" if abs(conceded_delta)<0.15 else "favorable" if conceded_delta>0 else "défavorable"
-    defense_xga = "indisponible" if xga_delta is None else "neutre" if abs(xga_delta)<0.15 else "favorable" if xga_delta>0 else "défavorable"
-    defense = "favorable" if "favorable" in (defense_goals,defense_xga) else "défavorable" if "défavorable" in (defense_goals,defense_xga) else "neutre"
+    def shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold, inverse=False):
+        """Classifie une tendance seulement si les signaux disponibles convergent."""
+        signals = []
+        for value, threshold in ((primary_delta, primary_threshold), (secondary_delta, secondary_threshold)):
+            if value is None:
+                continue
+            if value >= threshold:
+                signals.append("positive")
+            elif value <= -threshold:
+                signals.append("negative")
+            else:
+                signals.append("neutral")
+        if not signals:
+            return "neutre"
+        if "positive" in signals and "negative" in signals:
+            return "neutre"
+        if "neutral" in signals:
+            return "neutre"
+        direction = signals[0]
+        if inverse:
+            direction = "negative" if direction == "positive" else "positive"
+        return "favorable" if direction == "positive" else "défavorable"
+
+    # Même règle pour l'interface et les trois marchés : buts et xG doivent
+    # converger ; en cas de contradiction, le diagnostic reste neutre.
+    offense = shared_signal(goal_delta, xg_delta, 0.25, 0.2)
+    # Défense intrinsèque : une hausse des buts encaissés/xGA est défavorable.
+    defense = shared_signal(conceded_delta, xga_delta, 0.15, 0.15, inverse=True)
     return {"status":"ok" if enough else "insufficient","offense":offense,"defense":defense,"label":"Diagnostic V3 calculé"}
 
 
