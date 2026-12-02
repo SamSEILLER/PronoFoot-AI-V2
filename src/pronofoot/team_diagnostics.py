@@ -1,0 +1,214 @@
+"""Calcul indépendant et export des diagnostics équipes consommés par V3 et l'interface."""
+from __future__ import annotations
+
+import json
+import math
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+OUTPUT = Path("data/processed/team-diagnostics.json")
+
+
+def _read(path: Path, default: Any):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _dt(value: Any) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo else None
+    except ValueError:
+        return None
+
+
+def _finite(value: Any) -> bool:
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
+def _mean(values: list[Any]) -> dict[str, Any]:
+    nums = [float(v) for v in values if v is not None and _finite(v)]
+    return {"value": sum(nums) / len(nums) if nums else None, "count": len(nums)}
+
+
+def _team_stats(match: dict, side: str) -> tuple[float | None, float | None]:
+    periods = (match.get("team_stats") or {}).get("periods") or []
+    all_period = next((p for p in periods if p.get("period") == "All"), periods[0] if periods else {})
+    xg = None
+    for group in all_period.get("groups", []):
+        for item in group.get("items", []):
+            key = str(item.get("key") or item.get("title") or "").lower()
+            if "expected_goals" in key or "expected goals" in key or key == "xg":
+                if _finite(item.get(side)):
+                    xg = float(item[side])
+                    break
+        if xg is not None:
+            break
+    opponent = "away" if side == "home" else "home"
+    opponent_id = str(match.get(opponent + "_team_id") or "")
+    shots = (match.get("shots") or {}).get("periods") or []
+    opp_shots = [shot for period in shots for shot in (period.get("shots") or [])
+                 if opponent_id and str(shot.get("team_id") or "") == opponent_id]
+    known = [float(shot["expected_goals"]) for shot in opp_shots
+             if _finite(shot.get("expected_goals"))]
+    xga = sum(known) if opp_shots and known else None
+    return xg, xga
+
+
+def shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold):
+    """Classifie une tendance seulement si les signaux disponibles convergent."""
+    signals = []
+    for value, threshold in ((primary_delta, primary_threshold), (secondary_delta, secondary_threshold)):
+        if value is None:
+            continue
+        if value >= threshold:
+            signals.append("positive")
+        elif value <= -threshold:
+            signals.append("negative")
+        else:
+            signals.append("neutral")
+    if not signals or ("positive" in signals and "negative" in signals) or "neutral" in signals:
+        return "neutre"
+    return "favorable" if signals[0] == "positive" else "défavorable"
+
+
+def calculate_team_diagnostic(team_id: str, team_name: str, competition: str, season: str,
+                              kickoff: datetime, analytics: dict[str, dict]) -> dict:
+    comp = analytics.get(competition) or {}
+    teams, matches = comp.get("teams") or {}, comp.get("matches") or {}
+    team = teams.get(team_id) if team_id else None
+    if not team:
+        team = next((t for t in teams.values()
+                     if str(t.get("name") or "").strip().lower() == team_name.strip().lower()), None)
+    if not team:
+        return {"status": "insufficient", "offense": "neutral", "defense": "neutral",
+                "label": "Données insuffisantes"}
+    recent = []
+    for mid in team.get("recent_match_ids", []):
+        item = matches.get(str(mid))
+        date = _dt(item.get("kickoff_utc")) if item else None
+        if item and date and date < kickoff and str(item.get("season") or "") == season:
+            recent.append(item)
+    recent.sort(key=lambda m: str(m.get("kickoff_utc") or ""))
+    recent = recent[-10:]
+    if not recent:
+        return {"status": "insufficient", "offense": "neutral", "defense": "neutral",
+                "label": "Données insuffisantes"}
+    side_values = []
+    for item in recent:
+        side = "home" if (str(item.get("home_team_id") or "") == str(team_id or "")
+                          or item.get("home_team") == team_name) else "away"
+        opp = "away" if side == "home" else "home"
+        gf, ga = item.get(side + "_score"), item.get(opp + "_score")
+        if not _finite(gf) or not _finite(ga):
+            gf = ga = None
+        xg, xga = _team_stats(item, side)
+        points = 3 if gf is not None and gf > ga else 1 if gf is not None and gf == ga else 0 if gf is not None else None
+        side_values.append({"goals": gf, "conceded": ga, "points": points, "xg": xg, "xga": xga})
+    previous, latest = side_values[:-5], side_values[-5:]
+
+    def period_metrics(rows):
+        return {key: _mean([r.get(key) for r in rows])
+                for key in ("goals", "conceded", "points", "xg", "xga")}
+
+    before, after = period_metrics(previous), period_metrics(latest)
+
+    def delta(key):
+        return None if before[key]["value"] is None or after[key]["value"] is None else after[key]["value"] - before[key]["value"]
+
+    result_delta, goal_delta, conceded_delta, xg_delta, xga_delta = [
+        delta(k) for k in ("points", "goals", "conceded", "xg", "xga")
+    ]
+    enough = (len(previous) >= 3 and len(latest) >= 3
+              and after["points"]["count"] >= 3 and before["points"]["count"] >= 3)
+    offense = shared_signal(goal_delta, xg_delta, 0.25, 0.2)
+    defense = shared_signal(conceded_delta, xga_delta, 0.15, 0.15)
+    return {"status": "ok" if enough else "insufficient", "offense": offense,
+            "defense": defense, "label": "Diagnostic indépendant calculé"}
+
+
+def build_team_diagnostics(root: Path | str | None = None, now: datetime | None = None) -> dict:
+    """Produit une seule fois les diagnostics par match, consommés sans recalcul par V3 et l'interface."""
+    from pronofoot.status import ROOT
+    from pronofoot import prediction_history_v3_poisson as v3
+
+    base = Path(root) if root is not None else ROOT
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    analytics = v3._load_analytics(base)
+    goal_payload = _read(base / "data/processed/goal-predictions.json", {})
+    archive = _read(base / "data/processed/prediction-history-v3-poisson.json", {})
+    matches: dict[str, dict] = {}
+
+    # Les diagnostics archivés sont conservés pour les matchs historiques.
+    for record in archive.get("records", []) if isinstance(archive, dict) else []:
+        if not isinstance(record, dict) or not record.get("match_id"):
+            continue
+        diagnostics = record.get("team_diagnostics")
+        if not isinstance(diagnostics, list):
+            context = record.get("context_adjustments")
+            diagnostics = context.get("over_1_5", {}).get("team_diagnostics") if isinstance(context, dict) else None
+        if isinstance(diagnostics, list) and len(diagnostics) == 2:
+            mid = str(record["match_id"])
+            matches[mid] = {
+                "match_id": mid, "home_team": record.get("home_team"), "away_team": record.get("away_team"),
+                "teams": diagnostics, "source": "v3_archive",
+                "kickoff_utc": record.get("kickoff_utc"),
+            }
+
+    goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
+    for raw_mid, match in goal_matches.items():
+        if not isinstance(match, dict):
+            continue
+        mid = str(raw_mid)
+        kickoff = _dt(match.get("kickoff_utc"))
+        if not kickoff or kickoff <= current:
+            continue
+        if mid in matches:
+            continue
+        competition = str(match.get("competition_slug") or "")
+        season = str(match.get("season") or "")
+        teams = []
+        for side in ("home", "away"):
+            teams.append(calculate_team_diagnostic(
+                str(match.get(side + "_team_id") or ""),
+                str(match.get(side + "_team") or ""),
+                competition, season, kickoff, analytics,
+            ))
+        matches[mid] = {
+            "match_id": mid, "home_team": match.get("home_team"), "away_team": match.get("away_team"),
+            "kickoff_utc": match.get("kickoff_utc"), "teams": teams,
+            "source": "independent_calculation",
+        }
+
+    ordered = dict(sorted(matches.items(), key=lambda item: str(item[1].get("kickoff_utc") or "")))
+    payload = {
+        "schema_version": 1, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "source": "pronofoot.team_diagnostics", "diagnostics_per_match": 2,
+        "description": "Source unique des diagnostics attaque/défense. Aucun recalcul dans V3 ni dans l'interface.",
+        "matches": ordered,
+        "counts": {"total_matches": len(ordered),
+                   "available_teams": sum(1 for item in ordered.values()
+                                          for diag in item["teams"] if diag.get("status") == "ok")},
+    }
+    output = base / OUTPUT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def main():
+    payload = build_team_diagnostics()
+    print("Diagnostics équipes indépendants : {} matchs, {} équipes avec données suffisantes.".format(
+        payload["counts"]["total_matches"], payload["counts"]["available_teams"]))
+
+
+if __name__ == "__main__":
+    main()
