@@ -256,7 +256,7 @@ def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: 
     result,breakdown={},{}
     for market in MARKETS:
         raw_dyn=sum(_dynamic_points(d, market) for d in diagnostics)
-        dyn=max(-8,min(8,raw_dyn)) if market in ("over_1_5", "over_2_5") else max(-6,min(6,raw_dyn))
+        dyn=max(-8,min(8,raw_dyn))
         weather=_weather_adjustment(str(match.get("match_id") or ""),kickoff,market,base,now)
         total=max(-13,min(10,dyn+fatigue_total+weather["points"]))
         base_yes=float(base_markets[market]["probability_yes"])
