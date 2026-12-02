@@ -263,10 +263,12 @@ def _weather_adjustment(match_id: str, kickoff: datetime, market: str, base: Pat
 
 
 def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: datetime, base: Path, now: datetime,
-                            recent_form: dict, analytics: dict) -> tuple[dict,dict]:
+                            recent_form: dict, analytics: dict, team_diagnostics: list[dict] | None = None) -> tuple[dict,dict]:
     names=[str(match.get("home_team") or ""),str(match.get("away_team") or "")]
     ids=[str(match.get("home_team_id") or ""),str(match.get("away_team_id") or "")]
-    diagnostics=[_team_context(ids[i],names[i],str(match.get("competition_slug") or ""),str(match.get("season") or ""),kickoff,analytics) for i in range(2)]
+    diagnostics=team_diagnostics if isinstance(team_diagnostics,list) and len(team_diagnostics)==2 else [
+        _team_context(ids[i],names[i],str(match.get("competition_slug") or ""),str(match.get("season") or ""),kickoff,analytics) for i in range(2)
+    ]
     fatigue=[_fatigue(name,kickoff,recent_form) for name in names]
     raw_fatigue=sum(float(x["points"]) for x in fatigue)
     fatigue_total=max(-5,min(2.5,raw_fatigue))
