@@ -2,7 +2,7 @@ import json
 import math
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities
+from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points
 
 
 def _v2_record(mid, status="pending", kickoff="2026-12-02T20:00:00Z"):
@@ -184,3 +184,24 @@ def test_v3_bootstraps_all_missing_v2_history_once_with_explicit_provenance(tmp_
     second = build_archive(tmp_path, datetime(2026, 12, 2, tzinfo=UTC))
     assert {item["match_id"] for item in second["records"]} == {"bootstrap-old"}
     assert second["initial_history_bootstrap_imported_this_run"] == 0
+
+
+
+def test_dynamic_points_are_market_specific_for_defensive_signal():
+    # A strong defense is negative for goal totals, but positive in the existing BTTS logic.
+    strong_defense = {"status": "ok", "offense": "neutre", "defense": "favorable"}
+    weak_defense = {"status": "ok", "offense": "neutre", "defense": "défavorable"}
+    assert _dynamic_points(strong_defense, "over_1_5") == -4
+    assert _dynamic_points(strong_defense, "over_2_5") == -4
+    assert _dynamic_points(strong_defense, "btts") == 4
+    assert _dynamic_points(weak_defense, "over_1_5") == 4
+    assert _dynamic_points(weak_defense, "over_2_5") == 4
+    assert _dynamic_points(weak_defense, "btts") == -4
+
+
+def test_dynamic_points_preserve_mixed_and_insufficient_signals():
+    mixed = {"status": "ok", "offense": "favorable", "defense": "favorable"}
+    insufficient = {"status": "insufficient", "offense": "favorable", "defense": "défavorable"}
+    assert _dynamic_points(mixed, "over_1_5") == 0
+    assert _dynamic_points(mixed, "btts") == 4
+    assert _dynamic_points(insufficient, "over_2_5") == 0
