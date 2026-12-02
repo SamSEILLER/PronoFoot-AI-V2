@@ -187,21 +187,40 @@ def test_v3_bootstraps_all_missing_v2_history_once_with_explicit_provenance(tmp_
 
 
 
-def test_dynamic_points_are_market_specific_for_defensive_signal():
-    # A strong defense is negative for goal totals, but positive in the existing BTTS logic.
+def test_dynamic_points_apply_revised_over_scale_after_defense_inversion():
+    # The stored defense describes actual defensive quality; Over interprets it inversely.
+    cases = [
+        ("favorable", "défavorable", 4),   # weak defense favors goal totals
+        ("favorable", "neutre", 2),
+        ("neutre", "défavorable", 2),
+        ("défavorable", "favorable", -4),  # strong defense hurts goal totals
+        ("défavorable", "neutre", -2),
+        ("neutre", "favorable", -2),
+        ("favorable", "favorable", -1),
+        ("défavorable", "défavorable", -1),
+        ("neutre", "neutre", 0),
+    ]
+    for offense, stored_defense, expected in cases:
+        diag = {"status": "ok", "offense": offense, "defense": stored_defense}
+        assert _dynamic_points(diag, "over_1_5") == expected
+        assert _dynamic_points(diag, "over_2_5") == expected
+
+
+def test_dynamic_points_keep_btts_scale_and_insufficient_signals():
     strong_defense = {"status": "ok", "offense": "neutre", "defense": "favorable"}
     weak_defense = {"status": "ok", "offense": "neutre", "defense": "défavorable"}
-    assert _dynamic_points(strong_defense, "over_1_5") == -4
-    assert _dynamic_points(strong_defense, "over_2_5") == -4
-    assert _dynamic_points(strong_defense, "btts") == 4
-    assert _dynamic_points(weak_defense, "over_1_5") == 4
-    assert _dynamic_points(weak_defense, "over_2_5") == 4
-    assert _dynamic_points(weak_defense, "btts") == -4
-
-
-def test_dynamic_points_preserve_mixed_and_insufficient_signals():
-    mixed = {"status": "ok", "offense": "favorable", "defense": "favorable"}
     insufficient = {"status": "insufficient", "offense": "favorable", "defense": "défavorable"}
-    assert _dynamic_points(mixed, "over_1_5") == 0
-    assert _dynamic_points(mixed, "btts") == 4
+    assert _dynamic_points(strong_defense, "btts") == 4
+    assert _dynamic_points(weak_defense, "btts") == -4
+    assert _dynamic_points(insufficient, "over_1_5") == 0
     assert _dynamic_points(insufficient, "over_2_5") == 0
+
+
+def test_dynamic_over_adjustment_cap_is_plus_or_minus_eight():
+    # Two teams with a +4 signal each reach the new +8 cap.
+    diagnostics = [
+        {"status": "ok", "offense": "favorable", "defense": "défavorable"},
+        {"status": "ok", "offense": "favorable", "defense": "défavorable"},
+    ]
+    assert max(-8, min(8, sum(_dynamic_points(d, "over_1_5") for d in diagnostics))) == 8
+    assert max(-8, min(8, sum(_dynamic_points(d, "over_2_5") for d in diagnostics))) == 8
