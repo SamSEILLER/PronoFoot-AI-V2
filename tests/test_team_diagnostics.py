@@ -38,7 +38,7 @@ def test_independent_calculator_classifies_goal_market_direction():
 
 
 def test_builder_writes_one_shared_json_and_preserves_archived_diagnostics(tmp_path, monkeypatch):
-    from pronofoot import prediction_history_v3_poisson as v3
+    import pronofoot.team_diagnostics as diagnostics_module
 
     processed = tmp_path / "data/processed"
     processed.mkdir(parents=True)
@@ -57,7 +57,7 @@ def test_builder_writes_one_shared_json_and_preserves_archived_diagnostics(tmp_p
     (processed / "prediction-history-v3-poisson.json").write_text(json.dumps({
         "records": [{"match_id": "old", "team_diagnostics": archived}]
     }), encoding="utf-8")
-    monkeypatch.setattr(v3, "_load_analytics", lambda _base: _analytics())
+    monkeypatch.setattr(diagnostics_module, "_load_analytics", lambda _base: _analytics())
 
     result = build_team_diagnostics(tmp_path, datetime(2026, 1, 10, tzinfo=UTC))
     assert set(result["matches"]) == {"old", "future"}
