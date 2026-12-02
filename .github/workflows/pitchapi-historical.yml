@@ -80,6 +80,9 @@ jobs:
 
       - name: Maintenir l'archive permanente V2 Poisson (snapshots et évaluations)
         run: python -m pronofoot.prediction_history_v2_poisson
+      - name: Calculer les diagnostics équipes dans leur module indépendant
+        run: python -m pronofoot.team_diagnostics
+
       - name: Maintenir l'archive permanente V3 Poisson (snapshots et évaluations)
         run: python -m pronofoot.prediction_history_v3_poisson
 
@@ -104,6 +107,7 @@ jobs:
           python -m json.tool data/processed/over-under-v2-predictions.json > /dev/null
           python -m json.tool data/processed/prediction-history-v2-poisson.json > /dev/null
           python -m json.tool data/processed/prediction-history-v3-poisson.json > /dev/null
+          python -m json.tool data/processed/team-diagnostics.json > /dev/null
           python -m json.tool data/processed/prediction-engine-results.json > /dev/null
           python - <<'PY'
           import json
@@ -112,6 +116,12 @@ jobs:
           now = datetime.now(timezone.utc)
           v3_archive = json.loads(Path("data/processed/prediction-history-v3-poisson.json").read_text(encoding="utf-8"))
           v3_records = v3_archive.get("records", [])
+          diagnostics_payload = json.loads(Path("data/processed/team-diagnostics.json").read_text(encoding="utf-8"))
+          diagnostics_by_match = diagnostics_payload.get("matches", {})
+          if not isinstance(diagnostics_by_match, dict):
+              raise SystemExit("Fichier de diagnostics indépendant invalide.")
+          if any(len(item.get("teams", [])) != 2 for item in diagnostics_by_match.values()):
+              raise SystemExit("Fichier de diagnostics indépendant : nombre d'équipes invalide.")
           if any(
               r.get("source_type") != "bootstrap_from_v2_initial_history"
               and (r.get("context_adjustments_archived") is not True or r.get("probability_stage") != "final_after_context_adjustments")
@@ -195,9 +205,10 @@ jobs:
         run: |
           mkdir -p interface/data
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
+          cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json
+          git -C interface add data/prediction-engine-results.json data/team-diagnostics.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
@@ -226,6 +237,7 @@ jobs:
           [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
           [ ! -e data/processed/prediction-history-v3-poisson.json ] || git add -A -- data/processed/prediction-history-v3-poisson.json
           [ ! -e data/processed/prediction-engine-results.json ] || git add -A -- data/processed/prediction-engine-results.json
+          [ ! -e data/processed/team-diagnostics.json ] || git add -A -- data/processed/team-diagnostics.json
           [ ! -e data/processed/match-analytics-manifest.json ] || git add -A -- data/processed/match-analytics-manifest.json
           [ ! -d data/processed/match-analytics ] || git add -A -- data/processed/match-analytics/
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
