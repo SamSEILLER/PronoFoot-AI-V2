@@ -1,4 +1,7 @@
-"""Build the single precomputed V1/V2/V3 result feed used by the web interface."""
+"""Build the single precomputed V1/V2/V3 result feed used by the web interface.
+
+Historical and future snapshots share one normalized engine-status contract.
+"""
 from __future__ import annotations
 
 import json
