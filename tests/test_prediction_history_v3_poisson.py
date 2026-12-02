@@ -138,3 +138,20 @@ def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
     assert record["prediction"]["over_1_5"]["probability_yes"] == max(
         1, min(99, round(record["base_prediction"]["over_1_5"]["probability_yes"] - 7, 2))
     )
+
+
+def test_v3_imports_v2_snapshot_created_this_run_even_if_already_evaluated(tmp_path):
+    mid = "finished-in-same-run"
+    v2 = [_v2_record(mid, status="evaluated")]
+    goals = {mid: _goal_prediction(mid, 1.5, 1.0)}
+    p = _write_inputs(tmp_path, v2, goals)
+    archive_path = p / "prediction-history-v2-poisson.json"
+    archive = json.loads(archive_path.read_text())
+    archive["snapshot_ids_created_this_run"] = [mid]
+    archive_path.write_text(json.dumps(archive))
+
+    result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
+
+    assert [record["match_id"] for record in result["records"]] == [mid]
+    assert result["snapshots_created_this_run"] == 1
+    assert result["records"][0]["context_adjustments_archived"] is True
