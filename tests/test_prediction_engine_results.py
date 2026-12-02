@@ -55,3 +55,28 @@ def test_historical_v3_team_diagnostics_are_exposed_from_archived_context(tmp_pa
     )
     result = _historical_records(tmp_path)["match-v3"]["engines"]["v3"]
     assert result["team_diagnostics"] == diagnostics
+
+
+def test_historical_v3_diagnostics_come_from_independent_feed(tmp_path):
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    probabilities = {key: {"probability_yes": 65.0, "probability_no": 35.0, "prediction": "NON"}
+                     for key in ("over_1_5", "over_2_5", "btts")}
+    record = {
+        "match_id": "match-feed", "kickoff_utc": "2026-01-01T12:00:00Z",
+        "home_team": "Home", "away_team": "Away", "prediction": probabilities,
+        "context_adjustments": {},
+    }
+    (processed / "prediction-history-v3-poisson.json").write_text(
+        json.dumps({"records": [record]}), encoding="utf-8"
+    )
+    feed = {
+        "match-feed": {
+            "teams": [
+                {"status": "ok", "offense": "favorable", "defense": "neutre"},
+                {"status": "ok", "offense": "neutre", "defense": "favorable"},
+            ]
+        }
+    }
+    engines = _historical_records(tmp_path, feed)["match-feed"]["engines"]
+    assert engines["v3"]["team_diagnostics"] == feed["match-feed"]["teams"]
