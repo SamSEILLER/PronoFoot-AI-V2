@@ -7,8 +7,6 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from .team_diagnostics import shared_signal
-
 ARCHIVE = Path("data/processed/prediction-history-v3-poisson.json")
 SOURCE = Path("data/processed/prediction-history-v3.json")
 THRESHOLD = 70
@@ -93,14 +91,6 @@ def _team_stats(match: dict, side: str) -> tuple[float | None, float | None]:
              if _finite(shot.get("expected_goals"))]
     xga = sum(known) if opp_shots and known else None
     return xg, xga
-
-
-def _shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold, inverse=False):
-    """Compatibilité historique ; la classification appartient au module indépendant."""
-    result = shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold)
-    if inverse and result in {"favorable", "défavorable"}:
-        return "défavorable" if result == "favorable" else "favorable"
-    return result
 
 
 def _dynamic_points(diag: dict, market: str = "btts") -> int:
