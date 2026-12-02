@@ -106,6 +106,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
             backfilled += 1
     source_matches = predictions.get("matches", {}) if isinstance(predictions, dict) else {}
     created = 0
+    created_ids: list[str] = []
     for mid, item in source_matches.items():
         if not isinstance(item, dict) or item.get("status") != "available":
             continue
@@ -129,6 +130,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                 "prediction": json.loads(json.dumps(markets)), "actual": {"home_score": None, "away_score": None},
                 "evaluation_status": "pending"}
             created += 1
+            created_ids.append(key)
     match_rows = {}
     for file in (base / "data/processed/matches").glob("*.json"):
         rows = _read(file, [])
@@ -144,7 +146,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
         "markets": ["over_1_5", "over_2_5", "btts"], "threshold": 70, "calibration_status": "not_calibrated",
-        "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now, "btts_backfilled_this_run": backfilled, "legacy_invalid_removed_this_run": legacy_invalid_removed}
+        "records": records, "snapshots_created_this_run": created, "snapshot_ids_created_this_run": created_ids, "evaluated_this_run": evaluated_now, "btts_backfilled_this_run": backfilled, "legacy_invalid_removed_this_run": legacy_invalid_removed}
     archive_file.parent.mkdir(parents=True, exist_ok=True)
     archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
