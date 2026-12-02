@@ -33,7 +33,10 @@ jobs:
       - name: Installer le projet
         run: |
           python -m pip install --upgrade pip
-          python -m pip install .
+          python -m pip install ".[dev]"
+
+      - name: Tester le calcul indépendant et son intégration V3
+        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py
 
       - name: Récupérer les matchs passés et futurs
         env:
