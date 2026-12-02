@@ -277,12 +277,48 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     base=Path(root) if root is not None else ROOT
     current=(now or datetime.now(UTC)).astimezone(UTC)
     archive_file=base/(archive_path or ARCHIVE)
-    # V3 owns its fixture selection. Use the canonical upcoming-match feed and
-    # its own live prediction payload; never use V2's historical archive as a queue.
+    # One-time bootstrap only: seed the initial V3 history from all available
+    # V2 snapshots, including already evaluated fixtures. Every later run is
+    # fully independent and never reads the V2 archive again.
     old_archive=_read(archive_file,{})
     old_records=old_archive.get("records",[]) if isinstance(old_archive,dict) else []
     indexed={str(rec.get("match_id")):rec for rec in old_records
              if isinstance(rec,dict) and rec.get("match_id")}
+    bootstrap_completed=bool(old_archive.get("initial_history_bootstrap_completed")) if isinstance(old_archive,dict) else False
+    bootstrap_imported=0
+    if not bootstrap_completed:
+        v2_archive=_read(base/"data/processed/prediction-history-v2-poisson.json",{})
+        v2_records=v2_archive.get("records") if isinstance(v2_archive,dict) else None
+        if isinstance(v2_records,list):
+            for source in v2_records:
+                if not isinstance(source,dict):continue
+                mid=str(source.get("match_id") or "")
+                if not mid or mid in indexed:continue
+                source_prediction=source.get("prediction") if isinstance(source.get("prediction"),dict) else {}
+                base_prediction={market:source_prediction[market] for market in MARKETS
+                                 if isinstance(source_prediction.get(market),dict)}
+                if len(base_prediction)!=len(MARKETS):continue
+                indexed[mid]={
+                    "match_id":mid,"competition_slug":source.get("competition_slug"),
+                    "season":source.get("season"),"kickoff_utc":source.get("kickoff_utc"),
+                    "home_team":source.get("home_team"),"away_team":source.get("away_team"),
+                    "snapshot_at_utc":source.get("snapshot_at_utc"),
+                    "snapshot_stage":source.get("snapshot_stage") or "initial_history_bootstrap",
+                    "source_type":"bootstrap_from_v2_initial_history",
+                    "bootstrap_source_engine":"V2",
+                    "probability_stage":"bootstrap_v2_base_not_context_adjusted",
+                    "context_adjustments_archived":False,
+                    "model":source.get("model"),"lambda_home":source.get("lambda_home"),
+                    "lambda_away":source.get("lambda_away"),"lambda_total":source.get("lambda_total"),
+                    "threshold":source.get("threshold",THRESHOLD),
+                    "calibration_status":source.get("calibration_status","not_calibrated"),
+                    "base_prediction":base_prediction,"prediction":base_prediction,
+                    "actual":source.get("actual") or {"home_score":None,"away_score":None},
+                    "evaluation_status":source.get("evaluation_status","pending"),
+                    "evaluation":source.get("evaluation",{})
+                }
+                bootstrap_imported+=1
+            bootstrap_completed=True
     goal_payload=_read(base/"data/processed/goal-predictions.json",{})
     goal_matches=goal_payload.get("matches",{}) if isinstance(goal_payload,dict) else {}
     recent_form=_read(base/"data/processed/recent-form.json",{})
@@ -332,7 +368,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         slug=str(rec.get("competition_slug") or rec.get("competition") or "")
         if _evaluate(rec,match_rows.get(slug,[])):evaluated_now+=1
     records=sorted(indexed.values(),key=lambda r:str(r.get("kickoff_utc") or ""),reverse=True)
-    payload={"schema_version":3,"engine":"V3","model":"v3_snapshot_lambdas_poisson_markets_context_v1","generated_at_utc":current.isoformat().replace("+00:00","Z"),"description":"Archive V3 autonome : sélectionne ses propres matchs J-1 depuis goal-predictions.json, calcule ses propres probabilités de base Poisson depuis les lambdas, applique ses ajustements contextuels et évalue ses propres snapshots. Aucun historique ni prédiction V2 utilisé. Ajustements exploratoires non calibrés.","markets":list(MARKETS),"threshold":THRESHOLD,"calibration_status":"not_calibrated","records":records,"snapshots_created_this_run":created,"snapshots_preserved":len(indexed)-created,"evaluated_this_run":evaluated_now,"upcoming_matches_without_v3_prediction":missing_v3}
+    payload={"schema_version":3,"engine":"V3","model":"v3_snapshot_lambdas_poisson_markets_context_v1","generated_at_utc":current.isoformat().replace("+00:00","Z"),"description":"Archive V3 : import V2 strictement ponctuel pour constituer l’historique initial, puis sélection autonome des matchs J-1 depuis goal-predictions.json, probabilités Poisson propres depuis les lambdas, ajustements contextuels et évaluations V3. Les lignes importées sont explicitement marquées comme base V2 non contextualisée; aucun nouvel import V2 après le bootstrap.","markets":list(MARKETS),"threshold":THRESHOLD,"calibration_status":"not_calibrated","records":records,"snapshots_created_this_run":created,"snapshots_preserved":len(indexed)-created,"evaluated_this_run":evaluated_now,"upcoming_matches_without_v3_prediction":missing_v3,"initial_history_bootstrap_completed":bootstrap_completed,"initial_history_bootstrap_imported_this_run":bootstrap_imported,"initial_history_bootstrap_source":"prediction-history-v2-poisson.json" if bootstrap_completed else None}
     archive_file.parent.mkdir(parents=True,exist_ok=True)
     archive_file.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return payload
