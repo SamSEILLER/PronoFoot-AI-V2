@@ -1,0 +1,222 @@
+"""Build the single precomputed V1/V2/V3 result feed used by the web interface."""
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from . import prediction_history as v1
+from . import prediction_history_v3_poisson as v3
+
+OUTPUT = Path("data/processed/prediction-engine-results.json")
+MARKETS = ("over_1_5", "over_2_5", "btts")
+
+
+def _read(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _dt(value: Any) -> datetime | None:
+    return v1._dt(value)
+
+
+def _rows_by_comp(base: Path) -> dict[str, list[dict]]:
+    result: dict[str, list[dict]] = {}
+    for file in (base / "data/processed/matches").glob("*.json"):
+        rows = _read(file, [])
+        if isinstance(rows, list):
+            result[file.stem] = [row for row in rows if isinstance(row, dict)]
+    return result
+
+
+def _historical_records(base: Path) -> dict[str, dict]:
+    sources = {
+        "v1": _read(base / "data/processed/prediction-history.json", {}),
+        "v2": _read(base / "data/processed/prediction-history-v2-poisson.json", {}),
+        "v3": _read(base / "data/processed/prediction-history-v3-poisson.json", {}),
+    }
+    combined: dict[str, dict] = {}
+    for engine, payload in sources.items():
+        for record in payload.get("records", []) if isinstance(payload, dict) else []:
+            if not isinstance(record, dict) or not record.get("match_id"):
+                continue
+            mid = str(record["match_id"])
+            target = combined.setdefault(mid, {
+                "match_id": mid,
+                "competition": record.get("competition_slug") or record.get("competition"),
+                "season": record.get("season"),
+                "kickoff_utc": record.get("kickoff_utc"),
+                "home_team": record.get("home_team"),
+                "away_team": record.get("away_team"),
+                "historical": True,
+                "engines": {},
+                "actual": record.get("actual"),
+            })
+            target["engines"][engine] = {
+                "prediction": record.get("prediction"),
+                "evaluation_status": record.get("evaluation_status"),
+                "evaluation": record.get("evaluation"),
+                "snapshot_at_utc": record.get("snapshot_at_utc"),
+                "snapshot_stage": record.get("snapshot_stage"),
+                "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
+                "probability_stage": record.get("probability_stage") if engine == "v3" else None,
+            }
+            if record.get("actual"):
+                target["actual"] = record["actual"]
+    return combined
+
+
+def build_results(root: Path | str | None = None, now: datetime | None = None) -> dict:
+    from pronofoot.status import ROOT
+
+    base = Path(root) if root is not None else ROOT
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    rows_by_comp = _rows_by_comp(base)
+    goal_payload = _read(base / "data/processed/goal-predictions.json", {})
+    v2_payload = _read(base / "data/processed/over-under-v2-predictions.json", {})
+    goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
+    v2_matches = v2_payload.get("matches", {}) if isinstance(v2_payload, dict) else {}
+    recent_form = _read(base / "data/processed/recent-form.json", {})
+    analytics = v3._load_analytics(base)
+
+    records = _historical_records(base)
+    future_ids: set[str] = set()
+    for mid, item in goal_matches.items():
+        kickoff = _dt(item.get("kickoff_utc")) if isinstance(item, dict) else None
+        if kickoff and kickoff > current:
+            future_ids.add(str(mid))
+    for mid, item in v2_matches.items():
+        kickoff = _dt(item.get("kickoff_utc")) if isinstance(item, dict) else None
+        if kickoff and kickoff > current and isinstance(item, dict) and item.get("status") == "available":
+            future_ids.add(str(mid))
+
+    created_future = 0
+    for mid in sorted(future_ids):
+        goal = goal_matches.get(mid) if isinstance(goal_matches.get(mid), dict) else {}
+        poisson = v2_matches.get(mid) if isinstance(v2_matches.get(mid), dict) else {}
+        source = goal or poisson
+        kickoff = _dt(source.get("kickoff_utc") or poisson.get("kickoff_utc"))
+        if kickoff is None:
+            continue
+        record = records.setdefault(mid, {
+            "match_id": mid,
+            "competition": source.get("competition_slug") or poisson.get("competition_slug"),
+            "season": source.get("season") or poisson.get("season"),
+            "kickoff_utc": source.get("kickoff_utc") or poisson.get("kickoff_utc"),
+            "home_team": source.get("home_team") or poisson.get("home_team"),
+            "away_team": source.get("away_team") or poisson.get("away_team"),
+            "historical": False,
+            "engines": {},
+            "actual": None,
+        })
+        record["historical"] = False
+        comp = str(source.get("competition_slug") or poisson.get("competition_slug") or "")
+        season = str(source.get("season") or poisson.get("season") or "")
+        home_id = source.get("home_team_id") or goal.get("home_team_id")
+        away_id = source.get("away_team_id") or goal.get("away_team_id")
+
+        if "v1" not in record["engines"]:
+            rows = rows_by_comp.get(comp, [])
+            if home_id and away_id and season:
+                markets = {
+                    market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
+                    for market, predicate in v1.MARKETS.items()
+                }
+                record["engines"]["v1"] = {
+                    "prediction": markets,
+                    "calculation_status": "available" if all(
+                        item["status"] != "unavailable" for item in markets.values()
+                    ) else "partial",
+                    "source": "same_competition_season_last_10_finished_matches",
+                }
+            else:
+                record["engines"]["v1"] = {"prediction": None, "calculation_status": "unavailable",
+                                           "reason": "missing_team_ids_or_season"}
+
+        if "v2" not in record["engines"]:
+            if poisson.get("status") == "available":
+                record["engines"]["v2"] = {
+                    "prediction": poisson.get("markets"),
+                    "calculation_status": "available",
+                    "model": poisson.get("model"),
+                    "lambda_home": poisson.get("lambda_home"),
+                    "lambda_away": poisson.get("lambda_away"),
+                    "lambda_total": poisson.get("lambda_total"),
+                    "threshold": poisson.get("threshold", 70),
+                    "calibration_status": poisson.get("calibration_status", "not_calibrated"),
+                }
+            else:
+                record["engines"]["v2"] = {"prediction": None, "calculation_status": "unavailable",
+                                           "reason": poisson.get("reason", "prediction_not_available")}
+
+        if "v3" not in record["engines"]:
+            if poisson.get("status") == "available" and isinstance(poisson.get("markets"), dict):
+                match_context = {
+                    **source, **poisson,
+                    "match_id": mid,
+                    "competition_slug": comp,
+                    "season": season,
+                    "home_team_id": home_id or "",
+                    "away_team_id": away_id or "",
+                }
+                try:
+                    final, breakdown = v3._contextual_predictions(
+                        poisson["markets"], match_context, poisson, kickoff, base, current,
+                        recent_form, analytics,
+                    )
+                    record["engines"]["v3"] = {
+                        "prediction": final,
+                        "calculation_status": "available",
+                        "probability_stage": "final_after_context_adjustments",
+                        "context_adjustments": breakdown,
+                        "threshold": 70,
+                        "calibration_status": "not_calibrated",
+                    }
+                except (TypeError, ValueError, KeyError, OverflowError) as exc:
+                    record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
+                                               "reason": type(exc).__name__}
+            else:
+                record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
+                                           "reason": "v2_base_probabilities_unavailable"}
+
+        created_future += 1
+
+    ordered = sorted(records.values(), key=lambda item: str(item.get("kickoff_utc") or ""), reverse=False)
+    payload = {
+        "schema_version": 1,
+        "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "description": "Source unique pré-calculée V1/V2/V3 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
+        "engines": {
+            "v1": {"name": "Fréquences historiques", "threshold": 70, "minimum_sample_per_team": 2,
+                   "calibration_status": "descriptive_not_probability"},
+            "v2": {"name": "Poisson indépendant", "threshold": 70, "calibration_status": "not_calibrated"},
+            "v3": {"name": "Poisson + contexte", "threshold": 70, "calibration_status": "not_calibrated"},
+        },
+        "markets": list(MARKETS),
+        "counts": {
+            "total_matches": len(ordered),
+            "future_matches": sum(1 for item in ordered if not item.get("historical")),
+            "historical_matches": sum(1 for item in ordered if item.get("historical")),
+        },
+        "matches": ordered,
+    }
+    output = base / OUTPUT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def main() -> None:
+    payload = build_results()
+    print("Résultats moteurs centralisés : {} matchs ({} futurs, {} historiques).".format(
+        payload["counts"]["total_matches"], payload["counts"]["future_matches"],
+        payload["counts"]["historical_matches"],
+    ))
+
+
+if __name__ == "__main__":
+    main()
