@@ -113,7 +113,6 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
             "engines": {},
             "actual": None,
         })
-        record["historical"] = False
         comp = str(source.get("competition_slug") or poisson.get("competition_slug") or "")
         season = str(source.get("season") or poisson.get("season") or "")
         home_id = source.get("home_team_id") or goal.get("home_team_id")
