@@ -95,40 +95,6 @@ def _team_stats(match: dict, side: str) -> tuple[float | None, float | None]:
     return xg, xga
 
 
-def _load_analytics(base: Path) -> dict[str, dict]:
-    manifest = _read(base / "data/processed/match-analytics-manifest.json", {})
-    teams_by_comp: dict[str, dict[str, dict]] = {}
-    matches_by_comp: dict[str, dict[str, dict]] = {}
-    for partition in manifest.get("partitions", []) if isinstance(manifest, dict) else []:
-        comp = str(partition.get("competition_id") or partition.get("competition") or "")
-        if not comp:
-            comp = str(partition.get("id") or "")
-        teams_by_comp.setdefault(comp, {})
-        matches_by_comp.setdefault(comp, {})
-        for file in partition.get("files", []):
-            path = base / "data/processed/match-analytics" / str(file.get("path") or "")
-            chunk = _read(path, {})
-            competition = chunk.get("competition") or {}
-            comp_id = str(competition.get("id") or comp)
-            season = str(chunk.get("season") or "")
-            teams = teams_by_comp.setdefault(comp_id, {})
-            matches = matches_by_comp.setdefault(comp_id, {})
-            for team in chunk.get("teams", []):
-                tid = str(team.get("team_id") or "")
-                if tid:
-                    existing = teams.get(tid) or {"name": team.get("team_name") or team.get("name"), "recent_match_ids": []}
-                    existing["recent_match_ids"] = list(dict.fromkeys([*(existing.get("recent_match_ids") or []), *(team.get("recent_match_ids") or [])]))
-                    teams[tid] = existing
-            for match in chunk.get("matches", []):
-                mid = str(match.get("match_id") or "")
-                if mid:
-                    matches[mid] = match
-    result = {}
-    for comp, teams in teams_by_comp.items():
-        result[comp] = {"teams": teams, "matches": matches_by_comp.get(comp, {})}
-    return result
-
-
 def _shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold, inverse=False):
     """Compatibilité historique ; la classification appartient au module indépendant."""
     result = shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold)
