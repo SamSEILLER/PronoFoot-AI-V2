@@ -142,13 +142,13 @@ jobs:
           if counts.get("total_matches") != len(matches):
               raise SystemExit("Le compteur total_matches ne correspond pas au nombre de matchs.")
 
-          from datetime import datetime, timezone
-          now = datetime.now(timezone.utc)
+          from datetime import datetime
+          reference_time = datetime.fromisoformat(payload["generated_at_utc"].replace("Z", "+00:00"))
           future_count = 0
           historical_count = 0
           for item in matches:
               kickoff = datetime.fromisoformat(str(item.get("kickoff_utc", "")).replace("Z", "+00:00"))
-              if kickoff > now:
+              if kickoff > reference_time:
                   future_count += 1
               else:
                   historical_count += 1
