@@ -5,6 +5,24 @@ from datetime import UTC, datetime
 from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _shared_signal
 
 
+def test_dynamic_points_uses_canonical_goal_potential_defense_signal():
+    # defense est déjà orienté vers le potentiel de buts : aucune inversion ici.
+    cases = [
+        ("favorable", "favorable", 4),
+        ("favorable", "neutre", 2),
+        ("neutre", "favorable", 2),
+        ("défavorable", "défavorable", -4),
+        ("défavorable", "neutre", -2),
+        ("neutre", "défavorable", -2),
+        ("favorable", "défavorable", -1),
+        ("défavorable", "favorable", -1),
+        ("neutre", "neutre", 0),
+    ]
+    for offense, defense, expected in cases:
+        diagnostic = {"status": "ok", "offense": offense, "defense": defense}
+        assert _dynamic_points(diagnostic, "over_1_5") == expected
+
+
 def _v2_record(mid, status="pending", kickoff="2026-12-02T20:00:00Z"):
     return {
         "match_id": mid, "competition_slug": "test", "season": "2026/27",
