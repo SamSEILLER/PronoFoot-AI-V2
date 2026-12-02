@@ -225,7 +225,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         "markets": list(MARKETS),
         "counts": {
             "total_matches": len(ordered),
-            "future_matches": sum(1 for item in ordered if not item.get("historical")),
+            "future_matches": sum(1 for item in ordered if (_dt(item.get("kickoff_utc")) or datetime.min.replace(tzinfo=UTC)) > current),
             "historical_matches": sum(1 for item in ordered if item.get("historical")),
         },
         "matches": ordered,
