@@ -301,6 +301,12 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     recent_form=_read(base/"data/processed/recent-form.json",{})
     diagnostics_payload=_read(base/"data/processed/team-diagnostics.json",{})
     diagnostics_by_match=diagnostics_payload.get("matches",{}) if isinstance(diagnostics_payload,dict) else {}
+    # Backfill the archive from the independent feed; never classify here.
+    for mid, record in indexed.items():
+        shared = diagnostics_by_match.get(mid) if isinstance(diagnostics_by_match, dict) else None
+        teams = shared.get("teams") if isinstance(shared, dict) else None
+        if isinstance(teams, list) and len(teams) == 2:
+            record["team_diagnostics"] = teams
     created=0; missing_v3=0
     for raw_mid,goal_match in goal_matches.items():
         if not isinstance(goal_match,dict):continue
