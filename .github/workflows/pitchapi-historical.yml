@@ -109,6 +109,7 @@ jobs:
           import json
           from datetime import datetime, timezone
           from pathlib import Path
+          now = datetime.now(timezone.utc)
           v3_archive = json.loads(Path("data/processed/prediction-history-v3-poisson.json").read_text(encoding="utf-8"))
           v3_records = v3_archive.get("records", [])
           if any(
@@ -148,7 +149,6 @@ jobs:
           records = archive.get("records", [])
           source = json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8"))
           predictions = source.get("matches", {})
-          now = datetime.now(timezone.utc)
           future_match_ids = {
               str(mid) for mid, item in predictions.items()
               if isinstance(item, dict) and isinstance(item.get("kickoff_utc"), str)
