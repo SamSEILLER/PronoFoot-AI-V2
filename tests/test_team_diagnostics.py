@@ -8,12 +8,12 @@ def _analytics():
     kickoff = datetime(2026, 1, 10, tzinfo=UTC)
     matches = {}
     recent_ids = []
-    for index in range(6):
+    for index in range(8):
         mid = f"m{index}"
         recent_ids.append(mid)
         matches[mid] = {
             "match_id": mid,
-            "kickoff_utc": (kickoff - timedelta(days=6-index)).isoformat(),
+            "kickoff_utc": (kickoff - timedelta(days=8-index)).isoformat(),
             "season": "2025/26",
             "home_team_id": "team",
             "away_team_id": f"opp{index}",
