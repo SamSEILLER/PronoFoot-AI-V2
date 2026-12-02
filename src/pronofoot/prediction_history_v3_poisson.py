@@ -277,31 +277,31 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     base=Path(root) if root is not None else ROOT
     current=(now or datetime.now(UTC)).astimezone(UTC)
     archive_file=base/(archive_path or ARCHIVE)
-    v2_archive=_read(base/"data/processed/prediction-history-v2-poisson.json",{})
-    v2_records=v2_archive.get("records",[]) if isinstance(v2_archive,dict) else []
-    # V3 is a permanent snapshot archive: never rebuild it from only the current V2 pending set.
-    # Preserve every V3 prediction already captured, including fixtures that have since finished.
+    # V3 owns its fixture selection. Use the canonical upcoming-match feed and
+    # its own live prediction payload; never use V2's historical archive as a queue.
     old_archive=_read(archive_file,{})
     old_records=old_archive.get("records",[]) if isinstance(old_archive,dict) else []
     indexed={str(rec.get("match_id")):rec for rec in old_records
              if isinstance(rec,dict) and rec.get("match_id")}
-    v2_pending=[rec for rec in v2_records if isinstance(rec,dict) and rec.get("evaluation_status")=="pending"]
+    goal_payload=_read(base/"data/processed/goal-predictions.json",{})
+    goal_matches=goal_payload.get("matches",{}) if isinstance(goal_payload,dict) else {}
     v3_payload=_read(base/"data/processed/over-under-v2-predictions.json",{})
     v3_matches=v3_payload.get("matches",{}) if isinstance(v3_payload,dict) else {}
     recent_form=_read(base/"data/processed/recent-form.json",{})
     analytics=_load_analytics(base)
     created=0; missing_v3=0
-    for v2_rec in v2_pending:
-        mid=str(v2_rec.get("match_id") or "")
+    for raw_mid,goal_match in goal_matches.items():
+        if not isinstance(goal_match,dict):continue
+        mid=str(raw_mid)
         if not mid or mid in indexed:continue
+        kickoff=_dt(goal_match.get("kickoff_utc"))
+        if not kickoff or kickoff<=current or (kickoff.date()-current.date()).days!=1:continue
         v3=v3_matches.get(mid)
         if not isinstance(v3,dict) or v3.get("status")!="available":
             missing_v3+=1;continue
         lh,la=v3.get("lambda_home"),v3.get("lambda_away")
         markets=v3.get("markets") if isinstance(v3.get("markets"),dict) else {}
-        kickoff=_dt(v2_rec.get("kickoff_utc"))
-        if not kickoff:missing_v3+=1;continue
-        match={**v2_rec,"match_id":mid}
+        match={**goal_match,"match_id":mid}
         # Live context requires team IDs. If unavailable, diagnostics safely neutralize rather than fabricate.
         if not match.get("home_team_id") or not match.get("away_team_id"):
             for key in ("home_team_id","away_team_id"):
@@ -318,7 +318,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
             prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,analytics)
         except (TypeError,ValueError,KeyError,OverflowError):
             missing_v3+=1;continue
-        indexed[mid]={"match_id":mid,"competition_slug":v2_rec.get("competition_slug"),"season":v2_rec.get("season"),"kickoff_utc":v2_rec.get("kickoff_utc"),"home_team":v2_rec.get("home_team"),"away_team":v2_rec.get("away_team"),"home_team_id":v2_rec.get("home_team_id"),"away_team_id":v2_rec.get("away_team_id"),"snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":v2_rec.get("snapshot_stage") or "J-1","source_type":"v3_live_base_plus_context_recalculated","probability_stage":"final_after_context_adjustments","context_adjustments_archived":True,"model":v3.get("model"),"lambda_home":lh,"lambda_away":la,"lambda_total":v3.get("lambda_total",float(lh)+float(la)),"threshold":THRESHOLD,"calibration_status":v3.get("calibration_status","not_calibrated"),"base_prediction":base_prediction,"context_adjustments":context,"prediction":prediction,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}
+        indexed[mid]={"match_id":mid,"competition_slug":goal_match.get("competition_slug"),"season":goal_match.get("season"),"kickoff_utc":goal_match.get("kickoff_utc"),"home_team":goal_match.get("home_team"),"away_team":goal_match.get("away_team"),"home_team_id":goal_match.get("home_team_id"),"away_team_id":goal_match.get("away_team_id"),"snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"J-1","source_type":"v3_live_base_plus_context_recalculated","probability_stage":"final_after_context_adjustments","context_adjustments_archived":True,"model":v3.get("model"),"lambda_home":lh,"lambda_away":la,"lambda_total":v3.get("lambda_total",float(lh)+float(la)),"threshold":THRESHOLD,"calibration_status":v3.get("calibration_status","not_calibrated"),"base_prediction":base_prediction,"context_adjustments":context,"prediction":prediction,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}
         created+=1
     match_rows={}
     for file in (base/"data/processed/matches").glob("*.json"):
@@ -329,7 +329,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         slug=str(rec.get("competition_slug") or rec.get("competition") or "")
         if _evaluate(rec,match_rows.get(slug,[])):evaluated_now+=1
     records=sorted(indexed.values(),key=lambda r:str(r.get("kickoff_utc") or ""),reverse=True)
-    payload={"schema_version":3,"engine":"V3","model":"v3_snapshot_lambdas_poisson_markets_context_v1","generated_at_utc":current.isoformat().replace("+00:00","Z"),"description":"Archive V3 : probabilités finales recalculées depuis les probabilités live de base et les mêmes règles contextuelles (dynamique, repos/fatigue, météo/température). Ajustements exploratoires non calibrés; sources/contextes enregistrés par match.","markets":list(MARKETS),"threshold":THRESHOLD,"calibration_status":"not_calibrated","records":records,"snapshots_created_this_run":created,"snapshots_preserved":len(indexed)-created,"evaluated_this_run":evaluated_now,"pending_v2_matches_without_v3_prediction":missing_v3}
+    payload={"schema_version":3,"engine":"V3","model":"v3_snapshot_lambdas_poisson_markets_context_v1","generated_at_utc":current.isoformat().replace("+00:00","Z"),"description":"Archive V3 autonome : sélectionne ses propres matchs J-1 depuis goal-predictions.json, calcule ses probabilités contextuelles depuis la source de probabilités live et évalue ses propres snapshots. Aucun historique V2 utilisé comme file de matchs. Ajustements exploratoires non calibrés.","markets":list(MARKETS),"threshold":THRESHOLD,"calibration_status":"not_calibrated","records":records,"snapshots_created_this_run":created,"snapshots_preserved":len(indexed)-created,"evaluated_this_run":evaluated_now,"upcoming_matches_without_v3_prediction":missing_v3}
     archive_file.parent.mkdir(parents=True,exist_ok=True)
     archive_file.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return payload
