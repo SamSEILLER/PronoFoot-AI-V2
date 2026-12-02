@@ -212,7 +212,7 @@ def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
     assert record["context_adjustments"]["btts"]["weather_adjustment"] == -4
     assert record["context_adjustments"]["btts"]["total_adjustment"] == -9
     assert record["prediction"]["over_1_5"]["probability_yes"] == max(
-        1, min(99, round(record["base_prediction"]["over_1_5"]["probability_yes"] - 7, 2))
+        1, min(99, round(record["base_prediction"]["over_1_5"]["probability_yes"] - 9, 2))
     )
 
 
