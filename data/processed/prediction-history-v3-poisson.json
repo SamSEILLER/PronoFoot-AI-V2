@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine": "V3",
   "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
-  "generated_at_utc": "2026-12-01T21:01:47.657955Z",
+  "generated_at_utc": "2026-12-02T04:34:47.991641Z",
   "description": "Archive V3 : probabilités finales recalculées depuis les probabilités live de base et les mêmes règles contextuelles (dynamique, repos/fatigue, météo/température). Ajustements exploratoires non calibrés; sources/contextes enregistrés par match.",
   "markets": [
     "over_1_5",
@@ -13,6 +13,1049 @@
   "calibration_status": "not_calibrated",
   "records": [
     {
+      "match_id": "m_1sGD9w",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-03T20:00:00Z",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Fulham",
+      "home_team_id": null,
+      "away_team_id": null,
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
+      "snapshot_stage": "J-1",
+      "source_type": "v3_live_base_plus_context_recalculated",
+      "probability_stage": "final_after_context_adjustments",
+      "context_adjustments_archived": true,
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.1666,
+      "lambda_away": 0.8334,
+      "lambda_total": 2.0,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 59.4,
+          "probability_no": 40.6,
+          "prediction": "NON",
+          "prediction_probability": 40.6,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 32.33,
+          "probability_no": 67.67,
+          "prediction": "NON",
+          "prediction_probability": 67.67,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 38.93,
+          "probability_no": 61.07,
+          "prediction": "NON",
+          "prediction_probability": 61.07,
+          "threshold": 70
+        }
+      },
+      "context_adjustments": {
+        "over_1_5": {
+          "base_probability_yes": 59.4,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": 0,
+          "total_adjustment": -4.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-03T20:00:00+00:00",
+              "time_utc": "2026-12-03T20:00:00+00:00",
+              "temperature_2m": 9.0,
+              "apparent_temperature": 6.9,
+              "relative_humidity_2m": 92,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 2,
+              "cloud_cover": 71,
+              "wind_speed_10m": 10.8,
+              "wind_gusts_10m": 20.9,
+              "wind_direction_10m": 90
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "over_2_5": {
+          "base_probability_yes": 32.33,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": 0,
+          "total_adjustment": -4.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-03T20:00:00+00:00",
+              "time_utc": "2026-12-03T20:00:00+00:00",
+              "temperature_2m": 9.0,
+              "apparent_temperature": 6.9,
+              "relative_humidity_2m": 92,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 2,
+              "cloud_cover": 71,
+              "wind_speed_10m": 10.8,
+              "wind_gusts_10m": 20.9,
+              "wind_direction_10m": 90
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "btts": {
+          "base_probability_yes": 38.93,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": 0,
+          "total_adjustment": -4.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-03T20:00:00+00:00",
+              "time_utc": "2026-12-03T20:00:00+00:00",
+              "temperature_2m": 9.0,
+              "apparent_temperature": 6.9,
+              "relative_humidity_2m": 92,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 2,
+              "cloud_cover": 71,
+              "wind_speed_10m": 10.8,
+              "wind_gusts_10m": 20.9,
+              "wind_direction_10m": 90
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 55.4,
+          "probability_no": 44.6,
+          "prediction": "NON",
+          "prediction_probability": 55.4,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 28.33,
+          "probability_no": 71.67,
+          "prediction": "NON",
+          "prediction_probability": 71.67,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 34.93,
+          "probability_no": 65.07,
+          "prediction": "NON",
+          "prediction_probability": 65.07,
+          "threshold": 70
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending"
+    },
+    {
+      "match_id": "m_2z5NAl",
+      "competition_slug": "us-mls",
+      "season": "2026",
+      "kickoff_utc": "2026-12-03T03:00:00Z",
+      "home_team": "San Jose Earthquakes",
+      "away_team": "Houston Dynamo FC",
+      "home_team_id": null,
+      "away_team_id": null,
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
+      "snapshot_stage": "J-1",
+      "source_type": "v3_live_base_plus_context_recalculated",
+      "probability_stage": "final_after_context_adjustments",
+      "context_adjustments_archived": true,
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.7223,
+      "lambda_away": 1.4445,
+      "lambda_total": 3.1668,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 82.44,
+          "probability_no": 17.56,
+          "prediction": "OUI",
+          "prediction_probability": 82.44,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 61.31,
+          "probability_no": 38.69,
+          "prediction": "NON",
+          "prediction_probability": 38.69,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 62.76,
+          "probability_no": 37.24,
+          "prediction": "NON",
+          "prediction_probability": 37.24,
+          "threshold": 70
+        }
+      },
+      "context_adjustments": {
+        "over_1_5": {
+          "base_probability_yes": 82.44,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": 0,
+          "total_adjustment": -4.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-08:00",
+              "time_utc": "2026-12-03T03:00:00+00:00",
+              "temperature_2m": 11.4,
+              "apparent_temperature": 9.9,
+              "relative_humidity_2m": 78,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 1,
+              "cloud_cover": 25,
+              "wind_speed_10m": 6.1,
+              "wind_gusts_10m": 20.9,
+              "wind_direction_10m": 165
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "over_2_5": {
+          "base_probability_yes": 61.31,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": 0,
+          "total_adjustment": -4.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-08:00",
+              "time_utc": "2026-12-03T03:00:00+00:00",
+              "temperature_2m": 11.4,
+              "apparent_temperature": 9.9,
+              "relative_humidity_2m": 78,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 1,
+              "cloud_cover": 25,
+              "wind_speed_10m": 6.1,
+              "wind_gusts_10m": 20.9,
+              "wind_direction_10m": 165
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "btts": {
+          "base_probability_yes": 62.76,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": 0,
+          "total_adjustment": -4.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-08:00",
+              "time_utc": "2026-12-03T03:00:00+00:00",
+              "temperature_2m": 11.4,
+              "apparent_temperature": 9.9,
+              "relative_humidity_2m": 78,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 1,
+              "cloud_cover": 25,
+              "wind_speed_10m": 6.1,
+              "wind_gusts_10m": 20.9,
+              "wind_direction_10m": 165
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 78.44,
+          "probability_no": 21.56,
+          "prediction": "OUI",
+          "prediction_probability": 78.44,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 57.31,
+          "probability_no": 42.69,
+          "prediction": "NON",
+          "prediction_probability": 57.31,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 58.76,
+          "probability_no": 41.24,
+          "prediction": "NON",
+          "prediction_probability": 58.76,
+          "threshold": 70
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending"
+    },
+    {
+      "match_id": "m_3xll0y",
+      "competition_slug": "us-mls",
+      "season": "2026",
+      "kickoff_utc": "2026-12-03T01:30:00Z",
+      "home_team": "St. Louis City",
+      "away_team": "Los Angeles FC",
+      "home_team_id": null,
+      "away_team_id": null,
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
+      "snapshot_stage": "J-1",
+      "source_type": "v3_live_base_plus_context_recalculated",
+      "probability_stage": "final_after_context_adjustments",
+      "context_adjustments_archived": true,
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.7778,
+      "lambda_away": 1.3055,
+      "lambda_total": 3.0833,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 81.3,
+          "probability_no": 18.7,
+          "prediction": "OUI",
+          "prediction_probability": 81.3,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 59.52,
+          "probability_no": 40.48,
+          "prediction": "NON",
+          "prediction_probability": 40.48,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 60.58,
+          "probability_no": 39.42,
+          "prediction": "NON",
+          "prediction_probability": 39.42,
+          "threshold": 70
+        }
+      },
+      "context_adjustments": {
+        "over_1_5": {
+          "base_probability_yes": 81.3,
+          "dynamic_adjustment": 4,
+          "fatigue_adjustment": -2.0,
+          "weather_adjustment": 0,
+          "total_adjustment": 2.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-06:00",
+              "time_utc": "2026-12-03T01:00:00+00:00",
+              "temperature_2m": 9.9,
+              "apparent_temperature": 7.2,
+              "relative_humidity_2m": 92,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 3,
+              "cloud_cover": 100,
+              "wind_speed_10m": 15.8,
+              "wind_gusts_10m": 27.7,
+              "wind_direction_10m": 163
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "indisponible",
+              "rest_days": null,
+              "matches_7d": 0,
+              "matches_14d": 0,
+              "points": 0
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "over_2_5": {
+          "base_probability_yes": 59.52,
+          "dynamic_adjustment": 4,
+          "fatigue_adjustment": -2.0,
+          "weather_adjustment": 0,
+          "total_adjustment": 2.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-06:00",
+              "time_utc": "2026-12-03T01:00:00+00:00",
+              "temperature_2m": 9.9,
+              "apparent_temperature": 7.2,
+              "relative_humidity_2m": 92,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 3,
+              "cloud_cover": 100,
+              "wind_speed_10m": 15.8,
+              "wind_gusts_10m": 27.7,
+              "wind_direction_10m": 163
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "indisponible",
+              "rest_days": null,
+              "matches_7d": 0,
+              "matches_14d": 0,
+              "points": 0
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "btts": {
+          "base_probability_yes": 60.58,
+          "dynamic_adjustment": 4,
+          "fatigue_adjustment": -2.0,
+          "weather_adjustment": 0,
+          "total_adjustment": 2.0,
+          "weather": {
+            "valid": true,
+            "points": 0,
+            "reasons": [],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-06:00",
+              "time_utc": "2026-12-03T01:00:00+00:00",
+              "temperature_2m": 9.9,
+              "apparent_temperature": 7.2,
+              "relative_humidity_2m": 92,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 3,
+              "cloud_cover": 100,
+              "wind_speed_10m": 15.8,
+              "wind_gusts_10m": 27.7,
+              "wind_direction_10m": 163
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "favorable",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "indisponible",
+              "rest_days": null,
+              "matches_7d": 0,
+              "matches_14d": 0,
+              "points": 0
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 83.3,
+          "probability_no": 16.7,
+          "prediction": "OUI",
+          "prediction_probability": 83.3,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 61.52,
+          "probability_no": 38.48,
+          "prediction": "NON",
+          "prediction_probability": 61.52,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 62.58,
+          "probability_no": 37.42,
+          "prediction": "NON",
+          "prediction_probability": 62.58,
+          "threshold": 70
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending"
+    },
+    {
+      "match_id": "m_0TZ0Y6",
+      "competition_slug": "us-mls",
+      "season": "2026",
+      "kickoff_utc": "2026-12-03T00:00:00Z",
+      "home_team": "New England Revolution",
+      "away_team": "Philadelphia Union",
+      "home_team_id": null,
+      "away_team_id": null,
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
+      "snapshot_stage": "J-1",
+      "source_type": "v3_live_base_plus_context_recalculated",
+      "probability_stage": "final_after_context_adjustments",
+      "context_adjustments_archived": true,
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.8888,
+      "lambda_away": 1.5,
+      "lambda_total": 3.3888,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 85.19,
+          "probability_no": 14.81,
+          "prediction": "OUI",
+          "prediction_probability": 85.19,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 65.81,
+          "probability_no": 34.19,
+          "prediction": "NON",
+          "prediction_probability": 34.19,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 65.94,
+          "probability_no": 34.06,
+          "prediction": "NON",
+          "prediction_probability": 34.06,
+          "threshold": 70
+        }
+      },
+      "context_adjustments": {
+        "over_1_5": {
+          "base_probability_yes": 85.19,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": -1.0,
+          "total_adjustment": -5.0,
+          "weather": {
+            "valid": true,
+            "points": -1.0,
+            "reasons": [
+              {
+                "reason": "Froid extrême",
+                "points": -1
+              }
+            ],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-05:00",
+              "time_utc": "2026-12-03T00:00:00+00:00",
+              "temperature_2m": 1.8,
+              "apparent_temperature": -1.7,
+              "relative_humidity_2m": 79,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 0,
+              "cloud_cover": 0,
+              "wind_speed_10m": 7.9,
+              "wind_gusts_10m": 16.2,
+              "wind_direction_10m": 180
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "neutre",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "over_2_5": {
+          "base_probability_yes": 65.81,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": -1.5,
+          "total_adjustment": -5.5,
+          "weather": {
+            "valid": true,
+            "points": -1.5,
+            "reasons": [
+              {
+                "reason": "Froid extrême",
+                "points": -1.5
+              }
+            ],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-05:00",
+              "time_utc": "2026-12-03T00:00:00+00:00",
+              "temperature_2m": 1.8,
+              "apparent_temperature": -1.7,
+              "relative_humidity_2m": 79,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 0,
+              "cloud_cover": 0,
+              "wind_speed_10m": 7.9,
+              "wind_gusts_10m": 16.2,
+              "wind_direction_10m": 180
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "neutre",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        },
+        "btts": {
+          "base_probability_yes": 65.94,
+          "dynamic_adjustment": 0,
+          "fatigue_adjustment": -4.0,
+          "weather_adjustment": -1.0,
+          "total_adjustment": -5.0,
+          "weather": {
+            "valid": true,
+            "points": -1.0,
+            "reasons": [
+              {
+                "reason": "Froid extrême",
+                "points": -1
+              }
+            ],
+            "forecast_hour": {
+              "time_local": "2026-12-02T19:00:00-05:00",
+              "time_utc": "2026-12-03T00:00:00+00:00",
+              "temperature_2m": 1.8,
+              "apparent_temperature": -1.7,
+              "relative_humidity_2m": 79,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
+              "showers": 0.0,
+              "snowfall": 0.0,
+              "weather_code": 0,
+              "cloud_cover": 0,
+              "wind_speed_10m": 7.9,
+              "wind_gusts_10m": 16.2,
+              "wind_direction_10m": 180
+            }
+          },
+          "team_diagnostics": [
+            {
+              "status": "ok",
+              "offense": "neutre",
+              "defense": "favorable",
+              "label": "Diagnostic V3 calculé"
+            },
+            {
+              "status": "ok",
+              "offense": "défavorable",
+              "defense": "défavorable",
+              "label": "Diagnostic V3 calculé"
+            }
+          ],
+          "fatigue": [
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            },
+            {
+              "category": "réduite",
+              "rest_days": 4,
+              "matches_7d": 1,
+              "matches_14d": 2,
+              "points": -2
+            }
+          ],
+          "both_offense_decline": false,
+          "probability_stage": "final_after_context_adjustments"
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 80.19,
+          "probability_no": 19.81,
+          "prediction": "OUI",
+          "prediction_probability": 80.19,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 60.31,
+          "probability_no": 39.69,
+          "prediction": "NON",
+          "prediction_probability": 60.31,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 60.94,
+          "probability_no": 39.06,
+          "prediction": "NON",
+          "prediction_probability": 60.94,
+          "threshold": 70
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending"
+    },
+    {
       "match_id": "m_0fuQ35",
       "competition_slug": "es-la-liga",
       "season": "2026/2027",
@@ -21,7 +1064,7 @@
       "away_team": "Atlético Madrid",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -278,7 +1321,7 @@
       "away_team": "Arsenal",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -535,7 +1578,7 @@
       "away_team": "Brighton & Hove Albion",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -792,7 +1835,7 @@
       "away_team": "Manchester United",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1064,7 +2107,7 @@
       "away_team": "Everton",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1321,7 +2364,7 @@
       "away_team": "Nottingham Forest",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1593,7 +2636,7 @@
       "away_team": "Leeds United",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1865,7 +2908,7 @@
       "away_team": "Crystal Palace",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -2137,7 +3180,7 @@
       "away_team": "Sunderland",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -2409,7 +3452,7 @@
       "away_team": "Real Madrid",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
+      "snapshot_at_utc": "2026-12-02T04:34:47.991641Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -2656,266 +3699,9 @@
         "away_score": null
       },
       "evaluation_status": "pending"
-    },
-    {
-      "match_id": "m_2auuWk",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-01T20:00:00Z",
-      "home_team": "Coventry City",
-      "away_team": "Ipswich Town",
-      "home_team_id": null,
-      "away_team_id": null,
-      "snapshot_at_utc": "2026-12-01T21:01:47.657955Z",
-      "snapshot_stage": "J-1",
-      "source_type": "v3_live_base_plus_context_recalculated",
-      "probability_stage": "final_after_context_adjustments",
-      "context_adjustments_archived": true,
-      "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0834,
-      "lambda_away": 1.6666,
-      "lambda_total": 3.75,
-      "threshold": 70,
-      "calibration_status": "not_calibrated",
-      "base_prediction": {
-        "over_1_5": {
-          "probability_yes": 88.83,
-          "probability_no": 11.17,
-          "prediction": "OUI",
-          "prediction_probability": 88.83,
-          "threshold": 70
-        },
-        "over_2_5": {
-          "probability_yes": 72.29,
-          "probability_no": 27.71,
-          "prediction": "OUI",
-          "prediction_probability": 72.29,
-          "threshold": 70
-        },
-        "btts": {
-          "probability_yes": 71.01,
-          "probability_no": 28.99,
-          "prediction": "OUI",
-          "prediction_probability": 71.01,
-          "threshold": 70
-        }
-      },
-      "context_adjustments": {
-        "over_1_5": {
-          "base_probability_yes": 88.83,
-          "dynamic_adjustment": 0,
-          "fatigue_adjustment": -4.0,
-          "weather_adjustment": 0,
-          "total_adjustment": -4.0,
-          "weather": {
-            "valid": true,
-            "points": 0,
-            "reasons": [],
-            "forecast_hour": {
-              "time_local": "2026-12-01T20:00:00+00:00",
-              "time_utc": "2026-12-01T20:00:00+00:00",
-              "temperature_2m": 13.7,
-              "apparent_temperature": 10.6,
-              "relative_humidity_2m": 88,
-              "precipitation_probability": 26,
-              "precipitation": 0.0,
-              "rain": 0.0,
-              "showers": 0.0,
-              "snowfall": 0.0,
-              "weather_code": 3,
-              "cloud_cover": 100,
-              "wind_speed_10m": 25.2,
-              "wind_gusts_10m": 49.0,
-              "wind_direction_10m": 204
-            }
-          },
-          "team_diagnostics": [
-            {
-              "status": "ok",
-              "offense": "neutre",
-              "defense": "neutre",
-              "label": "Diagnostic V3 calculé"
-            },
-            {
-              "status": "ok",
-              "offense": "défavorable",
-              "defense": "favorable",
-              "label": "Diagnostic V3 calculé"
-            }
-          ],
-          "fatigue": [
-            {
-              "category": "réduite",
-              "rest_days": 3,
-              "matches_7d": 1,
-              "matches_14d": 2,
-              "points": -2
-            },
-            {
-              "category": "réduite",
-              "rest_days": 3,
-              "matches_7d": 1,
-              "matches_14d": 2,
-              "points": -2
-            }
-          ],
-          "both_offense_decline": false,
-          "probability_stage": "final_after_context_adjustments"
-        },
-        "over_2_5": {
-          "base_probability_yes": 72.29,
-          "dynamic_adjustment": 0,
-          "fatigue_adjustment": -4.0,
-          "weather_adjustment": 0,
-          "total_adjustment": -4.0,
-          "weather": {
-            "valid": true,
-            "points": 0,
-            "reasons": [],
-            "forecast_hour": {
-              "time_local": "2026-12-01T20:00:00+00:00",
-              "time_utc": "2026-12-01T20:00:00+00:00",
-              "temperature_2m": 13.7,
-              "apparent_temperature": 10.6,
-              "relative_humidity_2m": 88,
-              "precipitation_probability": 26,
-              "precipitation": 0.0,
-              "rain": 0.0,
-              "showers": 0.0,
-              "snowfall": 0.0,
-              "weather_code": 3,
-              "cloud_cover": 100,
-              "wind_speed_10m": 25.2,
-              "wind_gusts_10m": 49.0,
-              "wind_direction_10m": 204
-            }
-          },
-          "team_diagnostics": [
-            {
-              "status": "ok",
-              "offense": "neutre",
-              "defense": "neutre",
-              "label": "Diagnostic V3 calculé"
-            },
-            {
-              "status": "ok",
-              "offense": "défavorable",
-              "defense": "favorable",
-              "label": "Diagnostic V3 calculé"
-            }
-          ],
-          "fatigue": [
-            {
-              "category": "réduite",
-              "rest_days": 3,
-              "matches_7d": 1,
-              "matches_14d": 2,
-              "points": -2
-            },
-            {
-              "category": "réduite",
-              "rest_days": 3,
-              "matches_7d": 1,
-              "matches_14d": 2,
-              "points": -2
-            }
-          ],
-          "both_offense_decline": false,
-          "probability_stage": "final_after_context_adjustments"
-        },
-        "btts": {
-          "base_probability_yes": 71.01,
-          "dynamic_adjustment": 0,
-          "fatigue_adjustment": -4.0,
-          "weather_adjustment": 0,
-          "total_adjustment": -4.0,
-          "weather": {
-            "valid": true,
-            "points": 0,
-            "reasons": [],
-            "forecast_hour": {
-              "time_local": "2026-12-01T20:00:00+00:00",
-              "time_utc": "2026-12-01T20:00:00+00:00",
-              "temperature_2m": 13.7,
-              "apparent_temperature": 10.6,
-              "relative_humidity_2m": 88,
-              "precipitation_probability": 26,
-              "precipitation": 0.0,
-              "rain": 0.0,
-              "showers": 0.0,
-              "snowfall": 0.0,
-              "weather_code": 3,
-              "cloud_cover": 100,
-              "wind_speed_10m": 25.2,
-              "wind_gusts_10m": 49.0,
-              "wind_direction_10m": 204
-            }
-          },
-          "team_diagnostics": [
-            {
-              "status": "ok",
-              "offense": "neutre",
-              "defense": "neutre",
-              "label": "Diagnostic V3 calculé"
-            },
-            {
-              "status": "ok",
-              "offense": "défavorable",
-              "defense": "favorable",
-              "label": "Diagnostic V3 calculé"
-            }
-          ],
-          "fatigue": [
-            {
-              "category": "réduite",
-              "rest_days": 3,
-              "matches_7d": 1,
-              "matches_14d": 2,
-              "points": -2
-            },
-            {
-              "category": "réduite",
-              "rest_days": 3,
-              "matches_7d": 1,
-              "matches_14d": 2,
-              "points": -2
-            }
-          ],
-          "both_offense_decline": false,
-          "probability_stage": "final_after_context_adjustments"
-        }
-      },
-      "prediction": {
-        "over_1_5": {
-          "probability_yes": 84.83,
-          "probability_no": 15.17,
-          "prediction": "OUI",
-          "prediction_probability": 84.83,
-          "threshold": 70
-        },
-        "over_2_5": {
-          "probability_yes": 68.29,
-          "probability_no": 31.71,
-          "prediction": "NON",
-          "prediction_probability": 68.29,
-          "threshold": 70
-        },
-        "btts": {
-          "probability_yes": 67.01,
-          "probability_no": 32.99,
-          "prediction": "NON",
-          "prediction_probability": 67.01,
-          "threshold": 70
-        }
-      },
-      "actual": {
-        "home_score": null,
-        "away_score": null
-      },
-      "evaluation_status": "pending"
     }
   ],
-  "snapshots_created_this_run": 11,
+  "snapshots_created_this_run": 14,
   "evaluated_this_run": 0,
   "pending_v2_matches_without_v3_prediction": 0
 }
