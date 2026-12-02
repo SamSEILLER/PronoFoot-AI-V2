@@ -175,10 +175,17 @@ def _team_context(team_id: str, team_name: str, competition: str, season: str, k
     return {"status":"ok" if enough else "insufficient","offense":offense,"defense":defense,"label":"Diagnostic V3 calculé"}
 
 
-def _dynamic_points(diag: dict) -> int:
+def _dynamic_points(diag: dict, market: str = "btts") -> int:
     if not diag or diag.get("status") == "insufficient":
         return 0
-    signal = "mixte" if (diag.get("offense")=="favorable" and diag.get("defense")=="défavorable") or (diag.get("offense")=="défavorable" and diag.get("defense")=="favorable") else "défavorable" if "défavorable" in (diag.get("offense"),diag.get("defense")) else "favorable" if "favorable" in (diag.get("offense"),diag.get("defense")) else "neutre"
+    offense = diag.get("offense")
+    defense = diag.get("defense")
+    # Pour les marchés Over, une défense qui concède davantage favorise le total de buts.
+    # Le diagnostic stocké reste celui de la qualité réelle de la défense ;
+    # son interprétation est inversée uniquement pour Over 1.5 et Over 2.5.
+    if market in ("over_1_5", "over_2_5"):
+        defense = "défavorable" if defense == "favorable" else "favorable" if defense == "défavorable" else defense
+    signal = "mixte" if (offense=="favorable" and defense=="défavorable") or (offense=="défavorable" and defense=="favorable") else "défavorable" if "défavorable" in (offense,defense) else "favorable" if "favorable" in (offense,defense) else "neutre"
     return 4 if signal=="favorable" else -4 if signal=="défavorable" else 0
 
 
@@ -232,14 +239,14 @@ def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: 
     names=[str(match.get("home_team") or ""),str(match.get("away_team") or "")]
     ids=[str(match.get("home_team_id") or ""),str(match.get("away_team_id") or "")]
     diagnostics=[_team_context(ids[i],names[i],str(match.get("competition_slug") or ""),str(match.get("season") or ""),kickoff,analytics) for i in range(2)]
-    raw_dyn=sum(_dynamic_points(d) for d in diagnostics)
-    dyn=max(-6,min(6,raw_dyn))
     fatigue=[_fatigue(name,kickoff,recent_form) for name in names]
     raw_fatigue=sum(float(x["points"]) for x in fatigue)
     fatigue_total=max(-5,min(2.5,raw_fatigue))
     both_decline=all(d.get("status")!="insufficient" and d.get("offense")=="défavorable" for d in diagnostics)
     result,breakdown={},{}
     for market in MARKETS:
+        raw_dyn=sum(_dynamic_points(d, market) for d in diagnostics)
+        dyn=max(-6,min(6,raw_dyn))
         weather=_weather_adjustment(str(match.get("match_id") or ""),kickoff,market,base,now)
         total=max(-13,min(10,dyn+fatigue_total+weather["points"]))
         base_yes=float(base_markets[market]["probability_yes"])
