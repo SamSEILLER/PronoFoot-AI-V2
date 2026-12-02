@@ -33,6 +33,25 @@ def _rows_by_comp(base: Path) -> dict[str, list[dict]]:
     return result
 
 
+def _enrich_v1(markets: Any) -> Any:
+    if not isinstance(markets, dict):
+        return markets
+    for market in markets.values():
+        if not isinstance(market, dict):
+            continue
+        for side in ("home_frequency", "away_frequency"):
+            frequency = market.get(side)
+            if not isinstance(frequency, dict):
+                continue
+            matches = int(frequency.get("matches") or 0)
+            percentage = frequency.get("percentage")
+            frequency["status"] = (
+                "unavailable" if matches < v1.MIN_SAMPLE or percentage is None
+                else "yes" if float(percentage) >= v1.THRESHOLD_V1 else "no"
+            )
+    return markets
+
+
 def _historical_records(base: Path) -> dict[str, dict]:
     sources = {
         "v1": _read(base / "data/processed/prediction-history.json", {}),
@@ -57,7 +76,7 @@ def _historical_records(base: Path) -> dict[str, dict]:
                 "actual": record.get("actual"),
             })
             target["engines"][engine] = {
-                "prediction": record.get("prediction"),
+                "prediction": _enrich_v1(record.get("prediction")) if engine == "v1" else record.get("prediction"),
                 "evaluation_status": record.get("evaluation_status"),
                 "evaluation": record.get("evaluation"),
                 "snapshot_at_utc": record.get("snapshot_at_utc"),
@@ -126,7 +145,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     for market, predicate in v1.MARKETS.items()
                 }
                 record["engines"]["v1"] = {
-                    "prediction": markets,
+                    "prediction": _enrich_v1(markets),
                     "calculation_status": "available" if all(
                         item["status"] != "unavailable" for item in markets.values()
                     ) else "partial",
