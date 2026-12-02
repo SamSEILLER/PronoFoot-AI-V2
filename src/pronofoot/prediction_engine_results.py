@@ -118,8 +118,7 @@ def _historical_records(base: Path, diagnostics_by_match: dict | None = None) ->
                 "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
                 "team_diagnostics": (
                     (diagnostics_by_match.get(mid) or {}).get("teams")
-                    if engine == "v3" and isinstance(diagnostics_by_match.get(mid), dict)
-                    else record.get("team_diagnostics")
+                    if engine == "v3" and isinstance(diagnostics_by_match.get(mid), dict) else None
                 ),
                 "probability_stage": record.get("probability_stage") if engine == "v3" else None,
                 "context_adjustments_archived": record.get("context_adjustments_archived") if engine == "v3" else None,
