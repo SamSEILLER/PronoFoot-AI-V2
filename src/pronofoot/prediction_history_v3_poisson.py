@@ -192,7 +192,7 @@ def _team_context(team_id: str, team_name: str, competition: str, season: str, k
     # converger ; en cas de contradiction, le diagnostic reste neutre.
     offense = _shared_signal(goal_delta, xg_delta, 0.25, 0.2)
     # Défense intrinsèque : une hausse des buts encaissés/xGA est défavorable.
-    defense = _shared_signal(conceded_delta, xga_delta, 0.15, 0.15, inverse=True)
+    defense = _shared_signal(conceded_delta, xga_delta, 0.15, 0.15)
     return {"status":"ok" if enough else "insufficient","offense":offense,"defense":defense,"label":"Diagnostic V3 calculé"}
 
 
@@ -201,11 +201,8 @@ def _dynamic_points(diag: dict, market: str = "btts") -> int:
         return 0
     offense = diag.get("offense")
     defense = diag.get("defense")
-    # Diagnostic commun aux trois marchés : attaque favorable = dynamique
-    # offensive positive ; défense favorable au potentiel de buts = défense
-    # perméable. Le diagnostic stocké décrit la qualité défensive réelle,
-    # donc on inverse son signe pour tous les marchés avant le barème commun.
-    defense = "défavorable" if defense == "favorable" else "favorable" if defense == "défavorable" else defense
+    # Convention commune aux trois marchés : defense décrit directement
+    # son effet sur le potentiel de buts (hausse encaissés/xGA = favorable).
     common_scale = {
         ("favorable", "favorable"): 4,
         ("favorable", "neutre"): 2,
