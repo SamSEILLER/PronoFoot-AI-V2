@@ -2,7 +2,7 @@ import json
 import math
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points
+from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _shared_signal
 
 
 def _v2_record(mid, status="pending", kickoff="2026-12-02T20:00:00Z"):
@@ -235,3 +235,27 @@ def test_dynamic_adjustment_cap_is_plus_or_minus_eight_for_all_markets():
     ]
     for market in ("over_1_5", "over_2_5", "btts"):
         assert max(-8, min(8, sum(_dynamic_points(d, market) for d in diagnostics))) == 8
+
+
+
+def test_shared_offense_diagnostic_neutralizes_conflicting_goals_and_xg():
+    # Real Sociedad / Real Madrid example: goals down, xG up.
+    assert _shared_signal(-1.20, 0.44, 0.25, 0.20) == "neutre"
+    assert _shared_signal(-0.40, 0.72, 0.25, 0.20) == "neutre"
+    assert _shared_signal(-0.40, -0.30, 0.25, 0.20) == "défavorable"
+    assert _shared_signal(0.40, 0.30, 0.25, 0.20) == "favorable"
+
+
+def test_shared_defense_diagnostic_uses_conceded_goals_and_xga_consistently():
+    # Defense is intrinsically favorable when both conceded goals and xGA fall.
+    assert _shared_signal(-0.20, -0.30, 0.15, 0.15, inverse=True) == "favorable"
+    assert _shared_signal(0.30, 0.25, 0.15, 0.15, inverse=True) == "défavorable"
+    # Conflicting defensive indicators are neutral.
+    assert _shared_signal(-0.30, 0.25, 0.15, 0.15, inverse=True) == "neutre"
+
+
+def test_shared_diagnostic_uses_single_available_indicator_and_neutral_band():
+    assert _shared_signal(-0.30, None, 0.25, 0.20) == "défavorable"
+    assert _shared_signal(None, 0.30, 0.25, 0.20) == "favorable"
+    assert _shared_signal(0.10, None, 0.25, 0.20) == "neutre"
+    assert _shared_signal(None, None, 0.25, 0.20) == "neutre"
