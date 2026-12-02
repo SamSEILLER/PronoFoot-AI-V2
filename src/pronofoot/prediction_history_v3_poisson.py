@@ -279,15 +279,21 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     archive_file=base/(archive_path or ARCHIVE)
     v2_archive=_read(base/"data/processed/prediction-history-v2-poisson.json",{})
     v2_records=v2_archive.get("records",[]) if isinstance(v2_archive,dict) else []
+    # V3 is a permanent snapshot archive: never rebuild it from only the current V2 pending set.
+    # Preserve every V3 prediction already captured, including fixtures that have since finished.
+    old_archive=_read(archive_file,{})
+    old_records=old_archive.get("records",[]) if isinstance(old_archive,dict) else []
+    indexed={str(rec.get("match_id")):rec for rec in old_records
+             if isinstance(rec,dict) and rec.get("match_id")}
     v2_pending=[rec for rec in v2_records if isinstance(rec,dict) and rec.get("evaluation_status")=="pending"]
     v3_payload=_read(base/"data/processed/over-under-v2-predictions.json",{})
     v3_matches=v3_payload.get("matches",{}) if isinstance(v3_payload,dict) else {}
     recent_form=_read(base/"data/processed/recent-form.json",{})
     analytics=_load_analytics(base)
-    indexed={}; created=0; missing_v3=0
+    created=0; missing_v3=0
     for v2_rec in v2_pending:
         mid=str(v2_rec.get("match_id") or "")
-        if not mid:continue
+        if not mid or mid in indexed:continue
         v3=v3_matches.get(mid)
         if not isinstance(v3,dict) or v3.get("status")!="available":
             missing_v3+=1;continue
@@ -323,7 +329,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         slug=str(rec.get("competition_slug") or rec.get("competition") or "")
         if _evaluate(rec,match_rows.get(slug,[])):evaluated_now+=1
     records=sorted(indexed.values(),key=lambda r:str(r.get("kickoff_utc") or ""),reverse=True)
-    payload={"schema_version":3,"engine":"V3","model":"v3_snapshot_lambdas_poisson_markets_context_v1","generated_at_utc":current.isoformat().replace("+00:00","Z"),"description":"Archive V3 : probabilités finales recalculées depuis les probabilités live de base et les mêmes règles contextuelles (dynamique, repos/fatigue, météo/température). Ajustements exploratoires non calibrés; sources/contextes enregistrés par match.","markets":list(MARKETS),"threshold":THRESHOLD,"calibration_status":"not_calibrated","records":records,"snapshots_created_this_run":created,"evaluated_this_run":evaluated_now,"pending_v2_matches_without_v3_prediction":missing_v3}
+    payload={"schema_version":3,"engine":"V3","model":"v3_snapshot_lambdas_poisson_markets_context_v1","generated_at_utc":current.isoformat().replace("+00:00","Z"),"description":"Archive V3 : probabilités finales recalculées depuis les probabilités live de base et les mêmes règles contextuelles (dynamique, repos/fatigue, météo/température). Ajustements exploratoires non calibrés; sources/contextes enregistrés par match.","markets":list(MARKETS),"threshold":THRESHOLD,"calibration_status":"not_calibrated","records":records,"snapshots_created_this_run":created,"snapshots_preserved":len(indexed)-created,"evaluated_this_run":evaluated_now,"pending_v2_matches_without_v3_prediction":missing_v3}
     archive_file.parent.mkdir(parents=True,exist_ok=True)
     archive_file.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return payload
