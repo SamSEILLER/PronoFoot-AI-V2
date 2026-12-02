@@ -6,7 +6,10 @@ on:
     branches: [main]
     paths:
       - 'src/pronofoot/prediction_engine_results.py'
+      - 'src/pronofoot/team_diagnostics.py'
+      - 'src/pronofoot/prediction_history_v3_poisson.py'
       - 'tests/test_prediction_engine_results.py'
+      - 'tests/test_team_diagnostics.py'
       - '.github/workflows/recalculate-prediction-engines.yml'
 
 permissions:
@@ -63,6 +66,25 @@ jobs:
         run: |
           python -m pip install pytest
           pytest -q tests/test_prediction_engine_results.py
+
+      - name: Calculer le fichier indépendant des diagnostics équipes
+        run: python -m pronofoot.team_diagnostics
+
+      - name: Valider le fichier indépendant des diagnostics
+        run: |
+          python -m json.tool data/processed/team-diagnostics.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path('data/processed/team-diagnostics.json').read_text(encoding='utf-8'))
+          matches = payload.get('matches')
+          if not isinstance(matches, dict):
+              raise SystemExit('Fichier team-diagnostics.json invalide.')
+          for mid, record in matches.items():
+              if len(record.get('teams', [])) != 2:
+                  raise SystemExit(f'Diagnostics incomplets pour {mid}.')
+          print(f"Diagnostics indépendants validés : {len(matches)} matchs.")
+          PY
 
       - name: Recalculer les résultats centralisés V1 V2 V3
         run: python -m pronofoot.prediction_engine_results
@@ -149,9 +171,10 @@ jobs:
           set -e
           mkdir -p interface/data
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
+          cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json
+          git -C interface add data/prediction-engine-results.json data/team-diagnostics.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
