@@ -2,7 +2,7 @@ import json
 import math
 from datetime import UTC, datetime
 
-from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _fatigue, _weather_adjustment
+from pronofoot.prediction_history_v3_poisson import build_archive, _probabilities, _dynamic_points, _fatigue, _weather_adjustment, _scorer_absence_adjustment, _contextual_predictions
 from pronofoot.team_diagnostics import shared_signal
 
 
@@ -151,6 +151,91 @@ def _write_inputs(tmp_path, v2_records, goal_matches):
         live_matches[mid] = {"status": "available", "model": "method_c_test", "lambda_home": lh, "lambda_away": la, "lambda_total": expected.get("total_expected_goals", lh + la), "calibration_status": "not_calibrated", "markets": markets}
     (p / "over-under-v2-predictions.json").write_text(json.dumps({"matches": live_matches}))
     return p
+
+
+def test_v3_penalizes_confirmed_unavailable_recent_goal_scorers_for_all_markets(tmp_path):
+    kickoff = datetime(2026, 12, 2, 20, tzinfo=UTC)
+    analytics = {
+        "test": {
+            "teams": {
+                "home-id": {"recent_match_ids": ["past-1"]},
+                "away-id": {"recent_match_ids": ["past-2"]},
+            },
+            "matches": {
+                "past-1": {
+                    "kickoff_utc": "2026-11-28T20:00:00Z", "shots_status": "available",
+                    "shots": {"periods": [{"shots": [
+                        {"event_type": "Goal", "team_id": "home-id", "player": {"id": "p1", "name": "Álvaro Núñez"}},
+                        {"event_type": "AttemptSaved", "team_id": "home-id", "player": {"id": "p2", "name": "Other Player"}},
+                    ]}]},
+                },
+                "past-2": {
+                    "kickoff_utc": "2026-11-29T20:00:00Z", "shots_status": "available",
+                    "shots": {"periods": [{"shots": [
+                        {"event_type": "Goal", "team_id": "away-id", "player": {"id": "p3", "name": "Away Scorer"}},
+                    ]}]},
+                },
+            },
+        },
+    }
+    availability = {
+        "fixture-1": {
+            "checked_at_utc": "2026-12-02T10:00:00Z",
+            "facts": [
+                {"player_name": "Alvaro Nunez", "team_side": "home", "status": "unavailable",
+                 "confidence": "confirmed", "category": "injury", "source_url": "https://example.test/a"},
+                {"player_name": "Away Scorer", "team_side": "away", "status": "unavailable",
+                 "confidence": "probable", "category": "injury", "source_url": "https://example.test/b"},
+            ],
+        },
+    }
+    match = {
+        "match_id": "fixture-1", "competition_slug": "test",
+        "home_team_id": "home-id", "away_team_id": "away-id",
+    }
+    result = _scorer_absence_adjustment(match, kickoff, analytics, availability)
+    assert result["points"] == -5
+    assert [item["name"] for item in result["unavailable"]] == ["Álvaro Núñez"]
+    assert result["coverage"] == "available"
+
+    base_markets = _probabilities(1.5, 1.0)
+    diagnostics = [
+        {"status": "ok", "offense": "neutre", "defense": "neutre"},
+        {"status": "ok", "offense": "neutre", "defense": "neutre"},
+    ]
+    predictions, context = _contextual_predictions(
+        base_markets, match, {"status": "estimated"}, kickoff, tmp_path,
+        datetime(2026, 12, 2, 12, tzinfo=UTC), {"teams": {}}, analytics,
+        diagnostics, availability,
+    )
+    for market in ("over_1_5", "over_2_5", "btts"):
+        assert context[market]["scorer_absence_adjustment"] == -5
+        assert context[market]["total_adjustment"] == -5
+        assert predictions[market]["probability_yes"] == max(
+            1, round(base_markets[market]["probability_yes"] - 5, 2)
+        )
+
+
+def test_v3_does_not_penalize_doubtful_or_unconfirmed_scorers(tmp_path):
+    kickoff = datetime(2026, 12, 2, 20, tzinfo=UTC)
+    analytics = {"test": {
+        "teams": {"home-id": {"recent_match_ids": ["past-1"]}, "away-id": {"recent_match_ids": []}},
+        "matches": {"past-1": {
+            "kickoff_utc": "2026-11-28T20:00:00Z", "shots_status": "available",
+            "shots": {"periods": [{"shots": [
+                {"event_type": "Goal", "team_id": "home-id", "player": {"name": "Scorer"}}
+            ]}]},
+        }},
+    }}
+    availability = {"fixture-2": {"facts": [
+        {"player_name": "Scorer", "team_side": "home", "status": "doubtful", "confidence": "probable"}
+    ]}}
+    result = _scorer_absence_adjustment(
+        {"match_id": "fixture-2", "competition_slug": "test", "home_team_id": "home-id", "away_team_id": "away-id"},
+        kickoff, analytics, availability,
+    )
+    assert result["points"] == 0
+    assert result["unavailable"] == []
 
 
 def test_probabilities_produce_only_binary_markets():
