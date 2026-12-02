@@ -7,6 +7,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from .team_diagnostics import calculate_team_diagnostic, shared_signal
+
 ARCHIVE = Path("data/processed/prediction-history-v3-poisson.json")
 SOURCE = Path("data/processed/prediction-history-v3.json")
 THRESHOLD = 70
@@ -128,72 +130,17 @@ def _load_analytics(base: Path) -> dict[str, dict]:
 
 
 def _shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold, inverse=False):
-    """Classifie une tendance seulement si les signaux disponibles convergent."""
-    signals = []
-    for value, threshold in ((primary_delta, primary_threshold), (secondary_delta, secondary_threshold)):
-        if value is None:
-            continue
-        if value >= threshold:
-            signals.append("positive")
-        elif value <= -threshold:
-            signals.append("negative")
-        else:
-            signals.append("neutral")
-    if not signals or ("positive" in signals and "negative" in signals) or "neutral" in signals:
-        return "neutre"
-    direction = signals[0]
-    if inverse:
-        direction = "negative" if direction == "positive" else "positive"
-    return "favorable" if direction == "positive" else "défavorable"
+    """Compatibilité historique ; la classification appartient au module indépendant."""
+    result = shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold)
+    if inverse and result in {"favorable", "défavorable"}:
+        return "défavorable" if result == "favorable" else "favorable"
+    return result
 
 
 def _team_context(team_id: str, team_name: str, competition: str, season: str, kickoff: datetime,
                   analytics: dict[str, dict]) -> dict:
-    comp = analytics.get(competition) or {}
-    teams, matches = comp.get("teams") or {}, comp.get("matches") or {}
-    team = teams.get(team_id) if team_id else None
-    if not team:
-        team = next((t for t in teams.values() if str(t.get("name") or "").strip().lower() == team_name.strip().lower()), None)
-    if not team:
-        return {"status": "insufficient", "offense": "neutral", "defense": "neutral", "label": "Données insuffisantes"}
-    recent = []
-    for mid in team.get("recent_match_ids", []):
-        item = matches.get(str(mid))
-        date = _dt(item.get("kickoff_utc")) if item else None
-        if item and date and date < kickoff and str(item.get("season") or "") == season:
-            recent.append(item)
-    recent.sort(key=lambda m: str(m.get("kickoff_utc") or ""))
-    recent = recent[-10:]
-    if not recent:
-        return {"status": "insufficient", "offense": "neutral", "defense": "neutral", "label": "Données insuffisantes"}
-    side_values = []
-    for item in recent:
-        side = "home" if str(item.get("home_team_id") or "") == str(team_id or "") or item.get("home_team") == team_name else "away"
-        opp = "away" if side == "home" else "home"
-        gf, ga = item.get(side+"_score"), item.get(opp+"_score")
-        if not _finite(gf) or not _finite(ga):
-            gf = ga = None
-        xg, xga = _team_stats(item, side)
-        points = 3 if gf is not None and gf > ga else 1 if gf is not None and gf == ga else 0 if gf is not None else None
-        side_values.append({"goals": gf, "conceded": ga, "points": points, "xg": xg, "xga": xga})
-    previous, latest = side_values[:-5], side_values[-5:]
-    def period_metrics(rows):
-        return {key: _mean([r.get(key) for r in rows]) for key in ("goals","conceded","points","xg","xga")}
-    before, after = period_metrics(previous), period_metrics(latest)
-    delta = lambda key: None if before[key]["value"] is None or after[key]["value"] is None else after[key]["value"]-before[key]["value"]
-    result_delta, goal_delta, conceded_delta, xg_delta, xga_delta = [delta(k) for k in ("points","goals","conceded","xg","xga")]
-    enough = len(previous)>=3 and len(latest)>=3 and after["points"]["count"]>=3 and before["points"]["count"]>=3
-    underlying_available = after["xg"]["count"]>=3 and before["xg"]["count"]>=3
-    underlying_better = underlying_available and xg_delta is not None and xg_delta>=0.2 and (xga_delta is None or xga_delta<=0.15)
-    underlying_worse = underlying_available and xg_delta is not None and xg_delta<=-0.2
-    results_better = result_delta is not None and result_delta>=0.45 and (goal_delta is None or goal_delta>=0.25) and (conceded_delta is None or conceded_delta<=0.15)
-    results_worse = result_delta is not None and result_delta<=-0.45 and (goal_delta is None or goal_delta<=-0.25 or (conceded_delta is not None and conceded_delta>=0.25))
-    # Même règle pour l'interface et les trois marchés : buts et xG doivent
-    # converger ; en cas de contradiction, le diagnostic reste neutre.
-    offense = _shared_signal(goal_delta, xg_delta, 0.25, 0.2)
-    # Défense intrinsèque : une hausse des buts encaissés/xGA est défavorable.
-    defense = _shared_signal(conceded_delta, xga_delta, 0.15, 0.15)
-    return {"status":"ok" if enough else "insufficient","offense":offense,"defense":defense,"label":"Diagnostic V3 calculé"}
+    """Compatibilité historique ; le calcul est externalisé dans team_diagnostics."""
+    return calculate_team_diagnostic(team_id, team_name, competition, season, kickoff, analytics)
 
 
 def _dynamic_points(diag: dict, market: str = "btts") -> int:
@@ -267,7 +214,8 @@ def _contextual_predictions(base_markets: dict, match: dict, v3: dict, kickoff: 
     names=[str(match.get("home_team") or ""),str(match.get("away_team") or "")]
     ids=[str(match.get("home_team_id") or ""),str(match.get("away_team_id") or "")]
     diagnostics=team_diagnostics if isinstance(team_diagnostics,list) and len(team_diagnostics)==2 else [
-        _team_context(ids[i],names[i],str(match.get("competition_slug") or ""),str(match.get("season") or ""),kickoff,analytics) for i in range(2)
+        {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
+        {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
     ]
     fatigue=[_fatigue(name,kickoff,recent_form) for name in names]
     raw_fatigue=sum(float(x["points"]) for x in fatigue)
@@ -360,6 +308,8 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
     goal_matches=goal_payload.get("matches",{}) if isinstance(goal_payload,dict) else {}
     recent_form=_read(base/"data/processed/recent-form.json",{})
     analytics=_load_analytics(base)
+    diagnostics_payload=_read(base/"data/processed/team-diagnostics.json",{})
+    diagnostics_by_match=diagnostics_payload.get("matches",{}) if isinstance(diagnostics_payload,dict) else {}
     created=0; missing_v3=0
     for raw_mid,goal_match in goal_matches.items():
         if not isinstance(goal_match,dict):continue
@@ -391,10 +341,17 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                 if not math.isfinite(yes) or not math.isfinite(no):raise ValueError("Invalid probabilities")
                 base_prediction[market]={"probability_yes":round(yes,2),"probability_no":round(no,2),"prediction":str(item.get("prediction") or ("OUI" if yes>=THRESHOLD else "NON")),"prediction_probability":float(item.get("prediction_probability",max(yes,no))),"threshold":int(item.get("threshold",THRESHOLD))}
             if not math.isfinite(float(lh)) or not math.isfinite(float(la)):raise ValueError("Invalid lambdas")
-            prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,analytics)
+            shared_record=diagnostics_by_match.get(mid) if isinstance(diagnostics_by_match,dict) else None
+            team_diagnostics=shared_record.get("teams") if isinstance(shared_record,dict) else None
+            if not isinstance(team_diagnostics,list) or len(team_diagnostics)!=2:
+                team_diagnostics=[
+                    {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
+                    {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
+                ]
+            prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,analytics,team_diagnostics)
         except (TypeError,ValueError,KeyError,OverflowError):
             missing_v3+=1;continue
-        indexed[mid]={"match_id":mid,"competition_slug":goal_match.get("competition_slug"),"season":goal_match.get("season"),"kickoff_utc":goal_match.get("kickoff_utc"),"home_team":goal_match.get("home_team"),"away_team":goal_match.get("away_team"),"home_team_id":goal_match.get("home_team_id"),"away_team_id":goal_match.get("away_team_id"),"snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"J-1","source_type":"v3_live_base_plus_context_recalculated","probability_stage":"final_after_context_adjustments","context_adjustments_archived":True,"model":v3.get("model"),"lambda_home":lh,"lambda_away":la,"lambda_total":v3.get("total_expected_goals",float(lh)+float(la)),"threshold":THRESHOLD,"calibration_status":v3.get("calibration_status","not_calibrated"),"base_prediction":base_prediction,"context_adjustments":context,"prediction":prediction,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}
+        indexed[mid]={"match_id":mid,"competition_slug":goal_match.get("competition_slug"),"season":goal_match.get("season"),"kickoff_utc":goal_match.get("kickoff_utc"),"home_team":goal_match.get("home_team"),"away_team":goal_match.get("away_team"),"home_team_id":goal_match.get("home_team_id"),"away_team_id":goal_match.get("away_team_id"),"snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"J-1","source_type":"v3_live_base_plus_context_recalculated","probability_stage":"final_after_context_adjustments","context_adjustments_archived":True,"model":v3.get("model"),"lambda_home":lh,"lambda_away":la,"lambda_total":v3.get("total_expected_goals",float(lh)+float(la)),"threshold":THRESHOLD,"calibration_status":v3.get("calibration_status","not_calibrated"),"base_prediction":base_prediction,"team_diagnostics":team_diagnostics,"context_adjustments":context,"prediction":prediction,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}
         created+=1
     match_rows={}
     for file in (base/"data/processed/matches").glob("*.json"):
