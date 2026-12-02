@@ -27,6 +27,13 @@ def _goal_prediction(mid, lh=1.5, la=1.0):
     }
 
 
+def _mark_v3_bootstrap_completed(processed_path):
+    archive = processed_path / "prediction-history-v3-poisson.json"
+    payload = json.loads(archive.read_text()) if archive.exists() else {"records": []}
+    payload["initial_history_bootstrap_completed"] = True
+    archive.write_text(json.dumps(payload))
+
+
 def _write_inputs(tmp_path, v2_records, goal_matches):
     p = tmp_path / "data/processed"
     (p / "matches").mkdir(parents=True)
@@ -62,6 +69,7 @@ def test_v3_builds_its_own_j1_fixture_set_without_v2_archive(tmp_path):
     v2 = [_v2_record("v2-only")]
     goals = {mid: _goal_prediction(mid, 1.4, 1.1) for mid in ids}
     p = _write_inputs(tmp_path, v2, goals)
+    _mark_v3_bootstrap_completed(p)
     (p / "over-under-v2-predictions.json").unlink()
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     pending = [r for r in result["records"] if r["evaluation_status"] == "pending"]
@@ -77,6 +85,7 @@ def test_v3_builds_its_own_j1_fixture_set_without_v2_archive(tmp_path):
 
 def test_v3_preserves_old_evaluated_and_pending_snapshots(tmp_path):
     p = _write_inputs(tmp_path, [_v2_record("new")], {"new": _goal_prediction("new")})
+    _mark_v3_bootstrap_completed(p)
     archive = p / "prediction-history-v3-poisson.json"
     evaluated = {
         "match_id": "old-evaluated", "competition_slug": "test", "kickoff_utc": "2026-11-20T20:00:00Z",
@@ -96,7 +105,8 @@ def test_v3_preserves_old_evaluated_and_pending_snapshots(tmp_path):
 def test_missing_v3_prediction_is_not_fabricated(tmp_path):
     missing = _goal_prediction("missing")
     missing["expected_goals"]["status"] = "unavailable"
-    _write_inputs(tmp_path, [], {"missing": missing})
+    p = _write_inputs(tmp_path, [], {"missing": missing})
+    _mark_v3_bootstrap_completed(p)
     result = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
     assert result["records"] == []
     assert result["upcoming_matches_without_v3_prediction"] == 1
@@ -104,6 +114,7 @@ def test_missing_v3_prediction_is_not_fabricated(tmp_path):
 
 def test_archive_evaluates_final_score_for_same_v2_fixture(tmp_path):
     p = _write_inputs(tmp_path, [_v2_record("m1")], {"m1": _goal_prediction("m1", 1.5, 1.0)})
+    _mark_v3_bootstrap_completed(p)
     (p / "matches/test.json").write_text(json.dumps([
         {"match_id": "m1", "status": "finished", "home_score": 2, "away_score": 1}
     ]))
@@ -120,6 +131,7 @@ def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
     v2 = [_v2_record("m-context", kickoff=kickoff)]
     goals = {"m-context": _goal_prediction("m-context", 1.5, 1.0)}
     p = _write_inputs(tmp_path, v2, goals)
+    _mark_v3_bootstrap_completed(p)
     recent_form = {
         "teams": {
             "home m-context": {"matches": [{"date": "2026-12-01T20:00:00Z"}]},
@@ -147,3 +159,28 @@ def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
     assert record["prediction"]["over_1_5"]["probability_yes"] == max(
         1, min(99, round(record["base_prediction"]["over_1_5"]["probability_yes"] - 7, 2))
     )
+
+
+def test_v3_bootstraps_all_missing_v2_history_once_with_explicit_provenance(tmp_path):
+    old = _v2_record("bootstrap-old", status="evaluated", kickoff="2026-11-30T20:00:00Z")
+    old["prediction"] = _probabilities(1.5, 1.0)
+    old["actual"] = {"home_score": 2, "away_score": 1}
+    old["evaluation"] = {}
+    p = _write_inputs(tmp_path, [old], {})
+    first = build_archive(tmp_path, datetime(2026, 12, 1, tzinfo=UTC))
+    record = first["records"][0]
+    assert record["match_id"] == "bootstrap-old"
+    assert record["source_type"] == "bootstrap_from_v2_initial_history"
+    assert record["context_adjustments_archived"] is False
+    assert record["probability_stage"] == "bootstrap_v2_base_not_context_adjusted"
+    assert first["initial_history_bootstrap_completed"] is True
+    assert first["initial_history_bootstrap_imported_this_run"] == 1
+
+    later = _v2_record("later-v2-only")
+    archive = p / "prediction-history-v2-poisson.json"
+    v2_payload = json.loads(archive.read_text())
+    v2_payload["records"].append(later)
+    archive.write_text(json.dumps(v2_payload))
+    second = build_archive(tmp_path, datetime(2026, 12, 2, tzinfo=UTC))
+    assert {item["match_id"] for item in second["records"]} == {"bootstrap-old"}
+    assert second["initial_history_bootstrap_imported_this_run"] == 0
