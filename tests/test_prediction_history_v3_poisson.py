@@ -216,6 +216,60 @@ def test_v3_archive_applies_fatigue_and_valid_weather_context(tmp_path):
     )
 
 
+def test_v3_refreshes_pending_future_archive_with_current_weather_barreme(tmp_path):
+    kickoff = "2026-12-03T20:00:00Z"
+    goals = {"m-refresh": {**_goal_prediction("m-refresh"), "kickoff_utc": kickoff}}
+    p = _write_inputs(tmp_path, [], goals)
+    base_prediction = _probabilities(1.5, 1.0)
+    old_record = {
+        "match_id": "m-refresh", "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": kickoff, "home_team": "Home m-refresh", "away_team": "Away m-refresh",
+        "home_team_id": "home-m-refresh", "away_team_id": "away-m-refresh",
+        "snapshot_at_utc": "2026-12-02T04:00:00Z", "snapshot_stage": "J-1",
+        "source_type": "v3_live_base_plus_context_recalculated",
+        "probability_stage": "final_after_context_adjustments", "context_adjustments_archived": True,
+        "lambda_home": 1.5, "lambda_away": 1.0, "lambda_total": 2.5,
+        "base_prediction": base_prediction, "prediction": base_prediction,
+        "team_diagnostics": [
+            {"status": "ok", "offense": "neutre", "defense": "neutre"},
+            {"status": "ok", "offense": "neutre", "defense": "neutre"},
+        ],
+        "context_adjustments": {
+            market: {"weather_adjustment": -0.5, "total_adjustment": -0.5}
+            for market in ("over_1_5", "over_2_5", "btts")
+        },
+        "actual": {"home_score": None, "away_score": None},
+        "evaluation_status": "pending",
+    }
+    archive = p / "prediction-history-v3-poisson.json"
+    archive.write_text(json.dumps({
+        "records": [old_record], "initial_history_bootstrap_completed": True
+    }))
+    weather_dir = p / "weather"
+    weather_dir.mkdir()
+    (weather_dir / "m-refresh.json").write_text(json.dumps({
+        "match_id": "m-refresh", "stadium": {"status": "verified"},
+        "retrieved_at_utc": "2026-12-02T12:00:00Z",
+        "forecast_hour": {
+            "time_utc": kickoff, "precipitation": 0, "rain": 0,
+            "wind_speed_10m": 0, "wind_gusts_10m": 0, "snowfall": 0,
+            "weather_code": 0, "temperature_2m": 4, "apparent_temperature": 4,
+        },
+    }))
+    result = build_archive(tmp_path, datetime(2026, 12, 2, 13, tzinfo=UTC))
+    record = result["records"][0]
+    assert result["snapshots_refreshed_this_run"] == 1
+    assert record["context_adjustments_archived"] is True
+    assert all(
+        record["context_adjustments"][market]["weather_adjustment"] == -2
+        for market in ("over_1_5", "over_2_5", "btts")
+    )
+    assert all(
+        record["context_adjustments"][market]["total_adjustment"] == -2
+        for market in ("over_1_5", "over_2_5", "btts")
+    )
+
+
 def test_v3_bootstraps_all_missing_v2_history_once_with_explicit_provenance(tmp_path):
     old = _v2_record("bootstrap-old", status="evaluated", kickoff="2026-11-30T20:00:00Z")
     old["prediction"] = _probabilities(1.5, 1.0)
