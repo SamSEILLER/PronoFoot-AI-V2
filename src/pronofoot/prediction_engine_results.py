@@ -243,7 +243,8 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     }
                 except (TypeError, ValueError, KeyError, OverflowError) as exc:
                     record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
-                                               "reason": type(exc).__name__}
+                                               "reason": type(exc).__name__,
+                                               "team_diagnostics": team_diagnostics}
             else:
                 record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
                                            "reason": "v2_base_probabilities_unavailable",
