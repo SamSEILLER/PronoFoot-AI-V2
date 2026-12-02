@@ -119,6 +119,21 @@ jobs:
                   if not isinstance(yes, (int, float)) or not isinstance(no, (int, float)) or round(yes + no, 2) != 100:
                       raise SystemExit("Archive V3: probabilités invalides {} {}.".format(record.get("match_id"), market))
           print("Archive V3 contextuelle validée: {} snapshots.".format(len(v3_records)))
+          # V3 must archive its own J-1 upcoming fixtures from goal-predictions,
+          # independently of the V2 archive and V2 prediction output.
+          goal_source = json.loads(Path("data/processed/goal-predictions.json").read_text(encoding="utf-8"))
+          goal_matches = goal_source.get("matches", {})
+          v3_expected_ids = {
+              str(mid) for mid, item in goal_matches.items()
+              if isinstance(item, dict)
+              and isinstance(item.get("kickoff_utc"), str)
+              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
+              and (datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")).date() - now.date()).days == 1
+              and (item.get("expected_goals") or {}).get("status") == "estimated"
+          }
+          v3_archive_ids = {str(record.get("match_id")) for record in v3_records}
+          if v3_expected_ids - v3_archive_ids:
+              raise SystemExit("Archive V3 J-1 incomplète: {} snapshots autonomes manquants.".format(len(v3_expected_ids - v3_archive_ids)))
           archive = json.loads(Path("data/processed/prediction-history-v2-poisson.json").read_text(encoding="utf-8"))
           records = archive.get("records", [])
           source = json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8"))
