@@ -2,8 +2,8 @@
   "schema_version": 3,
   "engine": "V3",
   "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
-  "generated_at_utc": "2026-12-02T05:38:30.739601Z",
-  "description": "Archive V3 : probabilités finales recalculées depuis les probabilités live de base et les mêmes règles contextuelles (dynamique, repos/fatigue, météo/température). Ajustements exploratoires non calibrés; sources/contextes enregistrés par match.",
+  "generated_at_utc": "2026-12-02T09:02:28.447021Z",
+  "description": "Archive V3 : import V2 strictement ponctuel pour constituer l’historique initial, puis sélection autonome des matchs J-1 depuis goal-predictions.json, probabilités Poisson propres depuis les lambdas, ajustements contextuels et évaluations V3. Les lignes importées sont explicitement marquées comme base V2 non contextualisée; aucun nouvel import V2 après le bootstrap.",
   "markets": [
     "over_1_5",
     "over_2_5",
@@ -3974,12 +3974,463 @@
         }
       },
       "evaluated_at_utc": "2026-12-02T05:36:50Z"
+    },
+    {
+      "match_id": "m_0WxH2f",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-30T20:15:00Z",
+      "home_team": "Benfica",
+      "away_team": "Famalicão",
+      "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+      "snapshot_stage": "J-1",
+      "source_type": "bootstrap_from_v2_initial_history",
+      "bootstrap_source_engine": "V2",
+      "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+      "context_adjustments_archived": false,
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 1.6,
+      "lambda_away": 1.25,
+      "lambda_total": 2.85,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 77.73,
+          "probability_no": 22.27,
+          "prediction": "OUI",
+          "prediction_probability": 77.73,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 54.24,
+          "probability_no": 45.76,
+          "prediction": "NON",
+          "prediction_probability": 45.76,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 56.94,
+          "probability_no": 43.06,
+          "prediction": "NON",
+          "prediction_probability": 56.94,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 77.73,
+          "probability_no": 22.27,
+          "prediction": "OUI",
+          "prediction_probability": 77.73,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 54.24,
+          "probability_no": 45.76,
+          "prediction": "NON",
+          "prediction_probability": 45.76,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 56.94,
+          "probability_no": 43.06,
+          "prediction": "NON",
+          "prediction_probability": 56.94,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "actual": {
+        "home_score": 4,
+        "away_score": 0
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
+    },
+    {
+      "match_id": "m_3QYAxM",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-30T20:15:00Z",
+      "home_team": "Casa Pia AC",
+      "away_team": "Braga",
+      "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+      "snapshot_stage": "J-1",
+      "source_type": "bootstrap_from_v2_initial_history",
+      "bootstrap_source_engine": "V2",
+      "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+      "context_adjustments_archived": false,
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 0.5,
+      "lambda_away": 1.9,
+      "lambda_total": 2.4,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 69.16,
+          "probability_no": 30.84,
+          "prediction": "NON",
+          "prediction_probability": 30.84,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 43.03,
+          "probability_no": 56.97,
+          "prediction": "NON",
+          "prediction_probability": 56.97,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 33.46,
+          "probability_no": 66.54,
+          "prediction": "NON",
+          "prediction_probability": 66.54,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 69.16,
+          "probability_no": 30.84,
+          "prediction": "NON",
+          "prediction_probability": 30.84,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 43.03,
+          "probability_no": 56.97,
+          "prediction": "NON",
+          "prediction_probability": 56.97,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 33.46,
+          "probability_no": 66.54,
+          "prediction": "NON",
+          "prediction_probability": 66.54,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
+    },
+    {
+      "match_id": "m_3iTvoj",
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-30T20:00:00Z",
+      "home_team": "Espanyol",
+      "away_team": "Getafe",
+      "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+      "snapshot_stage": "J-1",
+      "source_type": "bootstrap_from_v2_initial_history",
+      "bootstrap_source_engine": "V2",
+      "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+      "context_adjustments_archived": false,
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 1.6666,
+      "lambda_away": 0.5834,
+      "lambda_total": 2.25,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 65.75,
+          "probability_no": 34.25,
+          "prediction": "NON",
+          "prediction_probability": 34.25,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 39.07,
+          "probability_no": 60.93,
+          "prediction": "NON",
+          "prediction_probability": 60.93,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 35.85,
+          "probability_no": 64.15,
+          "prediction": "NON",
+          "prediction_probability": 64.15,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 65.75,
+          "probability_no": 34.25,
+          "prediction": "NON",
+          "prediction_probability": 34.25,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 39.07,
+          "probability_no": 60.93,
+          "prediction": "NON",
+          "prediction_probability": 60.93,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 35.85,
+          "probability_no": 64.15,
+          "prediction": "NON",
+          "prediction_probability": 64.15,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "actual": {
+        "home_score": 0,
+        "away_score": 0
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
+    },
+    {
+      "match_id": "m_2TYAqN",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-30T19:45:00Z",
+      "home_team": "Cagliari",
+      "away_team": "Milan",
+      "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+      "snapshot_stage": "J-1",
+      "source_type": "bootstrap_from_v2_initial_history",
+      "bootstrap_source_engine": "V2",
+      "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+      "context_adjustments_archived": false,
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 0.8,
+      "lambda_away": 1.2334,
+      "lambda_total": 2.0334,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 60.3,
+          "probability_no": 39.7,
+          "prediction": "NON",
+          "prediction_probability": 39.7,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 33.24,
+          "probability_no": 66.76,
+          "prediction": "NON",
+          "prediction_probability": 66.76,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 39.03,
+          "probability_no": 60.97,
+          "prediction": "NON",
+          "prediction_probability": 60.97,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 60.3,
+          "probability_no": 39.7,
+          "prediction": "NON",
+          "prediction_probability": 39.7,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 33.24,
+          "probability_no": 66.76,
+          "prediction": "NON",
+          "prediction_probability": 66.76,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 39.03,
+          "probability_no": 60.97,
+          "prediction": "NON",
+          "prediction_probability": 60.97,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
+    },
+    {
+      "match_id": "m_0fP1BP",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-30T17:30:00Z",
+      "home_team": "Lecce",
+      "away_team": "Atalanta",
+      "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+      "snapshot_stage": "J-1",
+      "source_type": "bootstrap_from_v2_initial_history",
+      "bootstrap_source_engine": "V2",
+      "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+      "context_adjustments_archived": false,
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 1.4,
+      "lambda_away": 1.8,
+      "lambda_total": 3.2,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "base_prediction": {
+        "over_1_5": {
+          "probability_yes": 82.88,
+          "probability_no": 17.12,
+          "prediction": "OUI",
+          "prediction_probability": 82.88,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 62.01,
+          "probability_no": 37.99,
+          "prediction": "NON",
+          "prediction_probability": 37.99,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 62.89,
+          "probability_no": 37.11,
+          "prediction": "NON",
+          "prediction_probability": 62.89,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 82.88,
+          "probability_no": 17.12,
+          "prediction": "OUI",
+          "prediction_probability": 82.88,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 62.01,
+          "probability_no": 37.99,
+          "prediction": "NON",
+          "prediction_probability": 37.99,
+          "threshold": 70
+        },
+        "btts": {
+          "probability_yes": 62.89,
+          "probability_no": 37.11,
+          "prediction": "NON",
+          "prediction_probability": 62.89,
+          "threshold": 70,
+          "retrocalculated": true
+        }
+      },
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     }
   ],
   "snapshots_created_this_run": 0,
-  "snapshots_preserved": 14,
-  "evaluated_this_run": 0,
-  "pending_v2_matches_without_v3_prediction": 0,
-  "recovered_historical_snapshots": 1,
-  "records_preserved_policy": "permanent_by_match_id"
+  "snapshots_preserved": 20,
+  "evaluated_this_run": 6,
+  "upcoming_matches_without_v3_prediction": 0,
+  "initial_history_bootstrap_completed": true,
+  "initial_history_bootstrap_imported_this_run": 5,
+  "initial_history_bootstrap_source": "prediction-history-v2-poisson.json"
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-02T08:18:03.643271Z",
+  "generated_at_utc": "2026-12-02T09:02:29.495692Z",
   "description": "Source unique pré-calculée V1/V2/V3 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -13533,9 +13533,57 @@
           "context_adjustments_archived": null
         },
         "v3": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 82.88,
+              "probability_no": 17.12,
+              "prediction": "OUI",
+              "prediction_probability": 82.88,
+              "threshold": 70
+            },
+            "over_2_5": {
+              "probability_yes": 62.01,
+              "probability_no": 37.99,
+              "prediction": "NON",
+              "prediction_probability": 37.99,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 62.89,
+              "probability_no": 37.11,
+              "prediction": "NON",
+              "prediction_probability": 62.89,
+              "threshold": 70,
+              "retrocalculated": true
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "evaluated",
+          "evaluation": {
+            "over_1_5": {
+              "actual": "OUI",
+              "prediction": "OUI",
+              "success": true
+            },
+            "over_2_5": {
+              "actual": "OUI",
+              "prediction": "NON",
+              "success": false
+            },
+            "btts": {
+              "actual": "OUI",
+              "prediction": "NON",
+              "success": false
+            }
+          },
+          "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+          "snapshot_stage": "J-1",
+          "model": "independent_poisson_total_goals_v1",
+          "threshold": 70,
+          "calibration_status": "not_calibrated",
+          "context_adjustments": null,
+          "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+          "context_adjustments_archived": false
         }
       },
       "actual": {
@@ -13669,9 +13717,57 @@
           "context_adjustments_archived": null
         },
         "v3": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 60.3,
+              "probability_no": 39.7,
+              "prediction": "NON",
+              "prediction_probability": 39.7,
+              "threshold": 70
+            },
+            "over_2_5": {
+              "probability_yes": 33.24,
+              "probability_no": 66.76,
+              "prediction": "NON",
+              "prediction_probability": 66.76,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 39.03,
+              "probability_no": 60.97,
+              "prediction": "NON",
+              "prediction_probability": 60.97,
+              "threshold": 70,
+              "retrocalculated": true
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "evaluated",
+          "evaluation": {
+            "over_1_5": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            },
+            "over_2_5": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            },
+            "btts": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            }
+          },
+          "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+          "snapshot_stage": "J-1",
+          "model": "independent_poisson_total_goals_v1",
+          "threshold": 70,
+          "calibration_status": "not_calibrated",
+          "context_adjustments": null,
+          "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+          "context_adjustments_archived": false
         }
       },
       "actual": {
@@ -13805,9 +13901,57 @@
           "context_adjustments_archived": null
         },
         "v3": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 65.75,
+              "probability_no": 34.25,
+              "prediction": "NON",
+              "prediction_probability": 34.25,
+              "threshold": 70
+            },
+            "over_2_5": {
+              "probability_yes": 39.07,
+              "probability_no": 60.93,
+              "prediction": "NON",
+              "prediction_probability": 60.93,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 35.85,
+              "probability_no": 64.15,
+              "prediction": "NON",
+              "prediction_probability": 64.15,
+              "threshold": 70,
+              "retrocalculated": true
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "evaluated",
+          "evaluation": {
+            "over_1_5": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            },
+            "over_2_5": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            },
+            "btts": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            }
+          },
+          "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+          "snapshot_stage": "J-1",
+          "model": "independent_poisson_total_goals_v1",
+          "threshold": 70,
+          "calibration_status": "not_calibrated",
+          "context_adjustments": null,
+          "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+          "context_adjustments_archived": false
         }
       },
       "actual": {
@@ -13941,9 +14085,57 @@
           "context_adjustments_archived": null
         },
         "v3": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 77.73,
+              "probability_no": 22.27,
+              "prediction": "OUI",
+              "prediction_probability": 77.73,
+              "threshold": 70
+            },
+            "over_2_5": {
+              "probability_yes": 54.24,
+              "probability_no": 45.76,
+              "prediction": "NON",
+              "prediction_probability": 45.76,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 56.94,
+              "probability_no": 43.06,
+              "prediction": "NON",
+              "prediction_probability": 56.94,
+              "threshold": 70,
+              "retrocalculated": true
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "evaluated",
+          "evaluation": {
+            "over_1_5": {
+              "actual": "OUI",
+              "prediction": "OUI",
+              "success": true
+            },
+            "over_2_5": {
+              "actual": "OUI",
+              "prediction": "NON",
+              "success": false
+            },
+            "btts": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            }
+          },
+          "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+          "snapshot_stage": "J-1",
+          "model": "independent_poisson_total_goals_v1",
+          "threshold": 70,
+          "calibration_status": "not_calibrated",
+          "context_adjustments": null,
+          "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+          "context_adjustments_archived": false
         }
       },
       "actual": {
@@ -14077,9 +14269,57 @@
           "context_adjustments_archived": null
         },
         "v3": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 69.16,
+              "probability_no": 30.84,
+              "prediction": "NON",
+              "prediction_probability": 30.84,
+              "threshold": 70
+            },
+            "over_2_5": {
+              "probability_yes": 43.03,
+              "probability_no": 56.97,
+              "prediction": "NON",
+              "prediction_probability": 56.97,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 33.46,
+              "probability_no": 66.54,
+              "prediction": "NON",
+              "prediction_probability": 66.54,
+              "threshold": 70,
+              "retrocalculated": true
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "evaluated",
+          "evaluation": {
+            "over_1_5": {
+              "actual": "OUI",
+              "prediction": "NON",
+              "success": false
+            },
+            "over_2_5": {
+              "actual": "NON",
+              "prediction": "NON",
+              "success": true
+            },
+            "btts": {
+              "actual": "OUI",
+              "prediction": "NON",
+              "success": false
+            }
+          },
+          "snapshot_at_utc": "2026-11-29T14:27:18.711133Z",
+          "snapshot_stage": "J-1",
+          "model": "independent_poisson_total_goals_v1",
+          "threshold": 70,
+          "calibration_status": "not_calibrated",
+          "context_adjustments": null,
+          "probability_stage": "bootstrap_v2_base_not_context_adjusted",
+          "context_adjustments_archived": false
         }
       },
       "actual": {
