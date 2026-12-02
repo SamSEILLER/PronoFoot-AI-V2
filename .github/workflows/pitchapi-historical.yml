@@ -83,6 +83,9 @@ jobs:
       - name: Maintenir l'archive permanente V3 Poisson (snapshots et évaluations)
         run: python -m pronofoot.prediction_history_v3_poisson
 
+      - name: Vérifier la syntaxe des modules Python
+        run: python -m compileall -q src/pronofoot
+
       - name: Générer la source unique des résultats V1/V2/V3
         run: python -m pronofoot.prediction_engine_results
 
