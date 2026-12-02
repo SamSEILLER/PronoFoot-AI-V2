@@ -345,7 +345,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                     {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
                     {"status":"insufficient","offense":"neutral","defense":"neutral","label":"Diagnostics indépendants indisponibles"},
                 ]
-            prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,analytics,team_diagnostics)
+            prediction,context=_contextual_predictions(base_prediction,match,v3,kickoff,base,current,recent_form,{},team_diagnostics)
         except (TypeError,ValueError,KeyError,OverflowError):
             missing_v3+=1;continue
         indexed[mid]={"match_id":mid,"competition_slug":goal_match.get("competition_slug"),"season":goal_match.get("season"),"kickoff_utc":goal_match.get("kickoff_utc"),"home_team":goal_match.get("home_team"),"away_team":goal_match.get("away_team"),"home_team_id":goal_match.get("home_team_id"),"away_team_id":goal_match.get("away_team_id"),"snapshot_at_utc":current.isoformat().replace("+00:00","Z"),"snapshot_stage":"J-1","source_type":"v3_live_base_plus_context_recalculated","probability_stage":"final_after_context_adjustments","context_adjustments_archived":True,"model":v3.get("model"),"lambda_home":lh,"lambda_away":la,"lambda_total":v3.get("total_expected_goals",float(lh)+float(la)),"threshold":THRESHOLD,"calibration_status":v3.get("calibration_status","not_calibrated"),"base_prediction":base_prediction,"team_diagnostics":team_diagnostics,"context_adjustments":context,"prediction":prediction,"actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"}
