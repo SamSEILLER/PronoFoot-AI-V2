@@ -188,12 +188,12 @@ def test_v3_bootstraps_all_missing_v2_history_once_with_explicit_provenance(tmp_
 
 
 def test_dynamic_points_apply_common_market_oriented_scale():
-    # The stored defense describes actual defensive quality; Over interprets it inversely.
+    # Defense is already oriented by its effect on goal-market potential.
     cases = [
-        ("favorable", "favorable", 4),   # weak defense favors goal totals
+        ("favorable", "favorable", 4),   # a leakier defense favors goal totals
         ("favorable", "neutre", 2),
         ("neutre", "favorable", 2),
-        ("défavorable", "défavorable", -4),  # strong defense hurts goal totals
+        ("défavorable", "défavorable", -4),  # a stronger defense hurts goal totals
         ("défavorable", "neutre", -2),
         ("neutre", "défavorable", -2),
         ("favorable", "défavorable", -1),
@@ -230,8 +230,8 @@ def test_dynamic_points_use_same_scale_for_all_markets_and_insufficient_signals(
 def test_dynamic_adjustment_cap_is_plus_or_minus_eight_for_all_markets():
     # Two teams with a +4 signal each reach the +8 cap on every market.
     diagnostics = [
-        {"status": "ok", "offense": "favorable", "defense": "défavorable"},
-        {"status": "ok", "offense": "favorable", "defense": "défavorable"},
+        {"status": "ok", "offense": "favorable", "defense": "favorable"},
+        {"status": "ok", "offense": "favorable", "defense": "favorable"},
     ]
     for market in ("over_1_5", "over_2_5", "btts"):
         assert max(-8, min(8, sum(_dynamic_points(d, market) for d in diagnostics))) == 8
