@@ -15,7 +15,7 @@ ARCHIVES = {
     "v3": "data/processed/prediction-history-v3-poisson.json",
 }
 MARKETS = ("over_1_5", "over_2_5", "btts")
-FINISHED = {"evaluated", "finished", "ft", "full_time", "fulltime", "ended", "completed"}
+FINISHED = {"evaluated", "finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 THRESHOLDS = {"over_1_5": 85, "over_2_5": 75, "btts": 65}
 
 
@@ -59,11 +59,17 @@ def _prediction(record: dict, engine: str) -> dict:
     return prediction if isinstance(prediction, dict) else {}
 
 
+def _status(value: Any) -> str:
+    """Canonicalise provider/evaluation status before eligibility checks."""
+    return str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+
+
 def _score(record: dict) -> tuple[Any, Any]:
     actual = record.get("actual")
-    if not isinstance(actual, dict):
-        return None, None
-    return actual.get("home_score"), actual.get("away_score")
+    if isinstance(actual, dict):
+        return actual.get("home_score"), actual.get("away_score")
+    # Accept the flat score shape used by some older exports, without coercion.
+    return record.get("home_score"), record.get("away_score")
 
 
 def _valid_score(value: Any) -> bool:
@@ -79,6 +85,8 @@ def _outcomes(home: int, away: int) -> dict[str, bool]:
 
 
 def _yes_no(value: Any) -> str | None:
+    if isinstance(value, bool):
+        return "yes" if value else "no"
     if not isinstance(value, str):
         return None
     value = value.strip().lower()
@@ -91,26 +99,26 @@ def _yes_no(value: Any) -> str | None:
 
 def _probability(market: dict) -> float | None:
     raw = market.get("probability_yes")
-    try:
-        value = float(raw)
-    except (TypeError, ValueError, OverflowError):
+    # JSON booleans and numeric strings are not probability observations.
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
         return None
+    value = float(raw)
     return value if math.isfinite(value) and 0 <= value <= 100 else None
 
 
-def _normalise_record(record: dict, engine: str) -> tuple[dict, list[dict]]:
+def _normalise_record(record: dict, engine: str, duplicate_match_id: bool = False) -> tuple[dict, list[dict]]:
     item = _engine_record(record, engine)
     kickoff = _dt(record.get("kickoff_utc"))
     snapshot = _dt(item.get("snapshot_at_utc") or record.get("snapshot_at_utc"))
     home_score, away_score = _score(record)
     valid_score = _valid_score(home_score) and _valid_score(away_score)
-    status = str(item.get("evaluation_status") or record.get("evaluation_status") or "").lower()
+    status = _status(item.get("evaluation_status") or record.get("evaluation_status"))
     historical = record.get("historical") is True or status in FINISHED or valid_score
-    if engine == "v1_1":
-        historical = record.get("historical") is True or status in FINISHED or valid_score
 
-    if not record.get("match_id"):
+    if not str(record.get("match_id") or "").strip():
         exclusion = "missing_match_id"
+    elif duplicate_match_id:
+        exclusion = "duplicate_match_id"
     elif kickoff is None:
         exclusion = "invalid_or_missing_kickoff"
     elif snapshot is None:
@@ -119,10 +127,10 @@ def _normalise_record(record: dict, engine: str) -> tuple[dict, list[dict]]:
         exclusion = "snapshot_not_before_kickoff"
     elif not historical:
         exclusion = "not_historical_snapshot"
+    elif status not in FINISHED:
+        exclusion = "evaluation_status_not_finished"
     elif not valid_score:
         exclusion = "missing_or_invalid_final_score"
-    elif status and status not in FINISHED:
-        exclusion = "evaluation_status_not_finished"
     else:
         exclusion = None
 
@@ -183,13 +191,18 @@ def _wilson(successes: int, total: int, z: float = 1.959963984540054) -> list[fl
 
 
 def _metrics(rows: list[dict]) -> dict:
-    eligible = [r for r in rows if r["eligible_for_backtest"] and r["correct"] is not None]
+    eligible_outcomes = [
+        r for r in rows if r["eligible_for_backtest"] and isinstance(r["actual_yes"], bool)
+    ]
+    eligible = [r for r in eligible_outcomes if r["forecast_verdict"] is not None]
     tp = sum(r["forecast_verdict"] == "yes" and r["actual_yes"] for r in eligible)
     tn = sum(r["forecast_verdict"] == "no" and not r["actual_yes"] for r in eligible)
     fp = sum(r["forecast_verdict"] == "yes" and not r["actual_yes"] for r in eligible)
     fn = sum(r["forecast_verdict"] == "no" and r["actual_yes"] for r in eligible)
     n = len(eligible)
-    prob_rows = [r for r in eligible if r["forecast_yes_probability_pct"] is not None]
+    # Probability scoring is independent of the categorical pick: a valid
+    # probability remains evaluable even when the engine omitted its verdict.
+    prob_rows = [r for r in eligible_outcomes if r["forecast_yes_probability_pct"] is not None]
     brier = None
     log_loss = None
     if prob_rows:
@@ -199,6 +212,7 @@ def _metrics(rows: list[dict]) -> dict:
         log_loss = round(-sum(y*math.log(p)+(1-y)*math.log(1-p) for p, y in zip(ps, ys)) / len(ps), 6)
     return {
         "eligible_predictions": n,
+        "eligible_match_outcomes": len(eligible_outcomes),
         "excluded_predictions": len(rows) - n,
         "accuracy": round((tp + tn) / n, 4) if n else None,
         "accuracy_wilson_95": _wilson(tp + tn, n),
@@ -230,7 +244,7 @@ def audit_archive(path: Path, engine: str) -> dict:
         kickoff = _dt(record.get("kickoff_utc"))
         snapshot = _dt(item.get("snapshot_at_utc") or record.get("snapshot_at_utc"))
         hs, aws = _score(record)
-        status = str(item.get("evaluation_status") or record.get("evaluation_status") or "").lower()
+        status = _status(item.get("evaluation_status") or record.get("evaluation_status"))
         historical = record.get("historical") is True or status in FINISHED or (_valid_score(hs) and _valid_score(aws))
         if not str(record.get("match_id") or "").strip():
             counters["missing_match_id"] += 1
@@ -272,7 +286,13 @@ def audit_archive(path: Path, engine: str) -> dict:
             else:
                 market_counts[market]["valid_probability"] += int(_probability(raw) is not None)
                 market_counts[market]["verdict_available"] += int(_yes_no(raw.get("prediction")) is not None)
-    eligible = sum(1 for r in records if _normalise_record(r, engine)[0]["eligible_for_backtest"])
+    eligible = sum(
+        1 for r in records
+        if _normalise_record(r, engine, duplicate_match_id=bool(
+            str(r.get("match_id") or "").strip()
+            and id_counts[str(r.get("match_id")).strip()] > 1
+        ))[0]["eligible_for_backtest"]
+    )
     return {
         "engine": engine, "path": str(path), "exists": True, "readable": True,
         "schema_version": payload.get("schema_version"),
@@ -308,8 +328,14 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             continue
         records = _records(payload)
         audit[engine] = audit_archive(path, engine)
+        id_counts = Counter(
+            str(record.get("match_id") or "").strip()
+            for record in records if str(record.get("match_id") or "").strip()
+        )
         for record in records:
-            match, rows = _normalise_record(record, engine)
+            match_id = str(record.get("match_id") or "").strip()
+            is_duplicate = bool(match_id and id_counts[match_id] > 1)
+            match, rows = _normalise_record(record, engine, duplicate_match_id=is_duplicate)
             normalized_matches.append(match)
             normalized_markets.extend(rows)
 
