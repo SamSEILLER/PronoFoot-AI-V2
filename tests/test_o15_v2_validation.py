@@ -50,15 +50,18 @@ def test_walk_forward_validation_excludes_current_and_future_results(tmp_path):
 
 def test_walk_forward_validation_batches_same_kickoff_without_leakage(tmp_path):
     rows = _history() + [
-        _match("same-a", 10, "h", "x13", 1, 0),
-        _match("same-b", 10, "x14", "a", 0, 1),
+        _match("same-a", 10, "h", "a", 1, 0),
+        _match("same-b", 10, "h", "a", 0, 1),
     ]
     _write_fixture_data(tmp_path, rows)
     report = build_validation(tmp_path, datetime(2026, 1, 1, tzinfo=UTC))
     same_a = next(r for r in report["records"] if r["match_id"] == "same-a")
     same_b = next(r for r in report["records"] if r["match_id"] == "same-b")
     assert same_a["home_venue_samples"] == 3
+    assert same_a["away_venue_samples"] == 3
+    assert same_b["home_venue_samples"] == 3
     assert same_b["away_venue_samples"] == 3
+    assert same_a["lambda_home"] == same_b["lambda_home"]
 
 
 def test_probability_metrics_and_threshold_sweep_are_reported(tmp_path):
