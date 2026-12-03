@@ -544,7 +544,10 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             "V1.1 future records without a stored pre-match snapshot are counted but excluded from historical backtest rows.",
             "Only records with a verified pre-kickoff snapshot, valid final score, and finished evaluation status enter accuracy metrics.",
             "V2/V3 Brier and Log Loss use probability_yes only; prediction_probability is intentionally ignored.",
-            "V3 bootstrap and live contextual records are separated by source_type.",\n            "Competition, season and month metrics are descriptive; paired metrics use identical match IDs within each segment.",\n            "Confidence bands are calculated only from explicit numeric V2/V3 probabilities; V1/V1.1 do not expose calibrated probabilities.",\n            "Engine version metadata reflects the archive schema/model metadata; it is not proof of calibration or causal performance improvement.",
+            "V3 bootstrap and live contextual records are separated by source_type.",
+            "Competition, season and month metrics are descriptive; paired metrics use identical match IDs within each segment.",
+            "Confidence bands are calculated only from explicit numeric V2/V3 probabilities; V1/V1.1 do not expose calibrated probabilities.",
+            "Engine version metadata reflects the archive schema/model metadata; it is not proof of calibration or causal performance improvement.",
         ],
     }
     matches_output = {
