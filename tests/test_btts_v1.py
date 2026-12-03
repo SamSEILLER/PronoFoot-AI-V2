@@ -140,7 +140,7 @@ def test_btts_hybrid_selection_rules_and_strict_90_boundary():
         if item["home_team_id"] == "H":
             item["home_score"], item["away_score"] = 1, 1
         if item["away_team_id"] == "A":
-            item["home_score"], item["away_score"] = (1, 1) if item["match_id"] in {"a0", "a1", "a2"} else (0, 1)
+            item["home_score"], item["away_score"] = (1, 1) if item["match_id"] in {"a0", "a1", "a2"} else (1, 0)
     result = build_btts_predictions(_fixture(), adjusted,
         {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}})
     assert result["matches"]["future"]["selection_status"] == "candidate"
@@ -176,7 +176,7 @@ def test_btts_standard_rule_requires_both_sides_at_70_percent():
         if row["home_team_id"] == "H":
             row["home_score"], row["away_score"] = (1, 1) if row["match_id"] != "h4" else (0, 1)
         elif row["away_team_id"] == "A":
-            row["home_score"], row["away_score"] = (1, 1) if row["match_id"] in {"a0", "a1", "a2", "a3"} else (0, 1)
+            row["home_score"], row["away_score"] = (1, 1) if row["match_id"] in {"a0", "a1", "a2", "a3"} else (1, 0)
         adjusted.append(row)
     result = build_btts_predictions(_fixture(), adjusted,
         {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}})
