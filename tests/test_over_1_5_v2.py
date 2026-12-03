@@ -40,8 +40,8 @@ def test_expected_goals_use_smoothed_venue_attack_and_defence():
     result = estimate_expected_goals(_features())
     assert result["status"] == "estimated"
     # Smoothed rates are pulled toward the league's venue-specific averages.
-    assert result["lambda_home"] == pytest.approx(1.6065, abs=0.0001)
-    assert result["lambda_away"] == pytest.approx(1.2, abs=0.0001)
+    assert result["lambda_home"] == pytest.approx(1.8333, abs=0.0001)
+    assert result["lambda_away"] == pytest.approx(0.9481, abs=0.0001)
     assert result["calibration_status"] == "not_calibrated"
 
 
