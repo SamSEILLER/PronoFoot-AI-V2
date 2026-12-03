@@ -1,14 +1,21 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "engine": "O15 V1",
   "market": "over_1_5",
-  "model": "independent_poisson_total_goals_v1",
+  "model": "historical_same_competition_season_venue_frequency_v1",
   "selection": {
-    "minimum_probability_pct": 80,
+    "minimum_frequency_pct": 80,
     "minimum_matches_per_team": 5
   },
+  "method": {
+    "home_team_sample": "all prior finished home matches in the same competition and season",
+    "away_team_sample": "all prior finished away matches in the same competition and season",
+    "aggregation": "simple arithmetic mean of the two venue-specific Over 1.5 frequencies",
+    "chronology": "strictly earlier kickoff; matches at the same kickoff are excluded",
+    "minimum_sample": "at least 5 matches on each side"
+  },
   "notes": [
-    "Le seuil de sélection est un réglage initial explicite, pas un seuil démontré.",
-    "Les probabilités restent non calibrées tant qu'une validation chronologique indépendante n'a pas été menée."
+    "80% is a historical-frequency selection threshold, not a predicted or calibrated match probability.",
+    "No Poisson model, expected-goals lambda, fair odds or value calculation is used."
   ]
 }
