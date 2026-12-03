@@ -95,7 +95,7 @@ def build_btts_predictions(
             quality["insufficient_history"] += 1
         elif home_pct >= threshold and away_pct >= threshold:
             status = "candidate"
-            reason = "Les deux fréquences historiques BTTS atteignent le seuil de 70 %."
+            reason = f"Les deux fréquences historiques BTTS atteignent le seuil de {threshold:g} %."
             selection_rule = "both_sides_at_threshold"
             quality["selection_candidates"] += 1
         elif (home_pct > 90 and away_pct >= 60) or (away_pct > 90 and home_pct >= 60):
