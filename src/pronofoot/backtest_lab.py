@@ -237,7 +237,10 @@ def audit_archive(path: Path, engine: str) -> dict:
         if kickoff is None:
             counters["invalid_or_missing_kickoff"] += 1
         if snapshot is None:
-            counters["missing_snapshot_time"] += 1
+            if historical:
+                counters["missing_snapshot_time_historical"] += 1
+            else:
+                counters["missing_snapshot_time_non_historical"] += 1
         elif kickoff is not None and snapshot >= kickoff:
             counters["snapshot_not_before_kickoff"] += 1
         elif kickoff is not None:
