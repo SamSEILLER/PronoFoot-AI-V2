@@ -360,15 +360,54 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
         for engine in ARCHIVES
     }
     common_ids = sorted(set.intersection(*(ids for ids in eligible_ids.values()))) if eligible_ids else []
+    # Per-market paired comparison: every engine is scored on exactly the same
+    # match IDs. Outcome availability and categorical-verdict availability are
+    # reported separately so missing predictions cannot silently change samples.
+    matched_by_market = {}
+    for market in MARKETS:
+        market_rows = {
+            engine: {r["match_id"]: r for r in normalized_markets
+                     if r["engine"] == engine and r["market"] == market
+                     and r["eligible_for_backtest"] and isinstance(r["actual_yes"], bool)}
+            for engine in ARCHIVES
+        }
+        common_outcome_ids = sorted(set.intersection(*(set(rows) for rows in market_rows.values())))
+        common_verdict_ids = sorted(
+            match_id for match_id in common_outcome_ids
+            if all(market_rows[engine][match_id]["forecast_verdict"] in {"yes", "no"}
+                   for engine in ARCHIVES)
+        )
+        per_engine = {}
+        for engine in ARCHIVES:
+            paired_rows = [market_rows[engine][match_id] for match_id in common_verdict_ids]
+            per_engine[engine] = _metrics(paired_rows)
+        probability_ids = sorted(
+            match_id for match_id in common_outcome_ids
+            if all(market_rows[engine][match_id]["forecast_yes_probability_pct"] is not None
+                   for engine in ("v2", "v3"))
+        )
+        per_probability_engine = {}
+        for engine in ("v2", "v3"):
+            paired_rows = [market_rows[engine][match_id] for match_id in probability_ids]
+            per_probability_engine[engine] = _metrics(paired_rows)
+        matched_by_market[market] = {
+            "common_outcome_match_count": len(common_outcome_ids),
+            "common_verdict_match_count": len(common_verdict_ids),
+            "common_probability_match_count_v2_v3": len(probability_ids),
+            "common_verdict_match_ids": common_verdict_ids,
+            "common_probability_match_ids_v2_v3": probability_ids,
+            "metrics_by_engine_on_common_verdict_sample": per_engine,
+            "probability_metrics_v2_v3_on_common_probability_sample": per_probability_engine,
+        }
     report = {
-        "schema_version": 2,
+        "schema_version": 3,
         "report_type": "prediction_archive_audit_and_backtest",
         "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).isoformat(),
         "read_only": True,
         "archives": audit,
         "metrics_by_engine_market": summaries,
         "common_eligible_match_ids_all_engines": common_ids,
-        "common_match_count_all_engines": len(common_ids),
+        "common_match_count_all_engines": len(common_ids),\n        "matched_metrics_by_market": matched_by_market,
         "notes": [
             "Structural audit and preliminary retrospective evaluation; not a betting-value analysis.",
             "V1 and V1.1 are categorical frequency/threshold systems, not calibrated probability forecasts.",
