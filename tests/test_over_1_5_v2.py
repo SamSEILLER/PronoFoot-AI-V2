@@ -1,0 +1,126 @@
+import json
+from datetime import UTC, datetime
+
+import pytest
+
+from pronofoot.over_1_5_v2 import (
+    estimate_expected_goals,
+    over_1_5_probability,
+    predict_o15,
+    build_predictions,
+)
+
+
+def _features():
+    return {
+        "home": {"venue": {"played": 10, "goals_for_per_match": 2.0, "goals_against_per_match": 1.0}},
+        "away": {"venue": {"played": 10, "goals_for_per_match": 1.0, "goals_against_per_match": 1.5}},
+        "competition": {
+            "home": {"played": 20, "goals_for_per_match": 1.5},
+            "away": {"played": 20, "goals_for_per_match": 1.2},
+        },
+    }
+
+
+def test_over_15_poisson_known_value():
+    assert over_1_5_probability(1.75, 1.0) == pytest.approx(
+        1 - __import__("math").exp(-2.75) * 3.75
+    )
+
+
+def test_over_15_probability_validates_lambdas():
+    assert over_1_5_probability(0, 0) == 0
+    with pytest.raises(ValueError):
+        over_1_5_probability(-0.1, 1.0)
+    with pytest.raises(ValueError):
+        over_1_5_probability(float("nan"), 1.0)
+
+
+def test_expected_goals_use_smoothed_venue_attack_and_defence():
+    result = estimate_expected_goals(_features())
+    assert result["status"] == "estimated"
+    # Smoothed rates are pulled toward the league's venue-specific averages.
+    assert result["lambda_home"] == pytest.approx(1.8333, abs=0.0001)
+    assert result["lambda_away"] == pytest.approx(0.9481, abs=0.0001)
+    assert result["calibration_status"] == "not_calibrated"
+
+
+def test_expected_goals_unavailable_when_team_venue_history_is_too_small():
+    features = _features()
+    features["home"]["venue"]["played"] = 1
+    result = estimate_expected_goals(features)
+    assert result["status"] == "unavailable"
+    assert result["reason"] == "insufficient_team_venue_history"
+
+
+def test_expected_goals_unavailable_when_league_baseline_is_too_small():
+    features = _features()
+    features["competition"]["home"]["played"] = 4
+    result = estimate_expected_goals(features)
+    assert result["status"] == "unavailable"
+    assert result["reason"] == "insufficient_competition_baseline"
+
+
+def test_expected_goals_does_not_fallback_to_overall_team_rates():
+    features = _features()
+    del features["home"]["venue"]
+    result = estimate_expected_goals(features)
+    assert result["status"] == "unavailable"
+
+
+def test_prediction_threshold_is_fixed_and_inclusive():
+    market = predict_o15({"status": "estimated", "lambda_home": 1.5, "lambda_away": 1.0}, 70)
+    assert market["status"] == "available"
+    assert market["threshold_pct"] == 70
+    assert market["selection"] == ("OUI" if market["probability_yes"] >= 70 else "NON")
+
+
+def test_prediction_preserves_unavailable_expected_goals():
+    assert predict_o15({"status": "unavailable"}) == {
+        "status": "unavailable", "reason": "expected_goals_unavailable"
+    }
+
+
+def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data/processed/matches").mkdir(parents=True)
+    (tmp_path / "data/processed/matches_future").mkdir(parents=True)
+    (tmp_path / "config/competitions.json").write_text(json.dumps({
+        "competitions": [{"slug": "test", "name": "Test"}]
+    }))
+    history = []
+    # Five prior fixtures create a usable competition baseline; each target team
+    # also has two prior matches at the relevant venue.
+    for i, (home, away, hs, aws) in enumerate([
+        ("h", "x1", 2, 1), ("x2", "a", 1, 0), ("h", "x3", 1, 1),
+        ("x4", "a", 0, 1), ("x5", "x6", 2, 0),
+        ("x7", "x8", 1, 1), ("x9", "x10", 2, 2),
+    ]):
+        history.append({
+            "match_id": f"m{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": f"2026-08-{i+1:02d}T12:00:00Z", "status": "finished",
+            "home_team_id": home, "away_team_id": away, "home_team": home, "away_team": away,
+            "home_score": hs, "away_score": aws,
+        })
+    # Add a second home appearance for h and second away appearance for a.
+    history.extend([
+        {"match_id":"mh2","competition_slug":"test","season":"2026/2027","kickoff_utc":"2026-08-08T12:00:00Z","status":"finished","home_team_id":"h","away_team_id":"x11","home_team":"h","away_team":"x11","home_score":1,"away_score":0},
+        {"match_id":"ma2","competition_slug":"test","season":"2026/2027","kickoff_utc":"2026-08-09T12:00:00Z","status":"finished","home_team_id":"x12","away_team_id":"a","home_team":"x12","away_team":"a","home_score":0,"away_score":1},
+    ])
+    future = [{
+        "match_id":"future","competition_slug":"test","season":"2026/2027",
+        "kickoff_utc":"2026-08-10T12:00:00Z","status":"scheduled",
+        "home_team_id":"h","away_team_id":"a","home_team":"h","away_team":"a",
+        "home_score":None,"away_score":None,
+    }]
+    (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(history))
+    (tmp_path / "data/processed/matches_future/test.json").write_text(json.dumps(future))
+    (tmp_path / "config/o15-v2.json").write_text(json.dumps({
+        "selection":{"minimum_probability_pct":70},
+        "estimation":{"minimum_team_venue_matches":2,"minimum_competition_matches":5,"prior_matches":5}
+    }))
+    result = build_predictions(tmp_path, datetime(2026, 8, 10, tzinfo=UTC))
+    assert "future" in result["matches"]
+    assert result["matches"]["future"]["history_cutoff_exclusive_utc"] == "2026-08-10T12:00:00Z"
+    assert result["matches"]["future"]["expected_goals"]["status"] == "estimated"
+    assert result["quality"]["fixtures_with_probability"] == 1
