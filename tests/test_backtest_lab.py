@@ -209,3 +209,59 @@ def test_matched_metrics_exclude_engine_with_missing_market_verdict(tmp_path):
     paired = report["matched_metrics_by_market"]["over_1_5"]
     assert paired["common_outcome_match_count"] == 1
     assert paired["common_verdict_match_count"] == 0
+
+
+
+def test_segmented_metrics_cover_competition_season_and_month(tmp_path):
+    base = {
+        "match_id": "shared", "competition": "fr-ligue-1", "competition_slug": "fr-ligue-1",
+        "season": "2026/2027", "kickoff_utc": "2026-11-02T12:00:00Z",
+        "snapshot_at_utc": "2026-11-01T12:00:00Z",
+        "actual": {"home_score": 2, "away_score": 1}, "evaluation_status": "evaluated",
+    }
+    markets = ("over_1_5", "over_2_5", "btts")
+    _write(tmp_path / ARCHIVES["v1"], {"schema_version": 2, "records": [
+        {**base, "prediction": {m: {"status": "yes"} for m in markets}}]})
+    _write(tmp_path / ARCHIVES["v1_1"], {"schema_version": 1, "matches": [
+        {**base, "engines": {"v1_1": {"snapshot_at_utc": base["snapshot_at_utc"],
+          "evaluation_status": "evaluated", "prediction": {m: {"status": "yes"} for m in markets}}}}]})
+    _write(tmp_path / ARCHIVES["v2"], {"schema_version": 4, "engine": "V2",
+        "model": "poisson-test", "calibration_status": "not_calibrated", "records": [
+        {**base, "prediction": {m: {"probability_yes": 80, "prediction": "OUI"} for m in markets}}]})
+    _write(tmp_path / ARCHIVES["v3"], {"schema_version": 3, "engine": "V3",
+        "model": "v3-test", "records": [
+        {**base, "source_type": "live", "prediction": {
+            m: {"probability_yes": 60, "prediction": "OUI"} for m in markets}}]})
+
+    report, _, _ = build_outputs(tmp_path, "2026-11-03T00:00:00Z")
+    segments = report["segmented_metrics"]
+    assert segments["by_competition"]["fr-ligue-1"]["v1"]["over_1_5"]["eligible_predictions"] == 1
+    assert segments["by_season"]["2026/2027"]["v1_1"]["over_2_5"]["accuracy"] == 1.0
+    assert segments["by_month"]["2026-11"]["v2"]["btts"]["eligible_predictions"] == 1
+    assert segments["paired_by_competition"]["fr-ligue-1"]["over_1_5"]["common_match_count"] == 1
+    assert report["confidence_reliability_by_band"]["v2"]["over_1_5"]["80-89"]["sample_count"] == 1
+    assert report["confidence_reliability_by_band"]["v3"]["over_1_5"]["60-69"]["sample_count"] == 1
+    assert report["engine_versions"]["v2"]["engine_metadata"]["model"] == "poisson-test"
+    assert report["engine_versions"]["v2"]["version_tracking"] == "archive_metadata_only"
+
+
+def test_confidence_bands_never_synthesize_v1_probabilities(tmp_path):
+    base = {
+        "match_id": "shared", "competition": "league", "season": "2026",
+        "kickoff_utc": "2026-01-02T12:00:00Z",
+        "snapshot_at_utc": "2026-01-01T12:00:00Z",
+        "actual": {"home_score": 1, "away_score": 1}, "evaluation_status": "evaluated",
+    }
+    _write(tmp_path / ARCHIVES["v1"], {"records": [{**base, "prediction": {
+        "over_1_5": {"status": "yes", "threshold": 85}}}]})
+    _write(tmp_path / ARCHIVES["v1_1"], {"matches": [{**base, "engines": {"v1_1": {
+        "snapshot_at_utc": base["snapshot_at_utc"], "evaluation_status": "evaluated",
+        "prediction": {"over_1_5": {"status": "yes", "threshold": 85}}}}}]})
+    _write(tmp_path / ARCHIVES["v2"], {"records": [{**base, "prediction": {
+        "over_1_5": {"probability_yes": 75, "prediction": "OUI"}}}]})
+    _write(tmp_path / ARCHIVES["v3"], {"records": [{**base, "prediction": {
+        "over_1_5": {"probability_yes": 65, "prediction": "OUI"}}}]})
+    report, _, _ = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    assert set(report["confidence_reliability_by_band"]) == {"v2", "v3"}
+    assert report["confidence_reliability_by_band"]["v2"]["over_1_5"]["70-79"]["sample_count"] == 1
+    assert report["confidence_reliability_by_band"]["v3"]["over_1_5"]["60-69"]["sample_count"] == 1
