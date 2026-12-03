@@ -78,3 +78,8 @@ Les anciens moteurs de pronostic V2 et V3 ont été supprimés. Leur reconstruct
 ## Secrets
 
 Configurer PITCHAPI_KEY et ODDS_API_KEY dans Settings → Secrets and variables → Actions du dépôt privé. Ne jamais enregistrer les valeurs des secrets dans Git.
+
+
+## Amélioration des prédictions
+
+Consulter la [feuille de route d'amélioration des prédictions](docs/roadmap-amelioration-predictions.md) et le [laboratoire de backtest — Phase 1](docs/backtest-lab.md).
