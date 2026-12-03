@@ -1,6 +1,6 @@
 # Phase 1 — Laboratoire de backtest
 
-**Statut : cadrage et audit initial réalisés ; implémentation du laboratoire à venir.**
+**Statut : première brique implémentée — audit automatisé des archives ; exécution GitHub Actions à confirmer.**
 
 ## 1. But
 
@@ -85,7 +85,7 @@ Les comparaisons entre moteurs doivent signaler les différences d'effectifs et 
 
 ## 5. Architecture technique proposée
 
-Créer un module séparé, par exemple `src/pronofoot/backtest_lab.py`, qui :
+Le premier module `src/pronofoot/backtest_lab.py` est créé. Il réalise un audit structurel en lecture seule et produit `data/processed/backtest/archive-quality-audit.json`. Il est appelé dans le workflow quotidien après la génération V1.1. La suite du laboratoire ajoutera les évaluations et métriques. Le module doit :
 - lit les archives V1, V2 et V3, ainsi que l'archive V1.1 publiée ou recopiée dans le dépôt privé par un flux contrôlé ;
 - normalise les snapshots dans un schéma commun sans écraser les champs propres à chaque moteur ;
 - construit les évaluations par match et marché ;
@@ -103,6 +103,10 @@ Le laboratoire doit être en lecture seule vis-à-vis des archives sources.
 ## 6. Découpage d'implémentation
 
 ### Étape 1 — Audit automatisé des archives
+- [x] créer le module d'audit en lecture seule ;
+- [x] ajouter des tests unitaires initiaux ;
+- [x] intégrer son exécution au workflow ;
+- [ ] exécuter le workflow et examiner le premier rapport réel ;
 - recenser le nombre de snapshots par moteur, leur période et leurs statuts ;
 - mesurer les champs manquants, doublons, scores invalides et horodatages incohérents ;
 - distinguer V3 bootstrap V2 et V3 contextualisé ;
