@@ -14,7 +14,7 @@ DEFAULT_CONFIG = {
     "engine": "O15 V1",
     "market": "over_1_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5},
+    "selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 2},
 }
 
 
