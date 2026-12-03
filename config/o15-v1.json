@@ -10,11 +10,15 @@
   "method": {
     "home_team_sample": "all prior finished home matches in the same competition and season",
     "away_team_sample": "all prior finished away matches in the same competition and season",
-    "aggregation": "simple arithmetic mean of the two venue-specific Over 1.5 frequencies",
+    "aggregation": "simple arithmetic mean of the two venue-specific Over 1.5 frequencies (display only; not sufficient alone for selection)",
+    "standard_selection_rule": "both venue-specific frequencies must be >= 80%",
+    "exception_selection_rule": "if either venue-specific frequency is strictly > 90%, the other must be >= 60%",
+    "exception_floor_pct": 60,
+    "exception_trigger_pct_exclusive": 90,
     "chronology": "strictly earlier kickoff; matches at the same kickoff are excluded",
     "minimum_sample": "at least 2 matches on each side"
   },
-  "notes": [
+  "notes": [\n    "Standard selection requires both sides to reach the market threshold; exception: one side strictly above 90% and the other at least 60%.",
     "80% is a historical-frequency selection threshold, not a predicted or calibrated match probability.",
     "No Poisson model, expected-goals lambda, fair odds or value calculation is used."
   ]
