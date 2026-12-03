@@ -36,7 +36,7 @@ jobs:
           python -m pip install ".[dev]"
 
       - name: Tester le calcul indépendant et son intégration V3
-        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py
+        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_backtest_lab.py
 
       - name: Récupérer les matchs passés et futurs
         env:
@@ -97,6 +97,9 @@ jobs:
 
       - name: Générer le moteur V1.1 indépendant avec seuils par marché
         run: python -m pronofoot.prediction_engine_v1_1
+
+      - name: Auditer la qualité des archives historiques sans les modifier
+        run: python -m pronofoot.backtest_lab
 
       - name: Préparer le dépôt de l'interface pour la publication
         uses: actions/checkout@v4
@@ -265,6 +268,7 @@ jobs:
           [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
           [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
           [ ! -e data/processed/prediction-history-v3-poisson.json ] || git add -A -- data/processed/prediction-history-v3-poisson.json
+          [ ! -e data/processed/backtest/archive-quality-audit.json ] || git add -A -- data/processed/backtest/archive-quality-audit.json
           [ ! -e data/processed/prediction-engine-results.json ] || git add -A -- data/processed/prediction-engine-results.json
           [ ! -e data/processed/team-diagnostics.json ] || git add -A -- data/processed/team-diagnostics.json
           [ ! -e data/processed/match-analytics-manifest.json ] || git add -A -- data/processed/match-analytics-manifest.json
