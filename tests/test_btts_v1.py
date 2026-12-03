@@ -63,7 +63,7 @@ def test_btts_strictly_excludes_same_kickoff_and_later_matches():
                            datetime.fromisoformat(CUTOFF.replace("Z", "+00:00")))
     assert freq["matches_count"] == 5
     assert freq["team_scored_count"] == 4
-    assert freq["frequency_pct"] == 60
+    assert freq["frequency_pct"] == 80
 
 
 def test_btts_isolated_to_same_competition_and_season():
@@ -79,7 +79,7 @@ def test_btts_isolated_to_same_competition_and_season():
     freq = _side_frequency(rows, "league", "2026/2027", "H", "home",
                            datetime.fromisoformat(CUTOFF.replace("Z", "+00:00")))
     assert freq["matches_count"] == 5
-    assert freq["frequency_pct"] == 60
+    assert freq["frequency_pct"] == 80
 
 
 def test_btts_accepts_two_matches_per_side_as_minimum():
