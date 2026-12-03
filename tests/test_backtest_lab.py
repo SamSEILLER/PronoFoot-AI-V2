@@ -89,3 +89,69 @@ def test_missing_archives_are_reported_without_crashing(tmp_path):
     assert all(not item["readable"] for item in report["archives"].values())
     assert matches["matches"] == []
     assert markets["predictions"] == []
+
+
+def test_backtest_requires_explicit_finished_evaluation_status(tmp_path):
+    payload = {"records": [
+        {"match_id": "unknown-status", "kickoff_utc": "2026-01-02T12:00:00Z",
+         "snapshot_at_utc": "2026-01-01T12:00:00Z",
+         "actual": {"home_score": 2, "away_score": 1},
+         "prediction": {"over_1_5": {"status": "yes"}}}
+    ]}
+    _write(tmp_path / ARCHIVES["v1"], payload)
+    _, matches, _ = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    row = next(r for r in matches["matches"] if r["engine"] == "v1")
+    assert row["eligible_for_backtest"] is False
+    assert row["exclusion_reason"] == "evaluation_status_not_finished"
+
+
+def test_duplicate_match_ids_are_excluded_from_backtest(tmp_path):
+    record = {
+        "match_id": "duplicated", "kickoff_utc": "2026-01-02T12:00:00Z",
+        "snapshot_at_utc": "2026-01-01T12:00:00Z",
+        "actual": {"home_score": 2, "away_score": 1},
+        "evaluation_status": "evaluated",
+        "prediction": {"over_1_5": {"status": "yes"}},
+    }
+    _write(tmp_path / ARCHIVES["v1"], {"records": [record, record.copy()]})
+    report, matches, _ = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    rows = [r for r in matches["matches"] if r["engine"] == "v1"]
+    assert len(rows) == 2
+    assert all(r["exclusion_reason"] == "duplicate_match_id" for r in rows)
+    assert report["metrics_by_engine_market"]["v1:over_1_5:all"]["eligible_predictions"] == 0
+
+
+def test_probability_metrics_do_not_require_a_categorical_verdict(tmp_path):
+    payload = {"records": [
+        {"match_id": "prob-only", "kickoff_utc": "2026-01-02T12:00:00Z",
+         "snapshot_at_utc": "2026-01-01T12:00:00Z",
+         "actual": {"home_score": 2, "away_score": 1}, "evaluation_status": "evaluated",
+         "prediction": {"over_1_5": {"probability_yes": 80}}}
+    ]}
+    _write(tmp_path / ARCHIVES["v2"], payload)
+    report, _, markets = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    metrics = report["metrics_by_engine_market"]["v2:over_1_5:all"]
+    assert metrics["eligible_predictions"] == 0
+    assert metrics["eligible_match_outcomes"] == 1
+    assert metrics["probability_sample"] == 1
+    assert metrics["brier_score"] == 0.04
+    row = next(r for r in markets["predictions"] if r["engine"] == "v2")
+    assert row["forecast_verdict"] is None
+    assert row["correct"] is None
+
+
+def test_probability_rejects_booleans_and_numeric_strings(tmp_path):
+    payload = {"records": [
+        {"match_id": "bool-prob", "kickoff_utc": "2026-01-02T12:00:00Z",
+         "snapshot_at_utc": "2026-01-01T12:00:00Z",
+         "actual": {"home_score": 2, "away_score": 1}, "evaluation_status": "evaluated",
+         "prediction": {"over_1_5": {"probability_yes": True, "prediction": "OUI"}}},
+        {"match_id": "string-prob", "kickoff_utc": "2026-01-02T12:00:00Z",
+         "snapshot_at_utc": "2026-01-01T12:00:00Z",
+         "actual": {"home_score": 2, "away_score": 1}, "evaluation_status": "evaluated",
+         "prediction": {"over_1_5": {"probability_yes": "80", "prediction": "OUI"}}},
+    ]}
+    _write(tmp_path / ARCHIVES["v2"], payload)
+    _, _, markets = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    rows = [r for r in markets["predictions"] if r["engine"] == "v2" and r["market"] == "over_1_5"]
+    assert all(r["forecast_yes_probability_pct"] is None for r in rows)
