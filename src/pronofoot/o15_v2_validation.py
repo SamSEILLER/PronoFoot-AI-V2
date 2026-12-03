@@ -147,7 +147,7 @@ def build_validation(root: Path | str | None = None, now: datetime | None = None
     skipped = 0
     for row in rows:
         status = str(row.get("status", "")).strip().lower()
-        if status not in FINISHED or not (_valid_score(row.get("home_score")) and _valid_score(row.get("away_score"))):
+        if status not in FINISHED_STATUSES or not (_valid_score(row.get("home_score")) and _valid_score(row.get("away_score"))):
             continue
         match_id = row.get("match_id") or row.get("provider_match_id")
         if match_id is None:
