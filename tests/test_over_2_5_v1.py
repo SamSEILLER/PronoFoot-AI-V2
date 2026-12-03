@@ -160,10 +160,11 @@ def test_o25_hybrid_selection_rules():
     assert result["matches"]["future"]["selection_status"] == "below_threshold"
 
 
-def test_o25_requires_both_sides_at_standard_threshold():
+def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     history = _history()
     result = build_o25_predictions(_fixture(), history,
         {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
-    assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "both_sides_at_threshold"
+    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
+    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
+    assert row["selection_status"] == "below_threshold"
