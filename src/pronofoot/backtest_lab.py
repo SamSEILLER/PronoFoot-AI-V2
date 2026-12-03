@@ -239,6 +239,19 @@ def audit_archive(path: Path, engine: str) -> dict:
     market_counts = {market: Counter() for market in MARKETS}
     lag = []
     provenance = Counter()
+    engine_metadata = {
+        key: payload.get(key) for key in
+        ("engine", "model", "description", "threshold", "thresholds",
+         "calibration_status", "initial_history_bootstrap_completed",
+         "initial_history_bootstrap_source")
+        if payload.get(key) is not None
+    }
+    if engine == "v1_1":
+        v1_1_meta = (payload.get("engines") or {}).get("v1_1", {})
+        if isinstance(v1_1_meta, dict):
+            engine_metadata.update({key: v1_1_meta[key] for key in
+                ("name", "thresholds", "minimum_sample_per_team", "source_engine",
+                 "calibration_status") if key in v1_1_meta})
     for record in records:
         item = _engine_record(record, engine)
         kickoff = _dt(record.get("kickoff_utc"))
@@ -297,13 +310,7 @@ def audit_archive(path: Path, engine: str) -> dict:
         "engine": engine, "path": str(path), "exists": True, "readable": True,
         "schema_version": payload.get("schema_version"),
         "generated_at_utc": payload.get("generated_at_utc"),
-        "engine_metadata": {
-            key: payload.get(key) for key in
-            ("engine", "model", "description", "threshold", "thresholds",
-             "calibration_status", "initial_history_bootstrap_completed",
-             "initial_history_bootstrap_source")
-            if payload.get(key) is not None
-        },
+        "engine_metadata": engine_metadata,
         "records": len(records), "unique_match_ids": len(id_counts),
         "missing_match_ids": counters.get("missing_match_id", 0),
         "duplicate_match_ids": duplicates,
