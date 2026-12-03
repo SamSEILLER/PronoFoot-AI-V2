@@ -82,4 +82,4 @@ Configurer PITCHAPI_KEY et ODDS_API_KEY dans Settings → Secrets and variables 
 
 ## Amélioration des prédictions
 
-Consulter la [feuille de route d'amélioration des prédictions](docs/roadmap-amelioration-predictions.md) et le [laboratoire de backtest — Phase 1](docs/backtest-lab.md).
+Consulter la [feuille de route d'amélioration des prédictions](docs/roadmap-amelioration-predictions.md) et le [laboratoire de backtest — Phase 1](docs/backtest-lab.md). L'audit automatisé en lecture seule s'exécute avec `python -m pronofoot.backtest_lab`.
