@@ -95,3 +95,26 @@ def test_o25_rejects_invalid_threshold():
     with pytest.raises(ValueError):
         build_o25_predictions(_fixture(), _history(),
             {"selection": {"minimum_frequency_pct": 101}})
+
+
+def test_o25_accepts_two_home_and_two_away_matches_as_minimum():
+    rows = _history()
+    selected = [r for r in rows if r["home_team_id"] == "H"][:2] + [
+        r for r in rows if r["away_team_id"] == "A"
+    ][:2]
+    result = build_o25_predictions(_fixture(), selected,
+        {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 2}})
+    row = result["matches"]["future"]
+    assert row["historical_frequency"]["home_team_home"]["matches_count"] == 2
+    assert row["historical_frequency"]["away_team_away"]["matches_count"] == 2
+    assert row["selection_status"] == "candidate"
+
+
+def test_o25_still_rejects_one_match_on_either_side():
+    rows = _history()
+    selected = [r for r in rows if r["home_team_id"] == "H"][:2] + [
+        r for r in rows if r["away_team_id"] == "A"
+    ][:1]
+    result = build_o25_predictions(_fixture(), selected,
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 2}})
+    assert result["matches"]["future"]["selection_status"] == "insufficient_history"
