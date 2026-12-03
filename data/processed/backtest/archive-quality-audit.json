@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "report_type": "prediction_archive_quality_audit",
+  "generated_at_utc": "2026-12-03T07:52:47.433812+00:00",
+  "read_only": true,
+  "archives": {
+    "v1": {
+      "engine": "v1",
+      "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-history.json",
+      "exists": true,
+      "readable": true,
+      "schema_version": 2,
+      "generated_at_utc": "2026-12-03T07:52:44.325115Z",
+      "records": 184,
+      "unique_match_ids": 184,
+      "duplicate_match_ids": [],
+      "duplicate_record_count": 0,
+      "counters": {
+        "missing_or_invalid_final_score": 13,
+        "evaluation_status_pending": 13,
+        "valid_final_score": 171,
+        "evaluation_status_evaluated": 171
+      },
+      "markets": {
+        "over_1_5": {
+          "present": 184,
+          "frequency_based": 184
+        },
+        "over_2_5": {
+          "present": 184,
+          "frequency_based": 184
+        },
+        "btts": {
+          "present": 184,
+          "frequency_based": 184
+        }
+      },
+      "snapshot_lag_hours": {
+        "count": 184,
+        "mean": 31.87,
+        "min": 15.38,
+        "max": 60.1
+      },
+      "v3_source_provenance": {},
+      "probability_market_count": 0
+    },
+    "v1_1": {
+      "engine": "v1_1",
+      "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-engine-v1-1.json",
+      "exists": true,
+      "readable": true,
+      "schema_version": 1,
+      "generated_at_utc": "2026-12-03T07:52:47.319755Z",
+      "records": 378,
+      "unique_match_ids": 378,
+      "duplicate_match_ids": [],
+      "duplicate_record_count": 0,
+      "counters": {
+        "valid_final_score": 171,
+        "evaluation_status_other_or_missing": 378,
+        "missing_or_invalid_final_score": 207,
+        "invalid_or_missing_snapshot_time": 194
+      },
+      "markets": {
+        "over_1_5": {
+          "present": 378,
+          "frequency_based": 378
+        },
+        "over_2_5": {
+          "present": 378,
+          "frequency_based": 378
+        },
+        "btts": {
+          "present": 378,
+          "frequency_based": 378
+        }
+      },
+      "snapshot_lag_hours": {
+        "count": 184,
+        "mean": 31.87,
+        "min": 15.38,
+        "max": 60.1
+      },
+      "v3_source_provenance": {},
+      "probability_market_count": 0
+    },
+    "v2": {
+      "engine": "v2",
+      "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-history-v2-poisson.json",
+      "exists": true,
+      "readable": true,
+      "schema_version": 4,
+      "generated_at_utc": "2026-12-03T07:52:44.676968Z",
+      "records": 32,
+      "unique_match_ids": 32,
+      "duplicate_match_ids": [],
+      "duplicate_record_count": 0,
+      "counters": {
+        "missing_or_invalid_final_score": 13,
+        "evaluation_status_pending": 13,
+        "valid_final_score": 19,
+        "evaluation_status_evaluated": 19
+      },
+      "markets": {
+        "over_1_5": {
+          "present": 32,
+          "valid_probability": 32
+        },
+        "over_2_5": {
+          "present": 32,
+          "valid_probability": 32
+        },
+        "btts": {
+          "present": 32,
+          "valid_probability": 32
+        }
+      },
+      "snapshot_lag_hours": {
+        "count": 32,
+        "mean": 32.32,
+        "min": 19.42,
+        "max": 39.42
+      },
+      "v3_source_provenance": {},
+      "probability_market_count": 3
+    },
+    "v3": {
+      "engine": "v3",
+      "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-history-v3-poisson.json",
+      "exists": true,
+      "readable": true,
+      "schema_version": 3,
+      "generated_at_utc": "2026-12-03T07:52:45.557603Z",
+      "records": 27,
+      "unique_match_ids": 27,
+      "duplicate_match_ids": [],
+      "duplicate_record_count": 0,
+      "counters": {
+        "missing_or_invalid_final_score": 13,
+        "evaluation_status_pending": 13,
+        "valid_final_score": 14,
+        "evaluation_status_evaluated": 14,
+        "snapshot_not_before_kickoff": 1
+      },
+      "markets": {
+        "over_1_5": {
+          "present": 27,
+          "valid_probability": 27
+        },
+        "over_2_5": {
+          "present": 27,
+          "valid_probability": 27
+        },
+        "btts": {
+          "present": 27,
+          "valid_probability": 27
+        }
+      },
+      "snapshot_lag_hours": {
+        "count": 26,
+        "mean": 18.7,
+        "min": 1.33,
+        "max": 36.37
+      },
+      "v3_source_provenance": {
+        "v3_live_base_plus_context_recalculated": 27
+      },
+      "probability_market_count": 3
+    }
+  },
+  "notes": [
+    "This is a structural and data-quality audit, not a performance backtest.",
+    "V1 and V1.1 are frequency/threshold systems, not calibrated probability forecasts.",
+    "V1.1 records are expected in the V1.1 engine feed with matches[].engines.v1_1.",
+    "V3 provenance must be reviewed before pooling bootstrap V2 records with contextual V3 snapshots."
+  ]
+}
