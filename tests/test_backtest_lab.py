@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import json
 
-from pronofoot.backtest_lab import build_outputs, audit_archive
+from pronofoot.backtest_lab import ARCHIVES, build_outputs, audit_archive
 
 
 def _write(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
 
@@ -57,7 +58,7 @@ def test_normalized_market_rows_and_probability_metrics(tmp_path):
            "over_2_5": {"probability_yes": 60, "prediction": "NON"},
            "btts": {"probability_yes": 55, "prediction": "OUI"}}}
     ]}
-    _write(tmp_path / "prediction-history-v2-poisson.json", payload)
+    _write(tmp_path / ARCHIVES["v2"], payload)
     report, matches, markets = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
     v2_over15 = report["metrics_by_engine_market"]["v2:over_1_5:all"]
     assert v2_over15["eligible_predictions"] == 1
@@ -74,7 +75,7 @@ def test_v1_and_v1_1_do_not_receive_fake_probabilities(tmp_path):
          "actual": {"home_score": 1, "away_score": 1}, "evaluation_status": "evaluated",
          "prediction": {"over_1_5": {"status": "yes", "threshold": 70}}}
     ]}
-    _write(tmp_path / "prediction-history.json", payload)
+    _write(tmp_path / ARCHIVES["v1"], payload)
     report, _, markets = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
     row = next(r for r in markets["predictions"] if r["engine"] == "v1")
     assert row["forecast_yes_probability_pct"] is None
