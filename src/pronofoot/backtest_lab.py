@@ -313,9 +313,16 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             normalized_matches.append(match)
             normalized_markets.extend(rows)
 
+    # Always expose a stable "all" metric for every engine/market pair,
+    # including empty samples. V3 additionally gets provenance-split metrics.
     grouped: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    for engine in ARCHIVES:
+        for market in MARKETS:
+            grouped[(engine, market, "all")] = []
     for row in normalized_markets:
-        grouped[(row["engine"], row["market"], row["source_type"] or "all")].append(row)
+        grouped[(row["engine"], row["market"], "all")].append(row)
+        if row["engine"] == "v3" and row["source_type"]:
+            grouped[(row["engine"], row["market"], row["source_type"])].append(row)
     summaries = {
         f"{engine}:{market}:{source}": _metrics(rows)
         for (engine, market, source), rows in grouped.items()
