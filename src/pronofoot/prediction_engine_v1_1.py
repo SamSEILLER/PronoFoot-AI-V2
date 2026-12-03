@@ -1,4 +1,4 @@
-"""Independent V1.1 decision layer: same V1 frequencies, fixed 85% threshold."""
+"""Independent V1.1 decision layer using market-specific frequency thresholds."""
 from __future__ import annotations
 
 import json
@@ -9,15 +9,15 @@ from typing import Any
 
 SOURCE = Path("data/processed/prediction-engine-results.json")
 OUTPUT = Path("data/processed/prediction-engine-v1-1.json")
-THRESHOLD = 85
+THRESHOLDS = {"over_1_5": 85, "over_2_5": 75, "btts": 65}
 MIN_SAMPLE = 2
 MARKETS = ("over_1_5", "over_2_5", "btts")
 
 
-def _market_v1_1(market: Any) -> dict[str, Any]:
-    """Apply the 85% rule to the two preserved V1 frequencies, without refitting them."""
+def _market_v1_1(market: Any, threshold: int) -> dict[str, Any]:
+    """Apply a market-specific rule to the two preserved V1 frequencies."""
     if not isinstance(market, dict):
-        return {"status": "unavailable", "threshold": THRESHOLD,
+        return {"status": "unavailable", "threshold": threshold,
                 "home_frequency": None, "away_frequency": None}
     home = market.get("home_frequency")
     away = market.get("away_frequency")
@@ -36,12 +36,12 @@ def _market_v1_1(market: Any) -> dict[str, Any]:
         status = "unavailable"
     else:
         status = "yes" if (
-            float(home["percentage"]) >= THRESHOLD
-            and float(away["percentage"]) >= THRESHOLD
+            float(home["percentage"]) >= threshold
+            and float(away["percentage"]) >= threshold
         ) else "no"
     return {
         "status": status,
-        "threshold": THRESHOLD,
+        "threshold": threshold,
         "home_frequency": deepcopy(home) if isinstance(home, dict) else None,
         "away_frequency": deepcopy(away) if isinstance(away, dict) else None,
     }
@@ -67,7 +67,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         v1 = item.get("engines", {}).get("v1", {})
         raw = v1.get("prediction") if isinstance(v1, dict) else None
         predictions = {
-            key: _market_v1_1(raw.get(key) if isinstance(raw, dict) else None)
+            key: _market_v1_1(raw.get(key) if isinstance(raw, dict) else None, THRESHOLDS[key])
             for key in MARKETS
         }
         available = [p["status"] != "unavailable" for p in predictions.values()]
@@ -89,7 +89,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "evaluation_status": v1.get("evaluation_status", "pending") if isinstance(v1, dict) else "pending",
                     "snapshot_at_utc": v1.get("snapshot_at_utc") if isinstance(v1, dict) else None,
                     "snapshot_stage": v1.get("snapshot_stage") if isinstance(v1, dict) else None,
-                    "threshold": THRESHOLD,
+                    "thresholds": THRESHOLDS,
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "source_engine": "v1",
                     "calibration_status": "descriptive_not_probability",
@@ -101,11 +101,11 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     result = {
         "schema_version": 1,
         "generated_at_utc": (now or datetime.now(UTC)).astimezone(UTC).isoformat().replace("+00:00", "Z"),
-        "description": "Moteur V1.1 indépendant : fréquences V1 conservées, verdict OUI uniquement si les deux équipes atteignent 85 %; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
+        "description": "Moteur V1.1 indépendant : fréquences V1 conservées; seuils par marché de 85 % (+1,5), 75 % (+2,5) et 65 % (BTTS), appliqués aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
         "engines": {
             "v1_1": {
                 "name": "Fréquences historiques V1.1",
-                "threshold": THRESHOLD,
+                "thresholds": THRESHOLDS,
                 "minimum_sample_per_team": MIN_SAMPLE,
                 "source_engine": "v1",
                 "calibration_status": "descriptive_not_probability",
@@ -123,7 +123,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
 
 def main() -> None:
     result = build_results()
-    print("Moteur V1.1 : {} matchs, {} snapshots avec seuil 85 %.".format(
+    print("Moteur V1.1 : {} matchs, {} snapshots (seuils +1,5=85 %, +2,5=75 %, BTTS=65 %).".format(
         result["counts"]["total_matches"], result["counts"]["with_snapshot"]
     ))
 
