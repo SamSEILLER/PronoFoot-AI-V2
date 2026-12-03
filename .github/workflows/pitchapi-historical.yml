@@ -36,7 +36,7 @@ jobs:
           python -m pip install ".[dev]"
 
       - name: Tester le calcul indépendant et son intégration V3
-        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py
+        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py
 
       - name: Récupérer les matchs passés et futurs
         env:
@@ -95,6 +95,9 @@ jobs:
       - name: Générer la source unique des résultats V1/V2/V3
         run: python -m pronofoot.prediction_engine_results
 
+      - name: Générer le moteur V1.1 indépendant au seuil de 85 %
+        run: python -m pronofoot.prediction_engine_v1_1
+
       - name: Préparer le dépôt de l'interface pour la publication
         uses: actions/checkout@v4
         with:
@@ -112,6 +115,7 @@ jobs:
           python -m json.tool data/processed/prediction-history-v3-poisson.json > /dev/null
           python -m json.tool data/processed/team-diagnostics.json > /dev/null
           python -m json.tool data/processed/prediction-engine-results.json > /dev/null
+          python -m json.tool data/processed/prediction-engine-v1-1.json > /dev/null
           python - <<'PY'
           import json
           from datetime import datetime, timezone
@@ -203,6 +207,21 @@ jobs:
                       if yes is not None and no is not None and round(float(yes) + float(no), 2) != 100:
                           raise SystemExit(f"Probabilités invalides {engine}/{market}/{item.get('match_id')}.")
           print("Source unifiée validée: {} matchs.".format(len(matches)))
+          v11 = json.loads(Path("data/processed/prediction-engine-v1-1.json").read_text(encoding="utf-8"))
+          v11_matches = v11.get("matches", [])
+          v11_ids = [str(item.get("match_id")) for item in v11_matches]
+          if len(v11_ids) != len(set(v11_ids)) or set(v11_ids) != set(ids):
+              raise SystemExit("V1.1: identifiants absents, supplémentaires ou dupliqués.")
+          if v11.get("engines", {}).get("v1_1", {}).get("threshold") != 85:
+              raise SystemExit("V1.1: seuil publié différent de 85 %.")
+          for item in v11_matches:
+              engine = item.get("engines", {}).get("v1_1", {})
+              if engine.get("threshold") != 85 or set((engine.get("prediction") or {}).keys()) != {"over_1_5", "over_2_5", "btts"}:
+                  raise SystemExit("V1.1: structure ou seuil invalide pour {}.".format(item.get("match_id")))
+              for market in engine["prediction"].values():
+                  if market.get("status") not in {"yes", "no", "unavailable"}:
+                      raise SystemExit("V1.1: verdict invalide pour {}.".format(item.get("match_id")))
+          print("V1.1 indépendante validée: {} matchs.".format(len(v11_matches)))
           PY
 
 
@@ -212,10 +231,11 @@ jobs:
         run: |
           mkdir -p interface/data
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
+          cp data/processed/prediction-engine-v1-1.json interface/data/prediction-engine-v1-1.json
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json data/team-diagnostics.json
+          git -C interface add data/prediction-engine-results.json data/prediction-engine-v1-1.json data/team-diagnostics.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
