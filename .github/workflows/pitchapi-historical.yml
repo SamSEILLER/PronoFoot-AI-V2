@@ -95,7 +95,7 @@ jobs:
       - name: Générer la source unique des résultats V1/V2/V3
         run: python -m pronofoot.prediction_engine_results
 
-      - name: Générer le moteur V1.1 indépendant au seuil de 85 %
+      - name: Générer le moteur V1.1 indépendant avec seuils par marché
         run: python -m pronofoot.prediction_engine_v1_1
 
       - name: Préparer le dépôt de l'interface pour la publication
@@ -212,15 +212,17 @@ jobs:
           v11_ids = [str(item.get("match_id")) for item in v11_matches]
           if len(v11_ids) != len(set(v11_ids)) or set(v11_ids) != set(ids):
               raise SystemExit("V1.1: identifiants absents, supplémentaires ou dupliqués.")
-          if v11.get("engines", {}).get("v1_1", {}).get("threshold") != 85:
-              raise SystemExit("V1.1: seuil publié différent de 85 %.")
+          thresholds = {"over_1_5": 85, "over_2_5": 75, "btts": 65}
+          if v11.get("engines", {}).get("v1_1", {}).get("thresholds") != thresholds:
+              raise SystemExit("V1.1: seuils publiés différents des seuils par marché attendus.")
           for item in v11_matches:
               engine = item.get("engines", {}).get("v1_1", {})
-              if engine.get("threshold") != 85 or set((engine.get("prediction") or {}).keys()) != {"over_1_5", "over_2_5", "btts"}:
-                  raise SystemExit("V1.1: structure ou seuil invalide pour {}.".format(item.get("match_id")))
-              for market in engine["prediction"].values():
-                  if market.get("status") not in {"yes", "no", "unavailable"}:
-                      raise SystemExit("V1.1: verdict invalide pour {}.".format(item.get("match_id")))
+              predictions = engine.get("prediction") or {}
+              if engine.get("thresholds") != thresholds or set(predictions) != set(thresholds):
+                  raise SystemExit("V1.1: structure ou seuils invalides pour {}.".format(item.get("match_id")))
+              for key, market in predictions.items():
+                  if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "unavailable"}:
+                      raise SystemExit("V1.1: seuil ou verdict invalide pour {} / {}.".format(item.get("match_id"), key))
           print("V1.1 indépendante validée: {} matchs.".format(len(v11_matches)))
           PY
 
