@@ -534,7 +534,10 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
         "metrics_by_engine_market": summaries,
         "common_eligible_match_ids_all_engines": common_ids,
         "common_match_count_all_engines": len(common_ids),
-        "matched_metrics_by_market": matched_by_market,\n        "segmented_metrics": segmented,\n        "confidence_reliability_by_band": confidence,\n        "engine_versions": engine_versions,
+        "matched_metrics_by_market": matched_by_market,
+        "segmented_metrics": segmented,
+        "confidence_reliability_by_band": confidence,
+        "engine_versions": engine_versions,
         "notes": [
             "Structural audit and preliminary retrospective evaluation; not a betting-value analysis.",
             "V1 and V1.1 are categorical frequency/threshold systems, not calibrated probability forecasts.",
