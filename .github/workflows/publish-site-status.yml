@@ -275,7 +275,7 @@ jobs:
               })
               history["entries"] = entries[-100:]
               history["updated_at_utc"] = report.get("generated_at_utc")
-              history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+              history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
               print("Nouvel instantané de version enregistré :", engine_commit)
           else:
               print("Aucun changement de version ou de métriques : historique conservé.")
