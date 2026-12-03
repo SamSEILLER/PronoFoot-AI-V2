@@ -12,10 +12,9 @@ from pathlib import Path
 from typing import Any
 
 from pronofoot.over_1_5_v2 import estimate_expected_goals, over_1_5_probability
-from pronofoot.season_stats import build_pre_match_features
+from pronofoot.season_stats import FINISHED_STATUSES, build_pre_match_features
 from pronofoot.status import ROOT
 
-FINISHED = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
 EPSILON = 1e-12
 
 
@@ -54,7 +53,7 @@ def _load_all_history(base: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
             rows.append(row)
     quality["rows_loaded"] = len(rows)
     quality["finished_rows"] = sum(
-        str(row.get("status", "")).strip().lower() in FINISHED
+        str(row.get("status", "")).strip().lower() in FINISHED_STATUSES
         and _valid_score(row.get("home_score")) and _valid_score(row.get("away_score"))
         for row in rows
     )
@@ -170,9 +169,7 @@ def build_validation(root: Path | str | None = None, now: datetime | None = None
         if isinstance(home_base, (int, float)) and isinstance(away_base, (int, float)):
             baseline_lambda = float(home_base) + float(away_base)
             if baseline_lambda > 0 and math.isfinite(baseline_lambda):
-                baseline_probability = over_1_5_probability(baseline_lambda / 1.0, 0.0) if False else (
-                    1 - math.exp(-baseline_lambda) * (1 + baseline_lambda)
-                )
+                baseline_probability = 1 - math.exp(-baseline_lambda) * (1 + baseline_lambda)
         evaluated.append({
             "match_id": str(match_id),
             "competition_slug": row.get("competition_slug"),
