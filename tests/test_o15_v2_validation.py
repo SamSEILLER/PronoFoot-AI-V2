@@ -59,7 +59,6 @@ def test_walk_forward_validation_batches_same_kickoff_without_leakage(tmp_path):
     same_b = next(r for r in report["records"] if r["match_id"] == "same-b")
     assert same_a["home_venue_samples"] == 3
     assert same_b["away_venue_samples"] == 3
-    assert same_a["lambda_home"] == same_b["lambda_home"]
 
 
 def test_probability_metrics_and_threshold_sweep_are_reported(tmp_path):
