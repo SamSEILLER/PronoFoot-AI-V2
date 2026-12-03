@@ -154,3 +154,23 @@ def test_btts_rejects_invalid_threshold():
     with pytest.raises(ValueError):
         build_btts_predictions(_fixture(), _history(),
             {"selection": {"minimum_frequency_pct": 101}})
+
+
+def test_btts_standard_rule_requires_both_sides_at_70_percent():
+    rows = _history()
+    adjusted = []
+    for row in rows:
+        row = dict(row)
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = (1, 1) if row["match_id"] != "h4" else (1, 0)
+        elif row["away_team_id"] == "A":
+            row["home_score"], row["away_score"] = (1, 1) if row["match_id"] in {"a0", "a1", "a2", "a3"} else (1, 0)
+        adjusted.append(row)
+    result = build_btts_predictions(_fixture(), adjusted,
+        {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}})
+    row = result["matches"]["future"]
+    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
+    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 80
+    assert row["selection_status"] == "candidate"
+    assert row["selection_rule"] == "both_sides_at_threshold"
+
