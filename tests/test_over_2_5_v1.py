@@ -35,7 +35,7 @@ def _history():
 
 def test_o25_uses_mean_of_home_and_away_over_2_5_frequencies():
     result = build_o25_predictions(_fixture(), _history(),
-        {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}},
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}},
         datetime(2026, 12, 3, tzinfo=UTC))
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
@@ -118,3 +118,46 @@ def test_o25_still_rejects_one_match_on_either_side():
     result = build_o25_predictions(_fixture(), selected,
         {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 2}})
     assert result["matches"]["future"]["selection_status"] == "insufficient_history"
+
+def test_o25_hybrid_selection_rules():
+    history = _history()
+    # Build exactly 5/5 = 100% on one side and 3/5 = 60% on the other.
+    adjusted = []
+    for row in history:
+        row = dict(row)
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = 4, 0
+        elif row["away_team_id"] == "A":
+            is_over = row["match_id"] in {"a0", "a1", "a2"}
+            row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)
+        adjusted.append(row)
+    result = build_o25_predictions(_fixture(), adjusted,
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+    row = result["matches"]["future"]
+    assert row["selection_status"] == "candidate"
+    assert row["selection_rule"] == "one_side_over_90_other_at_least_60"
+
+    # Exactly 90% does not activate the exception.
+    for item in adjusted:
+        if item["home_team_id"] == "H":
+            item["home_score"], item["away_score"] = (4, 0) if item["match_id"] != "h4" else (0, 0)
+    result = build_o25_predictions(_fixture(), adjusted,
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+    assert result["matches"]["future"]["selection_status"] == "below_threshold"
+
+    # 100% cannot compensate for a side below the 60% floor.
+    for item in adjusted:
+        if item["away_team_id"] == "A":
+            item["home_score"], item["away_score"] = 0, 0
+    result = build_o25_predictions(_fixture(), adjusted,
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+    assert result["matches"]["future"]["selection_status"] == "below_threshold"
+
+
+def test_o25_requires_both_sides_at_standard_threshold():
+    history = _history()
+    result = build_o25_predictions(_fixture(), history,
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+    row = result["matches"]["future"]
+    assert row["selection_status"] == "candidate"
+    assert row["selection_rule"] == "both_sides_at_threshold"
