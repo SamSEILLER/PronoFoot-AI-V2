@@ -160,18 +160,27 @@ def build_o15_predictions(
             combined = None
         else:
             combined = round((home["frequency_pct"] + away["frequency_pct"]) / 2, 2)
+        home_pct, away_pct = home["frequency_pct"], away["frequency_pct"]
         if min(home["matches_count"], away["matches_count"]) < minimum or combined is None:
             status = "insufficient_history"
             reason = "Historique domicile ou extérieur insuffisant dans cette compétition et cette saison."
+            selection_rule = "insufficient_history"
             quality["insufficient_history"] += 1
-        elif combined < threshold:
-            status = "below_threshold"
-            reason = "La moyenne des deux fréquences historiques est inférieure au seuil configuré."
-            quality["below_threshold"] += 1
-        else:
+        elif home_pct >= threshold and away_pct >= threshold:
             status = "candidate"
-            reason = "La moyenne des deux fréquences historiques atteint le seuil configuré."
+            reason = "Les deux fréquences historiques atteignent le seuil du marché."
+            selection_rule = "both_sides_at_threshold"
             quality["selection_candidates"] += 1
+        elif (home_pct > 90 and away_pct >= 60) or (away_pct > 90 and home_pct >= 60):
+            status = "candidate"
+            reason = "Exception : une fréquence dépasse 90 % et l'autre reste au moins à 60 %."
+            selection_rule = "one_side_over_90_other_at_least_60"
+            quality["selection_candidates"] += 1
+        else:
+            status = "below_threshold"
+            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies."
+            selection_rule = "threshold_and_exception_not_met"
+            quality["below_threshold"] += 1
         quality["fixtures_evaluated"] += 1
         output[str(match_id)] = {
             "match_id": str(fixture.get("match_id") or match_id),
@@ -182,7 +191,7 @@ def build_o15_predictions(
             "historical_frequency": {"home_team_home": home, "away_team_away": away,
                                      "combined_mean_pct": combined},
             "selection_threshold_pct": threshold, "minimum_matches_per_side": minimum,
-            "selection_status": status, "selection_reason": reason,
+            "selection_status": status, "selection_reason": reason,\n            "selection_rule": selection_rule,
             "metric_type": "historical_frequency_not_prediction_probability",
             "calibration_status": "not_applicable_no_probability_model",
             "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
@@ -197,7 +206,7 @@ def build_o15_predictions(
         "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
         "selection_parameters": {"minimum_frequency_pct": threshold,
                                  "minimum_matches_per_team": minimum,
-                                 "aggregation": "simple_mean_home_venue_and_away_venue_frequencies"},
+                                 "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",\n                                 "standard_rule": "both_side_frequencies_gte_threshold",\n                                 "exception_rule": "one_side_strictly_gt_90_and_other_side_gte_60"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
