@@ -114,7 +114,7 @@ def test_btts_hybrid_selection_rules_and_strict_90_boundary():
             row["home_score"], row["away_score"] = 1, 1
         elif row["away_team_id"] == "A":
             yes = row["match_id"] in {"a0", "a1", "a2"}
-            row["home_score"], row["away_score"] = (1, 1) if yes else (0, 1)
+            row["home_score"], row["away_score"] = (1, 1) if yes else (1, 0)
         adjusted.append(row)
     result = build_btts_predictions(_fixture(), adjusted,
         {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}})
