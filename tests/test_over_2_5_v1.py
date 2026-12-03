@@ -1,0 +1,97 @@
+from datetime import UTC, datetime
+
+import pytest
+
+from pronofoot.over_2_5_v1 import build_o25_predictions, _side_frequency
+
+
+CUTOFF = "2026-12-03T20:00:00Z"
+
+
+def _fixture():
+    return {"matches": {"future": {
+        "match_id": "future", "competition_slug": "league", "season": "2026/2027",
+        "kickoff_utc": CUTOFF, "home_team": "Home", "home_team_id": "H",
+        "away_team": "Away", "away_team_id": "A",
+    }}}
+
+
+def _history():
+    rows = []
+    # Home: 4/5 previous home matches over 2.5 = 80%.
+    for i, total in enumerate([3, 4, 2, 5, 3]):
+        rows.append({"match_id": f"h{i}", "competition_slug": "league", "season": "2026/2027",
+                     "kickoff_utc": f"2026-09-{10+i:02d}T12:00:00Z", "status": "finished",
+                     "home_team_id": "H", "away_team_id": f"X{i}",
+                     "home_score": total, "away_score": 0})
+    # Away: 3/5 previous away matches over 2.5 = 60%.
+    for i, total in enumerate([3, 4, 2, 1, 3]):
+        rows.append({"match_id": f"a{i}", "competition_slug": "league", "season": "2026/2027",
+                     "kickoff_utc": f"2026-10-{10+i:02d}T12:00:00Z", "status": "finished",
+                     "home_team_id": f"Y{i}", "away_team_id": "A",
+                     "home_score": total, "away_score": 0})
+    return rows
+
+
+def test_o25_uses_mean_of_home_and_away_over_2_5_frequencies():
+    result = build_o25_predictions(_fixture(), _history(),
+        {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}},
+        datetime(2026, 12, 3, tzinfo=UTC))
+    row = result["matches"]["future"]
+    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
+    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
+    assert row["historical_frequency"]["combined_mean_pct"] == 70
+    assert row["selection_status"] == "candidate"
+    assert row["metric_type"] == "historical_frequency_not_prediction_probability"
+    assert "probability_yes_pct" not in row
+    assert "fair_odds_estimate" not in row
+
+
+def test_o25_strictly_excludes_same_kickoff_and_later_matches():
+    rows = _history()
+    rows.extend([
+        {"match_id":"same", "competition_slug":"league", "season":"2026/2027",
+         "kickoff_utc":CUTOFF, "status":"finished", "home_team_id":"H", "away_team_id":"Z",
+         "home_score":4, "away_score":0},
+        {"match_id":"later", "competition_slug":"league", "season":"2026/2027",
+         "kickoff_utc":"2026-12-04T20:00:00Z", "status":"finished", "home_team_id":"H", "away_team_id":"Z2",
+         "home_score":4, "away_score":0},
+    ])
+    freq = _side_frequency(rows, "league", "2026/2027", "H", "home",
+                           datetime.fromisoformat(CUTOFF.replace("Z", "+00:00")))
+    assert freq["matches_count"] == 5
+    assert freq["over_2_5_count"] == 4
+    assert freq["frequency_pct"] == 80
+
+
+def test_o25_isolated_to_same_competition_and_season():
+    rows = _history()
+    rows += [
+        {"match_id":"other-comp", "competition_slug":"other", "season":"2026/2027",
+         "kickoff_utc":"2026-11-01T12:00:00Z", "status":"finished", "home_team_id":"H",
+         "away_team_id":"Z", "home_score":0, "away_score":0},
+        {"match_id":"other-season", "competition_slug":"league", "season":"2025/2026",
+         "kickoff_utc":"2026-11-01T12:00:00Z", "status":"finished", "home_team_id":"H",
+         "away_team_id":"Z", "home_score":0, "away_score":0},
+    ]
+    freq = _side_frequency(rows, "league", "2026/2027", "H", "home",
+                           datetime.fromisoformat(CUTOFF.replace("Z", "+00:00")))
+    assert freq["matches_count"] == 5
+    assert freq["frequency_pct"] == 80
+
+
+def test_o25_insufficient_history_and_below_threshold():
+    insufficient = build_o25_predictions(_fixture(), _history()[:3],
+        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+    assert insufficient["matches"]["future"]["selection_status"] == "insufficient_history"
+    below = build_o25_predictions(_fixture(), [
+        {**row, "home_score": 0, "away_score": 0} if row["home_team_id"] == "H" else row
+        for row in _history()
+    ], {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+    assert below["matches"]["future"]["selection_status"] == "below_threshold"
+
+
+def test_o25_rejects_invalid_threshold():
+    with pytest.raises(ValueError):
+        build_o25_predictions(_fixture(), _history(),
+            {"selection": {"minimum_frequency_pct": 101}})
