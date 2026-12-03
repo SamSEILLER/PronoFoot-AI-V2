@@ -134,9 +134,15 @@ def test_o15_hybrid_selection_rules():
     assert row["selection_status"] == "candidate"
     assert row["selection_rule"] == "one_side_over_90_other_at_least_60"
 
+    # Exactly 90% does not activate the exception: 9 of 10 home matches.
+    for i in range(5):
+        adjusted.append({"match_id": f"extra-home-{i}", "competition_slug": "league",
+                         "season": "2026/2027", "kickoff_utc": f"2026-11-{10+i:02d}T12:00:00Z",
+                         "status": "finished", "home_team_id": "H", "away_team_id": f"EX{i}",
+                         "home_score": 4, "away_score": 0})
     # Exactly 90% does not activate the exception.
     for item in adjusted:
-        if item["home_team_id"] == "H":
+        if item["home_team_id"] == "H" and item["match_id"].startswith("h"):
             item["home_score"], item["away_score"] = (4, 0) if item["match_id"] != "h4" else (0, 0)
     result = build_o15_predictions(_fixture(), adjusted,
         {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
