@@ -297,6 +297,13 @@ def audit_archive(path: Path, engine: str) -> dict:
         "engine": engine, "path": str(path), "exists": True, "readable": True,
         "schema_version": payload.get("schema_version"),
         "generated_at_utc": payload.get("generated_at_utc"),
+        "engine_metadata": {
+            key: payload.get(key) for key in
+            ("engine", "model", "description", "threshold", "thresholds",
+             "calibration_status", "initial_history_bootstrap_completed",
+             "initial_history_bootstrap_source")
+            if payload.get(key) is not None
+        },
         "records": len(records), "unique_match_ids": len(id_counts),
         "missing_match_ids": counters.get("missing_match_id", 0),
         "duplicate_match_ids": duplicates,
@@ -314,6 +321,105 @@ def audit_archive(path: Path, engine: str) -> dict:
         "source_provenance": dict(provenance),
     }
 
+
+
+
+def _segmented_metrics(rows: list[dict], dimension: str) -> dict:
+    """Descriptive metrics by competition, season or kickoff month."""
+    grouped: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    for row in rows:
+        if not row["eligible_for_backtest"] or row["forecast_verdict"] not in {"yes", "no"}:
+            continue
+        if not isinstance(row["actual_yes"], bool):
+            continue
+        if dimension == "month":
+            segment = str(row.get("kickoff_utc") or "")[:7]
+        else:
+            segment = str(row.get(dimension) or "").strip()
+        if not segment:
+            segment = "unknown"
+        grouped[(segment, row["engine"], row["market"])].append(row)
+    result: dict[str, dict] = {}
+    for (segment, engine, market), values in sorted(grouped.items()):
+        result.setdefault(segment, {}).setdefault(engine, {})[market] = _metrics(values)
+    return result
+
+
+def _paired_segment_metrics(rows: list[dict], dimension: str) -> dict:
+    """Paired categorical metrics on identical match IDs within each segment."""
+    segments = sorted({
+        (str(row.get("kickoff_utc") or "")[:7] if dimension == "month"
+         else str(row.get(dimension) or "").strip() or "unknown")
+        for row in rows if row["eligible_for_backtest"] and isinstance(row["actual_yes"], bool)
+    })
+    output = {}
+    for segment in segments:
+        output[segment] = {}
+        for market in MARKETS:
+            by_engine = {
+                engine: {
+                    row["match_id"]: row for row in rows
+                    if row["engine"] == engine and row["market"] == market
+                    and row["eligible_for_backtest"] and isinstance(row["actual_yes"], bool)
+                    and (str(row.get("kickoff_utc") or "")[:7] if dimension == "month"
+                         else str(row.get(dimension) or "").strip() or "unknown") == segment
+                }
+                for engine in ARCHIVES
+            }
+            common_ids = sorted(set.intersection(*(set(items) for items in by_engine.values())))
+            verdict_ids = [
+                match_id for match_id in common_ids
+                if all(by_engine[engine][match_id]["forecast_verdict"] in {"yes", "no"}
+                       for engine in ARCHIVES)
+            ]
+            if not verdict_ids:
+                continue
+            output[segment][market] = {
+                "common_match_count": len(verdict_ids),
+                "metrics_by_engine": {
+                    engine: _metrics([by_engine[engine][match_id] for match_id in verdict_ids])
+                    for engine in ARCHIVES
+                },
+            }
+    return output
+
+
+def _confidence_metrics(rows: list[dict]) -> dict:
+    """Reliability buckets derived only from explicit numeric probabilities."""
+    bands = (
+        ("00-49", 0.0, 50.0),
+        ("50-59", 50.0, 60.0),
+        ("60-69", 60.0, 70.0),
+        ("70-79", 70.0, 80.0),
+        ("80-89", 80.0, 90.0),
+        ("90-100", 90.0, 100.0000001),
+    )
+    output: dict[str, dict] = {}
+    for engine in ("v2", "v3"):
+        output[engine] = {}
+        for market in MARKETS:
+            market_rows = [
+                row for row in rows if row["engine"] == engine and row["market"] == market
+                and row["eligible_for_backtest"] and isinstance(row["actual_yes"], bool)
+                and isinstance(row["forecast_yes_probability_pct"], (int, float))
+            ]
+            output[engine][market] = {}
+            for label, lower, upper in bands:
+                selected = [row for row in market_rows
+                            if lower <= row["forecast_yes_probability_pct"] < upper]
+                if not selected:
+                    continue
+                mean_probability = sum(r["forecast_yes_probability_pct"] for r in selected) / len(selected)
+                observed_rate = sum(r["actual_yes"] for r in selected) / len(selected)
+                output[engine][market][label] = {
+                    "sample_count": len(selected),
+                    "mean_predicted_probability_pct": round(mean_probability, 2),
+                    "observed_yes_rate_pct": round(observed_rate * 100, 2),
+                    "calibration_gap_percentage_points": round(mean_probability - observed_rate * 100, 2),
+                    "brier_score": _metrics(selected)["brier_score"],
+                    "log_loss": _metrics(selected)["log_loss"],
+                }
+    return output
 
 def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tuple[dict, dict, dict]:
     base = Path(root)
@@ -399,8 +505,28 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             "metrics_by_engine_on_common_verdict_sample": per_engine,
             "probability_metrics_v2_v3_on_common_probability_sample": per_probability_engine,
         }
+    # Segment analysis: all-segment metrics are descriptive; paired metrics
+    # require every engine to have an eligible categorical prediction.
+    segmented = {
+        "by_competition": _segmented_metrics(normalized_markets, "competition"),
+        "by_season": _segmented_metrics(normalized_markets, "season"),
+        "by_month": _segmented_metrics(normalized_markets, "month"),
+        "paired_by_competition": _paired_segment_metrics(normalized_markets, "competition"),
+        "paired_by_season": _paired_segment_metrics(normalized_markets, "season"),
+        "paired_by_month": _paired_segment_metrics(normalized_markets, "month"),
+    }
+    confidence = _confidence_metrics(normalized_markets)
+    engine_versions = {
+        engine: {
+            "archive_schema_version": audit[engine].get("schema_version"),
+            "archive_generated_at_utc": audit[engine].get("generated_at_utc"),
+            "engine_metadata": audit[engine].get("engine_metadata", {}),
+            "version_tracking": "archive_metadata_only",
+        }
+        for engine in ARCHIVES
+    }
     report = {
-        "schema_version": 3,
+        "schema_version": 4,
         "report_type": "prediction_archive_audit_and_backtest",
         "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).isoformat(),
         "read_only": True,
@@ -408,14 +534,14 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
         "metrics_by_engine_market": summaries,
         "common_eligible_match_ids_all_engines": common_ids,
         "common_match_count_all_engines": len(common_ids),
-        "matched_metrics_by_market": matched_by_market,
+        "matched_metrics_by_market": matched_by_market,\n        "segmented_metrics": segmented,\n        "confidence_reliability_by_band": confidence,\n        "engine_versions": engine_versions,
         "notes": [
             "Structural audit and preliminary retrospective evaluation; not a betting-value analysis.",
             "V1 and V1.1 are categorical frequency/threshold systems, not calibrated probability forecasts.",
             "V1.1 future records without a stored pre-match snapshot are counted but excluded from historical backtest rows.",
             "Only records with a verified pre-kickoff snapshot, valid final score, and finished evaluation status enter accuracy metrics.",
             "V2/V3 Brier and Log Loss use probability_yes only; prediction_probability is intentionally ignored.",
-            "V3 bootstrap and live contextual records are separated by source_type.",
+            "V3 bootstrap and live contextual records are separated by source_type.",\n            "Competition, season and month metrics are descriptive; paired metrics use identical match IDs within each segment.",\n            "Confidence bands are calculated only from explicit numeric V2/V3 probabilities; V1/V1.1 do not expose calibrated probabilities.",\n            "Engine version metadata reflects the archive schema/model metadata; it is not proof of calibration or causal performance improvement.",
         ],
     }
     matches_output = {
