@@ -25,7 +25,7 @@ def test_v1_1_requires_minimum_sample_and_preserves_source_frequencies():
     market = {"home_frequency": frequency(100, 1), "away_frequency": frequency(100, 10)}
     assert _market_v1_1(market, 85)["status"] == "unavailable"
     market = {"home_frequency": frequency(90), "away_frequency": frequency(85)}
-    result = _market_v1_1(market)
+    result = _market_v1_1(market, 85)
     assert result["status"] == "yes"
     assert result["home_frequency"] == market["home_frequency"]
     assert result["away_frequency"] == market["away_frequency"]
