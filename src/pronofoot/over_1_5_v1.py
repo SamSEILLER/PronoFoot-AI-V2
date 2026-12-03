@@ -1,187 +1,215 @@
-"""Moteur spécialisé O15 V1 — probabilité Over 1.5 à partir des buts attendus.
-
-Le moteur ne collecte aucune donnée et ne modifie pas les modèles communs.
-Il consomme goal-predictions.json, calcule P(total goals >= 2) sous Poisson
-indépendant et applique des règles de sélection configurables et explicites.
-Les probabilités sont des estimations non calibrées.
-"""
+"""Moteur spécialisé O15 V1 — fréquences historiques pré-match, sans Poisson."""
 from __future__ import annotations
 
 import json
-import math
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from pronofoot.status import ROOT
 
+FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
 DEFAULT_CONFIG = {
-    "schema_version": 1,
+    "schema_version": 2,
     "engine": "O15 V1",
     "market": "over_1_5",
-    "model": "independent_poisson_total_goals_v1",
-    "selection": {
-        "minimum_probability_pct": 80,
-        "minimum_matches_per_team": 5,
-    },
+    "model": "historical_same_competition_season_venue_frequency_v1",
+    "selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5},
 }
 
 
-def _valid_non_negative_number(value: Any) -> bool:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(float(value))
-        and value >= 0
-    )
-
-
-def over_1_5_probability(lambda_home: float, lambda_away: float) -> float:
-    """Return P(total goals >= 2) under independent Poisson goal counts."""
-    if not _valid_non_negative_number(lambda_home) or not _valid_non_negative_number(lambda_away):
-        raise ValueError("Les lambdas doivent être des nombres finis positifs ou nuls.")
-    total = float(lambda_home) + float(lambda_away)
-    probability = 1.0 - math.exp(-total) * (1.0 + total)
-    return min(1.0, max(0.0, probability))
-
-
-def _read_json(path: Path) -> dict[str, Any]:
+def _parse_utc(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            return None
+        return parsed.astimezone(UTC)
+    except ValueError:
+        return None
+
+
+def _valid_score(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _read_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, ValueError):
-        return {}
-    return payload if isinstance(payload, dict) else {}
+        return default
 
 
 def _selection_config(config: dict[str, Any]) -> tuple[float, int]:
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_probability_pct", 80)
-    minimum_matches = selection.get("minimum_matches_per_team", 5)
-    if (
-        isinstance(threshold, bool)
-        or not isinstance(threshold, (int, float))
-        or not math.isfinite(float(threshold))
-        or not 0 <= threshold <= 100
-    ):
-        raise ValueError("selection.minimum_probability_pct doit être compris entre 0 et 100.")
-    if isinstance(minimum_matches, bool) or not isinstance(minimum_matches, int) or minimum_matches < 1:
+    threshold = selection.get("minimum_frequency_pct", 80)
+    minimum = selection.get("minimum_matches_per_team", 5)
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
+        raise ValueError("selection.minimum_frequency_pct doit être compris entre 0 et 100.")
+    if isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1:
         raise ValueError("selection.minimum_matches_per_team doit être un entier positif.")
-    return float(threshold), minimum_matches
+    return float(threshold), minimum
+
+
+def _load_historical_matches(matches_root: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    rows: list[dict[str, Any]] = []
+    quality = {"files_read": 0, "records_scanned": 0, "finished_valid_matches": 0,
+               "invalid_or_unfinished": 0, "duplicates": 0, "files_missing": 0}
+    seen: set[str] = set()
+    if not matches_root.exists():
+        quality["files_missing"] = 1
+        return rows, quality
+    for path in sorted(matches_root.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, ValueError):
+            quality["files_missing"] += 1
+            continue
+        quality["files_read"] += 1
+        if not isinstance(payload, list):
+            quality["invalid_or_unfinished"] += 1
+            continue
+        for match in payload:
+            quality["records_scanned"] += 1
+            if not isinstance(match, dict):
+                quality["invalid_or_unfinished"] += 1
+                continue
+            kickoff = _parse_utc(match.get("kickoff_utc"))
+            valid = (
+                str(match.get("status", "")).strip().lower() in FINISHED_STATUSES
+                and kickoff is not None
+                and isinstance(match.get("competition_slug"), str)
+                and isinstance(match.get("season"), str)
+                and bool(match.get("home_team_id")) and bool(match.get("away_team_id"))
+                and _valid_score(match.get("home_score")) and _valid_score(match.get("away_score"))
+            )
+            if not valid:
+                quality["invalid_or_unfinished"] += 1
+                continue
+            identity = str(match.get("match_id") or match.get("provider_match_id") or "")
+            if not identity:
+                identity = "|".join((str(match.get("competition_slug")), str(match.get("season")),
+                                     kickoff.isoformat(), str(match.get("home_team_id")),
+                                     str(match.get("away_team_id"))))
+            if identity in seen:
+                quality["duplicates"] += 1
+                continue
+            seen.add(identity)
+            rows.append(match)
+            quality["finished_valid_matches"] += 1
+    return rows, quality
+
+
+def _side_frequency(
+    history: list[dict[str, Any]], competition: str, season: str, team_id: str,
+    venue: str, cutoff: datetime,
+) -> dict[str, Any]:
+    played = over = 0
+    for row in history:
+        if row.get("competition_slug") != competition or row.get("season") != season:
+            continue
+        kickoff = _parse_utc(row.get("kickoff_utc"))
+        if kickoff is None or kickoff >= cutoff:
+            continue
+        if venue == "home":
+            relevant = str(row.get("home_team_id")) == team_id
+        else:
+            relevant = str(row.get("away_team_id")) == team_id
+        if not relevant:
+            continue
+        played += 1
+        if int(row["home_score"]) + int(row["away_score"]) >= 2:
+            over += 1
+    return {
+        "venue": venue, "over_1_5_count": over, "matches_count": played,
+        "frequency_pct": round(over * 100 / played, 2) if played else None,
+    }
 
 
 def build_o15_predictions(
-    goal_predictions: dict[str, Any],
-    config: dict[str, Any] | None = None,
-    now: datetime | None = None,
+    goal_predictions: dict[str, Any], history_matches: list[dict[str, Any]],
+    config: dict[str, Any] | None = None, now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Build O15-only predictions from the common expected-goals data."""
+    """Build frequency-based O15 candidates using only earlier matches in same competition/season."""
     settings = config if isinstance(config, dict) else DEFAULT_CONFIG
-    threshold, minimum_matches = _selection_config(settings)
+    threshold, minimum = _selection_config(settings)
     source_matches = goal_predictions.get("matches", {})
     if not isinstance(source_matches, dict):
         source_matches = {}
-
-    matches: dict[str, dict[str, Any]] = {}
-    counts = {
-        "fixtures_received": len(source_matches),
-        "probabilities_available": 0,
-        "selection_candidates": 0,
-        "insufficient_history": 0,
-        "invalid_expected_goals": 0,
-    }
-
-    for match_id, source in source_matches.items():
-        if not isinstance(source, dict):
-            counts["invalid_expected_goals"] += 1
+    output: dict[str, dict[str, Any]] = {}
+    quality = {"fixtures_received": len(source_matches), "fixtures_evaluated": 0,
+               "selection_candidates": 0, "below_threshold": 0,
+               "insufficient_history": 0, "invalid_fixtures": 0}
+    for match_id, fixture in source_matches.items():
+        if not isinstance(fixture, dict):
+            quality["invalid_fixtures"] += 1
             continue
-        expected = source.get("expected_goals")
-        if not isinstance(expected, dict) or expected.get("status") != "estimated":
-            counts["invalid_expected_goals"] += 1
+        kickoff = _parse_utc(fixture.get("kickoff_utc"))
+        competition, season = fixture.get("competition_slug"), fixture.get("season")
+        home_id, away_id = fixture.get("home_team_id"), fixture.get("away_team_id")
+        if not (kickoff and isinstance(competition, str) and isinstance(season, str)
+                and home_id and away_id):
+            quality["invalid_fixtures"] += 1
             continue
-        lambda_home = expected.get("lambda_home")
-        lambda_away = expected.get("lambda_away")
-        if not _valid_non_negative_number(lambda_home) or not _valid_non_negative_number(lambda_away):
-            counts["invalid_expected_goals"] += 1
-            continue
-
-        samples = expected.get("samples")
-        if not isinstance(samples, dict):
-            samples = {}
-        home_n, away_n = samples.get("home"), samples.get("away")
-        valid_samples = all(
-            isinstance(value, int) and not isinstance(value, bool) and value >= 0
-            for value in (home_n, away_n)
-        )
-        probability_pct = round(
-            over_1_5_probability(float(lambda_home), float(lambda_away)) * 100, 2
-        )
-        counts["probabilities_available"] += 1
-
-        if not valid_samples or min(home_n, away_n) < minimum_matches:
-            selection_status = "insufficient_history"
-            reason = "Historique insuffisant pour les deux équipes."
-            confidence = "low"
-            counts["insufficient_history"] += 1
-        elif probability_pct < threshold:
-            selection_status = "below_threshold"
-            reason = "Probabilité estimée inférieure au seuil de sélection configuré."
-            confidence = "medium" if min(home_n, away_n) < 10 else "high"
+        home = _side_frequency(history_matches, competition, season, str(home_id), "home", kickoff)
+        away = _side_frequency(history_matches, competition, season, str(away_id), "away", kickoff)
+        if home["frequency_pct"] is None or away["frequency_pct"] is None:
+            combined = None
         else:
-            selection_status = "candidate"
-            reason = "Seuil de sélection atteint ; estimation à confirmer car non calibrée."
-            confidence = "medium" if min(home_n, away_n) < 10 else "high"
-            counts["selection_candidates"] += 1
-
-        matches[str(match_id)] = {
-            "match_id": str(source.get("match_id") or match_id),
-            "competition_slug": source.get("competition_slug"),
-            "season": source.get("season"),
-            "kickoff_utc": source.get("kickoff_utc"),
-            "home_team": source.get("home_team"),
-            "away_team": source.get("away_team"),
+            combined = round((home["frequency_pct"] + away["frequency_pct"]) / 2, 2)
+        if min(home["matches_count"], away["matches_count"]) < minimum or combined is None:
+            status = "insufficient_history"
+            reason = "Historique domicile ou extérieur insuffisant dans cette compétition et cette saison."
+            quality["insufficient_history"] += 1
+        elif combined < threshold:
+            status = "below_threshold"
+            reason = "La moyenne des deux fréquences historiques est inférieure au seuil configuré."
+            quality["below_threshold"] += 1
+        else:
+            status = "candidate"
+            reason = "La moyenne des deux fréquences historiques atteint le seuil configuré."
+            quality["selection_candidates"] += 1
+        quality["fixtures_evaluated"] += 1
+        output[str(match_id)] = {
+            "match_id": str(fixture.get("match_id") or match_id),
+            "competition_slug": competition, "season": season,
+            "kickoff_utc": fixture.get("kickoff_utc"),
+            "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
             "market": "over_1_5",
-            "probability_yes_pct": probability_pct,
-            "fair_odds_estimate": round(100 / probability_pct, 3) if probability_pct > 0 else None,
-            "expected_goals": {
-                "home": round(float(lambda_home), 4),
-                "away": round(float(lambda_away), 4),
-                "total": round(float(lambda_home) + float(lambda_away), 4),
-            },
-            "samples": {"home": home_n, "away": away_n} if valid_samples else None,
-            "sample_confidence": confidence,
-            "selection_status": selection_status,
-            "selection_reason": reason,
-            "calibration_status": "not_calibrated",
-            "probability_method": "1 - exp(-(lambda_home + lambda_away)) * (1 + lambda_home + lambda_away)",
-            "history_cutoff_exclusive_utc": source.get("history_cutoff_exclusive_utc"),
+            "historical_frequency": {"home_team_home": home, "away_team_away": away,
+                                     "combined_mean_pct": combined},
+            "selection_threshold_pct": threshold, "minimum_matches_per_side": minimum,
+            "selection_status": status, "selection_reason": reason,
+            "metric_type": "historical_frequency_not_prediction_probability",
+            "calibration_status": "not_applicable_no_probability_model",
+            "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
+            "history_scope": "same_competition_same_season_strictly_before_kickoff",
         }
-
     current = (now or datetime.now(UTC)).astimezone(UTC)
     return {
-        "schema_version": 1,
-        "engine": "O15 V1",
-        "model": "independent_poisson_total_goals_v1",
+        "schema_version": 2, "engine": "O15 V1",
+        "model": "historical_same_competition_season_venue_frequency_v1",
         "market": "over_1_5",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "source": "data/processed/goal-predictions.json",
-        "selection_parameters": {
-            "minimum_probability_pct": threshold,
-            "minimum_matches_per_team": minimum_matches,
-            "status": "initial_provisional_settings",
-        },
-        "calibration_status": "not_calibrated",
-        "matches": matches,
-        "quality": counts,
+        "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
+        "selection_parameters": {"minimum_frequency_pct": threshold,
+                                 "minimum_matches_per_team": minimum,
+                                 "aggregation": "simple_mean_home_venue_and_away_venue_frequencies"},
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "matches": output, "quality": quality,
     }
 
 
 def write_o15_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     base = Path(root)
-    source = _read_json(base / "data/processed/goal-predictions.json")
-    config = _read_json(base / "config/o15-v1.json") or DEFAULT_CONFIG
-    payload = build_o15_predictions(source, config, now)
+    fixtures = _read_json(base / "data/processed/goal-predictions.json", {})
+    config = _read_json(base / "config/o15-v1.json", DEFAULT_CONFIG)
+    history, history_quality = _load_historical_matches(base / "data/processed/matches")
+    payload = build_o15_predictions(fixtures, history, config, now)
+    payload["history_quality"] = history_quality
     output = base / "data/processed/o15-v1-predictions.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -190,13 +218,9 @@ def write_o15_predictions(root: Path = ROOT, now: datetime | None = None) -> dic
 
 def main() -> None:
     payload = write_o15_predictions()
-    quality = payload["quality"]
-    print(
-        f"O15 V1 : {quality['selection_candidates']} candidats, "
-        f"{quality['probabilities_available']} probabilités, "
-        f"{quality['insufficient_history']} historiques insuffisants. "
-        "Probabilités non calibrées."
-    )
+    q = payload["quality"]
+    print(f"O15 V1 : {q['selection_candidates']} candidats, {q['fixtures_evaluated']} matchs évalués, "
+          f"{q['insufficient_history']} historiques insuffisants. Fréquences historiques, sans Poisson.")
 
 
 if __name__ == "__main__":
