@@ -8,16 +8,22 @@ def frequency(pct, matches=10):
     return {"matches": matches, "count": round(pct * matches / 100), "percentage": pct}
 
 
-def test_v1_1_requires_both_teams_at_85_percent_and_includes_boundary():
+def test_v1_1_market_specific_thresholds_and_inclusive_boundaries():
     market = {"home_frequency": frequency(85), "away_frequency": frequency(90)}
-    assert _market_v1_1(market)["status"] == "yes"
-    market["away_frequency"] = frequency(84)
-    assert _market_v1_1(market)["status"] == "no"
+    assert _market_v1_1(market, 85)["status"] == "yes"
+    market["home_frequency"] = frequency(75)
+    market["away_frequency"] = frequency(75)
+    assert _market_v1_1(market, 75)["status"] == "yes"
+    market["away_frequency"] = frequency(70)
+    assert _market_v1_1(market, 75)["status"] == "no"
+    market["home_frequency"] = frequency(65)
+    market["away_frequency"] = frequency(65)
+    assert _market_v1_1(market, 65)["status"] == "yes"
 
 
 def test_v1_1_requires_minimum_sample_and_preserves_source_frequencies():
     market = {"home_frequency": frequency(100, 1), "away_frequency": frequency(100, 10)}
-    assert _market_v1_1(market)["status"] == "unavailable"
+    assert _market_v1_1(market, 85)["status"] == "unavailable"
     market = {"home_frequency": frequency(90), "away_frequency": frequency(85)}
     result = _market_v1_1(market)
     assert result["status"] == "yes"
