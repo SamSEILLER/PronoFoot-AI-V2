@@ -407,7 +407,8 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
         "archives": audit,
         "metrics_by_engine_market": summaries,
         "common_eligible_match_ids_all_engines": common_ids,
-        "common_match_count_all_engines": len(common_ids),\n        "matched_metrics_by_market": matched_by_market,
+        "common_match_count_all_engines": len(common_ids),
+        "matched_metrics_by_market": matched_by_market,
         "notes": [
             "Structural audit and preliminary retrospective evaluation; not a betting-value analysis.",
             "V1 and V1.1 are categorical frequency/threshold systems, not calibrated probability forecasts.",
