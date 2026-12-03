@@ -147,10 +147,18 @@ def test_btts_hybrid_selection_rules_and_strict_90_boundary():
 
 
 def test_btts_does_not_select_by_combined_mean_alone():
-    result = build_btts_predictions(_fixture(), _history(),
+    rows = _history()
+    for row in rows:
+        if row["home_team_id"] == "H":
+            row["home_score"] = 1
+        if row["away_team_id"] == "A":
+            row["away_score"] = 1 if row["match_id"] in {"a0", "a1"} else 0
+    result = build_btts_predictions(_fixture(), rows,
         {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
-    assert row["historical_frequency"]["combined_mean_pct"] == 60
+    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 100
+    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 40
+    assert row["historical_frequency"]["combined_mean_pct"] == 70
     assert row["selection_status"] == "below_threshold"
 
 
