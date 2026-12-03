@@ -1,0 +1,73 @@
+import json
+from datetime import UTC, datetime
+
+from pronofoot.o15_v2_validation import build_validation
+
+
+def _match(mid, day, home, away, hs, aws):
+    return {
+        "match_id": mid, "competition_slug": "test", "season": "2025/2026",
+        "kickoff_utc": f"2025-08-{day:02d}T12:00:00Z", "status": "finished",
+        "home_team_id": home, "away_team_id": away, "home_team": home,
+        "away_team": away, "home_score": hs, "away_score": aws,
+    }
+
+
+def _write_fixture_data(tmp_path, rows):
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data/processed/matches").mkdir(parents=True)
+    (tmp_path / "config/competitions.json").write_text(json.dumps({
+        "competitions": [{"slug": "test"}]
+    }))
+    (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(rows))
+
+
+def _history():
+    return [
+        _match("m1", 1, "h", "x1", 2, 0),
+        _match("m2", 2, "x2", "a", 0, 1),
+        _match("m3", 3, "h", "x3", 1, 0),
+        _match("m4", 4, "x4", "a", 0, 1),
+        _match("m5", 5, "x5", "x6", 2, 1),
+        _match("m6", 6, "x7", "x8", 1, 1),
+        _match("m7", 7, "x9", "x10", 2, 0),
+        _match("m8", 8, "h", "x11", 1, 0),
+        _match("m9", 9, "x12", "a", 0, 1),
+    ]
+
+
+def test_walk_forward_validation_excludes_current_and_future_results(tmp_path):
+    rows = _history() + [_match("target", 10, "h", "a", 1, 1)]
+    _write_fixture_data(tmp_path, rows)
+    report = build_validation(tmp_path, datetime(2026, 1, 1, tzinfo=UTC))
+    target = next(r for r in report["records"] if r["match_id"] == "target")
+    assert target["home_venue_samples"] == 3
+    assert target["away_venue_samples"] == 3
+    assert target["actual_yes"] is True
+    assert report["coverage"]["strict_prior_cutoff"] is True
+    assert report["all_period"]["probability_metrics"]["sample_count"] >= 1
+
+
+def test_walk_forward_validation_batches_same_kickoff_without_leakage(tmp_path):
+    rows = _history() + [
+        _match("same-a", 10, "h", "x13", 1, 0),
+        _match("same-b", 10, "x14", "a", 0, 1),
+    ]
+    _write_fixture_data(tmp_path, rows)
+    report = build_validation(tmp_path, datetime(2026, 1, 1, tzinfo=UTC))
+    same_a = next(r for r in report["records"] if r["match_id"] == "same-a")
+    same_b = next(r for r in report["records"] if r["match_id"] == "same-b")
+    assert same_a["home_venue_samples"] == 3
+    assert same_b["away_venue_samples"] == 3
+    assert same_a["lambda_home"] == same_b["lambda_home"]
+
+
+def test_probability_metrics_and_threshold_sweep_are_reported(tmp_path):
+    rows = _history() + [_match("target", 10, "h", "a", 1, 1)]
+    _write_fixture_data(tmp_path, rows)
+    report = build_validation(tmp_path, datetime(2026, 1, 1, tzinfo=UTC))
+    metrics = report["all_period"]
+    assert metrics["probability_metrics"]["brier_score"] is not None
+    assert metrics["probability_metrics"]["log_loss"] is not None
+    assert metrics["competition_baseline_metrics"]["sample_count"] == metrics["probability_metrics"]["sample_count"]
+    assert len(metrics["threshold_sweep"]) == 9
