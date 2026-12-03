@@ -105,7 +105,7 @@ def build_btts_predictions(
             quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
-            reason = "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies."
+            reason = f"Les conditions du seuil BTTS de {threshold:g} % ou de l'exception >90 % / >=60 % ne sont pas réunies."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
         quality["fixtures_evaluated"] += 1
