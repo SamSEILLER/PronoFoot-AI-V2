@@ -58,7 +58,14 @@ La publication centrale régénère les vues publiques à partir des données ve
 
 ## Moteurs de pronostic
 
-Les anciens moteurs de pronostic V2 et V3 ont été supprimés. Leur reconstruction est reportée ; ce dépôt conserve actuellement le socle de collecte, de normalisation, de statistiques, de données de match, de cotes, de météo et de publication.
+La reconstruction se fait désormais par marché, avec un moteur indépendant pour Over 1.5 (O15), Over 2.5 (O25) et BTTS. La première étape est O15 V1 ; les anciens moteurs ne seront retirés de l'application qu'après mise en service des trois moteurs spécialisés.
+
+- [Spécification O15 V1](docs/o15-v1.md).
+- `src/pronofoot/over_1_5_v1.py` : probabilité dédiée au marché Over 1.5 et sélection par seuil configurable.
+- `config/o15-v1.json` : seuil initial de sélection et historique minimal.
+- `data/processed/o15-v1-predictions.json` : sortie O15 V1 publiée.
+
+Les probabilités O15 V1 sont explicitement non calibrées. Le seuil initial est provisoire et ne constitue pas une garantie de réussite ou de rentabilité.
 
 ## Architecture
 
