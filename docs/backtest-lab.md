@@ -1,6 +1,6 @@
 # Phase 1 — Laboratoire de backtest
 
-**Statut : première brique implémentée — audit automatisé des archives ; exécution GitHub Actions à confirmer.**
+**Statut : audit automatisé corrigé et normalisation/évaluation initiale implémentées ; validation réelle par le prochain workflow requise.**
 
 ## 1. But
 
@@ -85,7 +85,7 @@ Les comparaisons entre moteurs doivent signaler les différences d'effectifs et 
 
 ## 5. Architecture technique proposée
 
-Le premier module `src/pronofoot/backtest_lab.py` est créé. Il réalise un audit structurel en lecture seule et produit `data/processed/backtest/archive-quality-audit.json`. Il est appelé dans le workflow quotidien après la génération V1.1. La suite du laboratoire ajoutera les évaluations et métriques. Le module doit :
+Le module `src/pronofoot/backtest_lab.py` audite les quatre archives en lecture seule, normalise les snapshots et produit les évaluations binaires par match et marché. Les sorties sont `archive-quality-audit.json`, `backtest-report.json`, `backtest-matches.json` et `backtest-predictions-by-market.json` dans `data/processed/backtest/`. Le workflow conserve désormais aussi l'archive V1.1 générée dans le dépôt privé pour rendre le backtest reproductible. Le module doit :
 - lit les archives V1, V2 et V3, ainsi que l'archive V1.1 publiée ou recopiée dans le dépôt privé par un flux contrôlé ;
 - normalise les snapshots dans un schéma commun sans écraser les champs propres à chaque moteur ;
 - construit les évaluations par match et marché ;
@@ -93,9 +93,11 @@ Le premier module `src/pronofoot/backtest_lab.py` est créé. Il réalise un aud
 - produit un JSON de rapport versionné dans `data/processed/backtest/` ;
 - peut être exécuté localement et dans GitHub Actions sans dépendre de l'interface web.
 
-Sorties envisagées :
+Sorties générées :
 - `data/processed/backtest/backtest-report.json` : agrégats, métriques, provenance, effectifs et exclusions ;
-- `data/processed/backtest/backtest-matches.json` : table normalisée par match/marché/moteur, utile pour audit ;
+- `data/processed/backtest/archive-quality-audit.json` : qualité structurelle et temporelle des archives ;
+- `data/processed/backtest/backtest-matches.json` : table normalisée par match et moteur, utile pour audit ;
+- `data/processed/backtest/backtest-predictions-by-market.json` : table normalisée par match, moteur et marché ;
 - un rapport Markdown lisible, généré à partir du JSON.
 
 Le laboratoire doit être en lecture seule vis-à-vis des archives sources.
@@ -106,7 +108,9 @@ Le laboratoire doit être en lecture seule vis-à-vis des archives sources.
 - [x] créer le module d'audit en lecture seule ;
 - [x] ajouter des tests unitaires initiaux ;
 - [x] intégrer son exécution au workflow ;
-- [ ] exécuter le workflow et examiner le premier rapport réel ;
+- [x] exécuter le workflow initial et examiner le rapport structurel ;
+- [x] distinguer les snapshots historiques V1.1 des fixtures futures sans snapshot ;
+- [ ] exécuter le workflow avec la normalisation/évaluation corrigées et contrôler les rapports ;
 - recenser le nombre de snapshots par moteur, leur période et leurs statuts ;
 - mesurer les champs manquants, doublons, scores invalides et horodatages incohérents ;
 - distinguer V3 bootstrap V2 et V3 contextualisé ;
@@ -114,10 +118,12 @@ Le laboratoire doit être en lecture seule vis-à-vis des archives sources.
 - publier un rapport de qualité avant de calculer les performances.
 
 ### Étape 2 — Normalisation et évaluations
-- créer le schéma interne commun ;
-- produire une ligne par match, moteur et marché ;
-- définir les exclusions et motifs d'exclusion ;
-- construire les ensembles propres à chaque moteur et les ensembles communs.
+- [x] créer le schéma interne commun ;
+- [x] produire une ligne par match et moteur et une ligne par match, moteur et marché ;
+- [x] définir les exclusions et motifs d'exclusion ;
+- [x] calculer les premières métriques de classification et les métriques probabilistes V2/V3 ;
+- [x] construire la liste des identifiants éligibles communs aux quatre moteurs ;
+- [ ] contrôler les effectifs réels et les métriques après exécution du workflow.
 
 ### Étape 3 — Métriques et intervalles
 - implémenter les métriques binaires ;
@@ -158,3 +164,17 @@ Le laboratoire sera considéré comme opérationnel lorsque :
 - publier des recommandations de paris ou de value sans cotes vérifiées.
 
 **Décision de méthode :** tant que le laboratoire n'a pas établi une base de comparaison fiable, aucun moteur existant ne doit être déclaré supérieur sur la seule base d'un taux de réussite brut.
+
+
+## 9. Précisions sur V1.1 et les métriques normalisées
+
+L'archive V1.1 est un flux de publication qui contient des matchs historiques et des matchs futurs. Les enregistrements futurs ont normalement `historical=false`, `snapshot_at_utc=null`, `actual=null` et un statut `pending`. Ils ne doivent pas être considérés comme 194 snapshots historiques corrompus : ils sont comptabilisés séparément comme enregistrements futurs/non historiques et exclus du backtest.
+
+Pour chaque ligne historique, l'éligibilité exige :
+- un identifiant de match ;
+- un coup d'envoi et un snapshot horodatés avec fuseau ;
+- `snapshot_at_utc < kickoff_utc` ;
+- deux scores finaux entiers et non négatifs ;
+- un statut d'évaluation terminé.
+
+Les verdicts V1/V1.1 restent catégoriels. Aucune probabilité n'est fabriquée à partir des fréquences ou des seuils. Pour V2/V3, Brier Score et Log Loss utilisent uniquement `probability_yes`, jamais `prediction_probability` qui peut représenter la probabilité du côté sélectionné et non celle du OUI. Les enregistrements V3 restent ventilés par `source_type`.
