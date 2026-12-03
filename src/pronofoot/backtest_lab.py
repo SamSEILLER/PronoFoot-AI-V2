@@ -1,10 +1,10 @@
-"""Read-only quality audit for PronoFoot prediction archives."""
+"""Read-only archive audit and normalized match/market evaluations."""
 from __future__ import annotations
 
 import json
 import math
-from collections import Counter
-from datetime import datetime
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -15,8 +15,8 @@ ARCHIVES = {
     "v3": "data/processed/prediction-history-v3-poisson.json",
 }
 MARKETS = ("over_1_5", "over_2_5", "btts")
-FINISHED = {"finished", "ft", "full_time", "fulltime", "ended", "completed",
-            "after_extra_time", "after_penalties"}
+FINISHED = {"evaluated", "finished", "ft", "full_time", "fulltime", "ended", "completed"}
+THRESHOLDS = {"over_1_5": 85, "over_2_5": 75, "btts": 65}
 
 
 def _read(path: Path) -> Any:
@@ -27,7 +27,7 @@ def _read(path: Path) -> Any:
 
 
 def _dt(value: Any) -> datetime | None:
-    if not isinstance(value, str):
+    if not isinstance(value, str) or not value.strip():
         return None
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -39,7 +39,6 @@ def _dt(value: Any) -> datetime | None:
 def _records(payload: Any) -> list[dict]:
     if not isinstance(payload, dict):
         return []
-    # V1.1 engine feed wraps records under matches; native archives use records.
     rows = payload.get("records")
     if rows is None:
         rows = payload.get("matches")
@@ -56,13 +55,14 @@ def _engine_record(record: dict, engine: str) -> dict:
 
 
 def _prediction(record: dict, engine: str) -> dict:
-    item = _engine_record(record, engine)
-    prediction = item.get("prediction")
+    prediction = _engine_record(record, engine).get("prediction")
     return prediction if isinstance(prediction, dict) else {}
 
 
 def _score(record: dict) -> tuple[Any, Any]:
-    actual = record.get("actual") if isinstance(record.get("actual"), dict) else {}
+    actual = record.get("actual")
+    if not isinstance(actual, dict):
+        return None, None
     return actual.get("home_score"), actual.get("away_score")
 
 
@@ -70,20 +70,146 @@ def _valid_score(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
 
 
-def _probability_markets(prediction: dict) -> int:
-    count = 0
-    for key in MARKETS:
-        market = prediction.get(key)
-        if not isinstance(market, dict):
-            continue
-        try:
-            yes = float(market["probability_yes"])
-            no = float(market["probability_no"])
-            if math.isfinite(yes) and math.isfinite(no) and 0 <= yes <= 100 and 0 <= no <= 100:
-                count += 1
-        except (KeyError, TypeError, ValueError, OverflowError):
-            continue
-    return count
+def _outcomes(home: int, away: int) -> dict[str, bool]:
+    return {
+        "over_1_5": home + away >= 2,
+        "over_2_5": home + away >= 3,
+        "btts": home > 0 and away > 0,
+    }
+
+
+def _yes_no(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    value = value.strip().lower()
+    if value in {"yes", "oui", "true", "1"}:
+        return "yes"
+    if value in {"no", "non", "false", "0"}:
+        return "no"
+    return None
+
+
+def _probability(market: dict) -> float | None:
+    raw = market.get("probability_yes")
+    try:
+        value = float(raw)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return value if math.isfinite(value) and 0 <= value <= 100 else None
+
+
+def _normalise_record(record: dict, engine: str) -> tuple[dict, list[dict]]:
+    item = _engine_record(record, engine)
+    kickoff = _dt(record.get("kickoff_utc"))
+    snapshot = _dt(item.get("snapshot_at_utc") or record.get("snapshot_at_utc"))
+    home_score, away_score = _score(record)
+    valid_score = _valid_score(home_score) and _valid_score(away_score)
+    status = str(item.get("evaluation_status") or record.get("evaluation_status") or "").lower()
+    historical = record.get("historical") is True or status in FINISHED or valid_score
+    if engine == "v1_1":
+        historical = record.get("historical") is True or status in FINISHED or valid_score
+
+    if not record.get("match_id"):
+        exclusion = "missing_match_id"
+    elif kickoff is None:
+        exclusion = "invalid_or_missing_kickoff"
+    elif snapshot is None:
+        exclusion = "missing_or_invalid_snapshot"
+    elif snapshot >= kickoff:
+        exclusion = "snapshot_not_before_kickoff"
+    elif not historical:
+        exclusion = "not_historical_snapshot"
+    elif not valid_score:
+        exclusion = "missing_or_invalid_final_score"
+    elif status and status not in FINISHED:
+        exclusion = "evaluation_status_not_finished"
+    else:
+        exclusion = None
+
+    match = {
+        "match_id": str(record.get("match_id") or ""),
+        "engine": engine,
+        "competition": record.get("competition") or record.get("competition_slug"),
+        "season": record.get("season"),
+        "kickoff_utc": record.get("kickoff_utc"),
+        "snapshot_at_utc": item.get("snapshot_at_utc") or record.get("snapshot_at_utc"),
+        "snapshot_stage": item.get("snapshot_stage") or record.get("snapshot_stage"),
+        "home_team": record.get("home_team"),
+        "away_team": record.get("away_team"),
+        "source_type": record.get("source_type"),
+        "evaluation_status": status or None,
+        "actual": {"home_score": home_score, "away_score": away_score} if valid_score else None,
+        "historical": historical,
+        "eligible_for_backtest": exclusion is None,
+        "exclusion_reason": exclusion,
+    }
+    outcomes = _outcomes(home_score, away_score) if valid_score else {}
+    rows = []
+    predictions = _prediction(record, engine)
+    for market in MARKETS:
+        raw = predictions.get(market)
+        raw = raw if isinstance(raw, dict) else {}
+        verdict = _yes_no(raw.get("status") or raw.get("prediction"))
+        probability = _probability(raw) if engine in {"v2", "v3"} else None
+        # The selection verdict and the probability are kept separate.
+        # For V2/V3 the binary forecast is derived from the explicit prediction field,
+        # not from prediction_probability (which can refer to the selected side).
+        if verdict is None and probability is not None:
+            verdict = _yes_no(raw.get("prediction"))
+        rows.append({
+            **{k: match[k] for k in ("match_id", "engine", "competition", "season",
+                "kickoff_utc", "snapshot_at_utc", "eligible_for_backtest", "exclusion_reason")},
+            "market": market,
+            "forecast_yes_probability_pct": probability,
+            "forecast_verdict": verdict,
+            "actual_yes": outcomes.get(market),
+            "correct": (verdict == ("yes" if outcomes[market] else "no"))
+                if exclusion is None and verdict is not None else None,
+            "threshold": raw.get("threshold"),
+            "source_calibration_status": item.get("calibration_status") or record.get("calibration_status"),
+            "source_type": record.get("source_type"),
+        })
+    return match, rows
+
+
+def _wilson(successes: int, total: int, z: float = 1.959963984540054) -> list[float] | None:
+    if total == 0:
+        return None
+    p = successes / total
+    den = 1 + z * z / total
+    center = (p + z * z / (2 * total)) / den
+    margin = z * math.sqrt((p * (1 - p) / total) + z * z / (4 * total * total)) / den
+    return [round(max(0.0, center - margin), 4), round(min(1.0, center + margin), 4)]
+
+
+def _metrics(rows: list[dict]) -> dict:
+    eligible = [r for r in rows if r["eligible_for_backtest"] and r["correct"] is not None]
+    tp = sum(r["forecast_verdict"] == "yes" and r["actual_yes"] for r in eligible)
+    tn = sum(r["forecast_verdict"] == "no" and not r["actual_yes"] for r in eligible)
+    fp = sum(r["forecast_verdict"] == "yes" and not r["actual_yes"] for r in eligible)
+    fn = sum(r["forecast_verdict"] == "no" and r["actual_yes"] for r in eligible)
+    n = len(eligible)
+    prob_rows = [r for r in eligible if r["forecast_yes_probability_pct"] is not None]
+    brier = None
+    log_loss = None
+    if prob_rows:
+        ps = [min(1 - 1e-15, max(1e-15, r["forecast_yes_probability_pct"] / 100)) for r in prob_rows]
+        ys = [1.0 if r["actual_yes"] else 0.0 for r in prob_rows]
+        brier = round(sum((p-y)**2 for p, y in zip(ps, ys)) / len(ps), 6)
+        log_loss = round(-sum(y*math.log(p)+(1-y)*math.log(1-p) for p, y in zip(ps, ys)) / len(ps), 6)
+    return {
+        "eligible_predictions": n,
+        "excluded_predictions": len(rows) - n,
+        "accuracy": round((tp + tn) / n, 4) if n else None,
+        "accuracy_wilson_95": _wilson(tp + tn, n),
+        "confusion": {"tp": tp, "tn": tn, "fp": fp, "fn": fn},
+        "precision": round(tp / (tp + fp), 4) if tp + fp else None,
+        "recall": round(tp / (tp + fn), 4) if tp + fn else None,
+        "specificity": round(tn / (tn + fp), 4) if tn + fp else None,
+        "probability_sample": len(prob_rows),
+        "brier_score": brier,
+        "log_loss": log_loss,
+    }
 
 
 def audit_archive(path: Path, engine: str) -> dict:
@@ -97,107 +223,159 @@ def audit_archive(path: Path, engine: str) -> dict:
     duplicates = sorted(key for key, count in id_counts.items() if count > 1)
     counters = Counter()
     market_counts = {market: Counter() for market in MARKETS}
-    snapshot_lag = []
-    v3_provenance = Counter()
+    lag = []
+    provenance = Counter()
     for record in records:
-        kickoff = _dt(record.get("kickoff_utc"))
         item = _engine_record(record, engine)
+        kickoff = _dt(record.get("kickoff_utc"))
         snapshot = _dt(item.get("snapshot_at_utc") or record.get("snapshot_at_utc"))
+        hs, aws = _score(record)
+        status = str(item.get("evaluation_status") or record.get("evaluation_status") or "").lower()
+        historical = record.get("historical") is True or status in FINISHED or (_valid_score(hs) and _valid_score(aws))
         if not str(record.get("match_id") or "").strip():
             counters["missing_match_id"] += 1
         if kickoff is None:
             counters["invalid_or_missing_kickoff"] += 1
         if snapshot is None:
-            counters["invalid_or_missing_snapshot_time"] += 1
+            counters["missing_snapshot_time"] += 1
+        elif kickoff is not None and snapshot >= kickoff:
+            counters["snapshot_not_before_kickoff"] += 1
         elif kickoff is not None:
-            if snapshot >= kickoff:
-                counters["snapshot_not_before_kickoff"] += 1
-            else:
-                snapshot_lag.append((kickoff - snapshot).total_seconds() / 3600)
-        hs, aws = _score(record)
+            lag.append((kickoff - snapshot).total_seconds() / 3600)
+        if not historical:
+            counters["non_historical_or_future_record"] += 1
         if _valid_score(hs) and _valid_score(aws):
             counters["valid_final_score"] += 1
         else:
             counters["missing_or_invalid_final_score"] += 1
-        status = str(record.get("evaluation_status") or "").strip().lower()
-        if status == "evaluated":
-            counters["evaluation_status_evaluated"] += 1
+        if status in FINISHED:
+            counters["evaluation_status_finished"] += 1
         elif status == "pending":
             counters["evaluation_status_pending"] += 1
         else:
             counters["evaluation_status_other_or_missing"] += 1
         if engine == "v3":
-            v3_provenance[str(record.get("source_type") or "unspecified")] += 1
-        prediction = _prediction(record, engine)
+            provenance[str(record.get("source_type") or "unspecified")] += 1
         for market in MARKETS:
-            item_market = prediction.get(market)
-            if not isinstance(item_market, dict):
+            raw = _prediction(record, engine).get(market)
+            if not isinstance(raw, dict):
                 market_counts[market]["missing"] += 1
                 continue
             market_counts[market]["present"] += 1
-            if engine in {"v2", "v3"} and (
-                "probability_yes" in item_market or "probability_no" in item_market
-            ):
-                try:
-                    yes, no = float(item_market["probability_yes"]), float(item_market["probability_no"])
-                    if math.isfinite(yes) and math.isfinite(no) and 0 <= yes <= 100 and 0 <= no <= 100:
-                        market_counts[market]["valid_probability"] += 1
-                    else:
-                        market_counts[market]["invalid_probability"] += 1
-                except (KeyError, TypeError, ValueError, OverflowError):
-                    market_counts[market]["invalid_probability"] += 1
-            elif engine in {"v1", "v1_1"}:
-                market_counts[market]["frequency_based"] += 1
+            if engine in {"v1", "v1_1"}:
+                market_counts[market]["verdict_available"] += int(_yes_no(raw.get("status")) is not None)
+                market_counts[market]["descriptive_frequency"] += int(
+                    isinstance(raw.get("home_frequency"), dict) and isinstance(raw.get("away_frequency"), dict))
+            else:
+                market_counts[market]["valid_probability"] += int(_probability(raw) is not None)
+                market_counts[market]["verdict_available"] += int(_yes_no(raw.get("prediction")) is not None)
+    eligible = sum(1 for r in records if _normalise_record(r, engine)[0]["eligible_for_backtest"])
     return {
         "engine": engine, "path": str(path), "exists": True, "readable": True,
         "schema_version": payload.get("schema_version"),
         "generated_at_utc": payload.get("generated_at_utc"),
         "records": len(records), "unique_match_ids": len(id_counts),
-        "duplicate_match_ids": duplicates, "duplicate_record_count": sum(id_counts.values()) - len(id_counts),
+        "missing_match_ids": counters.get("missing_match_id", 0),
+        "duplicate_match_ids": duplicates,
+        "duplicate_record_count": sum(id_counts.values()) - len(id_counts),
         "counters": dict(counters),
+        "historical_records": counters.get("valid_final_score", 0) + counters.get("missing_or_invalid_final_score", 0) - counters.get("non_historical_or_future_record", 0),
+        "eligible_match_records": eligible,
         "markets": {key: dict(value) for key, value in market_counts.items()},
         "snapshot_lag_hours": {
-            "count": len(snapshot_lag),
-            "mean": round(sum(snapshot_lag) / len(snapshot_lag), 2) if snapshot_lag else None,
-            "min": round(min(snapshot_lag), 2) if snapshot_lag else None,
-            "max": round(max(snapshot_lag), 2) if snapshot_lag else None,
+            "count": len(lag),
+            "mean": round(sum(lag) / len(lag), 2) if lag else None,
+            "min": round(min(lag), 2) if lag else None,
+            "max": round(max(lag), 2) if lag else None,
         },
-        "v3_source_provenance": dict(v3_provenance),
-        "probability_market_count": _probability_markets(
-            _prediction(records[0], engine)) if records else 0,
+        "source_provenance": dict(provenance),
     }
 
 
-def build_audit(root: Path | str, generated_at_utc: str | None = None) -> dict:
+def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tuple[dict, dict, dict]:
     base = Path(root)
-    results = {}
+    audit = {}
+    normalized_matches = []
+    normalized_markets = []
     for engine, relative in ARCHIVES.items():
-        results[engine] = audit_archive(base / relative, engine)
-    return {
-        "schema_version": 1,
-        "report_type": "prediction_archive_quality_audit",
-        "generated_at_utc": generated_at_utc or datetime.now().astimezone().isoformat(),
+        path = base / relative
+        payload = _read(path)
+        if payload is None:
+            audit[engine] = audit_archive(path, engine)
+            continue
+        records = _records(payload)
+        audit[engine] = audit_archive(path, engine)
+        for record in records:
+            match, rows = _normalise_record(record, engine)
+            normalized_matches.append(match)
+            normalized_markets.extend(rows)
+
+    grouped: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    for row in normalized_markets:
+        grouped[(row["engine"], row["market"], row["source_type"] or "all")].append(row)
+    summaries = {
+        f"{engine}:{market}:{source}": _metrics(rows)
+        for (engine, market, source), rows in grouped.items()
+    }
+    # Matched comparison set: only match IDs present and eligible in every engine.
+    eligible_ids = {
+        engine: {r["match_id"] for r in normalized_matches
+                 if r["engine"] == engine and r["eligible_for_backtest"]}
+        for engine in ARCHIVES
+    }
+    common_ids = sorted(set.intersection(*(ids for ids in eligible_ids.values()))) if eligible_ids else []
+    report = {
+        "schema_version": 2,
+        "report_type": "prediction_archive_audit_and_backtest",
+        "generated_at_utc": generated_at_utc or datetime.now(timezone.utc).isoformat(),
         "read_only": True,
-        "archives": results,
+        "archives": audit,
+        "metrics_by_engine_market": summaries,
+        "common_eligible_match_ids_all_engines": common_ids,
+        "common_match_count_all_engines": len(common_ids),
         "notes": [
-            "This is a structural and data-quality audit, not a performance backtest.",
-            "V1 and V1.1 are frequency/threshold systems, not calibrated probability forecasts.",
-            "V1.1 records are expected in the V1.1 engine feed with matches[].engines.v1_1.",
-            "V3 provenance must be reviewed before pooling bootstrap V2 records with contextual V3 snapshots.",
+            "Structural audit and preliminary retrospective evaluation; not a betting-value analysis.",
+            "V1 and V1.1 are categorical frequency/threshold systems, not calibrated probability forecasts.",
+            "V1.1 future records without a stored pre-match snapshot are counted but excluded from historical backtest rows.",
+            "Only records with a verified pre-kickoff snapshot, valid final score, and finished evaluation status enter accuracy metrics.",
+            "V2/V3 Brier and Log Loss use probability_yes only; prediction_probability is intentionally ignored.",
+            "V3 bootstrap and live contextual records are separated by source_type.",
         ],
     }
+    matches_output = {
+        "schema_version": 1,
+        "generated_at_utc": report["generated_at_utc"],
+        "description": "One row per archived match and engine, with explicit eligibility and exclusion reason.",
+        "matches": normalized_matches,
+    }
+    markets_output = {
+        "schema_version": 1,
+        "generated_at_utc": report["generated_at_utc"],
+        "description": "One row per match, engine and market; no probabilities are fabricated for V1/V1.1.",
+        "predictions": normalized_markets,
+    }
+    return report, matches_output, markets_output
 
 
 def main() -> None:
     from pronofoot.status import ROOT
-    output = ROOT / "data/processed/backtest/archive-quality-audit.json"
-    report = build_audit(ROOT)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output_dir = ROOT / "data/processed/backtest"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report, matches, markets = build_outputs(ROOT)
+    (output_dir / "archive-quality-audit.json").write_text(
+        json.dumps({"schema_version": report["schema_version"], "archives": report["archives"],
+                    "generated_at_utc": report["generated_at_utc"], "read_only": True}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8")
+    (output_dir / "backtest-report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "backtest-matches.json").write_text(
+        json.dumps(matches, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "backtest-predictions-by-market.json").write_text(
+        json.dumps(markets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Audit archives : " + ", ".join(
-        f"{name}={item.get('records', 0)}" for name, item in report["archives"].items()
-    ))
-    print(f"Rapport : {output}")
+        f"{name}={item.get('records', 0)} (éligibles={item.get('eligible_match_records', 0)})"
+        for name, item in report["archives"].items()))
+    print(f"Rapports : {output_dir}")
 
 
 if __name__ == "__main__":
