@@ -18,13 +18,13 @@ def _fixture():
 
 def _history():
     rows = []
-    # Home: 3/5 BTTS at home = 60% (0-0 and 1-0 are not BTTS).
+    # Home team scores in 4/5 home matches = 80%, including 3-0.
     for i, scores in enumerate([(2, 1), (1, 1), (3, 0), (1, 2), (0, 0)]):
         rows.append({"match_id": f"h{i}", "competition_slug": "league", "season": "2026/2027",
                      "kickoff_utc": f"2026-09-{10+i:02d}T12:00:00Z", "status": "finished",
                      "home_team_id": "H", "away_team_id": f"X{i}",
                      "home_score": scores[0], "away_score": scores[1]})
-    # Away: 3/5 BTTS away = 60%. (1-0 is not BTTS.)
+    # Away team scores in 4/5 away matches = 80%, including 0-2.
     for i, scores in enumerate([(1, 1), (2, 1), (0, 2), (1, 0), (1, 3)]):
         rows.append({"match_id": f"a{i}", "competition_slug": "league", "season": "2026/2027",
                      "kickoff_utc": f"2026-10-{10+i:02d}T12:00:00Z", "status": "finished",
@@ -33,15 +33,17 @@ def _history():
     return rows
 
 
-def test_btts_uses_both_teams_scoring_not_total_goals():
+def test_team_scoring_counts_only_the_team_being_evaluated():
     result = build_btts_predictions(_fixture(), _history(),
         {"selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 5}},
         datetime(2026, 12, 3, tzinfo=UTC))
     row = result["matches"]["future"]
-    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 60
-    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
-    assert row["historical_frequency"]["combined_mean_pct"] == 60
-    assert row["selection_status"] == "below_threshold"
+    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
+    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 80
+    assert row["historical_frequency"]["combined_mean_pct"] == 80
+    assert row["selection_status"] == "candidate"
+    assert row["historical_frequency"]["home_team_home"]["team_scored_count"] == 4
+    assert row["historical_frequency"]["away_team_away"]["team_scored_count"] == 4
     assert row["metric_type"] == "historical_frequency_not_prediction_probability"
     assert "probability_yes_pct" not in row
     assert "fair_odds_estimate" not in row
@@ -60,7 +62,7 @@ def test_btts_strictly_excludes_same_kickoff_and_later_matches():
     freq = _side_frequency(rows, "league", "2026/2027", "H", "home",
                            datetime.fromisoformat(CUTOFF.replace("Z", "+00:00")))
     assert freq["matches_count"] == 5
-    assert freq["btts_yes_count"] == 3
+    assert freq["team_scored_count"] == 4
     assert freq["frequency_pct"] == 60
 
 
