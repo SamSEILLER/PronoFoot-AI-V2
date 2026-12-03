@@ -11,9 +11,9 @@ from pronofoot.status import ROOT
 
 DEFAULT_CONFIG = {
     "schema_version": 1,
-    "engine": "BTTS V1",
-    "market": "btts",
-    "model": "historical_same_competition_season_venue_frequency_v1",
+    "engine": "BTTS V1 · équipe marque",
+    "market": "team_to_score",
+    "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
     "selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 2},
 }
 
@@ -35,7 +35,7 @@ def _side_frequency(
     history: list[dict[str, Any]], competition: str, season: str, team_id: str,
     venue: str, cutoff: datetime,
 ) -> dict[str, Any]:
-    played = btts = 0
+    played = scored = 0
     for row in history:
         if row.get("competition_slug") != competition or row.get("season") != season:
             continue
@@ -49,11 +49,12 @@ def _side_frequency(
         if not relevant:
             continue
         played += 1
-        if int(row["home_score"]) >= 1 and int(row["away_score"]) >= 1:
-            btts += 1
+        team_goals = int(row["home_score"] if venue == "home" else row["away_score"])
+        if team_goals >= 1:
+            scored += 1
     return {
-        "venue": venue, "btts_yes_count": btts, "matches_count": played,
-        "frequency_pct": round(btts * 100 / played, 2) if played else None,
+        "venue": venue, "team_scored_count": scored, "matches_count": played,
+        "frequency_pct": round(scored * 100 / played, 2) if played else None,
     }
 
 
@@ -114,7 +115,7 @@ def build_btts_predictions(
             "competition_slug": competition, "season": season,
             "kickoff_utc": fixture.get("kickoff_utc"),
             "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
-            "market": "btts",
+            "market": "team_to_score",
             "historical_frequency": {"home_team_home": home, "away_team_away": away,
                                      "combined_mean_pct": combined},
             "selection_threshold_pct": threshold, "minimum_matches_per_side": minimum,
@@ -128,8 +129,8 @@ def build_btts_predictions(
     current = (now or datetime.now(UTC)).astimezone(UTC)
     return {
         "schema_version": 1, "engine": "BTTS V1",
-        "model": "historical_same_competition_season_venue_frequency_v1",
-        "market": "btts",
+        "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
+        "market": "team_to_score",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
         "selection_parameters": {
