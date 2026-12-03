@@ -7,6 +7,9 @@ on:
     paths:
       - .github/workflows/publish-site-status.yml
       - src/pronofoot/over_under_model_v2.py
+      - src/pronofoot/over_1_5_v1.py
+      - config/o15-v1.json
+      - tests/test_over_1_5_v1.py
       - src/pronofoot/prediction_history_v2_poisson.py
       - data/processed/prediction-history-v2-poisson.json
       - data/processed/prediction-history-v3-poisson.json
@@ -70,6 +73,8 @@ jobs:
           python -m pronofoot.match_history
           python -m pronofoot.season_stats
           python -m pronofoot.goal_model
+          python -m pytest -q tests/test_over_1_5_v1.py
+          python -m pronofoot.over_1_5_v1
           python -m pronofoot.over_under_model_v2
           # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
           test -s data/processed/prediction-history-v2-poisson.json
@@ -162,6 +167,7 @@ jobs:
           test -s data/processed/head-to-head.json
           test -s data/processed/season-goals.json
           test -s data/processed/goal-predictions.json
+          test -s data/processed/o15-v1-predictions.json
           test -s data/processed/over-under-v2-predictions.json
           test -s data/processed/odds_latest.json
           python - <<'PY'
@@ -225,6 +231,7 @@ jobs:
           cp data/processed/weather.json public-site/data/weather.json
           cp data/processed/season-goals.json public-site/data/season-goals.json
           cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
+          cp data/processed/o15-v1-predictions.json public-site/data/o15-v1-predictions.json
           cp data/processed/over-under-v2-predictions.json public-site/data/over-under-v2-predictions.json
           cp data/processed/prediction-history-v2-poisson.json public-site/data/prediction-history-v2-poisson.json
           if [ -s data/processed/prediction-history-v3-poisson.json ]; then cp data/processed/prediction-history-v3-poisson.json public-site/data/prediction-history-v3-poisson.json; fi
@@ -297,7 +304,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/backtest/archive-quality-audit.json data/backtest/backtest-report.json data/backtest/backtest-matches.json data/backtest/backtest-predictions-by-market.json data/backtest/backtest-version-history.json
-          git add data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json data/compositions.json data/player-availability.json
+          git add data/o15-v1-predictions.json data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json data/compositions.json data/player-availability.json
           [ ! -e data/prediction-history-v3-poisson.json ] || git add data/prediction-history-v3-poisson.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
           if [ -f data/match-analytics-manifest.json ]; then git add data/match-analytics-manifest.json data/match-analytics/; fi
