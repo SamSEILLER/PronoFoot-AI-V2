@@ -45,7 +45,7 @@ def test_over_1_5_probability_rejects_invalid_lambdas():
 def test_o15_candidate_uses_market_specific_threshold_and_sample_gate():
     result = build_o15_predictions(
         _source(),
-        {"selection": {"minimum_probability_pct": 70, "minimum_matches_per_team": 5}},
+        {"selection": {"minimum_probability_pct": 60, "minimum_matches_per_team": 5}},
         datetime(2026, 12, 3, tzinfo=UTC),
     )
     row = result["matches"]["m1"]
