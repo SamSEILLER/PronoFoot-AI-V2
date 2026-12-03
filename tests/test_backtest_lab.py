@@ -155,3 +155,57 @@ def test_probability_rejects_booleans_and_numeric_strings(tmp_path):
     _, _, markets = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
     rows = [r for r in markets["predictions"] if r["engine"] == "v2" and r["market"] == "over_1_5"]
     assert all(r["forecast_yes_probability_pct"] is None for r in rows)
+
+
+
+def test_matched_metrics_compare_engines_on_identical_market_samples(tmp_path):
+    base = {
+        "match_id": "shared", "kickoff_utc": "2026-01-02T12:00:00Z",
+        "snapshot_at_utc": "2026-01-01T12:00:00Z",
+        "actual": {"home_score": 2, "away_score": 1},
+        "evaluation_status": "evaluated",
+    }
+    v1 = {**base, "prediction": {m: {"status": "yes"} for m in ("over_1_5", "over_2_5", "btts")}}
+    v1_1 = {**base, "engines": {"v1_1": {"snapshot_at_utc": base["snapshot_at_utc"],
+        "evaluation_status": "evaluated", "prediction": {
+            m: {"status": "yes"} for m in ("over_1_5", "over_2_5", "btts")}}}}
+    v2 = {**base, "prediction": {m: {"probability_yes": 80, "prediction": "OUI"}
+        for m in ("over_1_5", "over_2_5", "btts")}}
+    v3 = {**base, "source_type": "live", "prediction": {
+        m: {"probability_yes": 70, "prediction": "OUI"}
+        for m in ("over_1_5", "over_2_5", "btts")}}
+    _write(tmp_path / ARCHIVES["v1"], {"records": [v1]})
+    _write(tmp_path / ARCHIVES["v1_1"], {"matches": [v1_1]})
+    _write(tmp_path / ARCHIVES["v2"], {"records": [v2]})
+    _write(tmp_path / ARCHIVES["v3"], {"records": [v3]})
+
+    report, _, _ = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    paired = report["matched_metrics_by_market"]["over_1_5"]
+    assert paired["common_outcome_match_count"] == 1
+    assert paired["common_verdict_match_count"] == 1
+    assert paired["metrics_by_engine_on_common_verdict_sample"]["v1"]["eligible_predictions"] == 1
+    assert paired["metrics_by_engine_on_common_verdict_sample"]["v1_1"]["accuracy"] == 1.0
+    assert paired["common_probability_match_count_v2_v3"] == 1
+    assert paired["probability_metrics_v2_v3_on_common_probability_sample"]["v2"]["probability_sample"] == 1
+
+
+def test_matched_metrics_exclude_engine_with_missing_market_verdict(tmp_path):
+    base = {
+        "match_id": "shared", "kickoff_utc": "2026-01-02T12:00:00Z",
+        "snapshot_at_utc": "2026-01-01T12:00:00Z",
+        "actual": {"home_score": 2, "away_score": 1},
+        "evaluation_status": "evaluated",
+    }
+    _write(tmp_path / ARCHIVES["v1"], {"records": [{**base, "prediction": {
+        "over_1_5": {"status": "yes"}}}]})
+    _write(tmp_path / ARCHIVES["v1_1"], {"matches": [{**base, "engines": {"v1_1": {
+        "snapshot_at_utc": base["snapshot_at_utc"], "evaluation_status": "evaluated",
+        "prediction": {"over_1_5": {"status": "yes"}}}}}]})
+    _write(tmp_path / ARCHIVES["v2"], {"records": [{**base, "prediction": {
+        "over_1_5": {"probability_yes": 80, "prediction": "OUI"}}}]})
+    _write(tmp_path / ARCHIVES["v3"], {"records": [{**base, "prediction": {
+        "over_1_5": {"probability_yes": 70}}}]})
+    report, _, _ = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
+    paired = report["matched_metrics_by_market"]["over_1_5"]
+    assert paired["common_outcome_match_count"] == 1
+    assert paired["common_verdict_match_count"] == 0
