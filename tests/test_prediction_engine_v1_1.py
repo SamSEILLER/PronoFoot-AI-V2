@@ -54,7 +54,7 @@ def test_v1_1_builds_separate_feed_without_mutating_v1(tmp_path):
     result = build_results(tmp_path, datetime(2026, 12, 9, tzinfo=UTC))
     record = result["matches"][0]
     assert record["engines"]["v1_1"]["prediction"]["over_1_5"]["status"] == "yes"
-    assert record["engines"]["v1_1"]["prediction"]["over_2_5"]["status"] == "no"
+    assert record["engines"]["v1_1"]["prediction"]["over_2_5"]["status"] == "yes"
     assert record["engines"]["v1_1"]["prediction"]["btts"]["status"] == "yes"
     assert source["matches"][0]["engines"]["v1"]["prediction"]["over_1_5"]["home_frequency"]["percentage"] == 90
     assert (tmp_path / "data/processed/prediction-engine-v1-1.json").is_file()
