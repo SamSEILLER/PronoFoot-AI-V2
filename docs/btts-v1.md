@@ -28,7 +28,7 @@ La moyenne arithmétique des deux fréquences est conservée à titre informatif
 - Règle normale : les deux fréquences (recevant à domicile et visiteur à l'extérieur) doivent atteindre au moins 70 %.
 - Exception : si l'une dépasse strictement 90 %, l'autre doit être au moins égale à 60 %.
 - Une fréquence égale à 90 % ne déclenche pas l'exception.
-- Minimum : 2 matchs historiques admissibles de chaque côté. Maximum : 10 matchs les plus récents par côté. En dessous de 2, le match est classé `insufficient_history`.
+**Minimum : 2 matchs par équipe ; maximum : 10 matchs par équipe.**
 
 ## Périmètre et chronologie
 
