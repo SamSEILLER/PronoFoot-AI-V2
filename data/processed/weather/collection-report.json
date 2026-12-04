@@ -1,19 +1,19 @@
 {
   "provider": "Open-Meteo",
-  "generated_at_utc": "2026-12-03T08:17:32.417024+00:00",
+  "generated_at_utc": "2026-12-04T02:00:35.659499+00:00",
   "status": "PARTIAL",
-  "fixtures_considered": 47,
-  "forecasts_saved": 45,
-  "http_requests": 57,
-  "http_retries": 10,
-  "j7_created": 0,
-  "j2_replaced": 34,
-  "j1_replaced": 11,
+  "fixtures_considered": 73,
+  "forecasts_saved": 71,
+  "http_requests": 71,
+  "http_retries": 0,
+  "j7_created": 11,
+  "j2_replaced": 25,
+  "j1_replaced": 35,
   "intermediate_created": 0,
-  "already_forecasted_skipped": 66,
-  "archived_to_past": 0,
-  "temporary_files_deleted": 0,
-  "unverified_stadiums": 0,
+  "already_forecasted_skipped": 41,
+  "archived_to_past": 1,
+  "temporary_files_deleted": 1,
+  "unverified_stadiums": 2,
   "unresolved_fixtures_skipped": 4,
   "unresolved_fixture_details": [
     {
@@ -42,26 +42,34 @@
     }
   ],
   "timings_seconds": {
-    "identification": 0.009,
+    "identification": 0.007,
     "localisation": 0.0,
-    "previsions_open_meteo": 202.201,
-    "archivage": 0.105,
-    "total": 202.331
+    "previsions_open_meteo": 4.557,
+    "archivage": 0.124,
+    "total": 4.704
   },
   "errors": [
     {
-      "match_id": "m_3UYsVM",
-      "stage": "J-1",
-      "status": "WEATHER_FETCH_FAILED",
-      "attempts": 4,
-      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+      "match_id": "m_3I05Uh",
+      "team": "Winner QF 3",
+      "stage": "J-7",
+      "status": "LOCATION_NOT_VERIFIED",
+      "details": {
+        "status": "unverified",
+        "reason": "team_not_in_static_registry",
+        "pitchapi_team_id": "t_2b3kJk"
+      }
     },
     {
-      "match_id": "m_1rTgKX",
-      "stage": "J-2",
-      "status": "WEATHER_FETCH_FAILED",
-      "attempts": 4,
-      "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=30)"
+      "match_id": "m_2G9EBt",
+      "team": "Winner QF 1",
+      "stage": "J-7",
+      "status": "LOCATION_NOT_VERIFIED",
+      "details": {
+        "status": "unverified",
+        "reason": "team_not_in_static_registry",
+        "pitchapi_team_id": "t_3908lg"
+      }
     }
   ]
 }
