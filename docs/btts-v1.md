@@ -1,16 +1,40 @@
-# BTTS V1 — fréquence historique des deux équipes marquent
+# BTTS V1 — fréquence historique de buts marqués par chaque équipe
+
+## Explication simple
+
+**Attention : le BTTS V1 actuel ne mesure pas le BTTS classique.** Il mesure séparément si chaque équipe marque au moins un but dans ses matchs correspondant à son lieu de jeu.
+
+Pour un match à venir :
+- pour l'équipe qui reçoit, on examine ses anciens matchs joués à domicile et on vérifie si cette équipe a marqué au moins un but ;
+- pour l'équipe visiteuse, on examine ses anciens matchs joués à l'extérieur et on vérifie si cette équipe a marqué au moins un but ;
+- le but de l'adversaire n'a aucune importance pour ce calcul.
+
+Exemples pour l'équipe évaluée : 2-0, 1-1 et 3-2 sont positifs si elle a marqué ; 0-1 et 0-0 sont négatifs si elle n'a pas marqué.
+
+## Méthode de calcul
+
+Pour chaque côté, le moteur calcule :
+
+**Fréquence de buts marqués = nombre d'anciens matchs où l'équipe a marqué au moins un but ÷ nombre total de matchs historiques admissibles × 100.**
+
+Exemple : si l'équipe a marqué dans 8 de ses 10 matchs à domicile admissibles, sa fréquence est de 80 %.
+
+La moyenne arithmétique des deux fréquences est conservée à titre informatif, mais ne suffit jamais à valider le match.
 
 ## Règle de sélection
 
-- Marché : BTTS Oui, défini par au moins un but marqué par chacune des deux équipes.
+- Marché technique : `team_to_score` (équipe évaluée marque au moins un but).
 - Seuil initial : **70 %**, indépendant des seuils O15 et O25.
-- Équipe recevante : tous les matchs terminés antérieurs joués à domicile.
-- Équipe visiteuse : tous les matchs terminés antérieurs joués à l'extérieur.
-- Périmètre strict : même compétition et même saison.
-- Les matchs au même coup d'envoi ou postérieurs sont exclus.
-- Minimum : 2 matchs pour l'équipe à domicile sur ses matchs à domicile, et 2 matchs pour l'équipe visiteuse sur ses matchs à l'extérieur.
+- Règle normale : les deux fréquences (recevant à domicile et visiteur à l'extérieur) doivent atteindre au moins 70 %.
+- Exception : si l'une dépasse strictement 90 %, l'autre doit être au moins égale à 60 %.
+- Une fréquence égale à 90 % ne déclenche pas l'exception.
+- Minimum : 2 matchs historiques admissibles de chaque côté. En dessous, le match est classé `insufficient_history`.
 
-La fréquence BTTS de chaque équipe est calculée comme le nombre de matchs où les deux équipes ont marqué divisé par le nombre de matchs admissibles. La moyenne arithmétique des deux fréquences est conservée à titre informatif, mais ne suffit jamais à valider un match. Règle normale : les deux fréquences doivent atteindre au moins 70 %. Exception : si l'une dépasse strictement 90 %, l'autre doit être au moins égale à 60 %.
+## Périmètre et chronologie
+
+Le moteur utilise **tous les matchs historiques admissibles disponibles** dans la même compétition et la même saison. Il ne se limite pas aux cinq ou dix derniers matchs.
+
+Les matchs au même coup d'envoi ou postérieurs sont exclus. Seuls les matchs terminés avec des scores valides sont pris en compte. Le périmètre est strictement limité à la même compétition et à la même saison.
 
 ## Interprétation et limites
 
@@ -24,6 +48,6 @@ Les valeurs sont des **fréquences historiques**, pas des probabilités prédict
 - Sortie : `data/processed/btts-v1-predictions.json`.
 - Commande : `python -m pronofoot.btts_v1`.
 
-Le chargement de l'historique réutilise le lecteur commun validé par O15 V1. La sortie expose les effectifs, occurrences BTTS Oui, fréquences domicile/extérieur, moyenne informative, règle appliquée et indicateurs de qualité.
+Le chargement de l'historique réutilise le lecteur commun. La sortie expose les effectifs, occurrences de buts marqués par l'équipe évaluée, fréquences domicile/extérieur, moyenne informative, règle appliquée et indicateurs de qualité.
 
 Aucune cote n'est requise ni calculée. Les critères météo, repos, absences et compositions ne sont pas injectés dans cette version.
