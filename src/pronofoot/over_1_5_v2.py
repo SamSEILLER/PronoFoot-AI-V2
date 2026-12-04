@@ -28,7 +28,6 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "selection": {"minimum_probability_pct": 70.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
-        "minimum_competition_matches": 5,
         "prior_matches": 5.0,
     },
 }
@@ -79,7 +78,6 @@ def estimate_expected_goals(
     features: dict[str, Any],
     *,
     minimum_team_venue_matches: int = 2,
-    minimum_competition_matches: int = 5,
     prior_matches: float = 5.0,
 ) -> dict[str, Any]:
     """Estimate home/away lambdas from pre-match venue rates and league baselines.
@@ -94,10 +92,6 @@ def estimate_expected_goals(
             or not isinstance(minimum_team_venue_matches, int)
             or minimum_team_venue_matches < 1):
         raise ValueError("minimum_team_venue_matches doit être un entier positif.")
-    if (isinstance(minimum_competition_matches, bool)
-            or not isinstance(minimum_competition_matches, int)
-            or minimum_competition_matches < 1):
-        raise ValueError("minimum_competition_matches doit être un entier positif.")
     if not _valid_rate(prior_matches) or prior_matches <= 0:
         raise ValueError("prior_matches doit être strictement positif.")
 
@@ -122,9 +116,6 @@ def estimate_expected_goals(
     league_n = min(league_home_n, league_away_n)
     if home_n < minimum_team_venue_matches or away_n < minimum_team_venue_matches:
         return {"status": "unavailable", "reason": "insufficient_team_venue_history",
-                "samples": {"home": home_n, "away": away_n, "competition": league_n}}
-    if league_n < minimum_competition_matches:
-        return {"status": "unavailable", "reason": "insufficient_competition_baseline",
                 "samples": {"home": home_n, "away": away_n, "competition": league_n}}
 
     baseline_home = league_home.get("goals_for_per_match")
@@ -234,14 +225,12 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
     threshold = selection.get("minimum_probability_pct", 70.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
-    minimum_competition = estimation.get("minimum_competition_matches", 5)
     prior = estimation.get("prior_matches", 5.0)
     # Validate settings before processing a potentially large fixture set.
     if not _valid_rate(threshold) or threshold > 100:
         raise ValueError("Configuration O15 V2: seuil invalide.")
     if (isinstance(minimum_team, bool) or not isinstance(minimum_team, int) or minimum_team < 1
-            or isinstance(minimum_competition, bool) or not isinstance(minimum_competition, int)
-            or minimum_competition < 1 or not _valid_rate(prior) or prior <= 0):
+            or not _valid_rate(prior) or prior <= 0):
         raise ValueError("Configuration O15 V2: paramètres d'estimation invalides.")
 
     competitions_config = _read_json(base / "config/competitions.json", {})
@@ -268,7 +257,6 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         expected = estimate_expected_goals(
             feature,
             minimum_team_venue_matches=minimum_team,
-            minimum_competition_matches=minimum_competition,
             prior_matches=float(prior),
         )
         market = predict_o15(expected, float(threshold))
@@ -296,7 +284,6 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         "selection": {"minimum_probability_pct": float(threshold)},
         "estimation": {
             "minimum_team_venue_matches": minimum_team,
-            "minimum_competition_matches": minimum_competition,
             "prior_matches": float(prior),
         },
         "calibration_status": "not_calibrated",
