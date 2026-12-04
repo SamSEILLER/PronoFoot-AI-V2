@@ -28,11 +28,11 @@ La moyenne arithmétique des deux fréquences est conservée à titre informatif
 - Règle normale : les deux fréquences (recevant à domicile et visiteur à l'extérieur) doivent atteindre au moins 70 %.
 - Exception : si l'une dépasse strictement 90 %, l'autre doit être au moins égale à 60 %.
 - Une fréquence égale à 90 % ne déclenche pas l'exception.
-- Minimum : 2 matchs historiques admissibles de chaque côté. En dessous, le match est classé `insufficient_history`.
+- Minimum : 2 matchs historiques admissibles de chaque côté. Maximum : 10 matchs les plus récents par côté. En dessous de 2, le match est classé `insufficient_history`.
 
 ## Périmètre et chronologie
 
-Le moteur utilise **tous les matchs historiques admissibles disponibles** dans la même compétition et la même saison. Il ne se limite pas aux cinq ou dix derniers matchs.
+Le moteur utilise **au maximum les 10 matchs historiques admissibles les plus récents** dans la même compétition et la même saison, séparément pour chaque équipe et son lieu de jeu : domicile pour le recevant, extérieur pour le visiteur. Les matchs sont triés du plus récent au plus ancien avant de retenir les dix premiers. Si moins de dix matchs sont disponibles, tous les matchs admissibles sont utilisés, à condition de respecter le minimum de 2 matchs par côté.
 
 Les matchs au même coup d'envoi ou postérieurs sont exclus. Seuls les matchs terminés avec des scores valides sont pris en compte. Le périmètre est strictement limité à la même compétition et à la même saison.
 
