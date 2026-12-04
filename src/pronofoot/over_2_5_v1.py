@@ -35,7 +35,7 @@ def _side_frequency(
     history: list[dict[str, Any]], competition: str, season: str, team_id: str,
     venue: str, cutoff: datetime,
 ) -> dict[str, Any]:
-    played = over = 0
+    eligible: list[tuple[datetime, dict[str, Any]]] = []
     for row in history:
         if row.get("competition_slug") != competition or row.get("season") != season:
             continue
@@ -46,13 +46,19 @@ def _side_frequency(
             str(row.get("home_team_id")) == team_id if venue == "home"
             else str(row.get("away_team_id")) == team_id
         )
-        if not relevant:
-            continue
-        played += 1
-        if int(row["home_score"]) + int(row["away_score"]) >= 3:
-            over += 1
+        if relevant:
+            eligible.append((kickoff, row))
+    # Les dix rencontres admissibles les plus récentes dans le bon contexte uniquement.
+    eligible.sort(key=lambda item: item[0], reverse=True)
+    selected = [row for _, row in eligible[:10]]
+    played = len(selected)
+    over = sum(
+        1 for row in selected
+        if int(row["home_score"]) + int(row["away_score"]) >= 3
+    )
     return {
         "venue": venue, "over_2_5_count": over, "matches_count": played,
+        "sample_limit": 10,
         "frequency_pct": round(over * 100 / played, 2) if played else None,
     }
 
@@ -123,7 +129,7 @@ def build_o25_predictions(
             "metric_type": "historical_frequency_not_prediction_probability",
             "calibration_status": "not_applicable_no_probability_model",
             "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
-            "history_scope": "same_competition_same_season_strictly_before_kickoff",
+            "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff",
         }
     current = (now or datetime.now(UTC)).astimezone(UTC)
     return {
@@ -134,6 +140,7 @@ def build_o25_predictions(
         "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
         "selection_parameters": {"minimum_frequency_pct": threshold,
                                  "minimum_matches_per_team": minimum,
+                                 "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
                                  "exception_rule": "one_side_strictly_gt_90_and_other_side_gte_60"},
