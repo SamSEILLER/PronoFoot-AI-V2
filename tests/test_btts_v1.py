@@ -186,3 +186,23 @@ def test_btts_standard_rule_requires_both_sides_at_70_percent():
     assert row["selection_status"] == "candidate"
     assert row["selection_rule"] == "both_sides_at_threshold"
 
+
+
+def test_btts_uses_only_the_10_most_recent_admissible_matches_per_side():
+    rows = []
+    for i in range(12):
+        rows.append({
+            "match_id": f"recent-{i}", "competition_slug": "league", "season": "2026/2027",
+            "kickoff_utc": f"2026-10-{i+1:02d}T12:00:00Z", "status": "finished",
+            "home_team_id": "H", "away_team_id": f"X{i}",
+            # Les deux plus anciens matchs sont sans but du club H.
+            "home_score": 0 if i < 2 else 1, "away_score": 0,
+        })
+    freq = _side_frequency(
+        rows, "league", "2026/2027", "H", "home",
+        datetime.fromisoformat(CUTOFF.replace("Z", "+00:00")),
+    )
+    assert freq["matches_count"] == 10
+    assert freq["sample_limit"] == 10
+    assert freq["team_scored_count"] == 10
+    assert freq["frequency_pct"] == 100
