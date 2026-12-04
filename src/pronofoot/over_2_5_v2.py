@@ -24,7 +24,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
     "engine": "O25 V2",
     "market": "over_2_5",
-    "model": "venue_attack_defence_smoothed_independent_poisson_v1",
+    "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
     "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
