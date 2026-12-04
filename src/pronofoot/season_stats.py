@@ -451,9 +451,10 @@ def build_pre_match_features(matches: Any) -> dict[str, Any]:
                     bucket["played"] += 1
                     bucket["goals_for"] += gf
                     bucket["goals_against"] += ga
-                    bucket["recent"].append({"goals_for": gf, "goals_against": ga})
-                    if len(bucket["recent"]) > 10:
-                        bucket["recent"].pop(0)
+                    if "recent" in bucket:
+                        bucket["recent"].append({"goals_for": gf, "goals_against": ga})
+                        if len(bucket["recent"]) > 10:
+                            bucket["recent"].pop(0)
             cursor = end
 
     return {
