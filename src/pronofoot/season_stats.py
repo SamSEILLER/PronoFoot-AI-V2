@@ -326,28 +326,39 @@ def _pre_match_is_result(match: dict[str, Any]) -> bool:
     )
 
 
-def _pre_match_empty_team() -> dict[str, dict[str, float | int]]:
+def _pre_match_empty_team() -> dict[str, dict[str, Any]]:
     return {
-        "home": {"played": 0, "goals_for": 0, "goals_against": 0},
-        "away": {"played": 0, "goals_for": 0, "goals_against": 0},
-        "overall": {"played": 0, "goals_for": 0, "goals_against": 0},
+        "home": {"played": 0, "goals_for": 0, "goals_against": 0, "recent": []},
+        "away": {"played": 0, "goals_for": 0, "goals_against": 0, "recent": []},
+        "overall": {"played": 0, "goals_for": 0, "goals_against": 0, "recent": []},
     }
 
 
-def _pre_match_means(bucket: dict[str, float | int]) -> dict[str, float | int | None]:
-    played = int(bucket["played"])
+def _pre_match_means(
+    bucket: dict[str, Any], maximum_matches: int | None = None
+) -> dict[str, float | int | None]:
+    recent = bucket.get("recent", [])
+    if maximum_matches is not None:
+        recent = recent[-maximum_matches:]
+        played = len(recent)
+        goals_for = sum(item["goals_for"] for item in recent)
+        goals_against = sum(item["goals_against"] for item in recent)
+    else:
+        played = int(bucket["played"])
+        goals_for = bucket["goals_for"]
+        goals_against = bucket["goals_against"]
     return {
         "played": played,
-        "goals_for_per_match": round(bucket["goals_for"] / played, 4) if played else None,
-        "goals_against_per_match": round(bucket["goals_against"] / played, 4) if played else None,
+        "goals_for_per_match": round(goals_for / played, 4) if played else None,
+        "goals_against_per_match": round(goals_against / played, 4) if played else None,
     }
 
 
 def _pre_match_snapshot(
     team: dict[str, Any], venue: str, competition_venue: dict[str, Any]
 ) -> dict[str, Any]:
-    venue_stats = _pre_match_means(team[venue])
-    overall_stats = _pre_match_means(team["overall"])
+    venue_stats = _pre_match_means(team[venue], maximum_matches=10)
+    overall_stats = _pre_match_means(team["overall"], maximum_matches=10)
     competition_stats = _pre_match_means(competition_venue)
     if venue_stats["played"]:
         selected, source = venue_stats, "venue"
@@ -440,6 +451,9 @@ def build_pre_match_features(matches: Any) -> dict[str, Any]:
                     bucket["played"] += 1
                     bucket["goals_for"] += gf
                     bucket["goals_against"] += ga
+                    bucket["recent"].append({"goals_for": gf, "goals_against": ga})
+                    if len(bucket["recent"]) > 10:
+                        bucket["recent"].pop(0)
             cursor = end
 
     return {
