@@ -53,12 +53,12 @@ def test_expected_goals_unavailable_when_team_venue_history_is_too_small():
     assert result["reason"] == "insufficient_team_venue_history"
 
 
-def test_expected_goals_unavailable_when_league_baseline_is_too_small():
+def test_expected_goals_do_not_require_five_competition_matches():
     features = _features()
-    features["competition"]["home"]["played"] = 4
+    features["competition"]["home"]["played"] = 1
+    features["competition"]["away"]["played"] = 1
     result = estimate_expected_goals(features)
-    assert result["status"] == "unavailable"
-    assert result["reason"] == "insufficient_competition_baseline"
+    assert result["status"] == "estimated"
 
 
 def test_expected_goals_does_not_fallback_to_overall_team_rates():
@@ -124,3 +124,28 @@ def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
     assert result["matches"]["future"]["history_cutoff_exclusive_utc"] == "2026-08-10T12:00:00Z"
     assert result["matches"]["future"]["expected_goals"]["status"] == "estimated"
     assert result["quality"]["fixtures_with_probability"] == 1
+
+
+def test_expected_goals_use_maximum_ten_recent_team_venue_matches():
+    from pronofoot.season_stats import build_pre_match_features
+
+    matches = []
+    for i in range(12):
+        matches.append({
+            "match_id": f"hm{i}", "competition_slug": "league", "season": "2026/2027",
+            "kickoff_utc": f"2026-08-{i+1:02d}T12:00:00Z", "status": "finished",
+            "home_team_id": "H", "away_team_id": f"A{i}", "home_score": 3 if i < 2 else 1, "away_score": 0,
+        })
+        matches.append({
+            "match_id": f"am{i}", "competition_slug": "league", "season": "2026/2027",
+            "kickoff_utc": f"2026-09-{i+1:02d}T12:00:00Z", "status": "finished",
+            "home_team_id": f"B{i}", "away_team_id": "A", "home_score": 0, "away_score": 2 if i < 2 else 1,
+        })
+    matches.append({
+        "match_id": "target", "competition_slug": "league", "season": "2026/2027",
+        "kickoff_utc": "2026-10-01T12:00:00Z", "status": "scheduled",
+        "home_team_id": "H", "away_team_id": "A", "home_score": None, "away_score": None,
+    })
+    feature = build_pre_match_features(matches)["target"]
+    assert feature["home"]["venue"]["played"] == 10
+    assert feature["away"]["venue"]["played"] == 10
