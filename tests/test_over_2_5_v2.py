@@ -146,6 +146,6 @@ def test_expected_goals_use_maximum_ten_recent_team_venue_matches():
         "kickoff_utc": "2026-10-01T12:00:00Z", "status": "scheduled",
         "home_team_id": "H", "away_team_id": "A", "home_score": None, "away_score": None,
     })
-    feature = build_pre_match_features(matches)["target"]
+    feature = build_pre_match_features(matches)["matches"]["target"]
     assert feature["home"]["venue"]["played"] == 10
     assert feature["away"]["venue"]["played"] == 10
