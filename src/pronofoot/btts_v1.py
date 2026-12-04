@@ -35,7 +35,7 @@ def _side_frequency(
     history: list[dict[str, Any]], competition: str, season: str, team_id: str,
     venue: str, cutoff: datetime,
 ) -> dict[str, Any]:
-    played = scored = 0
+    eligible: list[tuple[datetime, dict[str, Any]]] = []
     for row in history:
         if row.get("competition_slug") != competition or row.get("season") != season:
             continue
@@ -46,14 +46,20 @@ def _side_frequency(
             str(row.get("home_team_id")) == team_id if venue == "home"
             else str(row.get("away_team_id")) == team_id
         )
-        if not relevant:
-            continue
-        played += 1
-        team_goals = int(row["home_score"] if venue == "home" else row["away_score"])
-        if team_goals >= 1:
-            scored += 1
+        if relevant:
+            eligible.append((kickoff, row))
+
+    # Au plus les dix rencontres admissibles les plus récentes dans le bon contexte.
+    eligible.sort(key=lambda item: item[0], reverse=True)
+    selected = [row for _, row in eligible[:10]]
+    played = len(selected)
+    scored = sum(
+        int(row["home_score"] if venue == "home" else row["away_score"]) >= 1
+        for row in selected
+    )
     return {
         "venue": venue, "team_scored_count": scored, "matches_count": played,
+        "sample_limit": 10,
         "frequency_pct": round(scored * 100 / played, 2) if played else None,
     }
 
@@ -124,7 +130,8 @@ def build_btts_predictions(
             "metric_type": "historical_frequency_not_prediction_probability",
             "calibration_status": "not_applicable_no_probability_model",
             "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
-            "history_scope": "same_competition_same_season_strictly_before_kickoff",
+            "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+            "history_sample_limit": 10,
         }
     current = (now or datetime.now(UTC)).astimezone(UTC)
     return {
