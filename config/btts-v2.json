@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "engine": "BTTS V2",
+  "market": "btts",
+  "model": "venue_attack_defence_smoothed_independent_poisson_btts_v1",
+  "selection": {
+    "minimum_probability_pct": 70
+  },
+  "estimation": {
+    "minimum_team_venue_matches": 2,
+    "maximum_team_venue_matches": 10,
+    "prior_matches": 5
+  },
+  "method": {
+    "scope": "same competition and season; only strictly earlier completed matches",
+    "home_sample": "home team's home matches",
+    "away_sample": "away team's away matches",
+    "competition_baselines": "all admissible prior matches in the same competition and season; no minimum of five",
+    "smoothing": "(observed_rate*n + competition_baseline*5)/(n+5)",
+    "lambdas": "competition venue baseline × smoothed team attack strength × smoothed opponent defensive weakness",
+    "probability": "(1-exp(-lambda_home))*(1-exp(-lambda_away))",
+    "selection": "OUI when probability >= 70%; otherwise NON",
+    "calibration_status": "not_calibrated"
+  }
+}\n
