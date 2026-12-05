@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - .github/workflows/publish-site-status.yml
+      - src/pronofoot/specialized_engine_history.py
       - src/pronofoot/over_under_model_v2.py
       - src/pronofoot/over_1_5_v1.py
       - src/pronofoot/over_1_5_v2.py
@@ -227,6 +228,13 @@ jobs:
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
           test -s data/processed/btts-v2-1-predictions.json
+          # Conserver l'archive spécialisée publique, puis ajouter les premiers snapshots pré-match et évaluer les scores terminés.
+          if [ -s public-site/data/specialized-engine-history.json ]; then
+            cp public-site/data/specialized-engine-history.json data/processed/specialized-engine-history.json
+          fi
+          python -m pronofoot.specialized_engine_history
+          test -s data/processed/specialized-engine-history.json
+          cp data/processed/specialized-engine-history.json public-site/data/specialized-engine-history.json
           test -s data/processed/over-under-v2-predictions.json
           test -s data/processed/odds_latest.json
           python - <<'PY'
@@ -371,6 +379,7 @@ jobs:
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/specialized-engine-history.json
           git add data/backtest/archive-quality-audit.json data/backtest/backtest-report.json data/backtest/backtest-matches.json data/backtest/backtest-predictions-by-market.json data/backtest/backtest-version-history.json
           git add data/o15-v1-predictions.json data/o15-v2-predictions.json data/o15-v2-1-predictions.json data/o15-v2-validation.json data/o25-v1-predictions.json data/o25-v2-predictions.json data/o25-v2-1-predictions.json data/btts-v1-predictions.json data/btts-v2-predictions.json data/btts-v2-1-predictions.json data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json
           [ ! -f data/compositions.json ] || git add data/compositions.json
