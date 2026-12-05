@@ -90,7 +90,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
             "coverage_note":"Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."}
     current=datetime.now(UTC).isoformat().replace("+00:00","Z")
     available=sum(x.get("status")=="available" for x in out.values())
-    return {"schema_version":2,"engine":"O25 V2.1","model":"o15_v2_1_baseline_rest_time_fatigue",
+    return {"schema_version":2,"engine":"O25 V2.1","model":"o25_v2_1_baseline_rest_time_fatigue",
         "generated_at_utc":current,"threshold":threshold,"base_engine":"O25 V2",
         "adjustment_method":"additive_percentage_points_per_team","calibration_status":"not_calibrated",
         "matches":out,"quality":{"matches_total":len(out),"matches_available":available,
