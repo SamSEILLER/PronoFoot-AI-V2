@@ -98,20 +98,43 @@ def update(root: Path = ROOT) -> dict:
     now = datetime.now(timezone.utc)
     now_text = now.isoformat().replace("+00:00", "Z")
     added = 0
+    diagnostics: dict[str, dict] = {}
     for market, engines in SOURCES.items():
         for engine, filename in engines.items():
             payload = read_json(root / "data/processed" / filename, {})
             matches = payload.get("matches", {}) if isinstance(payload, dict) else {}
-            generated = dt(payload.get("generated_at_utc")) if isinstance(payload, dict) else None
+            generated_raw = payload.get("generated_at_utc") if isinstance(payload, dict) else None
+            generated = dt(generated_raw)
+            diag = {"file": filename, "file_exists": (root / "data/processed" / filename).is_file(),
+                    "payload_type": type(payload).__name__,
+                    "payload_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
+                    "matches_type": type(matches).__name__,
+                    "matches_read": len(matches) if isinstance(matches, dict) else 0,
+                    "generated_at_utc": generated_raw, "generated_at_parsed": generated is not None,
+                    "kickoff_valid": 0, "kickoff_missing_or_invalid": 0,
+                    "snapshot_before_kickoff": 0, "snapshot_not_before_kickoff": 0,
+                    "snapshots_added": 0, "rejections": {}}
+            diagnostics[f"{market}.{engine}"] = diag
             if not isinstance(matches, dict):
+                diag["rejections"]["matches_not_object"] = 1
                 continue
             snapshot = generated or now
             for match_id, item in matches.items():
                 if not isinstance(item, dict):
+                    diag["rejections"]["match_item_not_object"] = diag["rejections"].get("match_item_not_object", 0) + 1
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
-                if kickoff is None or snapshot >= kickoff:
+                if kickoff is None:
+                    diag["kickoff_missing_or_invalid"] += 1
+                    diag["rejections"]["kickoff_missing_or_invalid"] = diag["rejections"].get("kickoff_missing_or_invalid", 0) + 1
                     continue
+                diag["kickoff_valid"] += 1
+                if snapshot >= kickoff:
+                    diag["snapshot_not_before_kickoff"] += 1
+                    reason = "generated_timestamp_missing_or_invalid" if generated is None else "snapshot_at_or_after_kickoff"
+                    diag["rejections"][reason] = diag["rejections"].get(reason, 0) + 1
+                    continue
+                diag["snapshot_before_kickoff"] += 1
                 forecast, probability, state = verdict(engine, item)
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
@@ -127,6 +150,9 @@ def update(root: Path = ROOT) -> dict:
                     "snapshot_status": state, "actual": None, "correct": None,
                 }
                 added += 1
+                diag["snapshots_added"] += 1
+                if forecast is None:
+                    diag["rejections"][state] = diag["rejections"].get(state, 0) + 1
 
     scores = load_final_scores()
     evaluated = 0
@@ -160,7 +186,7 @@ def update(root: Path = ROOT) -> dict:
     output = {
         "schema_version": 1, "generated_at_utc": now_text,
         "method": "first_pre_kickoff_snapshot_per_engine_market_match; final_scores_from_finished_match_archive",
-        "records": ordered, "summary": summary,
+        "records": ordered, "summary": summary, "diagnostics": diagnostics,
         "quality": {"snapshots_total": len(ordered), "snapshots_added": added,
                     "newly_evaluated": evaluated,
                     "snapshots_with_missing_or_unavailable_forecast": sum(r.get("forecast") is None for r in ordered)},
@@ -175,6 +201,17 @@ def main() -> None:
     print("Snapshots spécialisés :", result["quality"]["snapshots_total"],
           "| ajoutés :", result["quality"]["snapshots_added"],
           "| nouvellement évalués :", result["quality"]["newly_evaluated"])
+    print("Diagnostic par moteur :")
+    for key, diag in result.get("diagnostics", {}).items():
+        print("- " + key + ": fichier=" + diag["file"]
+              + " existe=" + str(diag["file_exists"])
+              + " matchs=" + str(diag["matches_read"])
+              + " kickoff_valides=" + str(diag["kickoff_valid"])
+              + " kickoff_invalides=" + str(diag["kickoff_missing_or_invalid"])
+              + " avant_coup_envoi=" + str(diag["snapshot_before_kickoff"])
+              + " rejetés=" + str(diag["snapshot_not_before_kickoff"])
+              + " ajoutés=" + str(diag["snapshots_added"])
+              + " motifs=" + json.dumps(diag["rejections"], ensure_ascii=False))
 
 
 if __name__ == "__main__":
