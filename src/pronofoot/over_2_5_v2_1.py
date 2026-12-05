@@ -85,7 +85,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
         result=adjust_probability(float(item["probability_yes"]),home,away,threshold)
         out[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),
             "season":item.get("season"),"kickoff_utc":item.get("kickoff_utc"),
-            "home_team":item.get("home_team"),"away_team":item.get("away_team"),
+            "home_team":item.get("home_team"),"away_team":item.get("away_team"),"expected_goals":item.get("expected_goals",{}),
             **result,"base_engine":"O25 V2","fatigue":{"home":home,"away":away},
             "coverage_note":"Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."}
     current=datetime.now(UTC).isoformat().replace("+00:00","Z")
