@@ -151,7 +151,7 @@ def update(root: Path = ROOT) -> dict:
             eligible = [r for r in subset if r.get("correct") is not None]
             summary[market][engine] = {
                 "snapshots": len(subset),
-                "awaiting_result": sum(r.get("actual") is None for r in subset),
+                "awaiting_result": sum(r.get("actual") is None and r.get("forecast") in {"yes", "no"} for r in subset),
                 "unavailable": sum(r.get("forecast") is None for r in subset),
                 "evaluated": len(eligible),
                 "correct": sum(r["correct"] is True for r in eligible),
