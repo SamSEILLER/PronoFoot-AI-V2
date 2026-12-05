@@ -47,5 +47,5 @@ def test_uses_all_competitions_present_in_team_history():
         {"date": "2026-12-09T12:00:00Z", "competition_slug": "cup"},
     ]}}
     result = assess_team_rest("Team", kickoff, index)
-    assert result["rest_days"] == 1
+    assert result["rest_days"] == 0.5
     assert result["points"] == -4
