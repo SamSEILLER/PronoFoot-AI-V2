@@ -13,6 +13,7 @@ on:
       - src/pronofoot/o15_v2_validation.py
       - src/pronofoot/over_2_5_v1.py
       - src/pronofoot/over_2_5_v2.py
+      - src/pronofoot/over_2_5_v2_1.py
       - src/pronofoot/btts_v1.py
       - src/pronofoot/btts_v2.py
       - config/o15-v1.json
@@ -20,6 +21,7 @@ on:
       - config/o15-v2-1.json
       - config/o25-v1.json
       - config/o25-v2.json
+      - config/o25-v2-1.json
       - config/btts-v1.json
       - config/btts-v2.json
       - tests/test_over_1_5_v1.py
@@ -28,6 +30,7 @@ on:
       - tests/test_o15_v2_validation.py
       - tests/test_over_2_5_v1.py
       - tests/test_over_2_5_v2.py
+      - tests/test_over_2_5_v2_1.py
       - tests/test_btts_v1.py
       - tests/test_btts_v2.py
       - src/pronofoot/prediction_history_v2_poisson.py
@@ -359,7 +362,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/backtest/archive-quality-audit.json data/backtest/backtest-report.json data/backtest/backtest-matches.json data/backtest/backtest-predictions-by-market.json data/backtest/backtest-version-history.json
-          git add data/o15-v1-predictions.json data/o15-v2-predictions.json data/o15-v2-1-predictions.json data/o15-v2-validation.json data/o25-v1-predictions.json data/o25-v2-predictions.json data/btts-v1-predictions.json data/btts-v2-predictions.json data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json data/compositions.json data/player-availability.json
+          git add data/o15-v1-predictions.json data/o15-v2-predictions.json data/o15-v2-1-predictions.json data/o15-v2-validation.json data/o25-v1-predictions.json data/o25-v2-predictions.json data/o25-v2-1-predictions.json data/btts-v1-predictions.json data/btts-v2-predictions.json data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json data/compositions.json data/player-availability.json
           [ ! -e data/prediction-history-v3-poisson.json ] || git add data/prediction-history-v3-poisson.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
           if [ -f data/match-analytics-manifest.json ]; then git add data/match-analytics-manifest.json data/match-analytics/; fi
