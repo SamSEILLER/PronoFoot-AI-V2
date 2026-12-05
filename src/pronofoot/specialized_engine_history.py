@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
+from pronofoot.status import ROOT
+
 SOURCES = {
     "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v2_1": "o15-v2-1-predictions.json"},
     "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v2_1": "o25-v2-1-predictions.json"},
@@ -63,11 +64,12 @@ def actual_outcome(market: str, home: int, away: int) -> bool:
     return home > 0 and away > 0
 
 
-def load_final_scores() -> dict[str, dict]:
+def load_final_scores(root: Path = ROOT) -> dict[str, dict]:
     found: dict[str, dict] = {}
-    if not MATCH_DIR.exists():
+    match_dir = root / "data/processed/matches"
+    if not match_dir.exists():
         return found
-    for path in sorted(MATCH_DIR.glob("*.json")):
+    for path in sorted(match_dir.glob("*.json")):
         rows = read_json(path, [])
         if not isinstance(rows, list):
             continue
@@ -105,7 +107,8 @@ def update(root: Path = ROOT) -> dict:
             matches = payload.get("matches", {}) if isinstance(payload, dict) else {}
             generated_raw = payload.get("generated_at_utc") if isinstance(payload, dict) else None
             generated = dt(generated_raw)
-            diag = {"file": filename, "file_exists": (root / "data/processed" / filename).is_file(),
+            diag = {"file": filename, "file_path": str(root / "data/processed" / filename),
+                    "file_exists": (root / "data/processed" / filename).is_file(),
                     "payload_type": type(payload).__name__,
                     "payload_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
                     "matches_type": type(matches).__name__,
@@ -154,7 +157,7 @@ def update(root: Path = ROOT) -> dict:
                 if forecast is None:
                     diag["rejections"][state] = diag["rejections"].get(state, 0) + 1
 
-    scores = load_final_scores()
+    scores = load_final_scores(root)
     evaluated = 0
     for row in indexed.values():
         if row.get("actual") is not None:
