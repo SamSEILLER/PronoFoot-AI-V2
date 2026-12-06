@@ -36,7 +36,7 @@ jobs:
           python -m pip install ".[dev]"
 
       - name: Tester le calcul indépendant et son intégration V3
-        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_backtest_lab.py
+        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_backtest_lab.py tests/test_over_1_5_v1.py tests/test_over_1_5_v2.py tests/test_over_1_5_v2_1.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py
 
       - name: Récupérer les matchs passés et futurs
         env:
@@ -74,6 +74,52 @@ jobs:
 
       - name: Générer les buts attendus des matchs à venir
         run: python -m pronofoot.goal_model
+
+      # Calculs spécialisés exécutés à chaque synchronisation avant archivage.
+      - name: Calculer les moteurs O15, O25 et BTTS V1
+        run: |
+          python -m pronofoot.over_1_5_v1
+          python -m pronofoot.over_2_5_v1
+          python -m pronofoot.btts_v1
+
+      - name: Calculer les moteurs O15, O25 et BTTS V2 Poisson
+        run: |
+          python -m pronofoot.over_1_5_v2
+          python -m pronofoot.over_2_5_v2
+          python -m pronofoot.btts_v2
+
+      - name: Calculer les moteurs O15, O25 et BTTS V2.1 avec repos
+        run: |
+          python -m pronofoot.over_1_5_v2_1
+          python -m pronofoot.over_2_5_v2_1
+          python -m pronofoot.btts_v2_1
+
+      - name: Actualiser les snapshots spécialisés et les scores finaux
+        run: python -m pronofoot.specialized_engine_history
+
+      - name: Valider les archives spécialisées
+        run: |
+          python -m json.tool data/processed/specialized-engine-history.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          payload = json.loads(Path("data/processed/specialized-engine-history.json").read_text(encoding="utf-8"))
+          records = payload.get("records")
+          if not isinstance(records, list) or not records:
+              raise SystemExit("Archive spécialisée vide ou invalide.")
+          keys = [(r.get("market"), r.get("engine"), r.get("match_id")) for r in records]
+          if len(keys) != len(set(keys)):
+              raise SystemExit("Archive spécialisée : doublons marché/moteur/match.")
+          for row in records:
+              actual = row.get("actual")
+              if actual is not None:
+                  if not isinstance(actual, dict) or not all(isinstance(actual.get(k), int) and actual[k] >= 0 for k in ("home_score", "away_score")):
+                      raise SystemExit("Score final invalide pour {}.".format(row.get("match_id")))
+                  if row.get("forecast") in {"yes", "no"} and not isinstance(row.get("correct"), bool):
+                      raise SystemExit("Évaluation absente malgré un score pour {}.".format(row.get("match_id")))
+          print("Archive spécialisée validée : {} snapshots, {} avec score final.".format(
+              len(records), sum(isinstance(r.get("actual"), dict) for r in records)))
+          PY
 
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
@@ -238,9 +284,10 @@ jobs:
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
           cp data/processed/prediction-engine-v1-1.json interface/data/prediction-engine-v1-1.json
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
+          cp data/processed/specialized-engine-history.json interface/data/specialized-engine-history.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json data/prediction-engine-v1-1.json data/team-diagnostics.json
+          git -C interface add data/prediction-engine-results.json data/prediction-engine-v1-1.json data/team-diagnostics.json data/specialized-engine-history.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
@@ -275,6 +322,7 @@ jobs:
           [ ! -e data/processed/backtest/archive-quality-audit.json ] || git add -A -- data/processed/backtest/archive-quality-audit.json
           [ ! -e data/processed/prediction-engine-results.json ] || git add -A -- data/processed/prediction-engine-results.json
           [ ! -e data/processed/team-diagnostics.json ] || git add -A -- data/processed/team-diagnostics.json
+          [ ! -e data/processed/specialized-engine-history.json ] || git add -A -- data/processed/specialized-engine-history.json
           [ ! -e data/processed/match-analytics-manifest.json ] || git add -A -- data/processed/match-analytics-manifest.json
           [ ! -d data/processed/match-analytics ] || git add -A -- data/processed/match-analytics/
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
