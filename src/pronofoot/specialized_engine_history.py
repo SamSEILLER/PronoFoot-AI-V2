@@ -16,7 +16,7 @@ SOURCES = {
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
 PUBLIC_ARCHIVE = ROOT / "public-site/data/specialized-engine-history.json"
 MATCH_DIR = ROOT / "data/processed/matches"
-FINISHED = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed", "played"}
+FINISHED = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed", "played", "after_extra_time", "after_penalties"}
 
 
 def read_json(path: Path, default: Any) -> Any:
@@ -160,16 +160,18 @@ def update(root: Path = ROOT) -> dict:
     scores = load_final_scores(root)
     evaluated = 0
     for row in indexed.values():
-        if row.get("actual") is not None:
-            continue
         score = scores.get(str(row.get("match_id")))
         if score is None:
             continue
         outcome = actual_outcome(row["market"], score["home_score"], score["away_score"])
-        row["actual"] = {"home_score": score["home_score"], "away_score": score["away_score"], "yes": outcome}
-        if row.get("forecast") in {"yes", "no"}:
-            row["correct"] = (row["forecast"] == ("yes" if outcome else "no"))
-        evaluated += 1
+        actual = {"home_score": score["home_score"], "away_score": score["away_score"], "yes": outcome}
+        correct = (row.get("forecast") == ("yes" if outcome else "no")) if row.get("forecast") in {"yes", "no"} else None
+        # Recalculer aussi les scores déjà renseignés : le fournisseur peut
+        # corriger un résultat après le coup de sifflet final.
+        if row.get("actual") != actual or row.get("correct") != correct:
+            evaluated += 1
+        row["actual"] = actual
+        row["correct"] = correct
 
     ordered = sorted(indexed.values(), key=lambda x: (x["kickoff_utc"], x["market"], x["engine"]))
     summary = {}
