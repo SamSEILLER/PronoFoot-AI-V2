@@ -2,7 +2,7 @@
   "schema_version": 4,
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
-  "generated_at_utc": "2026-12-06T07:14:13.628370Z",
+  "generated_at_utc": "2026-12-06T08:43:45.677485Z",
   "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
   "markets": [
     "over_1_5",
@@ -1371,10 +1371,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 0
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_1lGkQv",
@@ -1415,10 +1432,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 1
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_26ndY9",
@@ -5580,7 +5614,7 @@
     }
   ],
   "snapshots_created_this_run": 0,
-  "evaluated_this_run": 0,
+  "evaluated_this_run": 2,
   "btts_backfilled_this_run": 0,
   "legacy_invalid_removed_this_run": 0
 }
