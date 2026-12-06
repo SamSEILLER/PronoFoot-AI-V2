@@ -2,6 +2,30 @@ name: Synchronisation quotidienne PitchAPI et archives historiques
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/pitchapi-historical.yml"
+      - "src/pronofoot/specialized_engine_history.py"
+      - "tests/test_specialized_engine_history.py"
+      - "src/pronofoot/over_1_5_v1.py"
+      - "src/pronofoot/over_1_5_v2.py"
+      - "src/pronofoot/over_1_5_v2_1.py"
+      - "src/pronofoot/over_2_5_v1.py"
+      - "src/pronofoot/over_2_5_v2.py"
+      - "src/pronofoot/over_2_5_v2_1.py"
+      - "src/pronofoot/btts_v1.py"
+      - "src/pronofoot/btts_v2.py"
+      - "src/pronofoot/btts_v2_1.py"
+      - "tests/test_over_1_5_v1.py"
+      - "tests/test_over_1_5_v2.py"
+      - "tests/test_over_1_5_v2_1.py"
+      - "tests/test_over_2_5_v1.py"
+      - "tests/test_over_2_5_v2.py"
+      - "tests/test_over_2_5_v2_1.py"
+      - "tests/test_btts_v1.py"
+      - "tests/test_btts_v2.py"
+      - "tests/test_btts_v2_1.py tests/test_specialized_engine_history.py"
   schedule:
     # Une seule exécution quotidienne : 01:00 UTC (02:00 Paris en hiver, 03:00 en été).
     - cron: "0 1 * * *"
