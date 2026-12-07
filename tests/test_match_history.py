@@ -44,6 +44,10 @@ def test_build_match_history_uses_only_finished_scored_matches(tmp_path):
     assert summary["matches_considered"] == 2
     assert recent["teams"]["equipe a"]["matches"][-1]["result"] == "N"
     assert recent["teams"]["equipe b"]["matches"][-1]["result"] == "N"
+    home_item = recent["teams"]["equipe a"]["matches"][0]
+    away_item = recent["teams"]["equipe b"]["matches"][0]
+    assert (home_item["home_team"], home_item["home_score"], home_item["away_score"], home_item["away_team"]) == ("Équipe A", 2, 1, "Équipe B")
+    assert (away_item["home_team"], away_item["home_score"], away_item["away_score"], away_item["away_team"]) == ("Équipe A", 2, 1, "Équipe B")
     pair = next(iter(h2h["pairs"].values()))
     assert len(pair["matches"]) == 2
     assert pair["matches"][0]["date"] == "2026-08-08"
