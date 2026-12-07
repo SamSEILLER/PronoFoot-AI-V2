@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-07T11:50:25Z",
-  "description": "Moteur V1.1 indépendant : fréquences historiques V1 conservées; seuil uniforme de 70 % sur O15, O25 et BTTS, appliqué aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
+  "generated_at_utc": "2026-12-07T12:15:16.970894Z",
+  "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
   "engines": {
     "v1_1": {
       "name": "Fréquences historiques V1.1",
@@ -95,6 +95,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -174,6 +176,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -195,7 +199,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -253,6 +257,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -274,7 +280,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -332,6 +338,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -411,6 +419,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -490,6 +500,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -569,6 +581,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -622,7 +636,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 9,
@@ -648,6 +662,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -727,6 +743,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -806,6 +824,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -885,6 +905,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -964,6 +986,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1043,6 +1067,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1122,6 +1148,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1201,6 +1229,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1222,7 +1252,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -1280,6 +1310,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1359,6 +1391,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1438,6 +1472,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1517,6 +1553,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1596,6 +1634,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1675,6 +1715,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1754,6 +1796,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1833,6 +1877,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1912,6 +1958,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -1933,7 +1981,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -1991,6 +2039,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2070,6 +2120,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2149,6 +2201,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2228,6 +2282,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2307,6 +2363,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2386,6 +2444,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2465,6 +2525,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2544,6 +2606,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2623,6 +2687,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2702,6 +2768,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2781,6 +2849,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2860,6 +2930,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -2939,6 +3011,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3018,6 +3092,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3039,7 +3115,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -3097,6 +3173,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3176,6 +3254,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3255,6 +3335,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3334,6 +3416,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3413,6 +3497,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3492,6 +3578,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3571,6 +3659,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3650,6 +3740,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3729,6 +3821,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3808,6 +3902,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3887,6 +3983,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -3966,6 +4064,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4045,6 +4145,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4124,6 +4226,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4203,6 +4307,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4282,6 +4388,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4361,6 +4469,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4440,6 +4550,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4519,6 +4631,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4598,6 +4712,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4677,6 +4793,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4756,6 +4874,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4835,6 +4955,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4914,6 +5036,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -4993,6 +5117,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5072,6 +5198,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5151,6 +5279,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5230,6 +5360,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5309,6 +5441,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5388,6 +5522,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5467,6 +5603,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5546,6 +5684,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5625,6 +5765,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5704,6 +5846,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5783,6 +5927,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5862,6 +6008,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -5941,6 +6089,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6020,6 +6170,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6099,6 +6251,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6178,6 +6332,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6257,6 +6413,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6278,7 +6436,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 9,
@@ -6336,6 +6494,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6415,6 +6575,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6494,6 +6656,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6573,6 +6737,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6652,6 +6818,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6731,6 +6899,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6810,6 +6980,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6889,6 +7061,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -6968,6 +7142,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7047,6 +7223,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7126,6 +7304,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7205,6 +7385,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7284,6 +7466,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7363,6 +7547,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7442,6 +7628,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7521,6 +7709,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7600,6 +7790,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7679,6 +7871,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7758,6 +7952,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7837,6 +8033,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7916,6 +8114,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -7995,6 +8195,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8074,6 +8276,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8095,7 +8299,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -8153,6 +8357,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8232,6 +8438,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8311,6 +8519,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8390,6 +8600,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8469,6 +8681,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8522,7 +8736,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -8548,6 +8762,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8627,6 +8843,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8706,6 +8924,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8785,6 +9005,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8864,6 +9086,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -8885,7 +9109,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -8943,6 +9167,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9022,6 +9248,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9101,6 +9329,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9180,6 +9410,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9201,7 +9433,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -9259,6 +9491,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9338,6 +9572,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9417,6 +9653,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9496,6 +9734,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9575,6 +9815,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9654,6 +9896,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9733,6 +9977,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9812,6 +10058,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9891,6 +10139,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -9970,6 +10220,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10007,7 +10259,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -10023,7 +10275,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -10049,6 +10301,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10128,6 +10382,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10207,6 +10463,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10286,6 +10544,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10365,6 +10625,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10444,6 +10706,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10523,6 +10787,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10602,6 +10868,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10623,7 +10891,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -10681,6 +10949,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10702,7 +10972,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -10760,6 +11030,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10839,6 +11111,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10860,7 +11134,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -10918,6 +11192,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -10997,6 +11273,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11076,6 +11354,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11155,6 +11435,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11234,6 +11516,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11313,6 +11597,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11392,6 +11678,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11471,6 +11759,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11550,6 +11840,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11629,6 +11921,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11650,7 +11944,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -11708,6 +12002,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11787,6 +12083,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11866,6 +12164,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -11945,6 +12245,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12024,6 +12326,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12103,6 +12407,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12182,6 +12488,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12261,6 +12569,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12340,6 +12650,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12419,6 +12731,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12498,6 +12812,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12577,6 +12893,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12656,6 +12974,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12735,6 +13055,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12814,6 +13136,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12893,6 +13217,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -12972,6 +13298,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13051,6 +13379,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13130,6 +13460,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13209,6 +13541,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13288,6 +13622,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13367,6 +13703,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13446,6 +13784,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13499,7 +13839,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -13525,6 +13865,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13604,6 +13946,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13641,7 +13985,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -13683,6 +14027,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13762,6 +14108,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13841,6 +14189,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13920,6 +14270,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -13999,6 +14351,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14052,7 +14406,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -14078,6 +14432,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14157,6 +14513,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14236,6 +14594,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14315,6 +14675,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14394,6 +14756,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14473,6 +14837,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14552,6 +14918,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14631,6 +14999,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14710,6 +15080,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14789,6 +15161,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14868,6 +15242,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -14889,7 +15265,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -14947,6 +15323,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15026,6 +15404,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15105,6 +15485,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15184,6 +15566,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15263,6 +15647,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15342,6 +15728,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15421,6 +15809,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15500,6 +15890,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15579,6 +15971,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15658,6 +16052,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15737,6 +16133,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15816,6 +16214,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15895,6 +16295,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -15974,6 +16376,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16053,6 +16457,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16074,7 +16480,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -16132,6 +16538,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16211,6 +16619,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16290,6 +16700,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16369,6 +16781,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16448,6 +16862,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16485,7 +16901,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -16527,6 +16943,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16606,6 +17024,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16627,7 +17047,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -16685,6 +17105,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16706,7 +17128,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -16764,6 +17186,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16843,6 +17267,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -16864,7 +17290,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -16922,6 +17348,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17001,6 +17429,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17080,6 +17510,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17159,6 +17591,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17238,6 +17672,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17317,6 +17753,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17396,6 +17834,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17475,6 +17915,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17554,6 +17996,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17633,6 +18077,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17712,6 +18158,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17791,6 +18239,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17870,6 +18320,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -17949,6 +18401,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18028,6 +18482,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18107,6 +18563,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18186,6 +18644,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18265,6 +18725,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18344,6 +18806,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18423,6 +18887,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18502,6 +18968,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18581,6 +19049,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18660,6 +19130,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18739,6 +19211,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18818,6 +19292,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18897,6 +19373,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -18976,6 +19454,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19055,6 +19535,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19134,6 +19616,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19213,6 +19697,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19292,6 +19778,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19371,6 +19859,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19450,6 +19940,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19529,6 +20021,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19550,7 +20044,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -19608,6 +20102,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19687,6 +20183,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19766,6 +20264,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19845,6 +20345,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19924,6 +20426,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -19945,7 +20449,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -20003,6 +20507,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20082,6 +20588,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20161,6 +20669,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20240,6 +20750,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20319,6 +20831,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20398,6 +20912,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20477,6 +20993,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20556,6 +21074,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20635,6 +21155,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20714,6 +21236,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20790,6 +21314,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20866,6 +21392,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -20942,6 +21470,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21018,6 +21548,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21052,7 +21584,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -21068,7 +21600,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -21094,6 +21626,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21112,7 +21646,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -21170,6 +21704,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21188,7 +21724,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -21246,6 +21782,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21322,6 +21860,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21398,6 +21938,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21474,6 +22016,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21524,7 +22068,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -21550,6 +22094,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21626,6 +22172,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21702,6 +22250,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21736,7 +22286,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -21778,6 +22328,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21854,6 +22406,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -21930,6 +22484,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22006,6 +22562,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22082,6 +22640,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22158,6 +22718,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22234,6 +22796,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22268,7 +22832,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 5,
@@ -22310,6 +22874,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22386,6 +22952,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22462,6 +23030,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22538,6 +23108,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22614,6 +23186,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22690,6 +23264,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22766,6 +23342,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22842,6 +23420,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22918,6 +23498,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -22994,6 +23576,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23070,6 +23654,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23146,6 +23732,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23222,6 +23810,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23298,6 +23888,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23374,6 +23966,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23450,6 +24044,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23526,6 +24122,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23602,6 +24200,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23678,6 +24278,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23754,6 +24356,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23830,6 +24434,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23848,7 +24454,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -23906,6 +24512,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -23982,6 +24590,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24058,6 +24668,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24134,6 +24746,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24210,6 +24824,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24286,6 +24902,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24362,6 +24980,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24438,6 +25058,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24514,6 +25136,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24590,6 +25214,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24608,7 +25234,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -24666,6 +25292,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24742,6 +25370,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24818,6 +25448,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24894,6 +25526,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -24970,6 +25604,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25046,6 +25682,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25122,6 +25760,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25198,6 +25838,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25274,6 +25916,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25350,6 +25994,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25426,6 +26072,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25502,6 +26150,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25578,6 +26228,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25654,6 +26306,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25730,6 +26384,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25806,6 +26462,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25882,6 +26540,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -25958,6 +26618,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26034,6 +26696,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26110,6 +26774,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26186,6 +26852,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26220,7 +26888,7 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -26262,6 +26930,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26338,6 +27008,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26414,6 +27086,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26490,6 +27164,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26566,6 +27242,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26642,6 +27320,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26718,6 +27398,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26794,6 +27476,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26870,6 +27554,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -26946,6 +27632,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27022,6 +27710,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27098,6 +27788,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27174,6 +27866,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27250,6 +27944,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27326,6 +28022,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27402,6 +28100,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27478,6 +28178,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27554,6 +28256,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27630,6 +28334,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27706,6 +28412,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27782,6 +28490,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27858,6 +28568,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -27934,6 +28646,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28010,6 +28724,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28086,6 +28802,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28162,6 +28880,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28238,6 +28958,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28314,6 +29036,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28390,6 +29114,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28466,6 +29192,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28542,6 +29270,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28618,6 +29348,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28694,6 +29426,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28770,6 +29504,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28846,6 +29582,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28922,6 +29660,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -28998,6 +29738,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29074,6 +29816,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29150,6 +29894,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29226,6 +29972,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29302,6 +30050,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29320,7 +30070,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -29378,6 +30128,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29454,6 +30206,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29530,6 +30284,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29606,6 +30362,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29682,6 +30440,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29758,6 +30518,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29834,6 +30596,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29910,6 +30674,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -29986,6 +30752,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30062,6 +30830,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30138,6 +30908,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30214,6 +30986,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30290,6 +31064,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30366,6 +31142,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30442,6 +31220,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30460,7 +31240,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -30518,6 +31298,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30594,6 +31376,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30670,6 +31454,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30688,7 +31474,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -30746,6 +31532,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30822,6 +31610,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30898,6 +31688,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -30974,6 +31766,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31050,6 +31844,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31126,6 +31922,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31176,7 +31974,7 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -31202,6 +32000,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31278,6 +32078,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31354,6 +32156,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31430,6 +32234,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31506,6 +32312,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31582,6 +32390,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31658,6 +32468,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31734,6 +32546,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31810,6 +32624,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31886,6 +32702,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -31962,6 +32780,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32038,6 +32858,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32056,7 +32878,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -32114,6 +32936,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32190,6 +33014,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32266,6 +33092,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32342,6 +33170,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32418,6 +33248,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32494,6 +33326,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32570,6 +33404,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32646,6 +33482,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32722,6 +33560,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32740,7 +33580,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -32798,6 +33638,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32816,7 +33658,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -32874,6 +33716,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -32892,7 +33736,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -32950,6 +33794,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33026,6 +33872,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33044,7 +33892,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -33102,6 +33950,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33120,7 +33970,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -33178,6 +34028,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33254,6 +34106,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33330,6 +34184,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33406,6 +34262,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33482,6 +34340,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33558,6 +34418,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33634,6 +34496,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33710,6 +34574,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33786,6 +34652,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33862,6 +34730,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -33938,6 +34808,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -34014,6 +34886,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -34032,7 +34906,7 @@
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 70,
               "home_frequency": {
                 "matches": 10,
@@ -34090,6 +34964,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -34166,6 +35042,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
@@ -34242,6 +35120,8 @@
             "btts": 70
           },
           "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
           "source_engine": "v1",
           "calibration_status": "descriptive_not_probability"
         }
