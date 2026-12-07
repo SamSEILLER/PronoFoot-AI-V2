@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-07T12:15:14.756284Z",
+      "generated_at_utc": "2026-12-07T12:38:27.079008Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -56,7 +56,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-07T12:15:16.970894Z",
+      "generated_at_utc": "2026-12-07T12:38:29.527431Z",
       "engine_metadata": {
         "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
@@ -66,7 +66,7 @@
           "btts": 70
         },
         "minimum_sample_per_team": 2,
-        "source_engine": "v1",
+        "source_engine": "v1_specialized_market_feeds",
         "calibration_status": "descriptive_not_probability"
       },
       "records": 440,
@@ -87,18 +87,18 @@
       "markets": {
         "over_1_5": {
           "present": 440,
-          "verdict_available": 439,
-          "descriptive_frequency": 440
+          "verdict_available": 192,
+          "descriptive_frequency": 192
         },
         "over_2_5": {
           "present": 440,
-          "verdict_available": 439,
-          "descriptive_frequency": 440
+          "verdict_available": 192,
+          "descriptive_frequency": 192
         },
         "btts": {
           "present": 440,
-          "verdict_available": 439,
-          "descriptive_frequency": 440
+          "verdict_available": 192,
+          "descriptive_frequency": 192
         }
       },
       "snapshot_lag_hours": {
@@ -115,7 +115,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-07T12:15:14.955222Z",
+      "generated_at_utc": "2026-12-07T12:38:27.287351Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -168,7 +168,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-07T12:15:15.710461Z",
+      "generated_at_utc": "2026-12-07T12:38:28.086557Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -212,15 +212,15 @@
       },
       "snapshot_lag_hours": {
         "count": 103,
-        "mean": 11.56,
+        "mean": 11.51,
         "min": 0.6,
-        "max": 31.75
+        "max": 31.36
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 104
       }
     }
   },
-  "generated_at_utc": "2026-12-07T12:15:17.110508+00:00",
+  "generated_at_utc": "2026-12-07T12:38:29.671513+00:00",
   "read_only": true
 }
