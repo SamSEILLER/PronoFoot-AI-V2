@@ -71,13 +71,12 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
             home_id, away_id = row.get("home_team_id"), row.get("away_team_id")
             if not match_id or not season or not home_id or not away_id:
                 continue
-            record = records.setdefault(match_id, {
-                "match_id": match_id, "competition": competition, "season": season,
-                "kickoff_utc": row.get("kickoff_utc") or row.get("date"),
-                "home_team": row.get("home_team"), "away_team": row.get("away_team"),
-                "historical": True, "engines": {},
-                "actual": {"home_score": home_score, "away_score": away_score},
-            })
+            # Enrich only matches already present in the prediction archives.
+            # Fixture files are calculation context, not a source for creating
+            # thousands of new archive entries.
+            record = records.get(match_id)
+            if not isinstance(record, dict):
+                continue
             record["historical"] = True
             if not isinstance(record.get("actual"), dict) or not record.get("actual"):
                 record["actual"] = {"home_score": home_score, "away_score": away_score}
