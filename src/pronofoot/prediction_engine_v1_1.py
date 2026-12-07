@@ -117,7 +117,23 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 "away_frequency": normalize_frequency(specialized, "away_team_away", count_key),
             }
             predictions[market_key] = _market_v1_1(market, THRESHOLDS[market_key])
+        # Les flux spécialisés couvrent les rencontres futures. Pour les archives,
+        # reprendre les fréquences V1 déjà figées dans le JSON central : elles sont
+        # calculées pré-match et permettent de recalculer le verdict V1.1 sans
+        # réécrire ni recalculer les moteurs V1.
         v1 = item.get("engines", {}).get("v1", {})
+        v1_prediction = v1.get("prediction", {}) if isinstance(v1, dict) else {}
+        for market_key in MARKETS:
+            if predictions[market_key]["status"] == "unavailable":
+                archived_market = v1_prediction.get(market_key, {}) if isinstance(v1_prediction, dict) else {}
+                if isinstance(archived_market, dict):
+                    archived_frequencies = {
+                        "home_frequency": archived_market.get("home_frequency"),
+                        "away_frequency": archived_market.get("away_frequency"),
+                    }
+                    fallback = _market_v1_1(archived_frequencies, THRESHOLDS[market_key])
+                    if fallback["status"] != "unavailable":
+                        predictions[market_key] = fallback
         available = [p["status"] != "unavailable" for p in predictions.values()]
         calculation_status = (
             "available" if all(available) else "partial" if any(available) else "unavailable"
@@ -141,7 +157,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "maximum_sample_per_team": 10,
                     "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
-                    "source_engine": "v1_specialized_market_feeds",
+                    "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
                     "calibration_status": "descriptive_not_probability",
                 }
             },
