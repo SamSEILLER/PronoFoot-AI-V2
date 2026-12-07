@@ -8,24 +8,24 @@ def frequency(pct, matches=10):
     return {"matches": matches, "count": round(pct * matches / 100), "percentage": pct}
 
 
-def test_v1_1_market_specific_thresholds_and_inclusive_boundaries():
-    market = {"home_frequency": frequency(85), "away_frequency": frequency(90)}
-    assert _market_v1_1(market, 85)["status"] == "yes"
-    market["home_frequency"] = frequency(75)
-    market["away_frequency"] = frequency(75)
-    assert _market_v1_1(market, 75)["status"] == "yes"
-    market["away_frequency"] = frequency(70)
-    assert _market_v1_1(market, 75)["status"] == "no"
-    market["home_frequency"] = frequency(65)
-    market["away_frequency"] = frequency(65)
-    assert _market_v1_1(market, 65)["status"] == "yes"
+def test_v1_1_uses_uniform_70_percent_threshold_for_all_markets():
+    from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS
+
+    assert THRESHOLDS == {market: 70 for market in MARKETS}
+    for market_key in MARKETS:
+        market = {"home_frequency": frequency(70), "away_frequency": frequency(70)}
+        result = _market_v1_1(market, THRESHOLDS[market_key])
+        assert result["status"] == "yes"
+        assert result["threshold"] == 70
+        market["away_frequency"] = frequency(69.99)
+        assert _market_v1_1(market, THRESHOLDS[market_key])["status"] == "no"
 
 
 def test_v1_1_requires_minimum_sample_and_preserves_source_frequencies():
     market = {"home_frequency": frequency(100, 1), "away_frequency": frequency(100, 10)}
-    assert _market_v1_1(market, 85)["status"] == "unavailable"
+    assert _market_v1_1(market, 70)["status"] == "unavailable"
     market = {"home_frequency": frequency(90), "away_frequency": frequency(85)}
-    result = _market_v1_1(market, 85)
+    result = _market_v1_1(market, 70)
     assert result["status"] == "yes"
     assert result["home_frequency"] == market["home_frequency"]
     assert result["away_frequency"] == market["away_frequency"]
