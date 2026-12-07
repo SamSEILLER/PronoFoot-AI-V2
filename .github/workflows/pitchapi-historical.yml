@@ -286,7 +286,7 @@ jobs:
           v11_ids = [str(item.get("match_id")) for item in v11_matches]
           if len(v11_ids) != len(set(v11_ids)) or set(v11_ids) != set(ids):
               raise SystemExit("V1.1: identifiants absents, supplémentaires ou dupliqués.")
-          thresholds = {"over_1_5": 85, "over_2_5": 75, "btts": 65}
+          thresholds = {"over_1_5": 70, "over_2_5": 70, "btts": 70}
           if v11.get("engines", {}).get("v1_1", {}).get("thresholds") != thresholds:
               raise SystemExit("V1.1: seuils publiés différents des seuils par marché attendus.")
           for item in v11_matches:
