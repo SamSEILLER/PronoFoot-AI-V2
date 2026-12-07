@@ -53,6 +53,52 @@ def _enrich_v1(markets: Any) -> Any:
                 else "yes" if float(percentage) >= v1.THRESHOLD_V1 else "no"
             )
     return markets
+def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list[dict]],
+                            current: datetime) -> int:
+    """Calculate V1 for every finished archived match missing a V1 snapshot."""
+    created = 0
+    for competition, rows in rows_by_comp.items():
+        for row in rows:
+            kickoff = _dt(row.get("kickoff_utc") or row.get("date"))
+            status = str(row.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
+            home_score, away_score = row.get("home_score"), row.get("away_score")
+            if (kickoff is None or kickoff > current or status not in v1.FINISHED_STATUSES
+                    or not isinstance(home_score, int) or isinstance(home_score, bool) or home_score < 0
+                    or not isinstance(away_score, int) or isinstance(away_score, bool) or away_score < 0):
+                continue
+            match_id = str(row.get("match_id") or row.get("provider_match_id") or "").strip()
+            season = str(row.get("season") or "")
+            home_id, away_id = row.get("home_team_id"), row.get("away_team_id")
+            if not match_id or not season or not home_id or not away_id:
+                continue
+            record = records.setdefault(match_id, {
+                "match_id": match_id, "competition": competition, "season": season,
+                "kickoff_utc": row.get("kickoff_utc") or row.get("date"),
+                "home_team": row.get("home_team"), "away_team": row.get("away_team"),
+                "historical": True, "engines": {},
+                "actual": {"home_score": home_score, "away_score": away_score},
+            })
+            record["historical"] = True
+            if not isinstance(record.get("actual"), dict) or not record.get("actual"):
+                record["actual"] = {"home_score": home_score, "away_score": away_score}
+            engines = record.setdefault("engines", {})
+            if "v1" in engines:
+                continue
+            markets = {
+                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
+                for market, predicate in v1.MARKETS.items()
+            }
+            prediction = _enrich_v1(markets)
+            engines["v1"] = {
+                "prediction": prediction,
+                "calculation_status": _prediction_status(prediction, "v1"),
+                "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+                "snapshot_stage": "historical_backfill",
+            }
+            created += 1
+    return created
+
+
 def _prediction_status(markets: Any, engine: str) -> str:
     """Return one normalized engine status for both live and archived snapshots."""
     if not isinstance(markets, dict):
@@ -143,6 +189,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     diagnostics_by_match = diagnostics_payload.get("matches", {}) if isinstance(diagnostics_payload, dict) else {}
 
     records = _historical_records(base, diagnostics_by_match)
+    archived_v1_backfilled = _backfill_archived_v1(records, rows_by_comp, current)
     # "historical" describes the match date, not which archive supplied it.
     # A pending J-1 V3 snapshot remains a future match until kickoff.
     for record in records.values():
@@ -281,6 +328,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
             "v3": {"name": "Poisson + contexte", "threshold": 70, "calibration_status": "not_calibrated"},
         },
         "markets": list(MARKETS),
+        "archive_v1_backfilled": archived_v1_backfilled,
         "counts": {
             "total_matches": len(ordered),
             "future_matches": sum(1 for item in ordered if (_dt(item.get("kickoff_utc")) or datetime.min.replace(tzinfo=UTC)) > current),
