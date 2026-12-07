@@ -80,3 +80,38 @@ def test_historical_v3_diagnostics_come_from_independent_feed(tmp_path):
     }
     engines = _historical_records(tmp_path, feed)["match-feed"]["engines"]
     assert engines["v3"]["team_diagnostics"] == feed["match-feed"]["teams"]
+
+
+
+def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
+    from datetime import UTC, datetime
+    from pronofoot.prediction_engine_results import build_results
+
+    processed = tmp_path / "data/processed"
+    matches_dir = processed / "matches"
+    matches_dir.mkdir(parents=True)
+    rows = [
+        {"match_id": "old-1", "competition_slug": "league", "season": "2025/2026",
+         "kickoff_utc": "2026-01-01T12:00:00Z", "home_team": "Home", "home_team_id": "h",
+         "away_team": "Away", "away_team_id": "a", "home_score": 2, "away_score": 1,
+         "status": "finished"},
+        {"match_id": "prior-1", "competition_slug": "league", "season": "2025/2026",
+         "kickoff_utc": "2025-12-20T12:00:00Z", "home_team": "Home", "home_team_id": "h",
+         "away_team": "Other", "away_team_id": "o", "home_score": 1, "away_score": 0,
+         "status": "finished"},
+        {"match_id": "prior-2", "competition_slug": "league", "season": "2025/2026",
+         "kickoff_utc": "2025-12-21T12:00:00Z", "home_team": "Other", "home_team_id": "o",
+         "away_team": "Away", "away_team_id": "a", "home_score": 0, "away_score": 2,
+         "status": "finished"},
+    ]
+    (matches_dir / "league.json").write_text(json.dumps(rows), encoding="utf-8")
+    for filename in ("goal-predictions.json", "over-under-v2-predictions.json",
+                     "prediction-history.json", "prediction-history-v2-poisson.json",
+                     "prediction-history-v3-poisson.json"):
+        (processed / filename).write_text(json.dumps({"matches": {}, "records": []}), encoding="utf-8")
+    result = build_results(tmp_path, now=datetime(2026, 1, 2, tzinfo=UTC))
+    archived = next(item for item in result["matches"] if item["match_id"] == "old-1")
+    assert archived["historical"] is True
+    assert archived["actual"] == {"home_score": 2, "away_score": 1}
+    assert archived["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
+    assert result["archive_v1_backfilled"] == 1
