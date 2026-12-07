@@ -141,6 +141,29 @@ def update(root: Path = ROOT) -> dict:
                 forecast, probability, state = verdict(engine, item)
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
+                    # Backfill V1 details on legacy rows only when the current
+                    # source file itself was generated before kickoff. The
+                    # original snapshot timestamp/verdict remain untouched.
+                    if engine == "v1":
+                        existing = indexed[key]
+                        frequency = item.get("historical_frequency")
+                        if (not isinstance(existing.get("historical_frequency"), dict)
+                                and isinstance(frequency, dict)):
+                            home_frequency = frequency.get("home_team_home")
+                            away_frequency = frequency.get("away_team_away")
+                            existing["historical_frequency"] = {
+                                "home_team_home": dict(home_frequency) if isinstance(home_frequency, dict) else None,
+                                "away_team_away": dict(away_frequency) if isinstance(away_frequency, dict) else None,
+                                "combined_mean_pct": frequency.get("combined_mean_pct"),
+                            }
+                            existing["selection_threshold_pct"] = item.get("selection_threshold_pct")
+                            existing["minimum_matches_per_side"] = item.get("minimum_matches_per_side")
+                            existing["selection_status"] = item.get("selection_status")
+                            existing["selection_rule"] = item.get("selection_rule")
+                            existing["selection_reason"] = item.get("selection_reason")
+                            existing["metric_type"] = item.get("metric_type", "historical_frequency_not_prediction_probability")
+                            existing["frequency_snapshot_at_utc"] = snapshot.isoformat().replace("+00:00", "Z")
+                            existing["frequency_backfilled_pre_kickoff"] = True
                     continue
                 row = {
                     "market": market, "engine": engine,
@@ -193,8 +216,13 @@ def update(root: Path = ROOT) -> dict:
         row["actual"] = actual
         row["correct"] = correct
 
-    # Newest fixtures first, consistently in the JSON archive and interface.
-    ordered = sorted(indexed.values(), key=lambda x: (x["kickoff_utc"], x["market"], x["engine"]), reverse=True)
+    # Newest fixtures first using parsed UTC timestamps (not string ordering).
+    ordered = sorted(
+        indexed.values(),
+        key=lambda x: (dt(x.get("kickoff_utc")) or datetime.min.replace(tzinfo=timezone.utc),
+                       x.get("market", ""), x.get("engine", "")),
+        reverse=True,
+    )
     summary = {}
     for market in SOURCES:
         summary[market] = {}
