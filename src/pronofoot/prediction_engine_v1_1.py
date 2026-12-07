@@ -9,7 +9,7 @@ from typing import Any
 
 SOURCE = Path("data/processed/prediction-engine-results.json")
 OUTPUT = Path("data/processed/prediction-engine-v1-1.json")
-THRESHOLDS = {"over_1_5": 85, "over_2_5": 75, "btts": 65}
+THRESHOLDS = {"over_1_5": 70, "over_2_5": 70, "btts": 70}
 MIN_SAMPLE = 2
 MARKETS = ("over_1_5", "over_2_5", "btts")
 
@@ -101,7 +101,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     result = {
         "schema_version": 1,
         "generated_at_utc": (now or datetime.now(UTC)).astimezone(UTC).isoformat().replace("+00:00", "Z"),
-        "description": "Moteur V1.1 indépendant : fréquences V1 conservées; seuils par marché de 85 % (+1,5), 75 % (+2,5) et 65 % (BTTS), appliqués aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
+        "description": "Moteur V1.1 indépendant : fréquences V1 conservées; seuil uniforme de 70 % pour O15, O25 et BTTS, appliqués aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
         "engines": {
             "v1_1": {
                 "name": "Fréquences historiques V1.1",
@@ -123,7 +123,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
 
 def main() -> None:
     result = build_results()
-    print("Moteur V1.1 : {} matchs, {} snapshots (seuils +1,5=85 %, +2,5=75 %, BTTS=65 %).".format(
+    print("Moteur V1.1 : {} matchs, {} snapshots (seuils O15=70 %, O25=70 %, BTTS=70 %).".format(
         result["counts"]["total_matches"], result["counts"]["with_snapshot"]
     ))
 
