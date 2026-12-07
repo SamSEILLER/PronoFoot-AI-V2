@@ -114,4 +114,6 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     assert archived["historical"] is True
     assert archived["actual"] == {"home_score": 2, "away_score": 1}
     assert archived["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
-    assert result["archive_v1_backfilled"] == 1
+    assert result["archive_v1_backfilled"] == 3
+    assert all(item["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
+               for item in result["matches"] if item["match_id"] in {"old-1", "prior-1", "prior-2"})
