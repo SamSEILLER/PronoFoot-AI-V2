@@ -9,6 +9,11 @@ from typing import Any
 
 SOURCE = Path("data/processed/prediction-engine-results.json")
 OUTPUT = Path("data/processed/prediction-engine-v1-1.json")
+V1_MARKET_SOURCES = {
+    "over_1_5": (Path("data/processed/o15-v1-predictions.json"), "over_1_5_count"),
+    "over_2_5": (Path("data/processed/o25-v1-predictions.json"), "over_2_5_count"),
+    "btts": (Path("data/processed/btts-v1-predictions.json"), "team_scored_count"),
+}
 THRESHOLDS = {"over_1_5": 70, "over_2_5": 70, "btts": 70}
 MIN_SAMPLE = 2
 MARKETS = ("over_1_5", "over_2_5", "btts")
@@ -64,22 +69,61 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     if not isinstance(source_matches, list):
         raise ValueError("Format invalide : prediction-engine-results.json doit contenir matches[].")
 
+    # Reprendre exactement les fréquences affichées par les panneaux spécialisés V1.
+    market_records: dict[str, dict[str, dict[str, Any]]] = {}
+    for market_key, (relative_path, _) in V1_MARKET_SOURCES.items():
+        path = base / relative_path
+        if not path.is_file():
+            raise FileNotFoundError(f"Flux spécialisé V1 absent : {path}")
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        matches = payload.get("matches") if isinstance(payload, dict) else None
+        if not isinstance(matches, dict):
+            raise ValueError(f"Format invalide : {relative_path} doit contenir matches{{}}.")
+        market_records[market_key] = matches
+
+    def normalize_frequency(record: Any, side: str, count_key: str) -> dict[str, Any] | None:
+        if not isinstance(record, dict):
+            return None
+        historical = record.get("historical_frequency")
+        side_record = historical.get(side) if isinstance(historical, dict) else None
+        if not isinstance(side_record, dict):
+            return None
+        try:
+            matches_count = int(side_record.get("matches_count") or 0)
+            count = int(side_record.get(count_key) or 0)
+            percentage = side_record.get("frequency_pct")
+            percentage = float(percentage) if percentage is not None else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if matches_count < MIN_SAMPLE or percentage is None or not 0 <= percentage <= 100:
+            return None
+        return {
+            "matches": matches_count,
+            "count": count,
+            "percentage": percentage,
+            "status": "yes" if percentage >= 70 else "no",
+        }
+
     records: list[dict[str, Any]] = []
     for item in source_matches:
         if not isinstance(item, dict) or not item.get("match_id"):
             continue
+        match_id = str(item["match_id"])
+        predictions: dict[str, dict[str, Any]] = {}
+        for market_key, (_, count_key) in V1_MARKET_SOURCES.items():
+            specialized = market_records[market_key].get(match_id)
+            market = {
+                "home_frequency": normalize_frequency(specialized, "home_team_home", count_key),
+                "away_frequency": normalize_frequency(specialized, "away_team_away", count_key),
+            }
+            predictions[market_key] = _market_v1_1(market, THRESHOLDS[market_key])
         v1 = item.get("engines", {}).get("v1", {})
-        raw = v1.get("prediction") if isinstance(v1, dict) else None
-        predictions = {
-            key: _market_v1_1(raw.get(key) if isinstance(raw, dict) else None, THRESHOLDS[key])
-            for key in MARKETS
-        }
         available = [p["status"] != "unavailable" for p in predictions.values()]
         calculation_status = (
             "available" if all(available) else "partial" if any(available) else "unavailable"
         )
         records.append({
-            "match_id": str(item["match_id"]),
+            "match_id": match_id,
             "competition": item.get("competition"),
             "season": item.get("season"),
             "kickoff_utc": item.get("kickoff_utc"),
@@ -95,9 +139,9 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "snapshot_stage": v1.get("snapshot_stage") if isinstance(v1, dict) else None,
                     "thresholds": THRESHOLDS,
                     "minimum_sample_per_team": MIN_SAMPLE,
-                "maximum_sample_per_team": 10,
-                "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
-                    "source_engine": "v1",
+                    "maximum_sample_per_team": 10,
+                    "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
+                    "source_engine": "v1_specialized_market_feeds",
                     "calibration_status": "descriptive_not_probability",
                 }
             },
@@ -113,7 +157,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 "name": "Fréquences historiques V1.1",
                 "thresholds": THRESHOLDS,
                 "minimum_sample_per_team": MIN_SAMPLE,
-                "source_engine": "v1",
+                "source_engine": "v1_specialized_market_feeds",
                 "calibration_status": "descriptive_not_probability",
             }
         },
