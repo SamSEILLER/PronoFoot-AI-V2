@@ -35,10 +35,14 @@ def _market_v1_1(market: Any, threshold: int) -> dict[str, Any]:
     if not valid_frequency(home) or not valid_frequency(away):
         status = "unavailable"
     else:
-        status = "yes" if (
-            float(home["percentage"]) >= threshold
-            and float(away["percentage"]) >= threshold
-        ) else "no"
+        home_pct = float(home["percentage"])
+        away_pct = float(away["percentage"])
+        normal_rule = home_pct >= threshold and away_pct >= threshold
+        exception_rule = (
+            (home_pct > 80 and away_pct >= 60)
+            or (away_pct > 80 and home_pct >= 60)
+        )
+        status = "yes" if normal_rule or exception_rule else "no"
     return {
         "status": status,
         "threshold": threshold,
@@ -91,6 +95,8 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "snapshot_stage": v1.get("snapshot_stage") if isinstance(v1, dict) else None,
                     "thresholds": THRESHOLDS,
                     "minimum_sample_per_team": MIN_SAMPLE,
+                "maximum_sample_per_team": 10,
+                "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
                     "source_engine": "v1",
                     "calibration_status": "descriptive_not_probability",
                 }
@@ -101,7 +107,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     result = {
         "schema_version": 1,
         "generated_at_utc": (now or datetime.now(UTC)).astimezone(UTC).isoformat().replace("+00:00", "Z"),
-        "description": "Moteur V1.1 indépendant : fréquences V1 conservées; seuil uniforme de 70 % pour O15, O25 et BTTS, appliqués aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
+        "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "engines": {
             "v1_1": {
                 "name": "Fréquences historiques V1.1",
