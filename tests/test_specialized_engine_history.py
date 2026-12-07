@@ -117,3 +117,81 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
     o25 = next(r for r in rows if r["match_id"] == "o25-v1")
     assert o25["forecast"] == "no"
     assert o25["selection_threshold_pct"] == 75.0
+
+
+
+def test_update_backfills_legacy_v1_details_only_from_pre_kickoff_source(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    archive_path = processed / "specialized-engine-history.json"
+    old_snapshot = "2026-12-06T07:00:00Z"
+    _write(archive_path, {
+        "records": [{
+            "market": "o15", "engine": "v1", "match_id": "v1-legacy",
+            "kickoff_utc": "2026-12-07T20:00:00Z",
+            "snapshot_at_utc": old_snapshot,
+            "forecast": "yes", "probability_yes": None,
+            "snapshot_status": "historical_frequency_filter",
+            "historical_frequency": None,
+        }]
+    })
+    _write(processed / "o15-v1-predictions.json", {
+        "generated_at_utc": "2026-12-07T07:54:00Z",
+        "matches": {
+            "v1-legacy": {
+                "match_id": "v1-legacy",
+                "kickoff_utc": "2026-12-07T20:00:00Z",
+                "selection_status": "candidate",
+                "selection_threshold_pct": 80,
+                "minimum_matches_per_side": 2,
+                "selection_rule": "both_sides_at_threshold",
+                "historical_frequency": {
+                    "home_team_home": {"frequency_pct": 85.0, "matches_count": 4},
+                    "away_team_away": {"frequency_pct": 90.0, "matches_count": 5},
+                    "combined_mean_pct": 87.5,
+                },
+            }
+        },
+    })
+
+    result = update(tmp_path)
+    row = next(r for r in result["records"] if r["match_id"] == "v1-legacy")
+    assert row["snapshot_at_utc"] == old_snapshot
+    assert row["historical_frequency"]["home_team_home"]["matches_count"] == 4
+    assert row["historical_frequency"]["away_team_away"]["matches_count"] == 5
+    assert row["historical_frequency"]["combined_mean_pct"] == 87.5
+    assert row["selection_threshold_pct"] == 80
+    assert row["frequency_backfilled_pre_kickoff"] is True
+
+
+def test_update_does_not_backfill_v1_from_post_kickoff_source(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    archive_path = processed / "specialized-engine-history.json"
+    _write(archive_path, {
+        "records": [{
+            "market": "o15", "engine": "v1", "match_id": "v1-past",
+            "kickoff_utc": "2026-12-06T20:00:00Z",
+            "snapshot_at_utc": "2026-12-05T07:00:00Z",
+            "forecast": "yes", "probability_yes": None,
+            "snapshot_status": "historical_frequency_filter",
+        }]
+    })
+    _write(processed / "o15-v1-predictions.json", {
+        "generated_at_utc": "2026-12-07T07:54:00Z",
+        "matches": {
+            "v1-past": {
+                "match_id": "v1-past",
+                "kickoff_utc": "2026-12-06T20:00:00Z",
+                "selection_status": "candidate",
+                "selection_threshold_pct": 80,
+                "historical_frequency": {
+                    "home_team_home": {"frequency_pct": 85.0, "matches_count": 4},
+                    "away_team_away": {"frequency_pct": 90.0, "matches_count": 5},
+                    "combined_mean_pct": 87.5,
+                },
+            }
+        },
+    })
+
+    result = update(tmp_path)
+    row = next(r for r in result["records"] if r["match_id"] == "v1-past")
+    assert "historical_frequency" not in row
