@@ -109,11 +109,17 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
                      "prediction-history.json", "prediction-history-v2-poisson.json",
                      "prediction-history-v3-poisson.json"):
         (processed / filename).write_text(json.dumps({"matches": {}, "records": []}), encoding="utf-8")
+    # Only old-1 exists in the prediction archive; prior-* are V1 context only.
+    archived_v2 = {"match_id": "old-1", "competition": "league", "season": "2025/2026",
+                    "kickoff_utc": "2026-01-01T12:00:00Z", "home_team": "Home", "away_team": "Away",
+                    "historical": True, "actual": {"home_score": 2, "away_score": 1}, "prediction": {}}
+    (processed / "prediction-history-v2-poisson.json").write_text(
+        json.dumps({"records": [archived_v2]}), encoding="utf-8"
+    )
     result = build_results(tmp_path, now=datetime(2026, 1, 2, tzinfo=UTC))
     archived = next(item for item in result["matches"] if item["match_id"] == "old-1")
     assert archived["historical"] is True
     assert archived["actual"] == {"home_score": 2, "away_score": 1}
     assert archived["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
-    assert result["archive_v1_backfilled"] == 3
-    assert all(item["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
-               for item in result["matches"] if item["match_id"] in {"old-1", "prior-1", "prior-2"})
+    assert result["archive_v1_backfilled"] == 1
+    assert [item["match_id"] for item in result["matches"]] == ["old-1"]
