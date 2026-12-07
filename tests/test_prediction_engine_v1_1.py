@@ -8,17 +8,41 @@ def frequency(pct, matches=10):
     return {"matches": matches, "count": round(pct * matches / 100), "percentage": pct}
 
 
-def test_v1_1_uses_uniform_70_percent_threshold_for_all_markets():
+def test_v1_1_uses_70_percent_normal_rule_and_80_60_exception():
     from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS
 
     assert THRESHOLDS == {market: 70 for market in MARKETS}
     for market_key in MARKETS:
-        market = {"home_frequency": frequency(70), "away_frequency": frequency(70)}
-        result = _market_v1_1(market, THRESHOLDS[market_key])
-        assert result["status"] == "yes"
-        assert result["threshold"] == 70
-        market["away_frequency"] = frequency(69.99)
-        assert _market_v1_1(market, THRESHOLDS[market_key])["status"] == "no"
+        threshold = THRESHOLDS[market_key]
+        # Règle normale : les deux équipes à 70 %.
+        assert _market_v1_1({
+            "home_frequency": frequency(70),
+            "away_frequency": frequency(70)
+        }, threshold)["status"] == "yes"
+        # Exception : une équipe strictement au-dessus de 80 %, l’autre à 60 %.
+        assert _market_v1_1({
+            "home_frequency": frequency(80.01),
+            "away_frequency": frequency(60)
+        }, threshold)["status"] == "yes"
+        assert _market_v1_1({
+            "home_frequency": frequency(60),
+            "away_frequency": frequency(80.01)
+        }, threshold)["status"] == "yes"
+        # 80 % exactement ne déclenche pas l’exception.
+        assert _market_v1_1({
+            "home_frequency": frequency(80),
+            "away_frequency": frequency(60)
+        }, threshold)["status"] == "no"
+        # Une fréquence inférieure à 60 % invalide l’exception.
+        assert _market_v1_1({
+            "home_frequency": frequency(90),
+            "away_frequency": frequency(59.99)
+        }, threshold)["status"] == "no"
+        # La règle normale reste applicable si les deux équipes dépassent 70 %.
+        assert _market_v1_1({
+            "home_frequency": frequency(70),
+            "away_frequency": frequency(69.99)
+        }, threshold)["status"] == "no"
 
 
 def test_v1_1_requires_minimum_sample_and_preserves_source_frequencies():
