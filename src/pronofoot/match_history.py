@@ -125,11 +125,15 @@ def build_match_history(
 
         add_team(home, {
             "date": date, "result": home_result, "score": f"{home_score}-{away_score}",
-            "opponent": away, "competition_id": competition_id,
+            "opponent": away, "home_team": home, "away_team": away,
+            "home_score": home_score, "away_score": away_score,
+            "competition_id": competition_id,
         })
         add_team(away, {
             "date": date, "result": away_result, "score": f"{away_score}-{home_score}",
-            "opponent": home, "competition_id": competition_id,
+            "opponent": home, "home_team": home, "away_team": away,
+            "home_score": home_score, "away_score": away_score,
+            "competition_id": competition_id,
         })
 
         home_key, away_key = normalize_team_name(home), normalize_team_name(away)
