@@ -142,7 +142,7 @@ def update(root: Path = ROOT) -> dict:
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
                     continue
-                indexed[key] = {
+                row = {
                     "market": market, "engine": engine,
                     "match_id": str(item.get("match_id") or match_id),
                     "competition": item.get("competition_slug"), "season": item.get("season"),
@@ -152,6 +152,26 @@ def update(root: Path = ROOT) -> dict:
                     "forecast": forecast, "probability_yes": probability,
                     "snapshot_status": state, "actual": None, "correct": None,
                 }
+                # V1 is a historical-frequency filter, not a probability model.
+                # Preserve the exact two venue frequencies and the threshold
+                # produced by the V1 JSON; never derive or invent a probability.
+                if engine == "v1":
+                    frequency = item.get("historical_frequency")
+                    frequency = frequency if isinstance(frequency, dict) else {}
+                    home_frequency = frequency.get("home_team_home")
+                    away_frequency = frequency.get("away_team_away")
+                    row["historical_frequency"] = {
+                        "home_team_home": dict(home_frequency) if isinstance(home_frequency, dict) else None,
+                        "away_team_away": dict(away_frequency) if isinstance(away_frequency, dict) else None,
+                        "combined_mean_pct": frequency.get("combined_mean_pct"),
+                    }
+                    row["selection_threshold_pct"] = item.get("selection_threshold_pct")
+                    row["minimum_matches_per_side"] = item.get("minimum_matches_per_side")
+                    row["selection_status"] = item.get("selection_status")
+                    row["selection_rule"] = item.get("selection_rule")
+                    row["selection_reason"] = item.get("selection_reason")
+                    row["metric_type"] = item.get("metric_type", "historical_frequency_not_prediction_probability")
+                indexed[key] = row
                 added += 1
                 diag["snapshots_added"] += 1
                 if forecast is None:
@@ -173,7 +193,8 @@ def update(root: Path = ROOT) -> dict:
         row["actual"] = actual
         row["correct"] = correct
 
-    ordered = sorted(indexed.values(), key=lambda x: (x["kickoff_utc"], x["market"], x["engine"]))
+    # Newest fixtures first, consistently in the JSON archive and interface.
+    ordered = sorted(indexed.values(), key=lambda x: (x["kickoff_utc"], x["market"], x["engine"]), reverse=True)
     summary = {}
     for market in SOURCES:
         summary[market] = {}
