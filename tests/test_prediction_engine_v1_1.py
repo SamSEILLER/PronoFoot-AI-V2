@@ -105,3 +105,49 @@ def test_v1_1_builds_from_specialized_v1_market_feeds(tmp_path):
     assert prediction["over_2_5"]["home_frequency"]["matches"] == 7
     assert prediction["btts"]["away_frequency"]["matches"] == 6
     assert (processed / "prediction-engine-v1-1.json").is_file()
+
+
+
+def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path):
+    source = {
+        "matches": [{
+            "match_id": "archive-23", "competition": "test", "season": "2026/2027",
+            "kickoff_utc": "2026-11-20T12:00:00Z", "historical": True,
+            "home_team": "Alpha", "away_team": "Beta",
+            "actual": {"home_score": 2, "away_score": 1},
+            "engines": {"v1": {
+                "calculation_status": "available",
+                "snapshot_at_utc": "2026-11-19T12:00:00Z",
+                "snapshot_stage": "J-1_RECOVERY",
+                "evaluation_status": "evaluated",
+                "prediction": {
+                    "over_1_5": {
+                        "home_frequency": frequency(90),
+                        "away_frequency": frequency(60),
+                    },
+                    "over_2_5": {
+                        "home_frequency": frequency(80),
+                        "away_frequency": frequency(70),
+                    },
+                    "btts": {
+                        "home_frequency": frequency(50),
+                        "away_frequency": frequency(90),
+                    },
+                },
+            }},
+        }]
+    }
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "prediction-engine-results.json").write_text(json.dumps(source), encoding="utf-8")
+    for filename in ("o15-v1-predictions.json", "o25-v1-predictions.json", "btts-v1-predictions.json"):
+        (processed / filename).write_text(json.dumps({"matches": {}}), encoding="utf-8")
+
+    result = build_results(tmp_path, datetime(2026, 12, 9, tzinfo=UTC))
+    record = result["matches"][0]
+    prediction = record["engines"]["v1_1"]["prediction"]
+    assert prediction["over_1_5"]["status"] == "yes"  # exception >80 % / >=60 %
+    assert prediction["over_2_5"]["status"] == "yes"  # seuil normal 70 % / 70 %
+    assert prediction["btts"]["status"] == "no"       # 50 % / 90 % : exception impossible
+    assert record["engines"]["v1_1"]["calculation_status"] == "available"
+    assert record["actual"] == {"home_score": 2, "away_score": 1}
