@@ -159,6 +159,7 @@ def _historical_records(base: Path, diagnostics_by_match: dict | None = None) ->
                 "snapshot_stage": record.get("snapshot_stage"),
                 "model": record.get("model"),
                 "threshold": record.get("threshold", v1.THRESHOLD_V1),
+                "thresholds": record.get("thresholds", {}),
                 "calibration_status": record.get("calibration_status", "descriptive_not_probability" if engine == "v1" else "not_calibrated"),
                 "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
                 "team_diagnostics": (
