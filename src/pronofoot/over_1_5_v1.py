@@ -177,14 +177,14 @@ def build_o15_predictions(
             reason = "Les deux fréquences historiques atteignent le seuil du marché."
             selection_rule = "both_sides_at_threshold"
             quality["selection_candidates"] += 1
-        elif (home_pct > 90 and away_pct >= 60) or (away_pct > 90 and home_pct >= 60):
+        elif (home_pct >= 90 and away_pct >= 65) or (away_pct >= 90 and home_pct >= 65):
             status = "candidate"
-            reason = "Exception : une fréquence dépasse 90 % et l'autre reste au moins à 60 %."
-            selection_rule = "one_side_over_90_other_at_least_60"
+            reason = "Exception : une fréquence atteint 90 % et l'autre reste au moins à 65 %."
+            selection_rule = "one_side_at_least_90_other_at_least_65"
             quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
-            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies."
+            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=90 % / >=65 % ne sont pas réunies."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
         quality["fixtures_evaluated"] += 1
@@ -216,7 +216,7 @@ def build_o15_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_strictly_gt_90_and_other_side_gte_60"},
+                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
