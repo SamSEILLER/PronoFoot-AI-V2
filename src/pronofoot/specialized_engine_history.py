@@ -97,6 +97,11 @@ def update(root: Path = ROOT) -> dict:
         if isinstance(row, dict) and row.get("engine") and row.get("market") and row.get("match_id"):
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
+    # Flag legacy O15 V2.1 snapshots without changing their original forecast.
+    for row in indexed.values():
+        if row.get("market") == "o15" and row.get("engine") == "v2_1" and "team_dynamics" not in row:
+            row.setdefault("adjustment_snapshot_version", "legacy_without_team_dynamics")
+
     now = datetime.now(timezone.utc)
     now_text = now.isoformat().replace("+00:00", "Z")
     added = 0
@@ -175,6 +180,16 @@ def update(root: Path = ROOT) -> dict:
                     "forecast": forecast, "probability_yes": probability,
                     "snapshot_status": state, "actual": None, "correct": None,
                 }
+                # Preserve the O15 V2.1 adjustment snapshot as produced by
+                # the engine. Never reconstruct dynamics for an older snapshot.
+                if market == "o15" and engine == "v2_1":
+                    row["base_probability_yes"] = item.get("base_probability_yes")
+                    row["fatigue_adjustment_points"] = item.get("fatigue_adjustment_points")
+                    row["team_dynamics_adjustment_points"] = item.get("team_dynamics_adjustment_points")
+                    dynamics = item.get("team_dynamics")
+                    if isinstance(dynamics, dict):
+                        row["team_dynamics"] = dynamics
+                    row["adjustment_snapshot_version"] = "rest_fatigue_plus_team_dynamics_v1"
                 # V1 is a historical-frequency filter, not a probability model.
                 # Preserve the exact two venue frequencies and the threshold
                 # produced by the V1 JSON; never derive or invent a probability.
