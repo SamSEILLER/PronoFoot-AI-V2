@@ -146,7 +146,7 @@ jobs:
                           frequency = prediction.get(side) or {}
                           if int(frequency.get("matches") or 0) < 2:
                               raise SystemExit(f"Échantillon V1.1 inférieur à 2 : {item.get('match_id')} / {market}.")
-          print(f"V1.1 validé : {len(matches)} matchs, 3 marchés; O15 seuil 75 %, exception >85 % / >=60 %; O25/BTTS seuil 70 %, exception >80 % / >=60 %.")
+          print(f"V1.1 validé : {len(matches)} matchs, 3 marchés; O15 seuil 73 %, exception >=85 % / >=65 %.; O25/BTTS seuil 70 %, exception >80 % / >=60 %.")
           PY
 
       - name: Valider le JSON recalculé

@@ -9,9 +9,12 @@ def frequency(pct, matches=10):
 
 
 def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
-    from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS, EXCEPTION_THRESHOLDS
+    from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS, EXCEPTION_THRESHOLDS, EXCEPTION_FLOORS, EXCEPTION_INCLUSIVE
 
-    assert THRESHOLDS == {"over_1_5": 75, "over_2_5": 70, "btts": 70}
+    assert THRESHOLDS == {"over_1_5": 73, "over_2_5": 70, "btts": 70}
+    assert EXCEPTION_THRESHOLDS == {"over_1_5": 85, "over_2_5": 80, "btts": 80}
+    assert EXCEPTION_FLOORS == {"over_1_5": 65, "over_2_5": 60, "btts": 60}
+    assert EXCEPTION_INCLUSIVE == {"over_1_5": True, "over_2_5": False, "btts": False}
     for market_key in MARKETS:
         threshold = THRESHOLDS[market_key]
         exception_threshold = EXCEPTION_THRESHOLDS[market_key]
@@ -20,25 +23,29 @@ def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
             "home_frequency": frequency(threshold),
             "away_frequency": frequency(threshold)
         }, threshold, exception_threshold)["status"] == "yes"
-        # Exception : une équipe strictement au-dessus du seuil propre au marché, l’autre à 60 %.
+        floor = EXCEPTION_FLOORS[market_key]
+        inclusive = EXCEPTION_INCLUSIVE[market_key]
+        trigger_pct = exception_threshold if inclusive else exception_threshold + 0.01
+        # Exception : seuil exceptionnel et plancher propres à chaque marché.
         assert _market_v1_1({
-            "home_frequency": frequency(exception_threshold + 0.01),
-            "away_frequency": frequency(60)
-        }, threshold, exception_threshold)["status"] == "yes"
+            "home_frequency": frequency(trigger_pct),
+            "away_frequency": frequency(floor)
+        }, threshold, exception_threshold, floor, inclusive)["status"] == "yes"
         assert _market_v1_1({
-            "home_frequency": frequency(60),
-            "away_frequency": frequency(exception_threshold + 0.01)
-        }, threshold, exception_threshold)["status"] == "yes"
-        # Le seuil exceptionnel exact ne déclenche pas l’exception.
-        assert _market_v1_1({
-            "home_frequency": frequency(exception_threshold),
-            "away_frequency": frequency(60)
-        }, threshold)["status"] == "no"
-        # Une fréquence inférieure à 60 % invalide l’exception.
+            "home_frequency": frequency(floor),
+            "away_frequency": frequency(trigger_pct)
+        }, threshold, exception_threshold, floor, inclusive)["status"] == "yes"
+        # Le plancher de l’autre équipe est obligatoire.
         assert _market_v1_1({
             "home_frequency": frequency(95),
-            "away_frequency": frequency(59.99)
-        }, threshold)["status"] == "no"
+            "away_frequency": frequency(floor - 0.01)
+        }, threshold, exception_threshold, floor, inclusive)["status"] == "no"
+        # Pour les marchés à déclenchement strict, le seuil exact ne suffit pas.
+        if not inclusive:
+            assert _market_v1_1({
+                "home_frequency": frequency(exception_threshold),
+                "away_frequency": frequency(floor)
+            }, threshold, exception_threshold, floor, inclusive)["status"] == "no"
         # La règle normale reste applicable si les deux équipes dépassent 70 %.
         assert _market_v1_1({
             "home_frequency": frequency(threshold),
@@ -48,7 +55,7 @@ def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
 
 def test_v1_1_requires_minimum_sample_and_preserves_source_frequencies():
     market = {"home_frequency": frequency(100, 1), "away_frequency": frequency(100, 10)}
-    assert _market_v1_1(market, 75, 85)["status"] == "unavailable"
+    assert _market_v1_1(market, 73, 85, 65, True)["status"] == "unavailable"
     market = {"home_frequency": frequency(90), "away_frequency": frequency(85)}
     result = _market_v1_1(market, 75, 85)
     assert result["status"] == "yes"
@@ -124,7 +131,7 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
                 "prediction": {
                     "over_1_5": {
                         "home_frequency": frequency(90),
-                        "away_frequency": frequency(60),
+                        "away_frequency": frequency(65),
                     },
                     "over_2_5": {
                         "home_frequency": frequency(80),
@@ -147,7 +154,7 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
     result = build_results(tmp_path, datetime(2026, 12, 9, tzinfo=UTC))
     record = result["matches"][0]
     prediction = record["engines"]["v1_1"]["prediction"]
-    assert prediction["over_1_5"]["status"] == "yes"  # exception >85 % / >=60 %
+    assert prediction["over_1_5"]["status"] == "yes"  # exception >=85 % / >=65 %
     assert prediction["over_2_5"]["status"] == "yes"  # seuil normal 70 % / 70 %
     assert prediction["btts"]["status"] == "no"       # 50 % / 90 % : exception impossible
     assert record["engines"]["v1_1"]["calculation_status"] == "available"
