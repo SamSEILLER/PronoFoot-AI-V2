@@ -60,30 +60,6 @@ def _load_all_history(base: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]
     return rows, quality
 
 
-def _select_latest_season_per_competition(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, str]]:
-    """Keep only the latest season represented in each competition's match feed."""
-    latest: dict[str, tuple[str, str]] = {}
-    for row in rows:
-        slug = row.get("competition_slug")
-        season = row.get("season")
-        kickoff = row.get("kickoff_utc") or row.get("date")
-        if not isinstance(slug, str) or not slug or not isinstance(season, str) or not season.strip():
-            continue
-        if not isinstance(kickoff, str) or not kickoff.strip():
-            continue
-        previous = latest.get(slug)
-        if previous is None or kickoff > previous[0]:
-            latest[slug] = (kickoff, season.strip())
-    selected = {slug: value[1] for slug, value in latest.items()}
-    current_rows = [
-        row for row in rows
-        if isinstance(row.get("competition_slug"), str)
-        and row.get("competition_slug") in selected
-        and str(row.get("season") or "").strip() == selected[row["competition_slug"]]
-    ]
-    return current_rows, selected
-
-
 def _probability_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
     if not records:
         return {"sample_count": 0, "brier_score": None, "log_loss": None,
@@ -287,23 +263,7 @@ def _evaluate(records: list[dict[str, Any]]) -> dict[str, Any]:
 
 def build_validation(root: Path | str | None = None, now: datetime | None = None) -> dict[str, Any]:
     base = Path(root) if root is not None else ROOT
-    all_rows, source_quality = _load_all_history(base)
-    rows, selected_seasons = _select_latest_season_per_competition(all_rows)
-    all_finished_rows = source_quality["finished_rows"]
-    source_quality = {
-        **source_quality,
-        "all_seasons_rows_loaded": len(all_rows),
-        "all_seasons_finished_rows": all_finished_rows,
-        "season_scope": "latest_season_per_competition",
-        "selected_seasons": selected_seasons,
-        "rows_loaded": len(rows),
-        "finished_rows": sum(
-            str(row.get("status", "")).strip().lower() in FINISHED_STATUSES
-            and _valid_score(row.get("home_score")) and _valid_score(row.get("away_score"))
-            for row in rows
-        ),
-        "excluded_previous_season_rows": len(all_rows) - len(rows),
-    }
+    rows, source_quality = _load_all_history(base)
     features = build_pre_match_features(rows)
     evaluated: list[dict[str, Any]] = []
     unavailable = 0
@@ -360,9 +320,7 @@ def build_validation(root: Path | str | None = None, now: datetime | None = None
         "schema_version": 1,
         "engine": "O15 V2",
         "model": "venue_attack_defence_smoothed_independent_poisson_v1",
-        "validation_method": "current_season_chronological_walk_forward_strictly_prior_same_competition_season",
-        "season_scope": "latest_season_per_competition",
-        "selected_seasons": selected_seasons,
+        "validation_method": "chronological_walk_forward_strictly_prior_same_competition_season",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "calibration_status": "evaluation_pending_review",
         "threshold_pct_evaluated": 70.0,
