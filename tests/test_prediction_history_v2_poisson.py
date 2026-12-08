@@ -34,7 +34,9 @@ def test_archive_preserves_first_snapshot_for_future_match(tmp_path):
     pred["matches"]["m1"]["markets"]["over_1_5"]["prediction"]="NON"
     (p/"over-under-v2-predictions.json").write_text(json.dumps(pred))
     second=build_archive(tmp_path,datetime(2026,8,11,1,tzinfo=UTC))
-    assert second["records"][0]["prediction"]["over_1_5"]["prediction"]=="OUI"
+    assert second["records"][0]["prediction"]["over_1_5"]["prediction"]=="NON"
+    assert second["records"][0]["prediction"]["over_1_5"]["threshold"]==65
+    assert second["records"][0]["prediction"]["over_1_5"]["probability_yes"]==59.4
 
 
 def test_v2_snapshots_only_on_calendar_j_minus_one(tmp_path):
@@ -74,3 +76,25 @@ def test_backfills_missing_btts_from_archived_lambdas(tmp_path):
     assert record["btts_backfill_status"]=="retrocalculated_from_archived_lambdas"
     assert record["prediction"]["btts"]["probability_yes"]==56.94
     assert record["evaluation"]["btts"]=={"actual":"OUI","prediction":"NON","success":False}
+
+def test_archive_reclassifies_o15_at_inclusive_65_without_changing_o25(tmp_path):
+    p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
+    (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{}}))
+    old={"records":[{
+        "match_id":"boundary","competition_slug":"test","kickoff_utc":"2026-08-10T12:00:00Z",
+        "prediction":{
+            "over_1_5":{"prediction":"NON","probability_yes":65.0,"probability_no":35.0,"prediction_probability":35.0,"threshold":70},
+            "over_2_5":{"prediction":"NON","probability_yes":69.0,"probability_no":31.0,"prediction_probability":31.0,"threshold":70},
+            "btts":{"prediction":"OUI","probability_yes":75.0,"probability_no":25.0,"prediction_probability":75.0,"threshold":70},
+        },
+        "actual":{"home_score":None,"away_score":None},"evaluation_status":"pending"
+    }]}
+    (p/"prediction-history-v2-poisson.json").write_text(json.dumps(old))
+    result=build_archive(tmp_path,datetime(2026,8,11,tzinfo=UTC))
+    record=result["records"][0]
+    assert record["prediction"]["over_1_5"]["prediction"]=="OUI"
+    assert record["prediction"]["over_1_5"]["threshold"]==65
+    assert record["prediction"]["over_1_5"]["prediction_probability"]==65.0
+    assert record["prediction"]["over_2_5"]["prediction"]=="NON"
+    assert record["prediction"]["over_2_5"]["threshold"]==70
+    assert record["prediction"]["btts"]["prediction"]=="OUI"
