@@ -115,7 +115,7 @@ def build_o25_predictions(
         elif (((home_pct >= exception_threshold if exception_inclusive else home_pct > exception_threshold) and away_pct >= exception_floor)
               or ((away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold) and home_pct >= exception_floor)):
             status = "candidate"
-            reason = "Exception : une fréquence atteint 90 % et l'autre reste au moins à 65 %."
+            reason = "Exception : une fréquence atteint au moins 80 % et l'autre reste au moins à 60 %."
             selection_rule = "one_side_at_least_80_other_at_least_60"
             quality["selection_candidates"] += 1
         else:
