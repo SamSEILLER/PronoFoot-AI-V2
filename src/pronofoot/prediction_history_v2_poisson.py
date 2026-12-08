@@ -129,6 +129,26 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                 "prediction": json.loads(json.dumps(markets)), "actual": {"home_score": None, "away_score": None},
                 "evaluation_status": "pending"}
             created += 1
+    # Reclasser l'historique O15 à 65 % sans modifier les snapshots de
+    # probabilités ni les décisions des marchés O25 et BTTS.
+    o15_reclassified = 0
+    for record in indexed.values():
+        prediction = record.get("prediction")
+        o15 = prediction.get("over_1_5") if isinstance(prediction, dict) else None
+        probability = o15.get("probability_yes") if isinstance(o15, dict) else None
+        if isinstance(probability, (int, float)) and not isinstance(probability, bool):
+            previous = (o15.get("prediction"), o15.get("threshold"))
+            decision = "OUI" if probability >= 65 else "NON"
+            o15["prediction"] = decision
+            o15["threshold"] = 65
+            probability_no = o15.get("probability_no")
+            if not isinstance(probability_no, (int, float)) or isinstance(probability_no, bool):
+                probability_no = round(100 - float(probability), 2)
+            o15["prediction_probability"] = float(probability) if decision == "OUI" else float(probability_no)
+            record.setdefault("thresholds", {"over_1_5": 65, "over_2_5": 70, "btts": 70})
+            if previous != (decision, 65):
+                o15_reclassified += 1
+
     match_rows = {}
     for file in (base / "data/processed/matches").glob("*.json"):
         rows = _read(file, [])
@@ -146,7 +166,7 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
         "markets": ["over_1_5", "over_2_5", "btts"], "threshold": 70,
         "thresholds": {"over_1_5": 65, "over_2_5": 70, "btts": 70},
         "calibration_status": "not_calibrated",
-        "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now, "btts_backfilled_this_run": backfilled, "legacy_invalid_removed_this_run": legacy_invalid_removed}
+        "records": records, "snapshots_created_this_run": created, "evaluated_this_run": evaluated_now, "o15_reclassified_this_run": o15_reclassified, "btts_backfilled_this_run": backfilled, "legacy_invalid_removed_this_run": legacy_invalid_removed}
     archive_file.parent.mkdir(parents=True, exist_ok=True)
     archive_file.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return payload
