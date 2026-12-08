@@ -14,12 +14,13 @@ V1_MARKET_SOURCES = {
     "over_2_5": (Path("data/processed/o25-v1-predictions.json"), "over_2_5_count"),
     "btts": (Path("data/processed/btts-v1-predictions.json"), "team_scored_count"),
 }
-THRESHOLDS = {"over_1_5": 70, "over_2_5": 70, "btts": 70}
+THRESHOLDS = {"over_1_5": 75, "over_2_5": 70, "btts": 70}
+EXCEPTION_THRESHOLDS = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
 MIN_SAMPLE = 2
 MARKETS = ("over_1_5", "over_2_5", "btts")
 
 
-def _market_v1_1(market: Any, threshold: int) -> dict[str, Any]:
+def _market_v1_1(market: Any, threshold: int, exception_threshold: int = 80) -> dict[str, Any]:
     """Apply a market-specific rule to the two preserved V1 frequencies."""
     if not isinstance(market, dict):
         return {"status": "unavailable", "threshold": threshold,
@@ -44,8 +45,8 @@ def _market_v1_1(market: Any, threshold: int) -> dict[str, Any]:
         away_pct = float(away["percentage"])
         normal_rule = home_pct >= threshold and away_pct >= threshold
         exception_rule = (
-            (home_pct > 80 and away_pct >= 60)
-            or (away_pct > 80 and home_pct >= 60)
+            (home_pct > exception_threshold and away_pct >= 60)
+            or (away_pct > exception_threshold and home_pct >= 60)
         )
         status = "yes" if normal_rule or exception_rule else "no"
     return {
@@ -116,7 +117,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 "home_frequency": normalize_frequency(specialized, "home_team_home", count_key),
                 "away_frequency": normalize_frequency(specialized, "away_team_away", count_key),
             }
-            predictions[market_key] = _market_v1_1(market, THRESHOLDS[market_key])
+            predictions[market_key] = _market_v1_1(market, THRESHOLDS[market_key], EXCEPTION_THRESHOLDS[market_key])
         # Les flux spécialisés couvrent les rencontres futures. Pour les archives,
         # reprendre les fréquences V1 déjà figées dans le JSON central : elles sont
         # calculées pré-match et permettent de recalculer le verdict V1.1 sans
@@ -131,7 +132,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                         "home_frequency": archived_market.get("home_frequency"),
                         "away_frequency": archived_market.get("away_frequency"),
                     }
-                    fallback = _market_v1_1(archived_frequencies, THRESHOLDS[market_key])
+                    fallback = _market_v1_1(archived_frequencies, THRESHOLDS[market_key], EXCEPTION_THRESHOLDS[market_key])
                     if fallback["status"] != "unavailable":
                         predictions[market_key] = fallback
         available = [p["status"] != "unavailable" for p in predictions.values()]
@@ -154,9 +155,10 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "snapshot_at_utc": v1.get("snapshot_at_utc") if isinstance(v1, dict) else None,
                     "snapshot_stage": v1.get("snapshot_stage") if isinstance(v1, dict) else None,
                     "thresholds": THRESHOLDS,
+                    "exception_thresholds": EXCEPTION_THRESHOLDS,
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "maximum_sample_per_team": 10,
-                    "exception_rule": "one_team_strictly_above_80_and_other_at_least_60",
+                    "exception_rule": "one_team_strictly_above_market_exception_threshold_and_other_at_least_60",
                     "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
                     "calibration_status": "descriptive_not_probability",
                 }
@@ -167,11 +169,12 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     result = {
         "schema_version": 1,
         "generated_at_utc": (now or datetime.now(UTC)).astimezone(UTC).isoformat().replace("+00:00", "Z"),
-        "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
+        "description": "Moteur V1.1 indépendant : seuils normaux O15=75 %, O25=70 %, BTTS=70 %; exceptions O15 strictement >85 % et autre équipe >=60 %, O25/BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "engines": {
             "v1_1": {
                 "name": "Fréquences historiques V1.1",
                 "thresholds": THRESHOLDS,
+                "exception_thresholds": EXCEPTION_THRESHOLDS,
                 "minimum_sample_per_team": MIN_SAMPLE,
                 "source_engine": "v1_specialized_market_feeds",
                 "calibration_status": "descriptive_not_probability",
@@ -189,7 +192,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
 
 def main() -> None:
     result = build_results()
-    print("Moteur V1.1 : {} matchs, {} snapshots (seuils O15=70 %, O25=70 %, BTTS=70 %).".format(
+    print("Moteur V1.1 : {} matchs, {} snapshots (seuils O15=75 %, exception >85 %; O25/BTTS=70 %, exception >80 %).".format(
         result["counts"]["total_matches"], result["counts"]["with_snapshot"]
     ))
 
