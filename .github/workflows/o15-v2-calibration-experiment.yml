@@ -53,6 +53,8 @@ jobs:
           from pathlib import Path
           p = json.loads(Path("data/processed/o15-v2-validation.json").read_text())
           assert p["calibration"]["strict_prior_cutoff"] is True
+          assert p["season_scope"] == "latest_season_per_competition"
+          assert p["source_quality"]["excluded_previous_season_rows"] >= 0
           assert p["dixon_coles_o15_invariance"]["status"] == "mathematically_invariant_for_fixed_lambdas"
           assert p["all_period_calibrated"]["calibrated_match_count"] > 0, "Pas assez d'historique pour évaluer le calibrage."
           print("Échantillon brut:", p["all_period"]["probability_metrics"]["sample_count"])
