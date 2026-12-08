@@ -5,7 +5,7 @@
   "model": "historical_same_competition_season_venue_frequency_v1",
   "selection": {
     "minimum_frequency_pct": 65,
-    "exception_frequency_pct": 80,
+    "exception_frequency_pct": 75,
     "exception_floor_pct": 60,
     "exception_inclusive": true,
     "minimum_matches_per_team": 2
@@ -16,15 +16,15 @@
     "away_team_sample": "up to the 10 most recent prior finished away matches in the same competition and season",
     "aggregation": "simple arithmetic mean of the two venue-specific Over 2.5 frequencies (display only; not sufficient alone for selection)",
     "standard_selection_rule": "both venue-specific frequencies must be >= 65%",
-    "exception_selection_rule": "if either venue-specific frequency is >= 80%, the other must be >= 60%",
+    "exception_selection_rule": "if either venue-specific frequency is >= 75%, the other must be >= 60%",
     "exception_floor_pct": 60,
-    "exception_trigger_pct_inclusive": 80,
+    "exception_trigger_pct_inclusive": 75,
     "chronology": "strictly earlier kickoff; matches at the same kickoff are excluded",
     "maximum_sample": "10 most recent admissible matches per team in its relevant venue context",
     "minimum_sample": "at least 2 matches on each side"
   },
   "notes": [
-    "Standard selection requires both sides to reach 65%; exception: one side at least 80% and the other at least 60%.",
+    "Standard selection requires both sides to reach 65%; exception: one side at least 75% and the other at least 60%.",
     "65% is a historical-frequency selection threshold, not a predicted or calibrated match probability.",
     "No Poisson model, expected-goals lambda, fair odds or value calculation is used.",
     "The O25 threshold is independent from O15."
