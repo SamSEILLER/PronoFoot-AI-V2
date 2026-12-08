@@ -228,6 +228,56 @@ jobs:
           test -s data/processed/o25-v1-predictions.json
           test -s data/processed/o25-v2-predictions.json
           test -s data/processed/o25-v2-1-predictions.json
+          # Garde-fou : les trois moteurs O25 doivent publier les seuils et verdicts attendus.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/processed")
+          v1 = json.loads((root / "o25-v1-predictions.json").read_text(encoding="utf-8"))
+          v2 = json.loads((root / "o25-v2-predictions.json").read_text(encoding="utf-8"))
+          v21 = json.loads((root / "o25-v2-1-predictions.json").read_text(encoding="utf-8"))
+
+          params = v1.get("selection_parameters", {})
+          if (params.get("minimum_frequency_pct") != 65
+                  or params.get("exception_rule") != "one_side_gte_75_and_other_side_gte_60"):
+              raise SystemExit("O25 V1 : seuil 65 % ou exception inclusive 75/60 non conforme.")
+          for match_id, item in (v1.get("matches") or {}).items():
+              frequency = item.get("historical_frequency") or {}
+              home = frequency.get("home_team_home") or {}
+              away = frequency.get("away_team_away") or {}
+              minimum = int(item.get("minimum_matches_per_side") or 2)
+              h, a = home.get("frequency_pct"), away.get("frequency_pct")
+              enough = (int(home.get("matches_count") or 0) >= minimum
+                        and int(away.get("matches_count") or 0) >= minimum
+                        and isinstance(h, (int, float)) and isinstance(a, (int, float)))
+              expected = ("candidate" if ((h >= 65 and a >= 65)
+                          or (h >= 75 and a >= 60) or (a >= 75 and h >= 60))
+                          else "below_threshold") if enough else "insufficient_history"
+              if item.get("selection_threshold_pct") != 65 or item.get("selection_status") != expected:
+                  raise SystemExit(f"O25 V1 : seuil/verdict incohérent pour {match_id}.")
+
+          if (v2.get("selection") or {}).get("minimum_probability_pct") != 70:
+              raise SystemExit("O25 V2 : seuil configuré différent de 70 %.")
+          for match_id, item in (v2.get("matches") or {}).items():
+              if item.get("status") != "available":
+                  continue
+              probability = item.get("probability_yes")
+              expected = "OUI" if isinstance(probability, (int, float)) and probability >= 70 else "NON"
+              if item.get("threshold_pct") != 70 or item.get("selection") != expected:
+                  raise SystemExit(f"O25 V2 : seuil/verdict incohérent pour {match_id}.")
+
+          if v21.get("threshold") != 70:
+              raise SystemExit("O25 V2.1 : seuil configuré différent de 70 %.")
+          for match_id, item in (v21.get("matches") or {}).items():
+              if item.get("status") != "available":
+                  continue
+              probability = item.get("probability_yes")
+              expected = "OUI" if isinstance(probability, (int, float)) and probability >= 70 else "NON"
+              if item.get("threshold_pct") != 70 or item.get("selection") != expected:
+                  raise SystemExit(f"O25 V2.1 : seuil/verdict incohérent pour {match_id}.")
+          print("O25 V1, V2 et V2.1 : seuils et verdicts validés.")
+          PY
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
           test -s data/processed/btts-v2-1-predictions.json
