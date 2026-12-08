@@ -130,7 +130,7 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
                 "evaluation_status": "evaluated",
                 "prediction": {
                     "over_1_5": {
-                        "home_frequency": frequency(90),
+                        "home_frequency": frequency(91),
                         "away_frequency": frequency(65),
                     },
                     "over_2_5": {
