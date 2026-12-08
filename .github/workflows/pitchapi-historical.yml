@@ -11,6 +11,8 @@ on:
       - "src/pronofoot/over_1_5_v1.py"
       - "src/pronofoot/over_1_5_v2.py"
       - "src/pronofoot/over_1_5_v2_1.py"
+      - "src/pronofoot/team_diagnostics.py"
+      - "tests/test_team_diagnostics.py"
       - "src/pronofoot/over_under_model_v2.py"
       - "tests/test_over_under_model_v2.py"
       - "src/pronofoot/prediction_history_v2_poisson.py"
@@ -124,7 +126,10 @@ jobs:
           python -m pronofoot.over_2_5_v2
           python -m pronofoot.btts_v2
 
-      - name: Calculer les moteurs O15, O25 et BTTS V2.1 avec repos
+      - name: Calculer les diagnostics partagés des équipes
+        run: python -m pronofoot.team_diagnostics
+
+      - name: Calculer les moteurs O15, O25 et BTTS V2.1 avec repos et dynamique O15
         run: |
           python -m pronofoot.over_1_5_v2_1
           python -m pronofoot.over_2_5_v2_1
