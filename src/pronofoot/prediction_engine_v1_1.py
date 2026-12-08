@@ -159,6 +159,8 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "snapshot_stage": v1.get("snapshot_stage") if isinstance(v1, dict) else None,
                     "thresholds": THRESHOLDS,
                     "exception_thresholds": EXCEPTION_THRESHOLDS,
+                    "exception_floors": EXCEPTION_FLOORS,
+                    "exception_inclusive": EXCEPTION_INCLUSIVE,
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "maximum_sample_per_team": 10,
                     "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25/BTTS: one_team_strictly_above_80_and_other_at_least_60",
