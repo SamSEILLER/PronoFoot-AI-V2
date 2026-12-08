@@ -300,9 +300,9 @@ jobs:
           v11_ids = [str(item.get("match_id")) for item in v11_matches]
           if len(v11_ids) != len(set(v11_ids)) or set(v11_ids) != set(ids):
               raise SystemExit("V1.1: identifiants absents, supplémentaires ou dupliqués.")
-          thresholds = {"over_1_5": 73, "over_2_5": 65, "btts": 70}
-          exceptions = {"over_1_5": 85, "over_2_5": 75, "btts": 80}
-          floors = {"over_1_5": 65, "over_2_5": 60, "btts": 60}
+          thresholds = {"over_1_5": 73, "over_2_5": 70, "btts": 70}
+          exceptions = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
+          floors = {"over_1_5": 65, "over_2_5": 65, "btts": 60}
           inclusive = {"over_1_5": True, "over_2_5": True, "btts": False}
           metadata = v11.get("engines", {}).get("v1_1", {})
           if (metadata.get("thresholds") != thresholds
@@ -322,7 +322,7 @@ jobs:
               for key, market in predictions.items():
                   if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "unavailable"}:
                       raise SystemExit("V1.1: seuil ou verdict invalide pour {} / {}.".format(item.get("match_id"), key))
-          print("V1.1 indépendante validée: {} matchs; O15 >=73 %, exception >=85/65; O25 >=65 %, exception >=75/60; BTTS >=70 %, exception >80/60.".format(len(v11_matches)))
+          print("V1.1 indépendante validée: {} matchs; O15 >=73 %, exception >=85/65; O25 >=70 %, exception >=80/65; BTTS >=70 %, exception >80/60.".format(len(v11_matches)))
           PY
 
 
