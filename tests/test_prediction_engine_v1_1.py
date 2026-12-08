@@ -11,10 +11,10 @@ def frequency(pct, matches=10):
 def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
     from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS, EXCEPTION_THRESHOLDS, EXCEPTION_FLOORS, EXCEPTION_INCLUSIVE
 
-    assert THRESHOLDS == {"over_1_5": 70, "over_2_5": 70, "btts": 70}
-    assert EXCEPTION_THRESHOLDS == {"over_1_5": 90, "over_2_5": 80, "btts": 80}
+    assert THRESHOLDS == {"over_1_5": 73, "over_2_5": 70, "btts": 70}
+    assert EXCEPTION_THRESHOLDS == {"over_1_5": 85, "over_2_5": 80, "btts": 80}
     assert EXCEPTION_FLOORS == {"over_1_5": 65, "over_2_5": 60, "btts": 60}
-    assert EXCEPTION_INCLUSIVE == {"over_1_5": False, "over_2_5": False, "btts": False}
+    assert EXCEPTION_INCLUSIVE == {"over_1_5": True, "over_2_5": False, "btts": False}
     for market_key in MARKETS:
         threshold = THRESHOLDS[market_key]
         exception_threshold = EXCEPTION_THRESHOLDS[market_key]
@@ -130,7 +130,7 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
                 "evaluation_status": "evaluated",
                 "prediction": {
                     "over_1_5": {
-                        "home_frequency": frequency(91),
+                        "home_frequency": frequency(85),
                         "away_frequency": frequency(65),
                     },
                     "over_2_5": {
@@ -154,7 +154,7 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
     result = build_results(tmp_path, datetime(2026, 12, 9, tzinfo=UTC))
     record = result["matches"][0]
     prediction = record["engines"]["v1_1"]["prediction"]
-    assert prediction["over_1_5"]["status"] == "yes"  # exception >90 % / >=65 %
+    assert prediction["over_1_5"]["status"] == "yes"  # exception >=85 % / >=65 %
     assert prediction["over_2_5"]["status"] == "yes"  # seuil normal 70 % / 70 %
     assert prediction["btts"]["status"] == "no"       # 50 % / 90 % : exception impossible
     assert record["engines"]["v1_1"]["calculation_status"] == "available"
