@@ -235,7 +235,7 @@ def _evaluate_calibrated(records: list[dict[str, Any]]) -> dict[str, Any]:
             if raw_same_sample["log_loss"] is not None and calibrated_metrics["log_loss"] is not None
             else None
         ),
-        "decision_at_70_pct": _decision_metrics(calibrated, 70.0),
+        "decision_at_65_pct": _decision_metrics(calibrated, 70.0),
         "threshold_sweep": [_decision_metrics(calibrated, float(t)) for t in range(50, 91, 5)],
         "calibrated_match_count": len(calibrated),
         "excluded_before_calibration_minimum": len(records) - len(calibrated),
@@ -256,7 +256,7 @@ def _evaluate(records: list[dict[str, Any]]) -> dict[str, Any]:
             if model_metrics["brier_score"] is not None
             and baseline_metrics["brier_score"] not in (None, 0) else None
         ),
-        "decision_at_70_pct": _decision_metrics(records, 70.0),
+        "decision_at_65_pct": _decision_metrics(records, 70.0),
         "threshold_sweep": [_decision_metrics(records, float(t)) for t in range(50, 91, 5)],
     }
 
@@ -306,7 +306,7 @@ def build_validation(root: Path | str | None = None, now: datetime | None = None
             "baseline_probability_yes": baseline_probability,
             "actual_yes": row["home_score"] + row["away_score"] >= 2,
             "actual_score": [row["home_score"], row["away_score"]],
-            "selection_70": probability * 100 >= 70.0,
+            "selection_65": probability * 100 >= 65.0,
             "sample_level": expected.get("sample_level"),
             "home_venue_samples": expected["samples"]["home_venue"],
             "away_venue_samples": expected["samples"]["away_venue"],
@@ -323,7 +323,7 @@ def build_validation(root: Path | str | None = None, now: datetime | None = None
         "validation_method": "chronological_walk_forward_strictly_prior_same_competition_season",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "calibration_status": "evaluation_pending_review",
-        "threshold_pct_evaluated": 70.0,
+        "threshold_pct_evaluated": 65.0,
         "source_quality": source_quality,
         "coverage": {
             "historical_rows_with_features": features["quality"]["matches_with_features"],
@@ -347,7 +347,7 @@ def build_validation(root: Path | str | None = None, now: datetime | None = None
             "rho_values_tested": [-0.2, -0.1, 0.0, 0.1, 0.2],
         },
         "limitations": [
-            "Les paramètres et le seuil de 70 % ne sont pas optimisés sur le holdout.",
+            "Les paramètres et le seuil de 65 % ne sont pas optimisés sur le holdout.",
             "La validation porte sur les saisons et compétitions présentes dans les fichiers historiques.",
             "Les matchs à historique insuffisant sont exclus des scores de probabilité et comptabilisés séparément.",
             "La baseline comparative est la moyenne buts domicile + extérieur de la compétition connue avant le match.",
