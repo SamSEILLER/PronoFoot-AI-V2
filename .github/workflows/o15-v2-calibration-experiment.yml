@@ -1,0 +1,73 @@
+name: Expérience calibrage O15 V2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/pronofoot/o15_v2_validation.py'
+      - 'src/pronofoot/over_1_5_v2.py'
+      - 'src/pronofoot/season_stats.py'
+      - 'tests/test_o15_v2_validation.py'
+      - 'data/processed/matches/**'
+      - 'config/competitions.json'
+      - '.github/workflows/o15-v2-calibration-experiment.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: o15-v2-calibration-experiment
+  cancel-in-progress: false
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet et les tests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Tester la validation, le calibrage et l'invariance Dixon-Coles
+        run: python -m pytest -q tests/test_o15_v2_validation.py tests/test_over_1_5_v2.py
+
+      - name: Exécuter l'expérience walk-forward
+        run: python -m pronofoot.o15_v2_validation
+
+      - name: Vérifier le rapport expérimental
+        run: |
+          python -m json.tool data/processed/o15-v2-validation.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("data/processed/o15-v2-validation.json").read_text())
+          assert p["calibration"]["strict_prior_cutoff"] is True
+          assert p["dixon_coles_o15_invariance"]["status"] == "mathematically_invariant_for_fixed_lambdas"
+          assert p["all_period_calibrated"]["calibrated_match_count"] > 0, "Pas assez d'historique pour évaluer le calibrage."
+          print("Échantillon brut:", p["all_period"]["probability_metrics"]["sample_count"])
+          print("Échantillon calibré:", p["all_period_calibrated"]["calibrated_match_count"])
+          print("Brier brut:", p["all_period"]["probability_metrics"]["brier_score"])
+          print("Brier calibré:", p["all_period_calibrated"]["probability_metrics"]["brier_score"])
+          print("Brier brut, même échantillon:", p["all_period_calibrated"]["uncalibrated_same_sample_metrics"]["brier_score"])
+          print("Gain Brier:", p["all_period_calibrated"]["brier_improvement_vs_uncalibrated"])
+          print("Brier holdout calibré:", p["chronological_holdout_last_30_pct_calibrated"]["probability_metrics"]["brier_score"])
+          PY
+
+      - name: Publier le rapport comme artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: o15-v2-calibration-experiment
+          path: data/processed/o15-v2-validation.json
+          if-no-files-found: error
+          retention-days: 30
