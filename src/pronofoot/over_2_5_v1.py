@@ -14,7 +14,7 @@ DEFAULT_CONFIG = {
     "engine": "O25 V1",
     "market": "over_2_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 65, "exception_frequency_pct": 80, "exception_floor_pct": 60, "exception_inclusive": True, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 65, "exception_frequency_pct": 75, "exception_floor_pct": 60, "exception_inclusive": True, "minimum_matches_per_team": 2},
 }
 
 
@@ -23,7 +23,7 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, float, float, bool
     if not isinstance(selection, dict):
         selection = {}
     threshold = selection.get("minimum_frequency_pct", 65)
-    exception_threshold = selection.get("exception_frequency_pct", 80)
+    exception_threshold = selection.get("exception_frequency_pct", 75)
     exception_floor = selection.get("exception_floor_pct", 60)
     exception_inclusive = selection.get("exception_inclusive", True)
     minimum = selection.get("minimum_matches_per_team", 5)
@@ -115,12 +115,12 @@ def build_o25_predictions(
         elif (((home_pct >= exception_threshold if exception_inclusive else home_pct > exception_threshold) and away_pct >= exception_floor)
               or ((away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold) and home_pct >= exception_floor)):
             status = "candidate"
-            reason = "Exception : une fréquence atteint au moins 80 % et l'autre reste au moins à 60 %."
-            selection_rule = "one_side_at_least_80_other_at_least_60"
+            reason = "Exception : une fréquence atteint au moins 75 % et l'autre reste au moins à 60 %."
+            selection_rule = "one_side_at_least_75_other_at_least_60"
             quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
-            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=80 % / >=60 % ne sont pas réunies."
+            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=75 % / >=60 % ne sont pas réunies."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
         quality["fixtures_evaluated"] += 1
@@ -152,7 +152,7 @@ def build_o25_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_gte_80_and_other_side_gte_60"},
+                                 "exception_rule": "one_side_gte_75_and_other_side_gte_60"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
