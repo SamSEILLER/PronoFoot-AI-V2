@@ -134,8 +134,8 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
                         "away_frequency": frequency(65),
                     },
                     "over_2_5": {
-                        "home_frequency": frequency(65),
-                        "away_frequency": frequency(65),
+                        "home_frequency": frequency(70),
+                        "away_frequency": frequency(70),
                     },
                     "btts": {
                         "home_frequency": frequency(50),
