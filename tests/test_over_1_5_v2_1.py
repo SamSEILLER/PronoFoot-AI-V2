@@ -19,6 +19,8 @@ def test_probability_adjustment_sums_both_teams():
     assert result["probability_yes"]==73
     assert result["fatigue_adjustment_points"]==-7
     assert result["selection"]=="OUI"
+    # Le seuil par défaut du moteur est également inclusif à 65 %.
+    assert adjust_probability(65,{"points":0},{"points":0})["selection"]=="OUI"
 
 def test_both_teams_maximum_penalty():
     result=adjust_probability(80,{"points":-4},{"points":-4},65)
