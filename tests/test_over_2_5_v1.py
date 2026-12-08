@@ -195,5 +195,5 @@ def test_o25_new_default_rule_uses_65_and_inclusive_75_60_exception():
     row = result["matches"]["future"]
     assert row["selection_threshold_pct"] == 65
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_at_least_80_other_at_least_60"
+    assert row["selection_rule"] == "one_side_at_least_75_other_at_least_60"
 
