@@ -369,11 +369,22 @@ def main() -> None:
     report = write_validation()
     full = report["all_period"]["probability_metrics"]
     holdout = report["chronological_holdout_last_30_pct"]["probability_metrics"]
+    calibrated = report["all_period_calibrated"]
+    holdout_calibrated = report["chronological_holdout_last_30_pct_calibrated"]
     print(
-        f"O15 V2 walk-forward: {full['sample_count']} matchs évalués; "
-        f"Brier={full['brier_score']}; LogLoss={full['log_loss']}; "
-        f"holdout n={holdout['sample_count']} Brier={holdout['brier_score']}."
+        f"O15 V2 brut: n={full['sample_count']}; Brier={full['brier_score']}; "
+        f"LogLoss={full['log_loss']}; holdout n={holdout['sample_count']} "
+        f"Brier={holdout['brier_score']}."
     )
+    print(
+        f"O15 V2 calibré (même échantillon): n={calibrated['calibrated_match_count']}; "
+        f"Brier={calibrated['probability_metrics']['brier_score']}; "
+        f"LogLoss={calibrated['probability_metrics']['log_loss']}; "
+        f"gain Brier={calibrated['brier_improvement_vs_uncalibrated']}; "
+        f"holdout n={holdout_calibrated['calibrated_match_count']} "
+        f"Brier={holdout_calibrated['probability_metrics']['brier_score']}."
+    )
+    print("Dixon-Coles O1.5: invariant à lambdas fixes; aucun gain direct attendu.")
 
 
 if __name__ == "__main__":
