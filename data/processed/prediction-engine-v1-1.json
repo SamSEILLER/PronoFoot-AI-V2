@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T22:33:01.592428Z",
+  "generated_at_utc": "2026-12-08T22:50:48.362101Z",
   "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=80 % et autre équipe >=65 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
   "engines": {
     "v1_1": {
@@ -24727,15 +24727,15 @@
               "status": "no",
               "threshold": 73,
               "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
+                "matches": 5,
+                "count": 3,
+                "percentage": 60,
                 "status": "no"
               },
               "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
+                "matches": 5,
+                "count": 4,
+                "percentage": 80,
                 "status": "yes"
               }
             },
@@ -24743,37 +24743,37 @@
               "status": "no",
               "threshold": 70,
               "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
+                "matches": 5,
+                "count": 3,
+                "percentage": 60,
                 "status": "no"
               },
               "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
+                "matches": 5,
+                "count": 3,
+                "percentage": 60,
+                "status": "no"
               }
             },
             "btts": {
-              "status": "yes",
+              "status": "no",
               "threshold": 70,
               "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
+                "matches": 5,
+                "count": 3,
+                "percentage": 60,
+                "status": "no"
               },
               "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
+                "matches": 5,
+                "count": 3,
+                "percentage": 60,
+                "status": "no"
               }
             }
           },
           "calculation_status": "available",
-          "evaluation_status": "pending",
+          "evaluation_status": "evaluated",
           "snapshot_at_utc": "2026-12-07T07:47:36.728379Z",
           "snapshot_stage": "J-1",
           "thresholds": {
@@ -24804,8 +24804,8 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 3
       }
     },
     {
