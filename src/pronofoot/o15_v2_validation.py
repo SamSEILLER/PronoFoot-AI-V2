@@ -220,8 +220,21 @@ def _evaluate_calibrated(records: list[dict[str, Any]]) -> dict[str, Any]:
         {**r, "probability_yes": r["calibrated_probability_yes"]}
         for r in selected
     ]
+    calibrated_metrics = _probability_metrics(calibrated)
+    raw_same_sample = _probability_metrics(selected)
     return {
-        "probability_metrics": _probability_metrics(calibrated),
+        "probability_metrics": calibrated_metrics,
+        "uncalibrated_same_sample_metrics": raw_same_sample,
+        "brier_improvement_vs_uncalibrated": (
+            round(raw_same_sample["brier_score"] - calibrated_metrics["brier_score"], 6)
+            if raw_same_sample["brier_score"] is not None and calibrated_metrics["brier_score"] is not None
+            else None
+        ),
+        "log_loss_improvement_vs_uncalibrated": (
+            round(raw_same_sample["log_loss"] - calibrated_metrics["log_loss"], 6)
+            if raw_same_sample["log_loss"] is not None and calibrated_metrics["log_loss"] is not None
+            else None
+        ),
         "decision_at_70_pct": _decision_metrics(calibrated, 70.0),
         "threshold_sweep": [_decision_metrics(calibrated, float(t)) for t in range(50, 91, 5)],
         "calibrated_match_count": len(calibrated),
