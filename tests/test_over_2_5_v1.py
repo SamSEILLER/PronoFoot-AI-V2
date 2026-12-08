@@ -148,7 +148,9 @@ def test_o25_hybrid_selection_rules():
         if item["home_team_id"] == "H" and item["match_id"].startswith("h"):
             item["home_score"], item["away_score"] = (4, 0) if item["match_id"] != "h4" else (0, 0)
     result = build_o25_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90,
+                       "exception_floor_pct": 60, "exception_inclusive": False,
+                       "minimum_matches_per_team": 5}})
     assert result["matches"]["future"]["selection_status"] == "below_threshold"
 
     # 100% cannot compensate for a side below the 60% floor.
@@ -163,7 +165,9 @@ def test_o25_hybrid_selection_rules():
 def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     history = _history()
     result = build_o25_predictions(_fixture(), history,
-        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90,
+                       "exception_floor_pct": 60, "exception_inclusive": False,
+                       "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
