@@ -16,11 +16,13 @@ def test_historical_engine_statuses_are_normalized(tmp_path):
                                  ("prediction-history-v3-poisson.json", probabilities)):
         record = {"match_id": "match-1", "kickoff_utc": "2026-01-01T12:00:00Z",
                   "home_team": "Home", "away_team": "Away", "prediction": prediction,
-                  "evaluation_status": "pending", "snapshot_at_utc": "2025-12-31T12:00:00Z"}
+                  "evaluation_status": "pending", "snapshot_at_utc": "2025-12-31T12:00:00Z",
+                  "thresholds": {"over_1_5": 65, "over_2_5": 70, "btts": 70}}
         (processed / filename).write_text(json.dumps({"records": [record]}), encoding="utf-8")
     engines = _historical_records(tmp_path)["match-1"]["engines"]
     assert engines["v1"]["calculation_status"] == "available"
     assert engines["v2"]["calculation_status"] == "available"
+    assert engines["v2"]["thresholds"] == {"over_1_5": 65, "over_2_5": 70, "btts": 70}
     assert engines["v3"]["calculation_status"] == "available"
     assert engines["v3"]["prediction"] == probabilities
     assert engines["v3"]["team_diagnostics"] is None
