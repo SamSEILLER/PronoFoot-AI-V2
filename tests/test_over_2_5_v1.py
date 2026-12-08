@@ -35,7 +35,7 @@ def _history():
 
 def test_o25_uses_mean_of_home_and_away_over_2_5_frequencies():
     result = build_o25_predictions(_fixture(), _history(),
-        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}},
+        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}},
         datetime(2026, 12, 3, tzinfo=UTC))
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
@@ -168,3 +168,22 @@ def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
     assert row["selection_status"] == "below_threshold"
+
+
+def test_o25_new_default_rule_uses_65_and_inclusive_90_65_exception():
+    history = _history()
+    adjusted = []
+    for row in history:
+        row = dict(row)
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = 4, 0  # 100 %
+        elif row["away_team_id"] == "A":
+            is_over = row["match_id"] in {"a0", "a1", "a2", "a3"}
+            row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)  # 80 %
+        adjusted.append(row)
+    result = build_o25_predictions(_fixture(), adjusted)
+    row = result["matches"]["future"]
+    assert row["selection_threshold_pct"] == 65
+    assert row["selection_status"] == "candidate"
+    assert row["selection_rule"] == "one_side_over_90_other_at_least_65"
+
