@@ -256,6 +256,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "lambda_away": poisson.get("lambda_away"),
                     "lambda_total": poisson.get("lambda_total"),
                     "threshold": poisson.get("threshold", 70),
+                    "thresholds": poisson.get("thresholds", {}),
                     "calibration_status": poisson.get("calibration_status", "not_calibrated"),
                 }
             else:
