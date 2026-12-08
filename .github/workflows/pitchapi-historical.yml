@@ -11,6 +11,9 @@ on:
       - "src/pronofoot/over_1_5_v1.py"
       - "src/pronofoot/over_1_5_v2.py"
       - "src/pronofoot/over_1_5_v2_1.py"
+      - "config/o15-v1.json"
+      - "config/o15-v2.json"
+      - "config/o15-v2-1.json"
       - "src/pronofoot/over_2_5_v1.py"
       - "src/pronofoot/over_2_5_v2.py"
       - "src/pronofoot/over_2_5_v2_1.py"
@@ -291,18 +294,29 @@ jobs:
           v11_ids = [str(item.get("match_id")) for item in v11_matches]
           if len(v11_ids) != len(set(v11_ids)) or set(v11_ids) != set(ids):
               raise SystemExit("V1.1: identifiants absents, supplémentaires ou dupliqués.")
-          thresholds = {"over_1_5": 70, "over_2_5": 70, "btts": 70}
-          if v11.get("engines", {}).get("v1_1", {}).get("thresholds") != thresholds:
-              raise SystemExit("V1.1: seuils publiés différents des seuils par marché attendus.")
+          thresholds = {"over_1_5": 73, "over_2_5": 70, "btts": 70}
+          exceptions = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
+          floors = {"over_1_5": 65, "over_2_5": 60, "btts": 60}
+          inclusive = {"over_1_5": True, "over_2_5": False, "btts": False}
+          metadata = v11.get("engines", {}).get("v1_1", {})
+          if (metadata.get("thresholds") != thresholds
+                  or metadata.get("exception_thresholds") != exceptions
+                  or metadata.get("exception_floors") != floors
+                  or metadata.get("exception_inclusive") != inclusive):
+              raise SystemExit("V1.1: seuils normaux ou exceptions publiés différents des règles attendues.")
           for item in v11_matches:
               engine = item.get("engines", {}).get("v1_1", {})
               predictions = engine.get("prediction") or {}
-              if engine.get("thresholds") != thresholds or set(predictions) != set(thresholds):
+              if (engine.get("thresholds") != thresholds
+                      or engine.get("exception_thresholds") != exceptions
+                      or engine.get("exception_floors") != floors
+                      or engine.get("exception_inclusive") != inclusive
+                      or set(predictions) != set(thresholds)):
                   raise SystemExit("V1.1: structure ou seuils invalides pour {}.".format(item.get("match_id")))
               for key, market in predictions.items():
                   if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "unavailable"}:
                       raise SystemExit("V1.1: seuil ou verdict invalide pour {} / {}.".format(item.get("match_id"), key))
-          print("V1.1 indépendante validée: {} matchs.".format(len(v11_matches)))
+          print("V1.1 indépendante validée: {} matchs; O15 >=73 %, exception >=85/65; O25/BTTS inchangés.".format(len(v11_matches)))
           PY
 
 
