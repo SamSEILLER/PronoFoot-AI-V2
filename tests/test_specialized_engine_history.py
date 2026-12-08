@@ -248,3 +248,60 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
     assert rows["v2-1-649"]["forecast"] == "no"
     assert rows["v2-1-649"]["selection_threshold_pct"] == 65
     assert result["quality"]["o15_reclassified"] == 3
+
+
+def test_update_archives_o15_v21_adjustment_breakdown_and_marks_legacy(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    _write(processed / "o15-v2-1-predictions.json", {
+        "generated_at_utc": "2026-12-05T12:00:00Z",
+        "matches": {
+            "o15-v21-dynamic": {
+                "match_id": "o15-v21-dynamic",
+                "kickoff_utc": "2026-12-06T12:00:00Z",
+                "home_team": "Home",
+                "away_team": "Away",
+                "status": "available",
+                "selection": "oui",
+                "probability_yes": 71.5,
+                "base_probability_yes": 68.5,
+                "fatigue_adjustment_points": -1.0,
+                "team_dynamics_adjustment_points": 4.0,
+                "team_dynamics": {
+                    "status": "available",
+                    "points": 4.0,
+                    "teams": {
+                        "home": {
+                            "status": "ok",
+                            "offense": {"diagnostic": "favorable", "points": 2.0, "applied": True},
+                            "defense": {"diagnostic": "neutre", "points": 0.0, "applied": True},
+                        },
+                        "away": {
+                            "status": "ok",
+                            "offense": {"diagnostic": "défavorable", "points": -2.0, "applied": True},
+                            "defense": {"diagnostic": "favorable", "points": 2.0, "applied": True},
+                        },
+                    },
+                },
+            }
+        },
+    })
+    _write(processed / "specialized-engine-history.json", {
+        "records": [{
+            "market": "o15", "engine": "v2_1", "match_id": "o15-v21-legacy",
+            "kickoff_utc": "2026-12-06T11:00:00Z",
+            "snapshot_at_utc": "2026-12-05T11:00:00Z",
+            "forecast": "yes", "probability_yes": 70.0,
+            "snapshot_status": "available",
+        }]
+    })
+
+    result = update(tmp_path)
+    rows = {r["match_id"]: r for r in result["records"]}
+    current = rows["o15-v21-dynamic"]
+    assert current["base_probability_yes"] == 68.5
+    assert current["fatigue_adjustment_points"] == -1.0
+    assert current["team_dynamics_adjustment_points"] == 4.0
+    assert current["team_dynamics"]["teams"]["home"]["offense"]["diagnostic"] == "favorable"
+    assert current["adjustment_snapshot_version"] == "rest_fatigue_plus_team_dynamics_v1"
+    assert rows["o15-v21-legacy"]["probability_yes"] == 70.0
+    assert rows["o15-v21-legacy"]["adjustment_snapshot_version"] == "legacy_without_team_dynamics"
