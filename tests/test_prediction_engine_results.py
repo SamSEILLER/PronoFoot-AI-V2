@@ -24,6 +24,7 @@ def test_historical_engine_statuses_are_normalized(tmp_path):
     assert engines["v1"]["calculation_status"] == "available"
     assert engines["v2"]["calculation_status"] == "available"
     assert engines["v2"]["thresholds"] == {"over_1_5": 65, "over_2_5": 70, "btts": 70}
+    assert engines["v2"]["prediction"]["over_1_5"]["threshold"] == 65
     assert engines["v3"]["calculation_status"] == "available"
     assert engines["v3"]["prediction"] == probabilities
     assert engines["v3"]["team_diagnostics"] is None
