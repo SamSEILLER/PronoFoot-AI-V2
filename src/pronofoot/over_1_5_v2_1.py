@@ -8,7 +8,7 @@ from pronofoot.status import ROOT
 
 DEFAULT_CONFIG = {
     "schema_version": 2, "engine": "O15 V2.1", "market": "over_1_5",
-    "selection": {"minimum_probability_pct": 70.0},
+    "selection": {"minimum_probability_pct": 65.0},
     "fatigue": {"penalties_points": {"very_high": -4.0, "high": -3.0, "moderate": -2.0, "low": -1.0, "very_low": 0.0},
                 "rest_bands_days": [1, 2, 3, 4, 7],
                 "maximum_team_matches_per_competition": 5},
@@ -56,7 +56,7 @@ def assess_team_rest(team_name: str, kickoff: datetime, team_index: dict[str,Any
     return {"status":"available","category":category,"rest_days":round(days,2),
             "rest_hours":round(hours,1),"points":float(penalties.get(key,0)),
             "penalty_level":key,"coverage":"partial_5_per_competition"}
-def adjust_probability(base: float, home: dict, away: dict, threshold: float=70.0) -> dict:
+def adjust_probability(base: float, home: dict, away: dict, threshold: float=65.0) -> dict:
     fatigue=round(float(home.get("points",0))+float(away.get("points",0)),2)
     final=max(0.0,min(100.0,round(base+fatigue,2)))
     return {"status":"available","market":"over_1_5","base_probability_yes":round(base,2),
@@ -67,7 +67,7 @@ def adjust_probability(base: float, home: dict, away: dict, threshold: float=70.
 def build_predictions(root: Path|str|None=None) -> dict:
     base=Path(root) if root is not None else ROOT
     config=_read(base/"config/o15-v2-1.json") or DEFAULT_CONFIG
-    threshold=float(config.get("selection",{}).get("minimum_probability_pct",70))
+    threshold=float(config.get("selection",{}).get("minimum_probability_pct",65))
     penalties=config.get("fatigue",{}).get("penalties_points",DEFAULT_CONFIG["fatigue"]["penalties_points"])
     v2=_read(base/"data/processed/o15-v2-predictions.json")
     recent=_read(base/"data/processed/recent-form.json")
