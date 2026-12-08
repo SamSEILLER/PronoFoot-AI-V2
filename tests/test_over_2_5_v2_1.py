@@ -1,6 +1,6 @@
 from datetime import UTC, datetime, timedelta
 
-from pronofoot.over_2_5_v2_1 import assess_team_rest, adjust_probability
+from pronofoot.over_2_5_v2_1 import DEFAULT_CONFIG, assess_team_rest, adjust_probability
 
 
 def team_index(kickoff, hours):
@@ -22,6 +22,7 @@ def test_new_rest_scale_boundaries():
 
 
 def test_probability_adjustment_sums_both_teams():
+    assert DEFAULT_CONFIG["selection"]["minimum_probability_pct"] == 70.0
     result = adjust_probability(75, {"points": -4}, {"points": -3}, 65)
     assert result["probability_yes"] == 68
     assert result["fatigue_adjustment_points"] == -7
