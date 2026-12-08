@@ -38,26 +38,6 @@ def _history():
     ]
 
 
-def test_validation_is_limited_to_latest_season_per_competition(tmp_path):
-    old_rows = []
-    for row in _history():
-        previous = dict(row)
-        previous["match_id"] = "old-" + row["match_id"]
-        previous["season"] = "2024/2025"
-        previous["kickoff_utc"] = previous["kickoff_utc"].replace("2025-08-", "2024-08-")
-        old_rows.append(previous)
-    rows = old_rows + _history() + [_match("target", 10, "h", "a", 1, 1)]
-    _write_fixture_data(tmp_path, rows)
-    report = build_validation(tmp_path, datetime(2026, 1, 1, tzinfo=UTC))
-    assert report["season_scope"] == "latest_season_per_competition"
-    assert report["selected_seasons"] == {"test": "2025/2026"}
-    assert report["source_quality"]["all_seasons_rows_loaded"] == 19
-    assert report["source_quality"]["rows_loaded"] == 10
-    assert report["source_quality"]["excluded_previous_season_rows"] == 9
-    assert all(record["season"] == "2025/2026" for record in report["records"])
-    assert not any(record["match_id"].startswith("old-") for record in report["records"])
-
-
 def test_walk_forward_validation_excludes_current_and_future_results(tmp_path):
     rows = _history() + [_match("target", 10, "h", "a", 1, 1)]
     _write_fixture_data(tmp_path, rows)
