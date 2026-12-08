@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "report_type": "prediction_archive_audit_and_backtest",
-  "generated_at_utc": "2026-12-08T14:49:15.979128+00:00",
+  "generated_at_utc": "2026-12-08T18:52:31.685613+00:00",
   "read_only": true,
   "archives": {
     "v1": {
@@ -10,7 +10,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-08T14:49:12.722198Z",
+      "generated_at_utc": "2026-12-08T18:52:28.519250Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -59,13 +59,13 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-08T14:49:15.712897Z",
+      "generated_at_utc": "2026-12-08T18:52:31.454865Z",
       "engine_metadata": {
-        "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=65 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=75 % et autre équipe >=60 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
+        "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=80 % et autre équipe >=65 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
         "thresholds": {
           "over_1_5": 73,
-          "over_2_5": 65,
+          "over_2_5": 70,
           "btts": 70
         },
         "minimum_sample_per_team": 2,
@@ -80,12 +80,12 @@
       "counters": {
         "valid_final_score": 252,
         "evaluation_status_finished": 252,
-        "non_historical_or_future_record": 192,
         "missing_or_invalid_final_score": 192,
         "evaluation_status_pending": 192,
+        "non_historical_or_future_record": 190,
         "missing_snapshot_time_non_historical": 173
       },
-      "historical_records": 252,
+      "historical_records": 254,
       "eligible_match_records": 252,
       "markets": {
         "over_1_5": {
@@ -118,7 +118,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-08T14:49:12.988162Z",
+      "generated_at_utc": "2026-12-08T18:52:28.811475Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -176,7 +176,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-08T14:49:13.963948Z",
+      "generated_at_utc": "2026-12-08T18:52:29.737701Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -220,9 +220,9 @@
       },
       "snapshot_lag_hours": {
         "count": 113,
-        "mean": 10.88,
+        "mean": 10.27,
         "min": 0.6,
-        "max": 29.18
+        "max": 28.01
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 114
@@ -322,20 +322,20 @@
       "eligible_predictions": 252,
       "eligible_match_outcomes": 252,
       "excluded_predictions": 192,
-      "accuracy": 0.5,
+      "accuracy": 0.4762,
       "accuracy_wilson_95": [
-        0.4387,
-        0.5613
+        0.4153,
+        0.5377
       ],
       "confusion": {
-        "tp": 40,
-        "tn": 86,
-        "fp": 19,
-        "fn": 107
+        "tp": 31,
+        "tn": 89,
+        "fp": 16,
+        "fn": 116
       },
-      "precision": 0.678,
-      "recall": 0.2721,
-      "specificity": 0.819,
+      "precision": 0.6596,
+      "recall": 0.2109,
+      "specificity": 0.8476,
       "probability_sample": 0,
       "brier_score": null,
       "log_loss": null
@@ -1221,14 +1221,14 @@
             0.5682
           ],
           "confusion": {
-            "tp": 9,
-            "tn": 35,
-            "fp": 7,
-            "fn": 43
+            "tp": 7,
+            "tn": 37,
+            "fp": 5,
+            "fn": 45
           },
-          "precision": 0.5625,
-          "recall": 0.1731,
-          "specificity": 0.8333,
+          "precision": 0.5833,
+          "recall": 0.1346,
+          "specificity": 0.881,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
@@ -1779,19 +1779,19 @@
             "eligible_predictions": 13,
             "eligible_match_outcomes": 13,
             "excluded_predictions": 0,
-            "accuracy": 0.4615,
+            "accuracy": 0.3846,
             "accuracy_wilson_95": [
-              0.2321,
-              0.7086
+              0.1771,
+              0.6448
             ],
             "confusion": {
-              "tp": 1,
+              "tp": 0,
               "tn": 5,
               "fp": 2,
-              "fn": 5
+              "fn": 6
             },
-            "precision": 0.3333,
-            "recall": 0.1667,
+            "precision": 0.0,
+            "recall": 0.0,
             "specificity": 0.7143,
             "probability_sample": 0,
             "brier_score": null,
@@ -1917,19 +1917,19 @@
             "eligible_predictions": 20,
             "eligible_match_outcomes": 20,
             "excluded_predictions": 0,
-            "accuracy": 0.55,
+            "accuracy": 0.5,
             "accuracy_wilson_95": [
-              0.3421,
-              0.7418
+              0.2993,
+              0.7007
             ],
             "confusion": {
-              "tp": 8,
+              "tp": 7,
               "tn": 3,
               "fp": 2,
-              "fn": 7
+              "fn": 8
             },
-            "precision": 0.8,
-            "recall": 0.5333,
+            "precision": 0.7778,
+            "recall": 0.4667,
             "specificity": 0.6,
             "probability_sample": 0,
             "brier_score": null,
@@ -2191,19 +2191,19 @@
             "eligible_predictions": 27,
             "eligible_match_outcomes": 27,
             "excluded_predictions": 0,
-            "accuracy": 0.4444,
+            "accuracy": 0.3704,
             "accuracy_wilson_95": [
-              0.2759,
-              0.6269
+              0.2153,
+              0.5577
             ],
             "confusion": {
-              "tp": 5,
+              "tp": 3,
               "tn": 7,
               "fp": 0,
-              "fn": 15
+              "fn": 17
             },
             "precision": 1.0,
-            "recall": 0.25,
+            "recall": 0.15,
             "specificity": 1.0,
             "probability_sample": 0,
             "brier_score": null,
@@ -2465,19 +2465,19 @@
             "eligible_predictions": 21,
             "eligible_match_outcomes": 21,
             "excluded_predictions": 0,
-            "accuracy": 0.5238,
+            "accuracy": 0.4286,
             "accuracy_wilson_95": [
-              0.3237,
-              0.7166
+              0.2447,
+              0.6345
             ],
             "confusion": {
-              "tp": 2,
+              "tp": 0,
               "tn": 9,
               "fp": 1,
-              "fn": 9
+              "fn": 11
             },
-            "precision": 0.6667,
-            "recall": 0.1818,
+            "precision": 0.0,
+            "recall": 0.0,
             "specificity": 0.9,
             "probability_sample": 0,
             "brier_score": null,
@@ -3287,20 +3287,20 @@
             "eligible_predictions": 26,
             "eligible_match_outcomes": 26,
             "excluded_predictions": 0,
-            "accuracy": 0.5769,
+            "accuracy": 0.5385,
             "accuracy_wilson_95": [
-              0.3895,
-              0.7446
+              0.3546,
+              0.7124
             ],
             "confusion": {
-              "tp": 7,
-              "tn": 8,
-              "fp": 2,
-              "fn": 9
+              "tp": 5,
+              "tn": 9,
+              "fp": 1,
+              "fn": 11
             },
-            "precision": 0.7778,
-            "recall": 0.4375,
-            "specificity": 0.8,
+            "precision": 0.8333,
+            "recall": 0.3125,
+            "specificity": 0.9,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -3561,20 +3561,20 @@
             "eligible_predictions": 27,
             "eligible_match_outcomes": 27,
             "excluded_predictions": 0,
-            "accuracy": 0.4815,
+            "accuracy": 0.5556,
             "accuracy_wilson_95": [
-              0.3074,
-              0.6601
+              0.3731,
+              0.7241
             ],
             "confusion": {
               "tp": 1,
-              "tn": 12,
-              "fp": 3,
+              "tn": 14,
+              "fp": 1,
               "fn": 11
             },
-            "precision": 0.25,
+            "precision": 0.5,
             "recall": 0.0833,
-            "specificity": 0.8,
+            "specificity": 0.9333,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -3835,19 +3835,19 @@
             "eligible_predictions": 18,
             "eligible_match_outcomes": 18,
             "excluded_predictions": 0,
-            "accuracy": 0.4444,
+            "accuracy": 0.3889,
             "accuracy_wilson_95": [
-              0.2456,
-              0.6628
+              0.2031,
+              0.6138
             ],
             "confusion": {
-              "tp": 1,
+              "tp": 0,
               "tn": 7,
               "fp": 0,
-              "fn": 10
+              "fn": 11
             },
-            "precision": 1.0,
-            "recall": 0.0909,
+            "precision": null,
+            "recall": 0.0,
             "specificity": 1.0,
             "probability_sample": 0,
             "brier_score": null,
@@ -4661,20 +4661,20 @@
             "eligible_predictions": 47,
             "eligible_match_outcomes": 47,
             "excluded_predictions": 0,
-            "accuracy": 0.4468,
+            "accuracy": 0.4894,
             "accuracy_wilson_95": [
-              0.3141,
-              0.5875
+              0.3528,
+              0.6276
             ],
             "confusion": {
               "tp": 4,
-              "tn": 17,
-              "fp": 6,
+              "tn": 19,
+              "fp": 4,
               "fn": 20
             },
-            "precision": 0.4,
+            "precision": 0.5,
             "recall": 0.1667,
-            "specificity": 0.7391,
+            "specificity": 0.8261,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -4935,20 +4935,20 @@
             "eligible_predictions": 205,
             "eligible_match_outcomes": 205,
             "excluded_predictions": 0,
-            "accuracy": 0.5122,
+            "accuracy": 0.4732,
             "accuracy_wilson_95": [
-              0.4442,
-              0.5798
+              0.4059,
+              0.5414
             ],
             "confusion": {
-              "tp": 36,
-              "tn": 69,
-              "fp": 13,
-              "fn": 87
+              "tp": 27,
+              "tn": 70,
+              "fp": 12,
+              "fn": 96
             },
-            "precision": 0.7347,
-            "recall": 0.2927,
-            "specificity": 0.8415,
+            "precision": 0.6923,
+            "recall": 0.2195,
+            "specificity": 0.8537,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -5211,20 +5211,20 @@
             "eligible_predictions": 157,
             "eligible_match_outcomes": 157,
             "excluded_predictions": 0,
-            "accuracy": 0.5159,
+            "accuracy": 0.4777,
             "accuracy_wilson_95": [
-              0.4383,
-              0.5928
+              0.401,
+              0.5554
             ],
             "confusion": {
-              "tp": 31,
-              "tn": 50,
-              "fp": 12,
-              "fn": 64
+              "tp": 24,
+              "tn": 51,
+              "fp": 11,
+              "fn": 71
             },
-            "precision": 0.7209,
-            "recall": 0.3263,
-            "specificity": 0.8065,
+            "precision": 0.6857,
+            "recall": 0.2526,
+            "specificity": 0.8226,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -5423,14 +5423,14 @@
               0.5731
             ],
             "confusion": {
-              "tp": 9,
-              "tn": 36,
-              "fp": 7,
-              "fn": 43
+              "tp": 7,
+              "tn": 38,
+              "fp": 5,
+              "fn": 45
             },
-            "precision": 0.5625,
-            "recall": 0.1731,
-            "specificity": 0.8372,
+            "precision": 0.5833,
+            "recall": 0.1346,
+            "specificity": 0.8837,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -5980,19 +5980,19 @@
               "eligible_predictions": 12,
               "eligible_match_outcomes": 12,
               "excluded_predictions": 0,
-              "accuracy": 0.4167,
+              "accuracy": 0.3333,
               "accuracy_wilson_95": [
-                0.1933,
-                0.6805
+                0.1381,
+                0.6094
               ],
               "confusion": {
-                "tp": 3,
+                "tp": 2,
                 "tn": 2,
                 "fp": 0,
-                "fn": 7
+                "fn": 8
               },
               "precision": 1.0,
-              "recall": 0.3,
+              "recall": 0.2,
               "specificity": 1.0,
               "probability_sample": 0,
               "brier_score": null,
@@ -7104,19 +7104,19 @@
               "eligible_predictions": 10,
               "eligible_match_outcomes": 10,
               "excluded_predictions": 0,
-              "accuracy": 0.5,
+              "accuracy": 0.4,
               "accuracy_wilson_95": [
-                0.2366,
-                0.7634
+                0.1682,
+                0.6873
               ],
               "confusion": {
-                "tp": 2,
+                "tp": 1,
                 "tn": 3,
                 "fp": 1,
-                "fn": 4
+                "fn": 5
               },
-              "precision": 0.6667,
-              "recall": 0.3333,
+              "precision": 0.5,
+              "recall": 0.1667,
               "specificity": 0.75,
               "probability_sample": 0,
               "brier_score": null,
@@ -7385,20 +7385,20 @@
               "eligible_predictions": 10,
               "eligible_match_outcomes": 10,
               "excluded_predictions": 0,
-              "accuracy": 0.5,
+              "accuracy": 0.7,
               "accuracy_wilson_95": [
-                0.2366,
-                0.7634
+                0.3968,
+                0.8922
               ],
               "confusion": {
                 "tp": 0,
-                "tn": 5,
-                "fp": 3,
+                "tn": 7,
+                "fp": 1,
                 "fn": 2
               },
               "precision": 0.0,
               "recall": 0.0,
-              "specificity": 0.625,
+              "specificity": 0.875,
               "probability_sample": 0,
               "brier_score": null,
               "log_loss": null
@@ -8232,20 +8232,20 @@
               "eligible_predictions": 17,
               "eligible_match_outcomes": 17,
               "excluded_predictions": 0,
-              "accuracy": 0.3529,
+              "accuracy": 0.4706,
               "accuracy_wilson_95": [
-                0.1731,
-                0.587
+                0.2617,
+                0.6904
               ],
               "confusion": {
                 "tp": 0,
-                "tn": 6,
-                "fp": 4,
+                "tn": 8,
+                "fp": 2,
                 "fn": 7
               },
               "precision": 0.0,
               "recall": 0.0,
-              "specificity": 0.6,
+              "specificity": 0.8,
               "probability_sample": 0,
               "brier_score": null,
               "log_loss": null
@@ -8513,19 +8513,19 @@
               "eligible_predictions": 77,
               "eligible_match_outcomes": 77,
               "excluded_predictions": 0,
-              "accuracy": 0.4935,
+              "accuracy": 0.4675,
               "accuracy_wilson_95": [
-                0.3848,
-                0.6028
+                0.3603,
+                0.5778
               ],
               "confusion": {
-                "tp": 9,
+                "tp": 7,
                 "tn": 29,
                 "fp": 3,
-                "fn": 36
+                "fn": 38
               },
-              "precision": 0.75,
-              "recall": 0.2,
+              "precision": 0.7,
+              "recall": 0.1556,
               "specificity": 0.9062,
               "probability_sample": 0,
               "brier_score": null,
@@ -8803,14 +8803,14 @@
                 0.5682
               ],
               "confusion": {
-                "tp": 9,
-                "tn": 35,
-                "fp": 7,
-                "fn": 43
+                "tp": 7,
+                "tn": 37,
+                "fp": 5,
+                "fn": 45
               },
-              "precision": 0.5625,
-              "recall": 0.1731,
-              "specificity": 0.8333,
+              "precision": 0.5833,
+              "recall": 0.1346,
+              "specificity": 0.881,
               "probability_sample": 0,
               "brier_score": null,
               "log_loss": null
@@ -9218,7 +9218,7 @@
   "engine_versions": {
     "v1": {
       "archive_schema_version": 2,
-      "archive_generated_at_utc": "2026-12-08T14:49:12.722198Z",
+      "archive_generated_at_utc": "2026-12-08T18:52:28.519250Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -9226,13 +9226,13 @@
     },
     "v1_1": {
       "archive_schema_version": 1,
-      "archive_generated_at_utc": "2026-12-08T14:49:15.712897Z",
+      "archive_generated_at_utc": "2026-12-08T18:52:31.454865Z",
       "engine_metadata": {
-        "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=65 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=75 % et autre équipe >=60 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
+        "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=80 % et autre équipe >=65 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
         "thresholds": {
           "over_1_5": 73,
-          "over_2_5": 65,
+          "over_2_5": 70,
           "btts": 70
         },
         "minimum_sample_per_team": 2,
@@ -9243,7 +9243,7 @@
     },
     "v2": {
       "archive_schema_version": 4,
-      "archive_generated_at_utc": "2026-12-08T14:49:12.988162Z",
+      "archive_generated_at_utc": "2026-12-08T18:52:28.811475Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -9260,7 +9260,7 @@
     },
     "v3": {
       "archive_schema_version": 3,
-      "archive_generated_at_utc": "2026-12-08T14:49:13.963948Z",
+      "archive_generated_at_utc": "2026-12-08T18:52:29.737701Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
