@@ -132,7 +132,7 @@ def test_o25_hybrid_selection_rules():
             row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)
         adjusted.append(row)
     result = build_o25_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 5}})
+        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["selection_status"] == "candidate"
     assert row["selection_rule"] == "one_side_over_90_other_at_least_60"
