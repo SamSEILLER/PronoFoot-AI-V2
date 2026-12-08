@@ -131,8 +131,8 @@ jobs:
           payload = json.loads(path.read_text(encoding="utf-8"))
           expected = {"over_1_5", "over_2_5", "btts"}
           expected_thresholds = {"over_1_5": 73, "over_2_5": 65, "btts": 70}
-          expected_exceptions = {"over_1_5": 85, "over_2_5": 85, "btts": 80}
-          expected_floors = {"over_1_5": 65, "over_2_5": 65, "btts": 60}
+          expected_exceptions = {"over_1_5": 85, "over_2_5": 75, "btts": 80}
+          expected_floors = {"over_1_5": 65, "over_2_5": 60, "btts": 60}
           expected_inclusive = {"over_1_5": True, "over_2_5": True, "btts": False}
           metadata = payload.get("engines", {}).get("v1_1", {})
           if (metadata.get("thresholds") != expected_thresholds
@@ -158,7 +158,7 @@ jobs:
                           frequency = prediction.get(side) or {}
                           if int(frequency.get("matches") or 0) < 2:
                               raise SystemExit(f"Échantillon V1.1 inférieur à 2 : {item.get('match_id')} / {market}.")
-          print(f"V1.1 validé : {len(matches)} matchs, 3 marchés; O15 seuil 73 %, exception >=85 % / >=65 %.; O25 seuil 65 %, exception >=85 % / >=65 %.; BTTS seuil 70 %, exception >80 % / >=60 %.")
+          print(f"V1.1 validé : {len(matches)} matchs, 3 marchés; O15 seuil 73 %, exception >=85 % / >=65 %.; O25 seuil 65 %, exception >=75 % / >=60 %.; BTTS seuil 70 %, exception >80 % / >=60 %.")
           PY
 
       - name: Valider le JSON recalculé
