@@ -8,28 +8,28 @@ def frequency(pct, matches=10):
     return {"matches": matches, "count": round(pct * matches / 100), "percentage": pct}
 
 
-def test_v1_1_uses_70_percent_normal_rule_and_80_60_exception():
+def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
     from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS, EXCEPTION_THRESHOLDS
 
     assert THRESHOLDS == {"over_1_5": 75, "over_2_5": 70, "btts": 70}
     for market_key in MARKETS:
         threshold = THRESHOLDS[market_key]
         exception_threshold = EXCEPTION_THRESHOLDS[market_key]
-        # Règle normale : les deux équipes à 70 %.
+        # Règle normale : les deux équipes atteignent le seuil propre au marché.
         assert _market_v1_1({
-            "home_frequency": frequency(70),
-            "away_frequency": frequency(70)
+            "home_frequency": frequency(threshold),
+            "away_frequency": frequency(threshold)
         }, threshold, exception_threshold)["status"] == "yes"
-        # Exception : une équipe strictement au-dessus de 80 %, l’autre à 60 %.
+        # Exception : une équipe strictement au-dessus du seuil propre au marché, l’autre à 60 %.
         assert _market_v1_1({
             "home_frequency": frequency(exception_threshold + 0.01),
             "away_frequency": frequency(60)
-        }, threshold)["status"] == "yes"
+        }, threshold, exception_threshold)["status"] == "yes"
         assert _market_v1_1({
             "home_frequency": frequency(60),
-            "away_frequency": frequency(80.01)
+            "away_frequency": frequency(exception_threshold + 0.01)
         }, threshold)["status"] == "yes"
-        # 80 % exactement ne déclenche pas l’exception.
+        # Le seuil exceptionnel exact ne déclenche pas l’exception.
         assert _market_v1_1({
             "home_frequency": frequency(exception_threshold),
             "away_frequency": frequency(60)
@@ -41,8 +41,8 @@ def test_v1_1_uses_70_percent_normal_rule_and_80_60_exception():
         }, threshold)["status"] == "no"
         # La règle normale reste applicable si les deux équipes dépassent 70 %.
         assert _market_v1_1({
-            "home_frequency": frequency(70),
-            "away_frequency": frequency(69.99)
+            "home_frequency": frequency(threshold),
+            "away_frequency": frequency(threshold - 0.01)
         }, threshold)["status"] == "no"
 
 
