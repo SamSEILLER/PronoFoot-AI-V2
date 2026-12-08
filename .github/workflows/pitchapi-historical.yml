@@ -322,6 +322,18 @@ jobs:
               for key, market in predictions.items():
                   if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "unavailable"}:
                       raise SystemExit("V1.1: seuil ou verdict invalide pour {} / {}.".format(item.get("match_id"), key))
+                  if key == "over_2_5" and market.get("status") in {"yes", "no"}:
+                      home = market.get("home_frequency") or {}
+                      away = market.get("away_frequency") or {}
+                      h, a = home.get("percentage"), away.get("percentage")
+                      if (not isinstance(h, (int, float)) or not isinstance(a, (int, float))
+                              or int(home.get("matches") or 0) < 2 or int(away.get("matches") or 0) < 2):
+                          raise SystemExit("V1.1 O25: fréquences insuffisantes pour {}.".format(item.get("match_id")))
+                      expected = "yes" if ((h >= 70 and a >= 70)
+                                           or (h >= 80 and a >= 65)
+                                           or (a >= 80 and h >= 65)) else "no"
+                      if market.get("status") != expected:
+                          raise SystemExit("V1.1 O25: verdict incohérent pour {}.".format(item.get("match_id")))
           print("V1.1 indépendante validée: {} matchs; O15 >=73 %, exception >=85/65; O25 >=70 %, exception >=80/65; BTTS >=70 %, exception >80/60.".format(len(v11_matches)))
           PY
 
