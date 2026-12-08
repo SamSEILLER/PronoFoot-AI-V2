@@ -58,9 +58,8 @@ def assess_team_rest(team_name: str, kickoff: datetime, team_index: dict[str,Any
             "penalty_level":key,"coverage":"partial_5_per_competition"}
 def _team_dynamics_adjustment(home: dict | None, away: dict | None) -> dict:
     """Apply the shared team-diagnostics labels without recalculating their thresholds."""
-    points_by_label = {"favorable": 2.0, "favorable": 2.0,
-                       "neutre": 0.0, "neutral": 0.0,
-                       "défavorable": -2.0, "defavorable": -2.0}
+    points_by_label = {"favorable": 2.0, "neutre": 0.0,
+                       "neutral": 0.0, "défavorable": -2.0, "defavorable": -2.0}
     teams = {}
     total = 0.0
     for side, diagnostic in (("home", home), ("away", away)):
@@ -128,7 +127,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
         "generated_at_utc":current,"threshold":threshold,"base_engine":"O15 V2",
         "adjustment_method":"additive_percentage_points_per_team",
         "team_dynamics_method":"shared_team_diagnostics_5_vs_previous_5_same_competition_season",
-        "team_dynamics_points":{"favorable":2.0,"neutral":0.0,"défavorable":-2.0},
+        "team_dynamics_points":{"favorable":2.0,"neutre":0.0,"défavorable":-2.0},
         "calibration_status":"not_calibrated",
         "matches":out,"quality":{"matches_total":len(out),"matches_available":available,
         "matches_with_missing_fatigue_data":sum(x.get("status")=="available" and (x["fatigue"]["home"]["status"]!="available" or x["fatigue"]["away"]["status"]!="available") for x in out.values())}}
