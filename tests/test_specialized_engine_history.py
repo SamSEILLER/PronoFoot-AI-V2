@@ -195,3 +195,56 @@ def test_update_does_not_backfill_v1_from_post_kickoff_source(tmp_path):
     result = update(tmp_path)
     row = next(r for r in result["records"] if r["match_id"] == "v1-past")
     assert "historical_frequency" not in row
+
+
+def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    archive_path = processed / "specialized-engine-history.json"
+    _write(archive_path, {
+        "records": [
+            {
+                "market": "o15", "engine": "v1", "match_id": "v1-90-65",
+                "kickoff_utc": "2026-12-06T12:00:00Z",
+                "snapshot_at_utc": "2026-12-05T12:00:00Z",
+                "forecast": "no", "probability_yes": None,
+                "snapshot_status": "historical_frequency_filter",
+                "selection_threshold_pct": 70, "selection_status": "below_threshold",
+                "minimum_matches_per_side": 2,
+                "historical_frequency": {
+                    "home_team_home": {"frequency_pct": 90, "matches_count": 10},
+                    "away_team_away": {"frequency_pct": 65, "matches_count": 10},
+                    "combined_mean_pct": 77.5,
+                },
+            },
+            {
+                "market": "o15", "engine": "v2", "match_id": "v2-65",
+                "kickoff_utc": "2026-12-06T13:00:00Z",
+                "snapshot_at_utc": "2026-12-05T13:00:00Z",
+                "forecast": "no", "probability_yes": 65.0,
+                "snapshot_status": "available", "selection_threshold_pct": 70,
+            },
+            {
+                "market": "o15", "engine": "v2_1", "match_id": "v2-1-649",
+                "kickoff_utc": "2026-12-06T14:00:00Z",
+                "snapshot_at_utc": "2026-12-05T14:00:00Z",
+                "forecast": "yes", "probability_yes": 64.9,
+                "snapshot_status": "available", "selection_threshold_pct": 70,
+            },
+        ]
+    })
+    _write(processed / "matches" / "league.json", [
+        {"match_id": "v1-90-65", "status": "finished", "home_score": 2, "away_score": 0},
+        {"match_id": "v2-65", "status": "finished", "home_score": 2, "away_score": 0},
+        {"match_id": "v2-1-649", "status": "finished", "home_score": 1, "away_score": 0},
+    ])
+
+    result = update(tmp_path)
+    rows = {r["match_id"]: r for r in result["records"]}
+    assert rows["v1-90-65"]["forecast"] == "yes"
+    assert rows["v1-90-65"]["selection_threshold_pct"] == 80
+    assert rows["v1-90-65"]["selection_rule"] == "one_side_at_least_90_other_at_least_65"
+    assert rows["v2-65"]["forecast"] == "yes"
+    assert rows["v2-65"]["selection_threshold_pct"] == 65
+    assert rows["v2-1-649"]["forecast"] == "no"
+    assert rows["v2-1-649"]["selection_threshold_pct"] == 65
+    assert result["quality"]["o15_reclassified"] == 3
