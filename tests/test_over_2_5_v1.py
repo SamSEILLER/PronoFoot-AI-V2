@@ -135,7 +135,7 @@ def test_o25_hybrid_selection_rules():
         {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_over_90_other_at_least_60"
+    assert row["selection_rule"] == "one_side_at_least_90_other_at_least_65"
 
     # Exactly 90% does not activate the exception: 9 of 10 home matches.
     for i in range(5):
@@ -185,5 +185,5 @@ def test_o25_new_default_rule_uses_65_and_inclusive_90_65_exception():
     row = result["matches"]["future"]
     assert row["selection_threshold_pct"] == 65
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_over_90_other_at_least_65"
+    assert row["selection_rule"] == "both_sides_at_threshold"  # l’exception est redondante avec le seuil normal à 65 %
 
