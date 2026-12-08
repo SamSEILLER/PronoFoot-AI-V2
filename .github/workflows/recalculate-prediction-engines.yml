@@ -14,6 +14,7 @@ on:
       - 'config/o25-v1.json'
       - 'config/btts-v1.json'
       - 'tests/test_prediction_engine_v1_1.py'
+      - 'tests/test_over_1_5_v1.py'
       - 'tests/test_btts_v1.py'
       - 'src/pronofoot/team_diagnostics.py'
       - 'src/pronofoot/prediction_history_v3_poisson.py'
@@ -78,7 +79,7 @@ jobs:
       - name: Tester la normalisation des moteurs consolidés
         run: |
           python -m pip install pytest
-          pytest -q tests/test_prediction_engine_results.py tests/test_prediction_history_v3_poisson.py tests/test_team_diagnostics.py
+          pytest -q tests/test_prediction_engine_results.py tests/test_prediction_history_v3_poisson.py tests/test_team_diagnostics.py tests/test_over_1_5_v1.py
 
       - name: Calculer le fichier indépendant des diagnostics équipes
         run: python -m pronofoot.team_diagnostics
@@ -128,6 +129,16 @@ jobs:
           path = Path("data/processed/prediction-engine-v1-1.json")
           payload = json.loads(path.read_text(encoding="utf-8"))
           expected = {"over_1_5", "over_2_5", "btts"}
+          expected_thresholds = {"over_1_5": 73, "over_2_5": 70, "btts": 70}
+          expected_exceptions = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
+          expected_floors = {"over_1_5": 65, "over_2_5": 60, "btts": 60}
+          expected_inclusive = {"over_1_5": True, "over_2_5": False, "btts": False}
+          metadata = payload.get("engines", {}).get("v1_1", {})
+          if (metadata.get("thresholds") != expected_thresholds
+                  or metadata.get("exception_thresholds") != expected_exceptions
+                  or metadata.get("exception_floors") != expected_floors
+                  or metadata.get("exception_inclusive") != expected_inclusive):
+              raise SystemExit("Seuils V1.1 non conformes.")
           if set(payload.get("markets", [])) != expected:
               raise SystemExit("Marchés V1.1 absents ou incomplets.")
           matches = payload.get("matches")
