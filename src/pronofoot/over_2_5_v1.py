@@ -22,7 +22,7 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, float, float, bool
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_frequency_pct", 75)
+    threshold = selection.get("minimum_frequency_pct", 65)
     exception_threshold = selection.get("exception_frequency_pct", 90)
     exception_floor = selection.get("exception_floor_pct", 65)
     exception_inclusive = selection.get("exception_inclusive", True)
@@ -116,7 +116,7 @@ def build_o25_predictions(
               or ((away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold) and home_pct >= exception_floor)):
             status = "candidate"
             reason = "Exception : une fréquence atteint 90 % et l'autre reste au moins à 65 %."
-            selection_rule = "one_side_over_90_other_at_least_60"
+            selection_rule = "one_side_at_least_90_other_at_least_65"
             quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
