@@ -28,7 +28,7 @@ def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
         assert _market_v1_1({
             "home_frequency": frequency(60),
             "away_frequency": frequency(exception_threshold + 0.01)
-        }, threshold)["status"] == "yes"
+        }, threshold, exception_threshold)["status"] == "yes"
         # Le seuil exceptionnel exact ne déclenche pas l’exception.
         assert _market_v1_1({
             "home_frequency": frequency(exception_threshold),
