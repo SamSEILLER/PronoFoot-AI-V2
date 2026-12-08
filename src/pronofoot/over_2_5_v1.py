@@ -120,7 +120,7 @@ def build_o25_predictions(
             quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
-            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies."
+            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=80 % / >=60 % ne sont pas réunies."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
         quality["fixtures_evaluated"] += 1
