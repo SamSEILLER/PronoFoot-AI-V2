@@ -14,7 +14,7 @@ DEFAULT_CONFIG = {
     "engine": "O25 V1",
     "market": "over_2_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 65, "exception_frequency_pct": 90, "exception_floor_pct": 65, "exception_inclusive": True, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 65, "exception_frequency_pct": 80, "exception_floor_pct": 60, "exception_inclusive": True, "minimum_matches_per_team": 2},
 }
 
 
@@ -23,8 +23,8 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, float, float, bool
     if not isinstance(selection, dict):
         selection = {}
     threshold = selection.get("minimum_frequency_pct", 65)
-    exception_threshold = selection.get("exception_frequency_pct", 90)
-    exception_floor = selection.get("exception_floor_pct", 65)
+    exception_threshold = selection.get("exception_frequency_pct", 80)
+    exception_floor = selection.get("exception_floor_pct", 60)
     exception_inclusive = selection.get("exception_inclusive", True)
     minimum = selection.get("minimum_matches_per_team", 5)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
@@ -116,7 +116,7 @@ def build_o25_predictions(
               or ((away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold) and home_pct >= exception_floor)):
             status = "candidate"
             reason = "Exception : une fréquence atteint 90 % et l'autre reste au moins à 65 %."
-            selection_rule = "one_side_at_least_90_other_at_least_65"
+            selection_rule = "one_side_at_least_80_other_at_least_60"
             quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
@@ -152,7 +152,7 @@ def build_o25_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65"},
+                                 "exception_rule": "one_side_gte_80_and_other_side_gte_60"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
