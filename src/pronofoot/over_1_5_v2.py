@@ -25,7 +25,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "engine": "O15 V2",
     "market": "over_1_5",
     "model": "venue_attack_defence_smoothed_independent_poisson_v1",
-    "selection": {"minimum_probability_pct": 70.0},
+    "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
         "prior_matches": 5.0,
@@ -156,7 +156,7 @@ def estimate_expected_goals(
 
 def predict_o15(
     expected_goals: dict[str, Any],
-    minimum_probability_pct: float = 70.0,
+    minimum_probability_pct: float = 65.0,
 ) -> dict[str, Any]:
     if (not _valid_rate(minimum_probability_pct) or minimum_probability_pct > 100):
         raise ValueError("minimum_probability_pct doit être compris entre 0 et 100.")
@@ -223,7 +223,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         config = DEFAULT_CONFIG
     selection = config.get("selection") if isinstance(config.get("selection"), dict) else {}
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
-    threshold = selection.get("minimum_probability_pct", 70.0)
+    threshold = selection.get("minimum_probability_pct", 65.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
     prior = estimation.get("prior_matches", 5.0)
     # Validate settings before processing a potentially large fixture set.
