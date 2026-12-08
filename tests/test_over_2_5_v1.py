@@ -135,7 +135,7 @@ def test_o25_hybrid_selection_rules():
         {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_at_least_90_other_at_least_65"
+    assert row["selection_rule"] == "one_side_at_least_80_other_at_least_60"
 
     # Exactly 90% does not activate the exception: 9 of 10 home matches.
     for i in range(5):
@@ -170,20 +170,20 @@ def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     assert row["selection_status"] == "below_threshold"
 
 
-def test_o25_new_default_rule_uses_65_and_inclusive_90_65_exception():
+def test_o25_new_default_rule_uses_65_and_inclusive_80_60_exception():
     history = _history()
     adjusted = []
     for row in history:
         row = dict(row)
         if row["home_team_id"] == "H":
-            row["home_score"], row["away_score"] = 4, 0  # 100 %
+            row["home_score"], row["away_score"] = 4, 0  # 80 %
         elif row["away_team_id"] == "A":
-            is_over = row["match_id"] in {"a0", "a1", "a2", "a3"}
-            row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)  # 80 %
+            is_over = row["match_id"] in {"a0", "a1", "a2"}
+            row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)  # 60 %
         adjusted.append(row)
     result = build_o25_predictions(_fixture(), adjusted)
     row = result["matches"]["future"]
     assert row["selection_threshold_pct"] == 65
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "both_sides_at_threshold"  # l’exception est redondante avec le seuil normal à 65 %
+    assert row["selection_rule"] == "one_side_at_least_80_other_at_least_60"
 
