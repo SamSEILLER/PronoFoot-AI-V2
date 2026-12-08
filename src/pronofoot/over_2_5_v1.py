@@ -14,21 +14,29 @@ DEFAULT_CONFIG = {
     "engine": "O25 V1",
     "market": "over_2_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 65, "exception_frequency_pct": 90, "exception_floor_pct": 65, "exception_inclusive": True, "minimum_matches_per_team": 2},
 }
 
 
-def _selection_config(config: dict[str, Any]) -> tuple[float, int]:
+def _selection_config(config: dict[str, Any]) -> tuple[float, float, float, bool, int]:
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
     threshold = selection.get("minimum_frequency_pct", 75)
+    exception_threshold = selection.get("exception_frequency_pct", 90)
+    exception_floor = selection.get("exception_floor_pct", 65)
+    exception_inclusive = selection.get("exception_inclusive", True)
     minimum = selection.get("minimum_matches_per_team", 5)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
         raise ValueError("selection.minimum_frequency_pct doit être compris entre 0 et 100.")
     if isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1:
         raise ValueError("selection.minimum_matches_per_team doit être un entier positif.")
-    return float(threshold), minimum
+    for name, value in (("exception_frequency_pct", exception_threshold), ("exception_floor_pct", exception_floor)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
+            raise ValueError(f"selection.{name} doit être compris entre 0 et 100.")
+    if not isinstance(exception_inclusive, bool):
+        raise ValueError("selection.exception_inclusive doit être un booléen.")
+    return float(threshold), float(exception_threshold), float(exception_floor), exception_inclusive, minimum
 
 
 def _side_frequency(
@@ -69,7 +77,7 @@ def build_o25_predictions(
 ) -> dict[str, Any]:
     """Build O25 candidates from earlier same-competition/season home and away frequencies."""
     settings = config if isinstance(config, dict) else DEFAULT_CONFIG
-    threshold, minimum = _selection_config(settings)
+    threshold, exception_threshold, exception_floor, exception_inclusive, minimum = _selection_config(settings)
     source_matches = goal_predictions.get("matches", {})
     if not isinstance(source_matches, dict):
         source_matches = {}
@@ -104,9 +112,10 @@ def build_o25_predictions(
             reason = "Les deux fréquences historiques atteignent le seuil du marché."
             selection_rule = "both_sides_at_threshold"
             quality["selection_candidates"] += 1
-        elif (home_pct > 90 and away_pct >= 60) or (away_pct > 90 and home_pct >= 60):
+        elif (((home_pct >= exception_threshold if exception_inclusive else home_pct > exception_threshold) and away_pct >= exception_floor)
+              or ((away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold) and home_pct >= exception_floor)):
             status = "candidate"
-            reason = "Exception : une fréquence dépasse 90 % et l'autre reste au moins à 60 %."
+            reason = "Exception : une fréquence atteint 90 % et l'autre reste au moins à 65 %."
             selection_rule = "one_side_over_90_other_at_least_60"
             quality["selection_candidates"] += 1
         else:
@@ -143,7 +152,7 @@ def build_o25_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_strictly_gt_90_and_other_side_gte_60"},
+                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
