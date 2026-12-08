@@ -159,3 +159,14 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
     assert prediction["btts"]["status"] == "no"       # 50 % / 90 % : exception impossible
     assert record["engines"]["v1_1"]["calculation_status"] == "available"
     assert record["actual"] == {"home_score": 2, "away_score": 1}
+
+
+def test_v1_1_o25_exception_exact_boundary_75_60_is_inclusive():
+    from pronofoot.prediction_engine_v1_1 import THRESHOLDS, EXCEPTION_THRESHOLDS, EXCEPTION_FLOORS, EXCEPTION_INCLUSIVE
+    assert THRESHOLDS["over_2_5"] == 65
+    assert EXCEPTION_THRESHOLDS["over_2_5"] == 75
+    assert EXCEPTION_FLOORS["over_2_5"] == 60
+    assert EXCEPTION_INCLUSIVE["over_2_5"] is True
+    assert _market_v1_1({"home_frequency": frequency(75), "away_frequency": frequency(60)}, 65, 75, 60, True)["status"] == "yes"
+    assert _market_v1_1({"home_frequency": frequency(74.99), "away_frequency": frequency(60)}, 65, 75, 60, True)["status"] == "no"
+    assert _market_v1_1({"home_frequency": frequency(65), "away_frequency": frequency(65)}, 65, 75, 60, True)["status"] == "yes"
