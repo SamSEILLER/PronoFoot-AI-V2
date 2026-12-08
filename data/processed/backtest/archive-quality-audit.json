@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-08T06:16:36.482146Z",
+      "generated_at_utc": "2026-12-08T09:44:16.680727Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -56,12 +56,12 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-08T06:16:39.457546Z",
+      "generated_at_utc": "2026-12-08T09:44:19.041542Z",
       "engine_metadata": {
-        "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
+        "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25/BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
         "thresholds": {
-          "over_1_5": 70,
+          "over_1_5": 73,
           "over_2_5": 70,
           "btts": 70
         },
@@ -115,7 +115,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-08T06:16:36.764719Z",
+      "generated_at_utc": "2026-12-08T09:44:16.886974Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -168,7 +168,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-08T06:16:37.699158Z",
+      "generated_at_utc": "2026-12-08T09:44:17.610392Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -212,15 +212,15 @@
       },
       "snapshot_lag_hours": {
         "count": 113,
-        "mean": 12.32,
+        "mean": 11.73,
         "min": 0.6,
-        "max": 37.72
+        "max": 34.26
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 114
       }
     }
   },
-  "generated_at_utc": "2026-12-08T06:16:39.662415+00:00",
+  "generated_at_utc": "2026-12-08T09:44:19.221495+00:00",
   "read_only": true
 }
