@@ -9,7 +9,8 @@ def test_historical_engine_statuses_are_normalized(tmp_path):
     v1 = {"over_1_5": {"home_frequency": {"matches": 5, "percentage": 80}, "away_frequency": {"matches": 5, "percentage": 70}},
           "over_2_5": {"home_frequency": {"matches": 5, "percentage": 60}, "away_frequency": {"matches": 5, "percentage": 70}},
           "btts": {"home_frequency": {"matches": 5, "percentage": 50}, "away_frequency": {"matches": 5, "percentage": 60}}}
-    probabilities = {key: {"probability_yes": 65.0, "probability_no": 35.0, "prediction": "NON"}
+    probabilities = {key: {"probability_yes": 65.0, "probability_no": 35.0, "prediction": "NON",
+                                "threshold": 65 if key == "over_1_5" else 70}
                      for key in ("over_1_5", "over_2_5", "btts")}
     for filename, prediction in (("prediction-history.json", v1),
                                  ("prediction-history-v2-poisson.json", probabilities),
