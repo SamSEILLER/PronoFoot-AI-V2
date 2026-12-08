@@ -15,13 +15,13 @@ def test_new_rest_scale_boundaries():
         assert result["points"]==points
 
 def test_probability_adjustment_sums_both_teams():
-    result=adjust_probability(80,{"points":-4},{"points":-3},70)
+    result=adjust_probability(80,{"points":-4},{"points":-3},65)
     assert result["probability_yes"]==73
     assert result["fatigue_adjustment_points"]==-7
     assert result["selection"]=="OUI"
 
 def test_both_teams_maximum_penalty():
-    result=adjust_probability(80,{"points":-4},{"points":-4},70)
+    result=adjust_probability(80,{"points":-4},{"points":-4},65)
     assert result["probability_yes"]==72
     assert result["fatigue_adjustment_points"]==-8
 
