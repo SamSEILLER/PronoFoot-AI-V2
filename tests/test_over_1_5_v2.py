@@ -116,7 +116,7 @@ def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
     (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(history))
     (tmp_path / "data/processed/matches_future/test.json").write_text(json.dumps(future))
     (tmp_path / "config/o15-v2.json").write_text(json.dumps({
-        "selection":{"minimum_probability_pct":70},
+        "selection":{"minimum_probability_pct":65},
         "estimation":{"minimum_team_venue_matches":2,"minimum_competition_matches":5,"prior_matches":5}
     }))
     result = build_predictions(tmp_path, datetime(2026, 8, 10, tzinfo=UTC))
