@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 
-from pronofoot.over_2_5_v1 import build_o25_predictions, _side_frequency
+from pronofoot.over_2_5_v1 import build_o25_predictions, _side_frequency, DEFAULT_CONFIG
 
 
 CUTOFF = "2026-12-03T20:00:00Z"
@@ -135,7 +135,7 @@ def test_o25_hybrid_selection_rules():
         {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_at_least_80_other_at_least_60"
+    assert row["selection_rule"] == "one_side_at_least_75_other_at_least_60"
 
     # Exactly 90% does not activate the exception: 9 of 10 home matches.
     for i in range(5):
@@ -176,7 +176,11 @@ def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     assert row["selection_status"] == "below_threshold"
 
 
-def test_o25_new_default_rule_uses_65_and_inclusive_80_60_exception():
+def test_o25_new_default_rule_uses_65_and_inclusive_75_60_exception():
+    assert DEFAULT_CONFIG["selection"]["minimum_frequency_pct"] == 65
+    assert DEFAULT_CONFIG["selection"]["exception_frequency_pct"] == 75
+    assert DEFAULT_CONFIG["selection"]["exception_floor_pct"] == 60
+    assert DEFAULT_CONFIG["selection"]["exception_inclusive"] is True
     history = _history()
     adjusted = []
     for row in history:
