@@ -14,10 +14,10 @@ V1_MARKET_SOURCES = {
     "over_2_5": (Path("data/processed/o25-v1-predictions.json"), "over_2_5_count"),
     "btts": (Path("data/processed/btts-v1-predictions.json"), "team_scored_count"),
 }
-THRESHOLDS = {"over_1_5": 73, "over_2_5": 70, "btts": 70}
-EXCEPTION_THRESHOLDS = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
+THRESHOLDS = {"over_1_5": 70, "over_2_5": 70, "btts": 70}
+EXCEPTION_THRESHOLDS = {"over_1_5": 90, "over_2_5": 80, "btts": 80}
 EXCEPTION_FLOORS = {"over_1_5": 65, "over_2_5": 60, "btts": 60}
-EXCEPTION_INCLUSIVE = {"over_1_5": True, "over_2_5": False, "btts": False}
+EXCEPTION_INCLUSIVE = {"over_1_5": False, "over_2_5": False, "btts": False}
 MIN_SAMPLE = 2
 MARKETS = ("over_1_5", "over_2_5", "btts")
 
@@ -161,7 +161,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "exception_thresholds": EXCEPTION_THRESHOLDS,
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "maximum_sample_per_team": 10,
-                    "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25/BTTS: one_team_strictly_above_80_and_other_at_least_60",
+                    "exception_rule": "O15: one_team_strictly_above_90_and_other_at_least_65; O25/BTTS: one_team_strictly_above_80_and_other_at_least_60",
                     "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
                     "calibration_status": "descriptive_not_probability",
                 }
@@ -195,7 +195,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
 
 def main() -> None:
     result = build_results()
-    print("Moteur V1.1 : {} matchs, {} snapshots (seuils O15=73 %, exception >=85 % / >=65 %; O25/BTTS=70 %, exception >80 %).".format(
+    print("Moteur V1.1 : {} matchs, {} snapshots (seuils O15=70 %, exception >90 % / >=65 %; O25/BTTS=70 %, exception >80 %).".format(
         result["counts"]["total_matches"], result["counts"]["with_snapshot"]
     ))
 
