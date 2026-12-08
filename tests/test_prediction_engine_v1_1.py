@@ -12,8 +12,8 @@ def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
     from pronofoot.prediction_engine_v1_1 import MARKETS, THRESHOLDS, EXCEPTION_THRESHOLDS, EXCEPTION_FLOORS, EXCEPTION_INCLUSIVE
 
     assert THRESHOLDS == {"over_1_5": 73, "over_2_5": 65, "btts": 70}
-    assert EXCEPTION_THRESHOLDS == {"over_1_5": 85, "over_2_5": 85, "btts": 80}
-    assert EXCEPTION_FLOORS == {"over_1_5": 65, "over_2_5": 65, "btts": 60}
+    assert EXCEPTION_THRESHOLDS == {"over_1_5": 85, "over_2_5": 75, "btts": 80}
+    assert EXCEPTION_FLOORS == {"over_1_5": 65, "over_2_5": 60, "btts": 60}
     assert EXCEPTION_INCLUSIVE == {"over_1_5": True, "over_2_5": True, "btts": False}
     for market_key in MARKETS:
         threshold = THRESHOLDS[market_key]
