@@ -235,7 +235,7 @@ def _evaluate_calibrated(records: list[dict[str, Any]]) -> dict[str, Any]:
             if raw_same_sample["log_loss"] is not None and calibrated_metrics["log_loss"] is not None
             else None
         ),
-        "decision_at_65_pct": _decision_metrics(calibrated, 70.0),
+        "decision_at_65_pct": _decision_metrics(calibrated, 65.0),
         "threshold_sweep": [_decision_metrics(calibrated, float(t)) for t in range(50, 91, 5)],
         "calibrated_match_count": len(calibrated),
         "excluded_before_calibration_minimum": len(records) - len(calibrated),
@@ -256,7 +256,7 @@ def _evaluate(records: list[dict[str, Any]]) -> dict[str, Any]:
             if model_metrics["brier_score"] is not None
             and baseline_metrics["brier_score"] not in (None, 0) else None
         ),
-        "decision_at_65_pct": _decision_metrics(records, 70.0),
+        "decision_at_65_pct": _decision_metrics(records, 65.0),
         "threshold_sweep": [_decision_metrics(records, float(t)) for t in range(50, 91, 5)],
     }
 
