@@ -1,4 +1,6 @@
 import json
+
+import pytest
 from datetime import UTC, datetime
 
 from pronofoot.o15_v2_validation import build_validation
@@ -73,3 +75,40 @@ def test_probability_metrics_and_threshold_sweep_are_reported(tmp_path):
     assert metrics["probability_metrics"]["log_loss"] is not None
     assert metrics["competition_baseline_metrics"]["sample_count"] == metrics["probability_metrics"]["sample_count"]
     assert len(metrics["threshold_sweep"]) == 9
+
+
+def test_walk_forward_calibration_uses_only_previous_kickoff_batches():
+    from pronofoot.o15_v2_validation import _add_walk_forward_calibration
+
+    records = []
+    for i in range(40):
+        records.append({
+            "match_id": f"m{i}", "kickoff_utc": f"2025-01-{i+1:02d}T12:00:00Z",
+            "probability_yes": 0.65, "actual_yes": i % 2 == 0,
+        })
+    records.extend([
+        {"match_id": "same-a", "kickoff_utc": "2025-02-10T12:00:00Z",
+         "probability_yes": 0.65, "actual_yes": True},
+        {"match_id": "same-b", "kickoff_utc": "2025-02-10T12:00:00Z",
+         "probability_yes": 0.65, "actual_yes": False},
+        {"match_id": "later", "kickoff_utc": "2025-02-11T12:00:00Z",
+         "probability_yes": 0.65, "actual_yes": True},
+    ])
+    report = _add_walk_forward_calibration(records)
+    by_id = {r["match_id"]: r for r in records}
+    assert report["strict_prior_cutoff"] is True
+    assert by_id["m39"]["calibrated_probability_yes"] is None
+    assert by_id["same-a"]["calibration_training_matches"] == 40
+    assert by_id["same-b"]["calibration_training_matches"] == 40
+    assert by_id["same-a"]["calibrated_probability_yes"] == by_id["same-b"]["calibrated_probability_yes"]
+    assert by_id["later"]["calibration_training_matches"] == 42
+    assert by_id["later"]["calibrated_probability_yes"] is not None
+
+
+def test_dixon_coles_does_not_change_o15_probability_for_fixed_lambdas():
+    from pronofoot.o15_v2_validation import _dixon_coles_o15_probability
+    from pronofoot.over_1_5_v2 import over_1_5_probability
+
+    baseline = over_1_5_probability(1.37, 0.94)
+    for rho in (-0.2, -0.1, 0.0, 0.1, 0.2):
+        assert _dixon_coles_o15_probability(1.37, 0.94, rho) == pytest.approx(baseline)
