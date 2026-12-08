@@ -370,6 +370,9 @@ jobs:
             # conserver la version déjà publiée sur main plutôt que bloquer toutes
             # les archives de matchs et de pronostics.
             git fetch origin main
+            # Le commit peut contenir des changements locaux non commités générés
+            # après le commit (notamment site-status.json). Les isoler avant rebase.
+            git stash push --include-untracked -m "pitchapi-historical pre-rebase generated state"
             if ! git rebase origin/main; then
               if git diff --name-only --diff-filter=U | grep -qx 'data/processed/site-status.json'; then
                 git checkout --ours -- data/processed/site-status.json
@@ -378,9 +381,11 @@ jobs:
               else
                 echo "::error::Conflit Git inattendu pendant la publication des données."
                 git rebase --abort || true
+                git stash pop || true
                 exit 1
               fi
             fi
+            git stash pop || true
             git push origin HEAD:main
           fi
 
