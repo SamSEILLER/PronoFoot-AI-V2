@@ -286,7 +286,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         "model": DEFAULT_CONFIG["model"],
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "scope": "same_competition_same_season_strictly_prior_matches",
-        "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": round(100.0 - float(threshold), 2), "no_rule": NO_RULE_TEXT},
+        "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": 70.0, "no_rule": NO_RULE_TEXT},
         "estimation": {
             "minimum_team_venue_matches": minimum_team,
             "prior_matches": float(prior),
