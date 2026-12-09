@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from pronofoot.status import ROOT
+from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection
 
 DEFAULT_CONFIG = {"schema_version": 1, "engine": "O15 V2.3", "market": "over_1_5",
                   "selection": {"minimum_probability_pct": 65.0}}
@@ -93,6 +94,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
         wx=_read(weather_dir/f"{mid}.json")
         assessment=_weather_assessment(wx,kickoff)
         result=adjust_probability(float(item["probability_yes"]),assessment,threshold)
+        result=apply_frequency_selection(result,item.get("historical_frequencies"),threshold,"over_1_5")
         out[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),
             "season":item.get("season"),"kickoff_utc":item.get("kickoff_utc"),
             "home_team":item.get("home_team"),"away_team":item.get("away_team"),
