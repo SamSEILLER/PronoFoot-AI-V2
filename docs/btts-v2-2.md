@@ -18,3 +18,8 @@ Les diagnostics partagés comparent les cinq derniers matchs aux cinq précéden
 
 ## Limites
 Modèle exploratoire non calibré. L'ajustement est additif en points de pourcentage et ne constitue pas une preuve d'amélioration prédictive. Les données manquantes ne sont pas inventées.
+
+
+## Règle NON commune à tous les moteurs V2.x
+
+Le verdict **OUI** conserve le seuil propre au marché et à la variante. Si le OUI n'est pas validé, le verdict est **NON uniquement lorsque la probabilité NON est strictement supérieure à 70 %**, calculée par `100 % − probabilité OUI`. À 70 % exactement ou en dessous, le verdict est **NEUTRE**. Les fréquences historiques ne déclenchent plus le NON dans les moteurs V2.x.
