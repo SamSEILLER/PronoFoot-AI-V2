@@ -43,11 +43,14 @@ def verdict(market: str, item: dict) -> tuple[str | None, float | None, str]:
     status = str(item.get("status") or "").lower()
     probability = item.get("probability_yes")
     if market == "v1":
+        selection = item.get("selection_verdict")
+        if selection in {"yes", "no", "neutral"}:
+            return selection, None, "historical_frequency_filter"
         selection = item.get("selection_status")
         if selection == "candidate":
-            return "yes", None, "historical_frequency_filter"
+            return "yes", None, "legacy_historical_frequency_filter"
         if selection == "below_threshold":
-            return "no", None, "historical_frequency_filter"
+            return "no", None, "legacy_historical_frequency_filter"
         return None, None, "unavailable_or_insufficient_history"
     if status != "available":
         return None, None, "unavailable"
@@ -220,60 +223,58 @@ def update(root: Path = ROOT) -> dict:
                 if forecast is None:
                     diag["rejections"][state] = diag["rejections"].get(state, 0) + 1
 
-    # Reclasser uniquement le marché O15 avec les seuils courants, sans
-    # modifier les probabilités ou les fréquences historiques archivées.
-    reclassified_o15 = 0
+    # Reclasser les verdicts V1 depuis les deux fréquences figées,
+    # sans utiliser leur moyenne et sans créer d'exception pour le NON.
+    reclassified_v1 = 0
+    v1_rules = {
+        "o15": {"threshold": 80, "exception": 90, "floor": 65, "inclusive": True},
+        "o25": {"threshold": 65, "exception": 75, "floor": 60, "inclusive": True},
+        "btts": {"threshold": 70, "exception": 90, "floor": 60, "inclusive": False},
+    }
     for row in indexed.values():
-        if row.get("market") != "o15":
+        if row.get("engine") != "v1" or row.get("market") not in v1_rules:
             continue
-        engine = row.get("engine")
+        rule = v1_rules[row["market"]]
+        frequency = row.get("historical_frequency") or {}
+        home = frequency.get("home_team_home") or {}
+        away = frequency.get("away_team_away") or {}
+        home_pct, away_pct = home.get("frequency_pct"), away.get("frequency_pct")
+        minimum = int(row.get("minimum_matches_per_side") or 2)
+        enough = (
+            isinstance(home_pct, (int, float)) and not isinstance(home_pct, bool)
+            and isinstance(away_pct, (int, float)) and not isinstance(away_pct, bool)
+            and int(home.get("matches_count") or 0) >= minimum
+            and int(away.get("matches_count") or 0) >= minimum
+        )
         previous_forecast = row.get("forecast")
-        previous_threshold = row.get("selection_threshold_pct")
-        if engine == "v1":
-            frequency = row.get("historical_frequency") or {}
-            home = frequency.get("home_team_home") or {}
-            away = frequency.get("away_team_away") or {}
-            home_pct, away_pct = home.get("frequency_pct"), away.get("frequency_pct")
-            minimum = int(row.get("minimum_matches_per_side") or 2)
-            enough = (
-                isinstance(home_pct, (int, float)) and not isinstance(home_pct, bool)
-                and isinstance(away_pct, (int, float)) and not isinstance(away_pct, bool)
-                and int(home.get("matches_count") or 0) >= minimum
-                and int(away.get("matches_count") or 0) >= minimum
+        if enough:
+            normal_yes = home_pct >= rule["threshold"] and away_pct >= rule["threshold"]
+            home_trigger = home_pct >= rule["exception"] if rule["inclusive"] else home_pct > rule["exception"]
+            away_trigger = away_pct >= rule["exception"] if rule["inclusive"] else away_pct > rule["exception"]
+            exception_yes = (
+                (home_trigger and away_pct >= rule["floor"])
+                or (away_trigger and home_pct >= rule["floor"])
             )
-            if enough:
-                normal = home_pct >= 80 and away_pct >= 80
-                exception = (home_pct >= 90 and away_pct >= 65) or (away_pct >= 90 and home_pct >= 65)
-                selected = normal or exception
-                row["forecast"] = "yes" if selected else "no"
-                row["selection_threshold_pct"] = 80
-                row["selection_status"] = "candidate" if selected else "below_threshold"
-                row["selection_rule"] = (
-                    "both_sides_at_threshold" if normal
-                    else "one_side_at_least_90_other_at_least_65" if exception
-                    else "threshold_and_exception_not_met"
-                )
-                row["selection_reason"] = (
-                    "Les deux fréquences atteignent 80 %."
-                    if normal else
-                    "Exception : une fréquence atteint 90 % et l'autre au moins 65 %."
-                    if exception else
-                    "Les seuils O15 V1 ne sont pas atteints."
-                )
+            if normal_yes or exception_yes:
+                row["forecast"] = "yes"
+                row["selection_status"] = "candidate"
+                row["selection_verdict"] = "yes"
+            elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
+                row["forecast"] = "no"
+                row["selection_status"] = "below_threshold"
+                row["selection_verdict"] = "no"
             else:
-                row["forecast"] = None
-                row["selection_threshold_pct"] = 80
-                row["selection_status"] = "insufficient_history"
-        elif engine in {"v2", "v2_1"}:
-            probability = row.get("probability_yes")
-            if (row.get("snapshot_status") == "available"
-                    and isinstance(probability, (int, float))
-                    and not isinstance(probability, bool)):
-                row["selection_threshold_pct"] = 65
-                row["forecast"] = "yes" if probability >= 65 else "no"
-                row["selection_status"] = row["forecast"]
-        if row.get("forecast") != previous_forecast or row.get("selection_threshold_pct") != previous_threshold:
-            reclassified_o15 += 1
+                row["forecast"] = "neutral"
+                row["selection_status"] = "neutral"
+                row["selection_verdict"] = "neutral"
+            row["selection_threshold_pct"] = rule["threshold"]
+        else:
+            row["forecast"] = None
+            row["selection_status"] = "insufficient_history"
+            row["selection_verdict"] = None
+            row["selection_threshold_pct"] = rule["threshold"]
+        if row.get("forecast") != previous_forecast:
+            reclassified_v1 += 1
 
     scores = load_final_scores(root)
     evaluated = 0
@@ -315,10 +316,10 @@ def update(root: Path = ROOT) -> dict:
             }
     output = {
         "schema_version": 1, "generated_at_utc": now_text,
-        "method": "first_pre_kickoff_snapshot_per_engine_market_match; legacy O15 decisions retain their market rules; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
+        "method": "first_pre_kickoff_snapshot_per_engine_market_match; V1 decisions use both venue frequencies, preserve OUI exceptions, and apply a no-exception NON complement rule; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
         "records": ordered, "summary": summary, "diagnostics": diagnostics,
         "quality": {"snapshots_total": len(ordered), "snapshots_added": added,
-                    "newly_evaluated": evaluated, "o15_reclassified": reclassified_o15,
+                    "newly_evaluated": evaluated, "v1_reclassified": reclassified_v1,
                     "snapshots_with_missing_or_unavailable_forecast": sum(r.get("forecast") is None for r in ordered)},
     }
     archive_path.parent.mkdir(parents=True, exist_ok=True)
