@@ -42,7 +42,7 @@ def _backfill_btts(record: dict) -> bool:
     probability_yes = (1 - math.exp(-lh)) * (1 - math.exp(-la))
     yes, no = round(probability_yes * 100, 2), round((1 - probability_yes) * 100, 2)
     threshold = record.get("threshold", 70)
-    choice = "OUI" if yes >= threshold else "NON"
+    choice = "OUI" if yes >= threshold else "NON" if no > 70.0 else "NEUTRE"
     prediction["btts"] = {"probability_yes": yes, "probability_no": no, "prediction": choice, "prediction_probability": max(yes, no), "threshold": threshold, "retrocalculated": True}
     record["btts_backfill_status"] = "retrocalculated_from_archived_lambdas"
     if record.get("evaluation_status") == "evaluated" and isinstance(record.get("actual"), dict):
