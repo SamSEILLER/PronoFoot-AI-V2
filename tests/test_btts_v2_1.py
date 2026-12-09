@@ -46,3 +46,12 @@ def test_adjustment_clamps_probability_to_valid_range():
     result = adjust_probability(2, {"points": -4}, {"points": -4}, 70)
     assert result["probability_yes"] == 0
     assert result["probability_no"] == 100
+
+
+def test_probability_no_threshold_is_strictly_greater_than_70():
+    exact = adjust_probability(30, {"points": 0}, {"points": 0}, 70)
+    above = adjust_probability(29.99, {"points": 0}, {"points": 0}, 70)
+    assert exact["probability_no"] == 70
+    assert exact["selection"] == "NEUTRE"
+    assert above["probability_no"] > 70
+    assert above["selection"] == "NON"
