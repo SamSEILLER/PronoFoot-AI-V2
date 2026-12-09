@@ -1,8 +1,6 @@
-"""O15 V2.2 — O15 V2 baseline with rest-time fatigue and team dynamics.
-Recalculation trigger: independent V2.2 output feed for Pronostics.
-"""
+"""O15 V2.2 — O15 V2 baseline with team dynamics only; no rest or fatigue adjustment."""
 from __future__ import annotations
-import json, re, unicodedata
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -17,10 +15,6 @@ def _read(path: Path) -> dict:
         value=json.loads(path.read_text(encoding="utf-8"))
         return value if isinstance(value,dict) else {}
     except (OSError,ValueError): return {}
-def _name(value: Any) -> str:
-    value=unicodedata.normalize("NFKD", str(value or "").casefold())
-    value="".join(c for c in value if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9]+"," ",value).strip()
 def _date(value: Any) -> datetime | None:
     if not isinstance(value,str): return None
     try:
