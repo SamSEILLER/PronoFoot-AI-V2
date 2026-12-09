@@ -1,4 +1,4 @@
-"""O15 V2.2 — O15 V2 baseline adjusted by the new rest-time fatigue scale."""
+"""O15 V2.2 — O15 V2 baseline with rest-time fatigue and team dynamics."""
 from __future__ import annotations
 import json, re, unicodedata
 from datetime import UTC, datetime
@@ -123,7 +123,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
             "coverage_note":"Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."}
     current=datetime.now(UTC).isoformat().replace("+00:00","Z")
     available=sum(x.get("status")=="available" for x in out.values())
-    return {"schema_version":2,"engine":"O15 V2.2","model":"o15_v2_2_baseline_rest_time_fatigue",
+    return {"schema_version":2,"engine":"O15 V2.2","model":"o15_v2_2_baseline_rest_time_fatigue_team_dynamics",
         "generated_at_utc":current,"threshold":threshold,"base_engine":"O15 V2",
         "adjustment_method":"additive_percentage_points_per_team",
         "team_dynamics_method":"shared_team_diagnostics_5_vs_previous_5_same_competition_season",
