@@ -4,7 +4,10 @@
   "market": "over_1_5",
   "model": "o15_v2_1_baseline_rest_time_fatigue",
   "selection": {
-    "minimum_probability_pct": 65
+    "minimum_probability_pct": 65,
+    "minimum_no_probability_pct": 70,
+    "no_probability_operator": "strictly_greater_than",
+    "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
   },
   "fatigue": {
     "penalties_points": {
