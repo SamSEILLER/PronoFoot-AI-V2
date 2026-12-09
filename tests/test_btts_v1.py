@@ -206,3 +206,17 @@ def test_btts_uses_only_the_10_most_recent_admissible_matches_per_side():
     assert freq["sample_limit"] == 10
     assert freq["team_scored_count"] == 10
     assert freq["frequency_pct"] == 100
+
+
+def test_btts_v1_no_requires_both_sides_at_or_below_30():
+    history = _history()
+    low = []
+    for row in history:
+        row = dict(row)
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] == "h0" else (0, 1)
+        elif row["away_team_id"] == "A":
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] == "a0" else (1, 0)
+        low.append(row)
+    result = build_btts_predictions(_fixture(), low)
+    assert result["matches"]["future"]["selection_verdict"] == "no"
