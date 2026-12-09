@@ -39,18 +39,18 @@ def test_v1_1_uses_market_specific_normal_and_exception_thresholds():
         assert _market_v1_1({
             "home_frequency": frequency(95),
             "away_frequency": frequency(floor - 0.01)
-        }, threshold, exception_threshold, floor, inclusive)["status"] == "no"
+        }, threshold, exception_threshold, floor, inclusive)["status"] == "neutral"
         # Pour les marchés à déclenchement strict, le seuil exact ne suffit pas.
         if not inclusive:
             assert _market_v1_1({
                 "home_frequency": frequency(exception_threshold),
                 "away_frequency": frequency(floor)
-            }, threshold, exception_threshold, floor, inclusive)["status"] == "no"
+            }, threshold, exception_threshold, floor, inclusive)["status"] == "neutral"
         # La règle normale reste applicable si les deux équipes dépassent 70 %.
         assert _market_v1_1({
             "home_frequency": frequency(threshold),
             "away_frequency": frequency(threshold - 0.01)
-        }, threshold)["status"] == "no"
+        }, threshold)["status"] == "neutral"
 
 
 def test_v1_1_requires_minimum_sample_and_preserves_source_frequencies():
@@ -168,7 +168,7 @@ def test_v1_1_o25_exception_exact_boundary_80_65_is_inclusive():
     assert EXCEPTION_FLOORS["over_2_5"] == 65
     assert EXCEPTION_INCLUSIVE["over_2_5"] is True
     assert _market_v1_1({"home_frequency": frequency(80), "away_frequency": frequency(65)}, 70, 80, 65, True)["status"] == "yes"
-    assert _market_v1_1({"home_frequency": frequency(79.99), "away_frequency": frequency(65)}, 70, 80, 65, True)["status"] == "no"
+    assert _market_v1_1({"home_frequency": frequency(79.99), "away_frequency": frequency(65)}, 70, 80, 65, True)["status"] == "neutral"
     assert _market_v1_1({"home_frequency": frequency(70), "away_frequency": frequency(70)}, 70, 80, 65, True)["status"] == "yes"
 
 
