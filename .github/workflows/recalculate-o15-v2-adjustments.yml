@@ -49,6 +49,9 @@ jobs:
           done
           python -m compileall -q src/pronofoot/over_1_5_v2_1.py src/pronofoot/over_1_5_v2_2.py
 
+      - name: Tester les ajustements O15 V2.1 et V2.2
+        run: pytest -q tests/test_over_1_5_v2_1.py tests/test_over_1_5_v2_2.py
+
       - name: Recalculer les moteurs O15
         run: |
           python -m pronofoot.over_1_5_v2_1
