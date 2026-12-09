@@ -152,3 +152,23 @@ def test_o15_requires_both_sides_at_standard_threshold():
     row = result["matches"]["future"]
     assert row["selection_status"] == "candidate"
     assert row["selection_rule"] == "both_sides_at_threshold"
+
+
+def test_o15_v1_no_requires_both_sides_at_or_below_20_and_middle_is_neutral():
+    history = _history()
+    # Existing fixture frequencies are both above the normal threshold.
+    positive = build_o15_predictions(_fixture(), history,
+        {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
+    assert positive["matches"]["future"]["selection_verdict"] == "yes"
+    # Force both venue-specific frequencies to 20% or less.
+    low = []
+    for row in history:
+        row = dict(row)
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] == "h0" else (0, 1)
+        elif row["away_team_id"] == "A":
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] == "a0" else (0, 1)
+        low.append(row)
+    result = build_o15_predictions(_fixture(), low,
+        {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
+    assert result["matches"]["future"]["selection_verdict"] == "no"
