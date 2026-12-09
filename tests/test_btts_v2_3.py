@@ -6,4 +6,4 @@ def test_weather_is_qualitative_and_threshold_is_70():
     assert result["probability_yes"]==69
     assert result["weather_adjustment_points"]==0
     assert result["threshold_pct"]==70
-    assert result["selection"]=="NON"
+    assert result["selection"]=="NEUTRE"
