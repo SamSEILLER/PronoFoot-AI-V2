@@ -103,3 +103,8 @@ Configurer PITCHAPI_KEY et ODDS_API_KEY dans Settings → Secrets and variables 
 ## Amélioration des prédictions
 
 Consulter la [feuille de route d'amélioration des prédictions](docs/roadmap-amelioration-predictions.md) et le [laboratoire de backtest — Phase 1](docs/backtest-lab.md). L'audit automatisé en lecture seule s'exécute avec `python -m pronofoot.backtest_lab`.
+
+
+## Règles de décision NON
+
+Les seuils communs des verdicts NON pour les moteurs V1/V1.1 et V2/V2.x sont documentés dans [docs/regles-selection-non.md](docs/regles-selection-non.md).
