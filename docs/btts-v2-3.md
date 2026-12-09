@@ -4,7 +4,7 @@
 P(BTTS V2.3) = P(BTTS V2) + Météo. La météo est un diagnostic contextuel affiché séparément ; aucun ajustement numérique n'est appliqué à la probabilité à ce stade.
 
 ## Seuil BTTS conservé
-- Seuil OUI : **70 % inclusif**, identique à BTTS V2 ; seuil NON complémentaire : **30 % inclusif**.
+- Seuil OUI : **70 % inclusif**, identique à BTTS V2 ; seuil NON : **P(NON) strictement supérieure à 70 %**.
 - Verdict : OUI si P ≥ 70 %, NON si P ≤ 30 %, NEUTRE entre les deux.
 - Les seuils propres à BTTS V1 et V1.1 restent inchangés.
 
