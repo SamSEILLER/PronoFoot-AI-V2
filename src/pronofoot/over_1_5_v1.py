@@ -187,6 +187,16 @@ def build_o15_predictions(
             reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=90 % / >=65 % ne sont pas réunies."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
+        selection_verdict = None
+        if status != "insufficient_history":
+            normal_yes = home_pct >= threshold and away_pct >= threshold
+            exception_yes = (home_pct >= 90 and away_pct >= 65) or (away_pct >= 90 and home_pct >= 65)
+            if normal_yes or exception_yes:
+                selection_verdict = "yes"
+            elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
+                selection_verdict = "no"
+            else:
+                selection_verdict = "neutral"
         quality["fixtures_evaluated"] += 1
         output[str(match_id)] = {
             "match_id": str(fixture.get("match_id") or match_id),
@@ -197,7 +207,7 @@ def build_o15_predictions(
             "historical_frequency": {"home_team_home": home, "away_team_away": away,
                                      "combined_mean_pct": combined},
             "selection_threshold_pct": threshold, "minimum_matches_per_side": minimum,
-            "selection_status": status, "selection_reason": reason,
+            "selection_status": status, "selection_verdict": selection_verdict, "selection_reason": reason,
             "selection_rule": selection_rule,
             "metric_type": "historical_frequency_not_prediction_probability",
             "calibration_status": "not_applicable_no_probability_model",
@@ -216,7 +226,7 @@ def build_o15_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65"},
+                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65", "no_rule": "both_side_frequencies_lte_20; no_exception"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
