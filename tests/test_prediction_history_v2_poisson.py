@@ -75,9 +75,9 @@ def test_backfills_missing_btts_from_archived_lambdas(tmp_path):
     assert record["prediction"]["btts"]["retrocalculated"] is True
     assert record["btts_backfill_status"]=="retrocalculated_from_archived_lambdas"
     assert record["prediction"]["btts"]["probability_yes"]==56.94
-    assert record["evaluation"]["btts"]=={"actual":"OUI","prediction":"NON","success":False}
+    assert record["evaluation"]["btts"]=={"actual":"OUI","prediction":"NEUTRE","success":False}
 
-def test_archive_reclassifies_o15_at_inclusive_65_without_changing_o25(tmp_path):
+def test_archive_reclassifies_all_markets_with_strict_non_probability_rule(tmp_path):
     p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
     (p/"over-under-v2-predictions.json").write_text(json.dumps({"matches":{}}))
     old={"records":[{
@@ -95,6 +95,7 @@ def test_archive_reclassifies_o15_at_inclusive_65_without_changing_o25(tmp_path)
     assert record["prediction"]["over_1_5"]["prediction"]=="OUI"
     assert record["prediction"]["over_1_5"]["threshold"]==65
     assert record["prediction"]["over_1_5"]["prediction_probability"]==65.0
-    assert record["prediction"]["over_2_5"]["prediction"]=="NON"
+    assert record["prediction"]["over_2_5"]["prediction"]=="NEUTRE"
     assert record["prediction"]["over_2_5"]["threshold"]==70
+    assert record["prediction"]["over_2_5"]["no_threshold_pct"]==70.0
     assert record["prediction"]["btts"]["prediction"]=="OUI"
