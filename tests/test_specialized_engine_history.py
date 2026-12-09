@@ -305,3 +305,35 @@ def test_update_archives_o15_v21_adjustment_breakdown_and_marks_legacy(tmp_path)
     assert current["adjustment_snapshot_version"] == "rest_fatigue_plus_team_dynamics_v1"
     assert rows["o15-v21-legacy"]["probability_yes"] == 70.0
     assert rows["o15-v21-legacy"]["adjustment_snapshot_version"] == "legacy_without_team_dynamics"
+
+
+def test_update_archives_all_new_market_variants_and_criterion_payloads(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    fixtures = [
+        ("o15", "v2_2", "o15-v2-2-predictions.json", {"team_dynamics_adjustment_points": 2.0, "team_dynamics": {"points": 2.0}}),
+        ("o15", "v2_3", "o15-v3-3-predictions.json", {"weather_adjustment_points": 0.0, "weather": {"status": "available", "signals": {"wind_speed_10m": 45}}}),
+        ("o25", "v2_2", "o25-v2-2-predictions.json", {"team_dynamics_adjustment_points": -2.0, "team_dynamics": {"points": -2.0}}),
+        ("o25", "v2_3", "o25-v2-3-predictions.json", {"weather_adjustment_points": 0.0, "weather": {"status": "available", "signals": {"precipitation": 2.5}}}),
+        ("btts", "v2_2", "btts-v2-2-predictions.json", {"team_dynamics_adjustment_points": 4.0, "team_dynamics": {"points": 4.0}}),
+        ("btts", "v2_3", "btts-v2-3-predictions.json", {"weather_adjustment_points": 0.0, "weather": {"status": "partial", "signals": {"wind_speed_10m": None}}}),
+    ]
+    for market, engine, filename, criterion in fixtures:
+        mid = f"{market}-{engine}"
+        _write(processed / filename, {
+            "generated_at_utc": "2026-12-05T12:00:00Z",
+            "matches": {mid: {
+                "match_id": mid, "competition_slug": "league", "season": "2026/2027",
+                "kickoff_utc": "2026-12-06T12:00:00Z", "home_team": "Home", "away_team": "Away",
+                "status": "available", "selection": "oui", "probability_yes": 72.0,
+                "threshold_pct": 65 if market == "o15" else 70, **criterion,
+            }},
+        })
+    result = update(tmp_path)
+    rows = {(row["market"], row["engine"]): row for row in result["records"]}
+    assert len(rows) == 6
+    for market, engine, _, criterion in fixtures:
+        row = rows[(market, engine)]
+        for field, value in criterion.items():
+            assert row[field] == value
+        assert row["forecast"] == "yes"
+        assert row["actual"] is None
