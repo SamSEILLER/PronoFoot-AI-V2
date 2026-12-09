@@ -73,7 +73,7 @@ def adjust_probability(base: float, weather: dict, threshold: float=65.0) -> dic
     return {"status":"available","market":"over_1_5","base_probability_yes":round(float(base),2),
             "weather_adjustment_points":0.0,"weather":weather,
             "probability_yes":final,"probability_no":round(100-final,2),
-            "threshold_pct":threshold,"selection":"OUI" if final>=threshold else "NON",
+            "threshold_pct":threshold,"selection":"OUI" if final >= threshold else "NON" if final <= 100 - threshold else "NEUTRE",
             "calibration_status":"not_calibrated",
             "probability_note":"La météo est un facteur qualitatif; aucun poids n'est appliqué avant validation historique."}
 
