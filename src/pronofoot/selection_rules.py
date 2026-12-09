@@ -13,7 +13,7 @@ def build_historical_frequencies(features: dict[str, Any], market: str) -> dict[
     for side in ("home", "away"):
         sf = features.get(side) if isinstance(features, dict) else None
         venue = sf.get("venue") if isinstance(sf, dict) else None
-        rows = venue.get("recent_matches", []) if isinstance(venue, dict) else []
+        rows = sf.get("recent_matches", []) if isinstance(sf, dict) else []
         valid = []
         for row in rows[-10:] if isinstance(rows, list) else []:
             if not isinstance(row, dict):
