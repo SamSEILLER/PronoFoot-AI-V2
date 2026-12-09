@@ -72,7 +72,7 @@ def test_probability_model_oui_threshold_is_fixed_and_inclusive():
     market = predict_o15({"status": "estimated", "lambda_home": 1.5, "lambda_away": 1.0}, 65)
     assert market["status"] == "available"
     assert market["threshold_pct"] == 65
-    assert market["selection"] == ("OUI" if market["probability_yes"] >= 65 else "NON" if market["probability_yes"] <= 35 else "NEUTRE")
+    assert market["selection"] == ("OUI" if market["probability_yes"] >= 65 else "NON" if market["probability_no"] > 70 else "NEUTRE")
 
 
 def test_prediction_preserves_unavailable_expected_goals():
