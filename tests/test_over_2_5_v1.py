@@ -199,15 +199,15 @@ def test_o25_new_default_rule_uses_65_and_inclusive_75_60_exception():
 
 
 
-def test_o25_v1_no_requires_both_sides_at_or_below_35_and_middle_is_neutral():
+def test_o25_v1_no_requires_both_sides_at_or_below_30_and_middle_is_neutral():
     history = _history()
     low = []
     for row in history:
         row = dict(row)
         if row["home_team_id"] == "H":
-            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"h0", "h1"} else (1, 0)
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"h0", "h1", "h2", "h3"} else (1, 0)
         elif row["away_team_id"] == "A":
-            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"a0", "a1"} else (1, 0)
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"a0", "a1", "a2", "a3"} else (1, 0)
         low.append(row)
     result = build_o25_predictions(_fixture(), low)
     assert result["matches"]["future"]["selection_verdict"] == "no"
