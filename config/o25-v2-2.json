@@ -3,5 +3,10 @@
   "engine": "O25 V2.2",
   "market": "over_2_5",
   "model": "o25_v2_2_baseline_team_dynamics_only",
-  "selection": { "minimum_probability_pct": 70 }
+  "selection": {
+    "minimum_probability_pct": 70,
+    "minimum_no_probability_pct": 70,
+    "no_probability_operator": "strictly_greater_than",
+    "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+  }
 }
