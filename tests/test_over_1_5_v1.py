@@ -154,7 +154,7 @@ def test_o15_requires_both_sides_at_standard_threshold():
     assert row["selection_rule"] == "both_sides_at_threshold"
 
 
-def test_o15_v1_no_requires_both_sides_at_or_below_20_and_middle_is_neutral():
+def test_o15_v1_no_requires_both_sides_at_or_below_30_and_middle_is_neutral():
     history = _history()
     # Existing fixture frequencies are both above the normal threshold.
     positive = build_o15_predictions(_fixture(), history,
