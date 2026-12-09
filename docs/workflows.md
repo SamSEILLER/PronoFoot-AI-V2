@@ -101,3 +101,8 @@ Secrets du dépôt V2 :
 - `PUBLIC_INTERFACE_TOKEN` : écriture dans le dépôt de l'interface.
 
 Les JSON commités dans V2 constituent le stockage permanent. Les artifacts GitHub Actions sont des copies de diagnostic temporaires, conservées 30 jours.
+
+
+### Verdicts V1 et V1.1
+
+Les moteurs de fréquences historiques V1 et V1.1 distinguent désormais OUI, NEUTRE et NON. Les règles OUI normales et leurs exceptions sont conservées. Le NON n'utilise aucune exception : les deux fréquences domicile/extérieur doivent être inférieures ou égales au complément du seuil normal. Les zones intermédiaires sont NEUTRES ; un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
