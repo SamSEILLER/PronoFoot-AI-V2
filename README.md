@@ -58,9 +58,14 @@ La publication centrale régénère les vues publiques à partir des données ve
 
 ## Moteurs de pronostic
 
-La reconstruction se fait désormais par marché, avec un moteur indépendant pour Over 1.5 (O15), Over 2.5 (O25) et BTTS. La première étape est O15 V1 ; les anciens moteurs ne seront retirés de l'application qu'après mise en service des trois moteurs spécialisés.
+La reconstruction se fait par marché, avec des moteurs indépendants pour Over 1.5 (O15), Over 2.5 (O25) et BTTS.
 
 - [Spécification O15 V1](docs/o15-v1.md).
+- [Spécification O15 V2](docs/o15-v2.md).
+- [Spécification O15 V2.1](docs/o15-v2-1.md) : base O15 V2 + repos/fatigue uniquement.
+- [Spécification O15 V2.2](docs/o15-v2-2.md) : même base et même ajustement repos/fatigue que V2.1, avec ajout du critère DYNAMIQUE DES ÉQUIPES.
+- `src/pronofoot/over_1_5_v2_1.py` et `src/pronofoot/over_1_5_v2_2.py` génèrent les deux variantes indépendantes.
+- `config/o15-v2-1.json` et `config/o15-v2-2.json` portent leurs configurations respectives.
 - `src/pronofoot/over_1_5_v1.py` : probabilité dédiée au marché Over 1.5 et sélection par seuil configurable.
 - `config/o15-v1.json` : seuil initial de sélection et historique minimal.
 - `data/processed/o15-v1-predictions.json` : sortie O15 V1 publiée.
