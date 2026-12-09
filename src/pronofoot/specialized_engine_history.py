@@ -9,9 +9,12 @@ from typing import Any
 from pronofoot.status import ROOT
 
 SOURCES = {
-    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v2_1": "o15-v2-1-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v2_1": "o25-v2-1-predictions.json"},
-    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v2_1": "btts-v2-1-predictions.json"},
+    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v2_1": "o15-v2-1-predictions.json",
+            "v2_2": "o15-v2-2-predictions.json", "v3_3": "o15-v3-3-predictions.json"},
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v2_1": "o25-v2-1-predictions.json",
+            "v2_2": "o25-v2-2-predictions.json", "v2_3": "o25-v2-3-predictions.json"},
+    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v2_1": "btts-v2-1-predictions.json",
+             "v2_2": "btts-v2-2-predictions.json", "v2_3": "btts-v2-3-predictions.json"},
 }
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
 PUBLIC_ARCHIVE = ROOT / "public-site/data/specialized-engine-history.json"
@@ -180,16 +183,18 @@ def update(root: Path = ROOT) -> dict:
                     "forecast": forecast, "probability_yes": probability,
                     "snapshot_status": state, "actual": None, "correct": None,
                 }
-                # Preserve the O15 V2.1 adjustment snapshot as produced by
-                # the engine. Never reconstruct dynamics for an older snapshot.
+                # Preserve the exact base and criterion payload for every specialized variant.
+                for field in ("base_probability_yes", "fatigue_adjustment_points",
+                              "team_dynamics_adjustment_points", "team_dynamics",
+                              "weather_adjustment_points", "weather"):
+                    if field in item:
+                        row[field] = item[field]
                 if market == "o15" and engine == "v2_1":
-                    row["base_probability_yes"] = item.get("base_probability_yes")
-                    row["fatigue_adjustment_points"] = item.get("fatigue_adjustment_points")
-                    row["team_dynamics_adjustment_points"] = item.get("team_dynamics_adjustment_points")
-                    dynamics = item.get("team_dynamics")
-                    if isinstance(dynamics, dict):
-                        row["team_dynamics"] = dynamics
                     row["adjustment_snapshot_version"] = "rest_fatigue_plus_team_dynamics_v1"
+                elif engine == "v2_2":
+                    row["adjustment_snapshot_version"] = "team_dynamics_only_v1"
+                elif engine in {"v2_3", "v3_3"}:
+                    row["adjustment_snapshot_version"] = "weather_diagnostic_only_v1"
                 # V1 is a historical-frequency filter, not a probability model.
                 # Preserve the exact two venue frequencies and the threshold
                 # produced by the V1 JSON; never derive or invent a probability.
@@ -296,7 +301,7 @@ def update(root: Path = ROOT) -> dict:
     summary = {}
     for market in SOURCES:
         summary[market] = {}
-        for engine in ("v1", "v2", "v2_1"):
+        for engine in SOURCES[market]:
             subset = [r for r in ordered if r["market"] == market and r["engine"] == engine]
             eligible = [r for r in subset if r.get("correct") is not None]
             summary[market][engine] = {
@@ -309,7 +314,7 @@ def update(root: Path = ROOT) -> dict:
             }
     output = {
         "schema_version": 1, "generated_at_utc": now_text,
-        "method": "first_pre_kickoff_snapshot_per_engine_market_match; O15 decisions recalculated at V1 80/90/65 and V2/V2.1 65; final_scores_from_finished_match_archive",
+        "method": "first_pre_kickoff_snapshot_per_engine_market_match; legacy O15 decisions retain their market rules; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
         "records": ordered, "summary": summary, "diagnostics": diagnostics,
         "quality": {"snapshots_total": len(ordered), "snapshots_added": added,
                     "newly_evaluated": evaluated, "o15_reclassified": reclassified_o15,
