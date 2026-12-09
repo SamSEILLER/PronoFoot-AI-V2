@@ -39,7 +39,7 @@ def adjust_probability(base: float, threshold: float=70.0,
     return {"status":"available","market":"over_2_5","base_probability_yes":round(float(base),2),
             "team_dynamics_adjustment_points":dynamics["points"],"team_dynamics":dynamics,
             "probability_yes":final,"probability_no":round(100-final,2),
-            "threshold_pct":threshold,"selection":"OUI" if final >= threshold else "NON" if final <= 100 - threshold else "NEUTRE",
+            "threshold_pct":threshold,"selection":"OUI" if final >= threshold else "NON" if final <= 100 - threshold else "NEUTRE" if final <= 100 - threshold else "NEUTRE",
             "calibration_status":"not_calibrated"}
 
 def build_predictions(root: Path|str|None=None) -> dict:
