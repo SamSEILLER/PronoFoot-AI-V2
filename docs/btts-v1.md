@@ -55,4 +55,4 @@ Aucune cote n'est requise ni calculée. Les critères météo, repos, absences e
 
 ## Verdict OUI / NEUTRE / NON
 
-Les règles OUI existantes sont conservées : les deux fréquences ≥70 %, ou exception stricte avec une fréquence >90 % et l'autre ≥60 %. Le NON n'a aucune exception : les deux fréquences doivent être ≤30 % (complément du seuil normal de 70 %). Tous les autres cas avec historique suffisant sont NEUTRES. Historique insuffisant reste indisponible. La moyenne combinée n'est jamais utilisée pour décider.
+Les règles OUI existantes sont conservées : les deux fréquences ≥70 %, ou exception stricte avec une fréquence >90 % et l'autre ≥60 %. Le NON n'a aucune exception : les deux fréquences doivent être ≤30 % (règle NON indépendante du seuil OUI). Si le OUI n'est pas validé et que les deux fréquences ne sont pas ≤30 %, le verdict est NEUTRE. Historique insuffisant reste indisponible. La moyenne combinée n'est jamais utilisée pour décider.
