@@ -19,6 +19,7 @@ from pronofoot.season_stats import (
     build_pre_match_features,
 )
 from pronofoot.status import ROOT
+from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection, build_historical_frequencies
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
@@ -259,7 +260,9 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             minimum_team_venue_matches=minimum_team,
             prior_matches=float(prior),
         )
+        frequencies = build_historical_frequencies(feature, "over_2_5")
         market = predict_o25(expected, float(threshold))
+        market = apply_frequency_selection(market, frequencies, float(threshold), "over_2_5")
         predictions[key] = {
             "match_id": key,
             "competition_slug": fixture.get("competition_slug"),
@@ -275,13 +278,15 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     current = (now or datetime.now(UTC)).astimezone(UTC)
     available = sum(item.get("status") == "available" for item in predictions.values())
     selected = sum(item.get("selection") == "OUI" for item in predictions.values())
+    selected_non = sum(item.get("selection") == "NON" for item in predictions.values())
+    selected_neutral = sum(item.get("selection") == "NEUTRE" for item in predictions.values())
     return {
         "schema_version": 1,
         "engine": "O25 V2",
         "model": DEFAULT_CONFIG["model"],
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "scope": "same_competition_same_season_strictly_prior_matches",
-        "selection": {"minimum_probability_pct": float(threshold)},
+        "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": round(100.0 - float(threshold), 2), "no_rule": NO_RULE_TEXT},
         "estimation": {
             "minimum_team_venue_matches": minimum_team,
             "prior_matches": float(prior),
@@ -295,7 +300,8 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             "fixtures_without_features": skipped,
             "fixtures_with_probability": available,
             "selected_oui": selected,
-            "selected_non": available - selected,
+            "selected_non": selected_non,
+            "selected_neutral": selected_neutral,
             "fixtures_insufficient_or_invalid_history": len(predictions) - available,
             "feature_builder": feature_payload["quality"],
             **source_quality,
