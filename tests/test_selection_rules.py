@@ -2,7 +2,8 @@ from pronofoot.selection_rules import apply_frequency_selection, build_historica
 
 
 def _result(probability=50.0):
-    return {"status": "available", "probability_yes": probability, "selection": "NON"}
+    return {"status": "available", "probability_yes": probability,
+            "probability_no": round(100 - probability, 2), "selection": "NEUTRE"}
 
 
 def _frequencies(home, away):
@@ -13,33 +14,32 @@ def _frequencies(home, away):
     }
 
 
-def test_non_requires_both_frequencies_at_or_below_no_threshold():
-    result = apply_frequency_selection(_result(), _frequencies(20, 35), 65, "over_1_5")
+def test_non_uses_probability_no_strictly_above_70_not_historical_frequencies():
+    result = apply_frequency_selection(_result(29.99), _frequencies(90, 90), 65, "over_1_5")
     assert result["selection"] == "NON"
-    assert result["no_threshold_pct"] == 35
+    assert result["no_threshold_pct"] == 70
+    assert result["selection_rule"] == "oui_probability_threshold_then_probability_no_strictly_gt_70"
 
 
-def test_one_frequency_above_threshold_means_neutral():
-    result = apply_frequency_selection(_result(), _frequencies(20, 40), 65, "over_1_5")
+def test_probability_no_exactly_70_is_neutral():
+    result = apply_frequency_selection(_result(30), _frequencies(0, 0), 65, "over_1_5")
     assert result["selection"] == "NEUTRE"
-    assert result["no_threshold_pct"] == 35
 
 
-def test_oui_has_priority_over_low_historical_frequencies():
+def test_probability_no_below_70_is_neutral_when_oui_not_validated():
+    result = apply_frequency_selection(_result(30.01), _frequencies(0, 0), 65, "over_1_5")
+    assert result["selection"] == "NEUTRE"
+
+
+def test_oui_has_priority_over_probability_no():
     result = apply_frequency_selection(_result(65), _frequencies(0, 0), 65, "over_1_5")
     assert result["selection"] == "OUI"
 
 
-def test_threshold_is_dynamic_for_each_oui_threshold():
-    result = apply_frequency_selection(_result(), _frequencies(30, 30), 70, "over_1_5")
+def test_non_does_not_require_historical_frequency_data():
+    result = apply_frequency_selection(_result(20), {"status": "unavailable"}, 65, "btts")
     assert result["selection"] == "NON"
-    assert result["no_threshold_pct"] == 30
-
-
-def test_missing_frequency_never_creates_non():
-    result = apply_frequency_selection(_result(), {"status": "unavailable"}, 70, "btts")
-    assert result["selection"] == "NEUTRE"
-    assert result["frequency_gate_status"] == "unavailable"
+    assert result["frequency_gate_status"] == "not_used_for_no_verdict"
 
 
 def test_btts_frequency_counts_matches_where_both_sides_scored():
