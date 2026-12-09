@@ -4,7 +4,10 @@
   "market": "over_2_5",
   "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
   "selection": {
-    "minimum_probability_pct": 70
+    "minimum_probability_pct": 70,
+    "minimum_no_probability_pct": 70,
+    "no_probability_operator": "strictly_greater_than",
+    "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
   },
   "estimation": {
     "minimum_team_venue_matches": 2,
