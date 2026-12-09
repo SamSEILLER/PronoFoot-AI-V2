@@ -129,25 +129,36 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
                 "prediction": json.loads(json.dumps(markets)), "actual": {"home_score": None, "away_score": None},
                 "evaluation_status": "pending"}
             created += 1
-    # Reclasser l'historique O15 à 65 % sans modifier les snapshots de
-    # probabilités ni les décisions des marchés O25 et BTTS.
+    # Reclasser les trois marchés avec leur seuil OUI propre et la règle NON commune.
     o15_reclassified = 0
     for record in indexed.values():
         prediction = record.get("prediction")
-        o15 = prediction.get("over_1_5") if isinstance(prediction, dict) else None
-        probability = o15.get("probability_yes") if isinstance(o15, dict) else None
-        if isinstance(probability, (int, float)) and not isinstance(probability, bool):
-            previous = (o15.get("prediction"), o15.get("threshold"))
-            decision = "OUI" if probability >= 65 else "NON"
-            o15["prediction"] = decision
-            o15["threshold"] = 65
-            probability_no = o15.get("probability_no")
+        if not isinstance(prediction, dict):
+            continue
+        thresholds = {"over_1_5": 65.0, "over_2_5": 70.0, "btts": 70.0}
+        for market, yes_threshold in thresholds.items():
+            item = prediction.get(market)
+            if not isinstance(item, dict):
+                continue
+            probability_yes = item.get("probability_yes")
+            if not isinstance(probability_yes, (int, float)) or isinstance(probability_yes, bool):
+                continue
+            probability_no = item.get("probability_no")
             if not isinstance(probability_no, (int, float)) or isinstance(probability_no, bool):
-                probability_no = round(100 - float(probability), 2)
-            o15["prediction_probability"] = float(probability) if decision == "OUI" else float(probability_no)
-            record.setdefault("thresholds", {"over_1_5": 65, "over_2_5": 70, "btts": 70})
-            if previous != (decision, 65):
+                probability_no = round(100.0 - float(probability_yes), 2)
+            previous = (item.get("prediction"), item.get("threshold"))
+            decision = ("OUI" if probability_yes >= yes_threshold else
+                        "NON" if probability_no > 70.0 else "NEUTRE")
+            item["probability_no"] = round(float(probability_no), 2)
+            item["prediction"] = decision
+            item["threshold"] = yes_threshold
+            item["no_threshold_pct"] = 70.0
+            item["no_rule"] = "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+            item["prediction_probability"] = float(probability_yes) if decision == "OUI" else (
+                float(probability_no) if decision == "NON" else None)
+            if market == "over_1_5" and previous != (decision, yes_threshold):
                 o15_reclassified += 1
+        record["thresholds"] = thresholds
 
     match_rows = {}
     for file in (base / "data/processed/matches").glob("*.json"):
