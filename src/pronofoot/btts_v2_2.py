@@ -4,6 +4,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 from pronofoot.status import ROOT
+from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection
 
 DEFAULT_CONFIG = {"schema_version": 1, "engine": "BTTS V2.2", "market": "btts",
                   "selection": {"minimum_probability_pct": 70.0}}
@@ -58,6 +59,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
         home=teams[0] if len(teams)>0 else None
         away=teams[1] if len(teams)>1 else None
         result=adjust_probability(float(item["probability_yes"]),threshold,home,away)
+        result=apply_frequency_selection(result,item.get("historical_frequencies"),threshold,"btts")
         out[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),
             "season":item.get("season"),"kickoff_utc":item.get("kickoff_utc"),
             "home_team":item.get("home_team"),"away_team":item.get("away_team"),
