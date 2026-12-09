@@ -118,9 +118,9 @@ def build_btts_predictions(
         selection_verdict = None
         if status != "insufficient_history":
             normal_yes = home_pct >= threshold and away_pct >= threshold
-            trigger_home = home_pct > exception_threshold
-            trigger_away = away_pct > exception_threshold
-            exception_yes = (trigger_home and away_pct >= exception_floor) or (trigger_away and home_pct >= exception_floor)
+            trigger_home = home_pct > 90
+            trigger_away = away_pct > 90
+            exception_yes = (trigger_home and away_pct >= 60) or (trigger_away and home_pct >= 60)
             if normal_yes or exception_yes:
                 selection_verdict = "yes"
             elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
