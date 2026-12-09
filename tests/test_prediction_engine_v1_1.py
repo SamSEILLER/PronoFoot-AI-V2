@@ -196,3 +196,10 @@ def test_v1_1_uses_no_exception_complement_and_neutral_band():
             "home_frequency": frequency(threshold),
             "away_frequency": frequency(threshold),
         }, threshold, trigger, floor, inclusive)["status"] == "yes"
+
+
+def test_v1_1_non_requires_both_frequencies_at_or_below_30_independent_of_yes_threshold():
+    from pronofoot.prediction_engine_v1_1 import NO_FREQUENCY_MAX_PCT, _market_v1_1
+    assert NO_FREQUENCY_MAX_PCT == 30
+    assert _market_v1_1({"home_frequency": frequency(30), "away_frequency": frequency(30)}, 73, 85, 65, True)["status"] == "no"
+    assert _market_v1_1({"home_frequency": frequency(30.01), "away_frequency": frequency(20)}, 73, 85, 65, True)["status"] == "neutral"
