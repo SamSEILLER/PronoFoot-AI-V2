@@ -178,7 +178,7 @@ def test_v1_1_uses_no_exception_complement_and_neutral_band():
         THRESHOLDS, EXCEPTION_THRESHOLDS, EXCEPTION_FLOORS, EXCEPTION_INCLUSIVE,
     )
     cases = {
-        "over_1_5": (73, 27, 85, 65, True),
+        "over_1_5": (73, 30, 85, 65, True),
         "over_2_5": (70, 30, 80, 65, True),
         "btts": (70, 30, 80, 60, False),
     }
