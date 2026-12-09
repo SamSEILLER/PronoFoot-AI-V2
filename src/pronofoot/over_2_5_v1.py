@@ -123,6 +123,18 @@ def build_o25_predictions(
             reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=75 % / >=60 % ne sont pas réunies."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
+        selection_verdict = None
+        if status != "insufficient_history":
+            normal_yes = home_pct >= threshold and away_pct >= threshold
+            trigger_home = home_pct >= exception_threshold if exception_inclusive else home_pct > exception_threshold
+            trigger_away = away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold
+            exception_yes = (trigger_home and away_pct >= exception_floor) or (trigger_away and home_pct >= exception_floor)
+            if normal_yes or exception_yes:
+                selection_verdict = "yes"
+            elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
+                selection_verdict = "no"
+            else:
+                selection_verdict = "neutral"
         quality["fixtures_evaluated"] += 1
         output[str(match_id)] = {
             "match_id": str(fixture.get("match_id") or match_id),
@@ -133,7 +145,7 @@ def build_o25_predictions(
             "historical_frequency": {"home_team_home": home, "away_team_away": away,
                                      "combined_mean_pct": combined},
             "selection_threshold_pct": threshold, "minimum_matches_per_side": minimum,
-            "selection_status": status, "selection_reason": reason,
+            "selection_status": status, "selection_verdict": selection_verdict, "selection_reason": reason,
             "selection_rule": selection_rule,
             "metric_type": "historical_frequency_not_prediction_probability",
             "calibration_status": "not_applicable_no_probability_model",
