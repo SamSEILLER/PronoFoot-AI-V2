@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from pronofoot.status import ROOT
+from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection
 
 DEFAULT_CONFIG = {
     "schema_version": 2, "engine": "O25 V2.1", "market": "over_2_5",
@@ -83,6 +84,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
         home=assess_team_rest(item.get("home_team"),kickoff,teams,penalties)
         away=assess_team_rest(item.get("away_team"),kickoff,teams,penalties)
         result=adjust_probability(float(item["probability_yes"]),home,away,threshold)
+        result=apply_frequency_selection(result,item.get("historical_frequencies"),threshold,"over_2_5")
         out[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),
             "season":item.get("season"),"kickoff_utc":item.get("kickoff_utc"),
             "home_team":item.get("home_team"),"away_team":item.get("away_team"),"expected_goals":item.get("expected_goals",{}),
