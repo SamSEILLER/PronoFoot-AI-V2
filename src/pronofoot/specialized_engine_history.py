@@ -263,7 +263,9 @@ def update(root: Path = ROOT) -> dict:
                 row["selection_verdict"] = "yes"
                 row["selection_rule"] = (
                     "both_sides_at_threshold" if normal_yes
-                    else "one_side_exception_for_yes"
+                    else "one_side_at_least_90_other_at_least_65" if row["market"] == "o15"
+                    else "one_side_at_least_75_other_at_least_60" if row["market"] == "o25"
+                    else "one_side_over_90_other_at_least_60"
                 )
             elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
                 row["forecast"] = "no"
