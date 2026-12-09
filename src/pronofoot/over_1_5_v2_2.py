@@ -1,4 +1,6 @@
-"""O15 V2.2 — O15 V2 baseline with rest-time fatigue and team dynamics."""
+"""O15 V2.2 — O15 V2 baseline with rest-time fatigue and team dynamics.
+Recalculation trigger: independent V2.2 output feed for Pronostics.
+"""
 from __future__ import annotations
 import json, re, unicodedata
 from datetime import UTC, datetime
