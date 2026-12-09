@@ -45,7 +45,7 @@ def _weather_assessment(payload: dict | None, kickoff: datetime | None) -> dict:
     snow=num("snowfall"); wind=num("wind_speed_10m"); gust=num("wind_gusts_10m")
     code=num("weather_code")
     signals={"temperature_2m":t,"precipitation_probability":pop,"precipitation":rain,
-             "snowfall":snow,"wind_speed_10m":wind,"weather_code":code}
+             "snowfall":snow,"wind_speed_10m":wind,"wind_gusts_10m":gust,"weather_code":code}
     missing=[k for k,v in signals.items() if v is None]
     adverse=[]
     if t is not None and (t>=30 or t<=0): adverse.append("température extrême")
