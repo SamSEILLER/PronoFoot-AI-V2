@@ -62,7 +62,7 @@ def adjust_probability(base: float, home: dict, away: dict, threshold: float=70.
     return {"status":"available","market":"over_2_5","base_probability_yes":round(base,2),
             "fatigue_adjustment_points":fatigue,"probability_yes":final,
             "probability_no":round(100-final,2),"threshold_pct":threshold,
-            "selection":"OUI" if final >= threshold else "NON" if final <= 100 - threshold else "NEUTRE",
+            "selection":"OUI" if final >= threshold else "NON" if final <= 100 - threshold else "NEUTRE" if final <= 100 - threshold else "NEUTRE",
             "calibration_status":"not_calibrated"}
 def build_predictions(root: Path|str|None=None) -> dict:
     base=Path(root) if root is not None else ROOT
