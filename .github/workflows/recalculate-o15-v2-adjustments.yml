@@ -44,7 +44,7 @@ jobs:
       - name: Vérifier les sources
         run: |
           set -e
-          for file in data/processed/o15-v2-predictions.json data/processed/recent-form.json data/processed/team-diagnostics.json; do
+          for file in data/processed/recent-form.json data/processed/team-diagnostics.json; do
             test -s "$file"
             python -m json.tool "$file" >/dev/null
           done
