@@ -1,0 +1,81 @@
+name: Recalcul O15 V3.3 météo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/pronofoot/over_1_5_v2.py'
+      - 'src/pronofoot/over_1_5_v3_3.py'
+      - 'config/o15-v3-3.json'
+      - 'tests/test_over_1_5_v3_3.py'
+      - 'data/processed/weather/**'
+      - 'data/processed/o15-v2-predictions.json'
+      - '.github/workflows/recalculate-o15-v3-3.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronofoot-data-main-writes
+  cancel-in-progress: false
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+          python -m pip install pytest
+      - name: Calculer la base O15 V2
+        run: python -m pronofoot.over_1_5_v2
+      - name: Tester V3.3
+        run: pytest -q tests/test_over_1_5_v3_3.py
+      - name: Générer et vérifier V3.3
+        run: |
+          python -m pronofoot.over_1_5_v3_3
+          python -m json.tool data/processed/o15-v3-3-predictions.json >/dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("data/processed/o15-v3-3-predictions.json").read_text())
+          assert p.get("engine") == "O15 V3.3"
+          for mid, item in p.get("matches", {}).items():
+              if item.get("status") == "available":
+                  assert item.get("weather_adjustment_points") == 0.0, mid
+                  assert "weather" in item, mid
+          print("V3.3 météo validé:", p["quality"])
+          PY
+      - name: Committer le résultat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/o15-v2-predictions.json data/processed/o15-v3-3-predictions.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: recalculate O15 V3.3 weather"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Checkout interface
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          path: interface
+      - name: Publier V3.3 dans l'interface
+        run: |
+          cp data/processed/o15-v3-3-predictions.json interface/data/o15-v3-3-predictions.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/o15-v3-3-predictions.json
+          if git -C interface diff --cached --quiet; then exit 0; fi
+          git -C interface commit -m "data: publish O15 V3.3 weather"
+          git -C interface push origin HEAD:main
