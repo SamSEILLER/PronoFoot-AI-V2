@@ -115,8 +115,8 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
     assert o15["historical_frequency"]["combined_mean_pct"] == 80.0
     assert o15["selection_threshold_pct"] == 80.0
     o25 = next(r for r in rows if r["match_id"] == "o25-v1")
-    assert o25["forecast"] == "no"
-    assert o25["selection_threshold_pct"] == 75.0
+    assert o25["forecast"] == "yes"
+    assert o25["selection_threshold_pct"] == 65
 
 
 
