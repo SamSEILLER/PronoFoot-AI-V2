@@ -152,6 +152,17 @@ def update(root: Path = ROOT) -> dict:
                 forecast, probability, state = verdict(engine, item)
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
+                    # Backfill V2 historical-frequency snapshots only from a
+                    # source JSON generated before kickoff; never rewrite the
+                    # original forecast or verdict.
+                    existing = indexed[key]
+                    if (engine.startswith("v2") and not isinstance(existing.get("historical_frequencies"), dict)
+                            and isinstance(item.get("historical_frequencies"), dict)):
+                        for field in ("historical_frequencies", "no_threshold_pct", "no_rule",
+                                      "selection_rule", "frequency_gate_status"):
+                            if field in item:
+                                existing[field] = item[field]
+                        existing["frequency_snapshot_backfilled_pre_kickoff"] = True
                     # Backfill V1 details on legacy rows only when the current
                     # source file itself was generated before kickoff. The
                     # original snapshot timestamp/verdict remain untouched.
@@ -190,7 +201,9 @@ def update(root: Path = ROOT) -> dict:
                 # Preserve the exact base and criterion payload for every specialized variant.
                 for field in ("base_probability_yes", "fatigue_adjustment_points",
                               "team_dynamics_adjustment_points", "team_dynamics",
-                              "weather_adjustment_points", "weather"):
+                              "weather_adjustment_points", "weather",
+                              "historical_frequencies", "no_threshold_pct", "no_rule",
+                              "selection_rule", "frequency_gate_status"):
                     if field in item:
                         row[field] = item[field]
                 if market == "o15" and engine == "v2_1":
