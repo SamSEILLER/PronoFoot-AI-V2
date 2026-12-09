@@ -10,7 +10,7 @@ from pronofoot.status import ROOT
 
 SOURCES = {
     "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v2_1": "o15-v2-1-predictions.json",
-            "v2_2": "o15-v2-2-predictions.json", "v3_3": "o15-v3-3-predictions.json"},
+            "v2_2": "o15-v2-2-predictions.json", "v2_3": "o15-v3-3-predictions.json"},
     "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v2_1": "o25-v2-1-predictions.json",
             "v2_2": "o25-v2-2-predictions.json", "v2_3": "o25-v2-3-predictions.json"},
     "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v2_1": "btts-v2-1-predictions.json",
