@@ -372,6 +372,10 @@ def _pre_match_snapshot(
         }, "unavailable"
     return {
         "venue": venue_stats,
+        "recent_matches": [
+            {"goals_for": row["goals_for"], "goals_against": row["goals_against"]}
+            for row in team[venue].get("recent", [])[-10:]
+        ],
         "overall": overall_stats,
         "competition_venue": competition_stats,
         "selected": selected,
