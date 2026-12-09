@@ -14,7 +14,7 @@ def test_team_dynamics_adds_four_signals_without_changing_o25_base():
     assert result["threshold_pct"] == 70
 
 def test_missing_diagnostic_is_zero_but_not_measured_neutral():
-    result=adjust_probability(69,None,None)
+    result=adjust_probability(69,70,None,None)
     assert result["team_dynamics_adjustment_points"] == 0
     assert result["team_dynamics"]["status"] == "insufficient"
     assert result["team_dynamics"]["teams"]["home"]["status"] == "unavailable"
