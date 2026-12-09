@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'src/pronofoot/btts_v2.py'
+      - 'src/pronofoot/selection_rules.py'
       - 'src/pronofoot/btts_v2_2.py'
       - 'src/pronofoot/btts_v2_3.py'
       - 'src/pronofoot/team_diagnostics.py'
@@ -62,6 +63,11 @@ jobs:
               for mid,item in p.get("matches",{}).items():
                   if item.get("status")!="available": continue
                   assert item.get("threshold_pct")==70, mid
+                  yes=float(item["probability_yes"]); no=float(item["probability_no"])
+                  expected="OUI" if yes >= 70 else "NON" if no > 70 else "NEUTRE"
+                  assert item.get("selection")==expected, (mid,item.get("selection"),yes,no)
+                  assert item.get("no_threshold_pct")==70, mid
+                  assert round(yes+no,2)==100, mid
                   if engine=="BTTS V2.3": assert item.get("weather_adjustment_points")==0.0, mid
               print(engine,p.get("quality"))
           PY
