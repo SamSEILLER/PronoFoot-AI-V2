@@ -123,7 +123,7 @@ def build_btts_predictions(
             exception_yes = (trigger_home and away_pct >= 60) or (trigger_away and home_pct >= 60)
             if normal_yes or exception_yes:
                 selection_verdict = "yes"
-            elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
+            elif home_pct <= 30 and away_pct <= 30:
                 selection_verdict = "no"
             else:
                 selection_verdict = "neutral"
