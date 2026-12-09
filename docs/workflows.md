@@ -105,4 +105,4 @@ Les JSON commités dans V2 constituent le stockage permanent. Les artifacts GitH
 
 ### Verdicts V1 et V1.1
 
-Les moteurs de fréquences historiques V1 et V1.1 distinguent désormais OUI, NEUTRE et NON. Les règles OUI normales et leurs exceptions sont conservées. Le NON n'utilise aucune exception : les deux fréquences domicile/extérieur doivent être inférieures ou égales au complément du seuil normal. Les zones intermédiaires sont NEUTRES ; un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
+Les moteurs de fréquences historiques V1 et V1.1 distinguent OUI, NEUTRE et NON. Les règles OUI normales et leurs exceptions sont conservées. Le NON n'utilise aucune exception : les deux fréquences domicile/extérieur doivent être chacune ≤30 %. Si le OUI n'est pas validé et que l'une des deux fréquences dépasse 30 %, le verdict est NEUTRE. Un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
