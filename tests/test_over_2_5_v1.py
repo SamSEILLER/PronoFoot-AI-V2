@@ -197,3 +197,17 @@ def test_o25_new_default_rule_uses_65_and_inclusive_75_60_exception():
     assert row["selection_status"] == "candidate"
     assert row["selection_rule"] == "one_side_at_least_75_other_at_least_60"
 
+
+
+def test_o25_v1_no_requires_both_sides_at_or_below_35_and_middle_is_neutral():
+    history = _history()
+    low = []
+    for row in history:
+        row = dict(row)
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"h0", "h1"} else (1, 0)
+        elif row["away_team_id"] == "A":
+            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"a0", "a1"} else (1, 0)
+        low.append(row)
+    result = build_o25_predictions(_fixture(), low)
+    assert result["matches"]["future"]["selection_verdict"] == "no"
