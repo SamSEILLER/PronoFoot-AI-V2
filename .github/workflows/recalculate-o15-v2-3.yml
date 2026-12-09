@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'src/pronofoot/over_1_5_v2.py'
+      - 'src/pronofoot/selection_rules.py'
       - 'src/pronofoot/over_1_5_v2_3.py'
       - 'config/o15-v2-3.json'
       - 'tests/test_over_1_5_v2_3.py'
@@ -52,6 +53,11 @@ jobs:
               if item.get("status") == "available":
                   assert item.get("weather_adjustment_points") == 0.0, mid
                   assert "weather" in item, mid
+                  yes=float(item["probability_yes"]); no=float(item["probability_no"])
+                  expected="OUI" if yes >= 65 else "NON" if no > 70 else "NEUTRE"
+                  assert item.get("selection")==expected, (mid,item.get("selection"),yes,no)
+                  assert item.get("no_threshold_pct")==70, mid
+                  assert round(yes+no,2)==100, mid
           print("V2.3 météo validé:", p["quality"])
           PY
       - name: Committer le résultat
