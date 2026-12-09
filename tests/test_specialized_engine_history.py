@@ -1,6 +1,6 @@
 import json
 
-from pronofoot.specialized_engine_history import load_final_scores, update
+from pronofoot.specialized_engine_history import load_final_scores, update, verdict
 
 
 def _write(path, payload):
@@ -337,3 +337,10 @@ def test_update_archives_all_new_market_variants_and_criterion_payloads(tmp_path
             assert row[field] == value
         assert row["forecast"] == "yes"
         assert row["actual"] is None
+
+
+def test_verdict_preserves_neutral_as_distinct_from_unavailable():
+    forecast, probability, state = verdict("v2", {"status": "available", "selection": "NEUTRE", "probability_yes": 52.0})
+    assert forecast == "neutral"
+    assert probability == 52.0
+    assert state == "available"
