@@ -52,7 +52,7 @@ def verdict(market: str, item: dict) -> tuple[str | None, float | None, str]:
     if status != "available":
         return None, None, "unavailable"
     selection = str(item.get("selection") or "").strip().lower()
-    forecast = "yes" if selection in {"oui", "yes"} else "no" if selection in {"non", "no"} else None
+    forecast = "yes" if selection in {"oui", "yes"} else "no" if selection in {"non", "no"} else "neutral" if selection in {"neutre", "neutral"} else None
     if forecast is None:
         return None, None, "missing_verdict"
     prob = float(probability) if isinstance(probability, (int, float)) and not isinstance(probability, bool) else None
@@ -307,6 +307,7 @@ def update(root: Path = ROOT) -> dict:
             summary[market][engine] = {
                 "snapshots": len(subset),
                 "awaiting_result": sum(r.get("actual") is None and r.get("forecast") in {"yes", "no"} for r in subset),
+                "neutral": sum(r.get("forecast") == "neutral" for r in subset),
                 "unavailable": sum(r.get("forecast") is None for r in subset),
                 "evaluated": len(eligible),
                 "correct": sum(r["correct"] is True for r in eligible),
