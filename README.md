@@ -64,14 +64,14 @@ La reconstruction se fait par marché, avec des moteurs indépendants pour Over 
 - [Spécification O15 V2](docs/o15-v2.md).
 - [Spécification O15 V2.1](docs/o15-v2-1.md) : base O15 V2 + repos/fatigue uniquement.
 - [Spécification O15 V2.2](docs/o15-v2-2.md) : base O15 V2 + DYNAMIQUE DES ÉQUIPES uniquement, sans repos ni fatigue.
-- [Spécification O15 V3.3](docs/o15-v3-3.md) : base O15 V2 + MÉTÉO uniquement, diagnostic qualitatif sans pondération non validée.
+- [Spécification O15 V2.3](docs/o15-v2-3.md) : base O15 V2 + MÉTÉO uniquement, diagnostic qualitatif sans pondération non validée.
 - [Spécification O25 V2](docs/o25-v2.md) : socle Poisson indépendant, seuil OUI de 70 %.
 - [Spécification O25 V2.1](docs/o25-v2-1.md) : base O25 V2 + repos/fatigue uniquement.
 - [Spécification O25 V2.2](docs/o25-v2-2.md) : base O25 V2 + DYNAMIQUE DES ÉQUIPES uniquement, seuil O25 conservé à 70 %.
 - [Spécification O25 V2.3](docs/o25-v2-3.md) : base O25 V2 + MÉTÉO uniquement, diagnostic qualitatif sans pondération, seuil O25 conservé à 70 %.
 - [Spécification BTTS V2.2](docs/btts-v2-2.md) : base BTTS V2 + DYNAMIQUE DES ÉQUIPES uniquement, seuil BTTS conservé à 70 %.
 - [Spécification BTTS V2.3](docs/btts-v2-3.md) : base BTTS V2 + MÉTÉO uniquement, diagnostic qualitatif sans pondération, seuil BTTS conservé à 70 %.
-- `src/pronofoot/over_1_5_v3_3.py` génère le moteur météo indépendant.
+- `src/pronofoot/over_1_5_v2_3.py` génère le moteur météo indépendant.
 - `src/pronofoot/over_1_5_v2_1.py` et `src/pronofoot/over_1_5_v2_2.py` génèrent les deux variantes indépendantes.
 - `config/o15-v2-1.json` et `config/o15-v2-2.json` portent leurs configurations respectives.
 - `src/pronofoot/over_1_5_v1.py` : probabilité dédiée au marché Over 1.5 et sélection par seuil configurable.
