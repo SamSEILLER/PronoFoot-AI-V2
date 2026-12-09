@@ -25,5 +25,6 @@ def test_v33_flags_strong_weather_without_claiming_probability_effect():
     result = _weather_assessment(payload,kickoff)
     assert result["status"] == "available"
     assert result["adverse_signals"]
-    adjusted = adjust_probability(70,payload,65)
+    adjusted = adjust_probability(70,result,65)
     assert adjusted["weather_adjustment_points"] == 0.0
+    assert adjusted["weather"]["adverse_signals"]
