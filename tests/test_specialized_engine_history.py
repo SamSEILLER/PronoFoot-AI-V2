@@ -311,7 +311,7 @@ def test_update_archives_all_new_market_variants_and_criterion_payloads(tmp_path
     processed = tmp_path / "data" / "processed"
     fixtures = [
         ("o15", "v2_2", "o15-v2-2-predictions.json", {"team_dynamics_adjustment_points": 2.0, "team_dynamics": {"points": 2.0}}),
-        ("o15", "v2_3", "o15-v3-3-predictions.json", {"weather_adjustment_points": 0.0, "weather": {"status": "available", "signals": {"wind_speed_10m": 45}}}),
+        ("o15", "v2_3", "o15-v2-3-predictions.json", {"weather_adjustment_points": 0.0, "weather": {"status": "available", "signals": {"wind_speed_10m": 45}}}),
         ("o25", "v2_2", "o25-v2-2-predictions.json", {"team_dynamics_adjustment_points": -2.0, "team_dynamics": {"points": -2.0}}),
         ("o25", "v2_3", "o25-v2-3-predictions.json", {"weather_adjustment_points": 0.0, "weather": {"status": "available", "signals": {"precipitation": 2.5}}}),
         ("btts", "v2_2", "btts-v2-2-predictions.json", {"team_dynamics_adjustment_points": 4.0, "team_dynamics": {"points": 4.0}}),
