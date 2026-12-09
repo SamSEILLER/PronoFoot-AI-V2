@@ -156,7 +156,7 @@ def test_v1_1_recalculates_archived_matches_from_frozen_v1_frequencies(tmp_path)
     prediction = record["engines"]["v1_1"]["prediction"]
     assert prediction["over_1_5"]["status"] == "yes"  # exception >=85 % / >=65 %
     assert prediction["over_2_5"]["status"] == "yes"  # seuil normal 70 % / 70 %
-    assert prediction["btts"]["status"] == "no"       # 50 % / 90 % : exception impossible
+    assert prediction["btts"]["status"] == "neutral"  # 50 % / 90 % : ni OUI ni NON
     assert record["engines"]["v1_1"]["calculation_status"] == "available"
     assert record["actual"] == {"home_score": 2, "away_score": 1}
 
@@ -170,3 +170,29 @@ def test_v1_1_o25_exception_exact_boundary_80_65_is_inclusive():
     assert _market_v1_1({"home_frequency": frequency(80), "away_frequency": frequency(65)}, 70, 80, 65, True)["status"] == "yes"
     assert _market_v1_1({"home_frequency": frequency(79.99), "away_frequency": frequency(65)}, 70, 80, 65, True)["status"] == "no"
     assert _market_v1_1({"home_frequency": frequency(70), "away_frequency": frequency(70)}, 70, 80, 65, True)["status"] == "yes"
+
+
+
+def test_v1_1_uses_no_exception_complement_and_neutral_band():
+    from pronofoot.prediction_engine_v1_1 import (
+        THRESHOLDS, EXCEPTION_THRESHOLDS, EXCEPTION_FLOORS, EXCEPTION_INCLUSIVE,
+    )
+    cases = {
+        "over_1_5": (73, 27, 85, 65, True),
+        "over_2_5": (70, 30, 80, 65, True),
+        "btts": (70, 30, 80, 60, False),
+    }
+    for market, (threshold, complement, trigger, floor, inclusive) in cases.items():
+        assert THRESHOLDS[market] == threshold
+        assert _market_v1_1({
+            "home_frequency": frequency(complement),
+            "away_frequency": frequency(complement),
+        }, threshold, trigger, floor, inclusive)["status"] == "no"
+        assert _market_v1_1({
+            "home_frequency": frequency(complement + 0.01),
+            "away_frequency": frequency(complement),
+        }, threshold, trigger, floor, inclusive)["status"] == "neutral"
+        assert _market_v1_1({
+            "home_frequency": frequency(threshold),
+            "away_frequency": frequency(threshold),
+        }, threshold, trigger, floor, inclusive)["status"] == "yes"
