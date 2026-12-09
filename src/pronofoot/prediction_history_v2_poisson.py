@@ -154,11 +154,26 @@ def build_archive(root: Path | str | None = None, now: datetime | None = None, a
             item["threshold"] = yes_threshold
             item["no_threshold_pct"] = 70.0
             item["no_rule"] = "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
-            item["prediction_probability"] = float(probability_yes) if decision == "OUI" else (
-                float(probability_no) if decision == "NON" else None)
+            item["prediction_probability"] = float(probability_yes) if decision == "OUI" else float(probability_no) if decision == "NON" else max(float(probability_yes), float(probability_no))
             if market == "over_1_5" and previous != (decision, yes_threshold):
                 o15_reclassified += 1
         record["thresholds"] = thresholds
+        actual = record.get("actual")
+        if record.get("evaluation_status") == "evaluated" and isinstance(actual, dict):
+            hs, away = actual.get("home_score"), actual.get("away_score")
+            if _valid_score(hs) and _valid_score(away):
+                evaluation = record.setdefault("evaluation", {})
+                for market, predicate in MARKETS.items():
+                    item = prediction.get(market)
+                    if not isinstance(item, dict):
+                        continue
+                    decision = str(item.get("prediction", "")).upper()
+                    outcome = "OUI" if predicate(hs, away) else "NON"
+                    previous = evaluation.get(market) if isinstance(evaluation.get(market), dict) else {}
+                    evaluation[market] = {
+                        **previous, "actual": outcome, "prediction": decision,
+                        "success": decision in {"OUI", "NON"} and decision == outcome,
+                    }
 
     match_rows = {}
     for file in (base / "data/processed/matches").glob("*.json"):
