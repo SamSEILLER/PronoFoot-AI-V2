@@ -1,4 +1,4 @@
-"""O15 V2.1 — O15 V2 baseline adjusted by the new rest-time fatigue scale."""
+"""O15 V2.1 — O15 V2 baseline with rest-time fatigue only."""
 from __future__ import annotations
 import json, re, unicodedata
 from datetime import UTC, datetime
@@ -80,12 +80,9 @@ def adjust_probability(base: float, home: dict, away: dict, threshold: float=65.
                        home_diagnostic: dict | None = None,
                        away_diagnostic: dict | None = None) -> dict:
     fatigue=round(float(home.get("points",0))+float(away.get("points",0)),2)
-    dynamics=_team_dynamics_adjustment(home_diagnostic, away_diagnostic)
-    final=max(0.0,min(100.0,round(base+fatigue+dynamics["points"],2)))
+    final=max(0.0,min(100.0,round(base+fatigue,2)))
     return {"status":"available","market":"over_1_5","base_probability_yes":round(base,2),
             "fatigue_adjustment_points":fatigue,
-            "team_dynamics_adjustment_points":dynamics["points"],
-            "team_dynamics":dynamics,
             "probability_yes":final,
             "probability_no":round(100-final,2),"threshold_pct":threshold,
             "selection":"OUI" if final>=threshold else "NON",
@@ -97,8 +94,6 @@ def build_predictions(root: Path|str|None=None) -> dict:
     penalties=config.get("fatigue",{}).get("penalties_points",DEFAULT_CONFIG["fatigue"]["penalties_points"])
     v2=_read(base/"data/processed/o15-v2-predictions.json")
     recent=_read(base/"data/processed/recent-form.json")
-    diagnostics_payload=_read(base/"data/processed/team-diagnostics.json")
-    diagnostics_matches=diagnostics_payload.get("matches", {}) if isinstance(diagnostics_payload.get("matches"), dict) else {}
     teams={_name(k):v for k,v in recent.get("teams",{}).items()} if isinstance(recent.get("teams"),dict) else {}
     out={}
     for mid,item in v2.get("matches",{}).items():
@@ -110,12 +105,7 @@ def build_predictions(root: Path|str|None=None) -> dict:
             continue
         home=assess_team_rest(item.get("home_team"),kickoff,teams,penalties)
         away=assess_team_rest(item.get("away_team"),kickoff,teams,penalties)
-        match_diagnostics=diagnostics_matches.get(str(mid), {})
-        diagnostic_teams=match_diagnostics.get("teams", []) if isinstance(match_diagnostics, dict) else []
-        home_diagnostic=diagnostic_teams[0] if len(diagnostic_teams) > 0 else None
-        away_diagnostic=diagnostic_teams[1] if len(diagnostic_teams) > 1 else None
-        result=adjust_probability(float(item["probability_yes"]),home,away,threshold,
-                                  home_diagnostic,away_diagnostic)
+        result=adjust_probability(float(item["probability_yes"]),home,away,threshold)
         out[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),
             "season":item.get("season"),"kickoff_utc":item.get("kickoff_utc"),
             "home_team":item.get("home_team"),"away_team":item.get("away_team"),
@@ -123,11 +113,9 @@ def build_predictions(root: Path|str|None=None) -> dict:
             "coverage_note":"Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."}
     current=datetime.now(UTC).isoformat().replace("+00:00","Z")
     available=sum(x.get("status")=="available" for x in out.values())
-    return {"schema_version":2,"engine":"O15 V2.1","model":"o15_v2_1_baseline_rest_time_fatigue",
+    return {"schema_version":2,"engine":"O15 V2.1","model":"o15_v2_1_baseline_rest_time_fatigue_only",
         "generated_at_utc":current,"threshold":threshold,"base_engine":"O15 V2",
         "adjustment_method":"additive_percentage_points_per_team",
-        "team_dynamics_method":"shared_team_diagnostics_5_vs_previous_5_same_competition_season",
-        "team_dynamics_points":{"favorable":2.0,"neutre":0.0,"défavorable":-2.0},
         "calibration_status":"not_calibrated",
         "matches":out,"quality":{"matches_total":len(out),"matches_available":available,
         "matches_with_missing_fatigue_data":sum(x.get("status")=="available" and (x["fatigue"]["home"]["status"]!="available" or x["fatigue"]["away"]["status"]!="available") for x in out.values())}}
