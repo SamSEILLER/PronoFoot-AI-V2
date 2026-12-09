@@ -20,3 +20,8 @@ Météo absente, créneau trop éloigné ou variables incomplètes : statut non 
 
 ## Limites
 Probabilités non calibrées. Les prévisions archivées sont les prévisions disponibles avant le match, pas la météo observée.
+
+
+## Règle NON commune à tous les moteurs V2.x
+
+Le verdict **OUI** conserve le seuil propre au marché et à la variante. Si le OUI n'est pas validé, le verdict est **NON uniquement lorsque la probabilité NON est strictement supérieure à 70 %**, calculée par `100 % − probabilité OUI`. À 70 % exactement ou en dessous, le verdict est **NEUTRE**. Les fréquences historiques ne déclenchent plus le NON dans les moteurs V2.x.
