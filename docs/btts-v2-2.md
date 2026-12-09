@@ -7,7 +7,7 @@ La probabilité de départ, les lambdas et la méthode Poisson proviennent direc
 
 ## Seuil BTTS conservé
 - Seuil OUI : **70 % inclusif**.
-- OUI si la probabilité finale est supérieure ou égale à 70 %, NON sinon.
+- Verdict : OUI si P ≥ 70 %, NON si P ≤ 30 %, NEUTRE entre les deux ; les deux seuils sont inclusifs.
 - Ce seuil est celui de BTTS V2 ; il ne reprend pas le seuil O15 de 65 %.
 - Les seuils de BTTS V1 et V1.1 restent inchangés.
 
