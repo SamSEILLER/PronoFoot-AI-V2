@@ -11,9 +11,6 @@ from pronofoot.status import ROOT
 DEFAULT_CONFIG = {
     "schema_version": 2, "engine": "O15 V2.2", "market": "over_1_5",
     "selection": {"minimum_probability_pct": 65.0},
-    "fatigue": {"penalties_points": {"very_high": -4.0, "high": -3.0, "moderate": -2.0, "low": -1.0, "very_low": 0.0},
-                "rest_bands_days": [1, 2, 3, 4, 7],
-                "maximum_team_matches_per_competition": 5},
 }
 def _read(path: Path) -> dict:
     try:
@@ -30,34 +27,6 @@ def _date(value: Any) -> datetime | None:
         d=datetime.fromisoformat(value.replace("Z","+00:00"))
         return d.astimezone(UTC) if d.tzinfo else None
     except ValueError: return None
-def assess_team_rest(team_name: str, kickoff: datetime, team_index: dict[str,Any], penalties: dict|None=None) -> dict:
-    penalties=penalties or DEFAULT_CONFIG["fatigue"]["penalties_points"]
-    team=team_index.get(_name(team_name))
-    if not isinstance(team,dict) or not isinstance(team.get("matches"),list):
-        return {"status":"unavailable","category":"indisponible","rest_days":None,"rest_hours":None,"points":0.0,"coverage":"unavailable"}
-    dates=[]
-    for match in team["matches"]:
-        if not isinstance(match,dict): continue
-        dt=_date(match.get("date"))
-        if dt and dt < kickoff: dates.append(dt)
-    dates=sorted(set(dates))
-    if not dates:
-        return {"status":"unavailable","category":"indisponible","rest_days":None,"rest_hours":None,"points":0.0,"coverage":"partial_5_per_competition"}
-    hours=(kickoff-dates[-1]).total_seconds()/3600
-    days=hours/24
-    if days <= 1:
-        category,key="très élevé","very_high"
-    elif days <= 2:
-        category,key="élevé","high"
-    elif days <= 3:
-        category,key="modéré","moderate"
-    elif days <= 4:
-        category,key="faible","low"
-    else:
-        category,key="très faible","very_low"
-    return {"status":"available","category":category,"rest_days":round(days,2),
-            "rest_hours":round(hours,1),"points":float(penalties.get(key,0)),
-            "penalty_level":key,"coverage":"partial_5_per_competition"}
 def _team_dynamics_adjustment(home: dict | None, away: dict | None) -> dict:
     """Apply the shared team-diagnostics labels without recalculating their thresholds."""
     points_by_label = {"favorable": 2.0, "neutre": 0.0,
@@ -78,14 +47,12 @@ def _team_dynamics_adjustment(home: dict | None, away: dict | None) -> dict:
             "status": "available" if any(t["status"] == "ok" for t in teams.values()) else "insufficient"}
 
 
-def adjust_probability(base: float, home: dict, away: dict, threshold: float=65.0,
+def adjust_probability(base: float, threshold: float=65.0,
                        home_diagnostic: dict | None = None,
                        away_diagnostic: dict | None = None) -> dict:
-    fatigue=round(float(home.get("points",0))+float(away.get("points",0)),2)
     dynamics=_team_dynamics_adjustment(home_diagnostic, away_diagnostic)
-    final=max(0.0,min(100.0,round(base+fatigue+dynamics["points"],2)))
+    final=max(0.0,min(100.0,round(base+dynamics["points"],2)))
     return {"status":"available","market":"over_1_5","base_probability_yes":round(base,2),
-            "fatigue_adjustment_points":fatigue,
             "team_dynamics_adjustment_points":dynamics["points"],
             "team_dynamics":dynamics,
             "probability_yes":final,
@@ -96,12 +63,9 @@ def build_predictions(root: Path|str|None=None) -> dict:
     base=Path(root) if root is not None else ROOT
     config=_read(base/"config/o15-v2-2.json") or DEFAULT_CONFIG
     threshold=float(config.get("selection",{}).get("minimum_probability_pct",65))
-    penalties=config.get("fatigue",{}).get("penalties_points",DEFAULT_CONFIG["fatigue"]["penalties_points"])
     v2=_read(base/"data/processed/o15-v2-predictions.json")
-    recent=_read(base/"data/processed/recent-form.json")
     diagnostics_payload=_read(base/"data/processed/team-diagnostics.json")
     diagnostics_matches=diagnostics_payload.get("matches", {}) if isinstance(diagnostics_payload.get("matches"), dict) else {}
-    teams={_name(k):v for k,v in recent.get("teams",{}).items()} if isinstance(recent.get("teams"),dict) else {}
     out={}
     for mid,item in v2.get("matches",{}).items():
         if not isinstance(item,dict): continue
@@ -110,29 +74,26 @@ def build_predictions(root: Path|str|None=None) -> dict:
         if item.get("status")!="available" or not isinstance(item.get("probability_yes"),(int,float)):
             out[str(mid)]={"match_id":str(mid),"status":"unavailable","reason":"o15_v2_unavailable"}
             continue
-        home=assess_team_rest(item.get("home_team"),kickoff,teams,penalties)
-        away=assess_team_rest(item.get("away_team"),kickoff,teams,penalties)
         match_diagnostics=diagnostics_matches.get(str(mid), {})
         diagnostic_teams=match_diagnostics.get("teams", []) if isinstance(match_diagnostics, dict) else []
         home_diagnostic=diagnostic_teams[0] if len(diagnostic_teams) > 0 else None
         away_diagnostic=diagnostic_teams[1] if len(diagnostic_teams) > 1 else None
-        result=adjust_probability(float(item["probability_yes"]),home,away,threshold,
+        result=adjust_probability(float(item["probability_yes"]),threshold,
                                   home_diagnostic,away_diagnostic)
         out[str(mid)]={"match_id":str(mid),"competition_slug":item.get("competition_slug"),
             "season":item.get("season"),"kickoff_utc":item.get("kickoff_utc"),
             "home_team":item.get("home_team"),"away_team":item.get("away_team"),
-            **result,"base_engine":"O15 V2","fatigue":{"home":home,"away":away},
-            "coverage_note":"Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."}
+            **result,"base_engine":"O15 V2"}
     current=datetime.now(UTC).isoformat().replace("+00:00","Z")
     available=sum(x.get("status")=="available" for x in out.values())
-    return {"schema_version":2,"engine":"O15 V2.2","model":"o15_v2_2_baseline_rest_time_fatigue_team_dynamics",
+    return {"schema_version":2,"engine":"O15 V2.2","model":"o15_v2_2_baseline_team_dynamics_only",
         "generated_at_utc":current,"threshold":threshold,"base_engine":"O15 V2",
-        "adjustment_method":"additive_percentage_points_per_team",
+        "adjustment_method":"additive_percentage_points",
         "team_dynamics_method":"shared_team_diagnostics_5_vs_previous_5_same_competition_season",
         "team_dynamics_points":{"favorable":2.0,"neutre":0.0,"défavorable":-2.0},
         "calibration_status":"not_calibrated",
         "matches":out,"quality":{"matches_total":len(out),"matches_available":available,
-        "matches_with_missing_fatigue_data":sum(x.get("status")=="available" and (x["fatigue"]["home"]["status"]!="available" or x["fatigue"]["away"]["status"]!="available") for x in out.values())}}
+        "matches_with_missing_team_diagnostics":sum(x.get("status")=="available" and x["team_dynamics"]["status"]!="available" for x in out.values())}}
 def main():
     payload=build_predictions()
     output=ROOT/"data/processed/o15-v2-2-predictions.json"
