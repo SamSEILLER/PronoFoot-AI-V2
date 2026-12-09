@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-08T22:50:48.362101Z",
+  "generated_at_utc": "2026-12-09T04:56:16.775020Z",
   "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=80 % et autre équipe >=65 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
   "engines": {
     "v1_1": {
@@ -36,8 +36,8 @@
     "btts"
   ],
   "counts": {
-    "total_matches": 444,
-    "with_snapshot": 271
+    "total_matches": 446,
+    "with_snapshot": 289
   },
   "matches": [
     {
@@ -26057,192 +26057,6 @@
       }
     },
     {
-      "match_id": "m_007YHc",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "home_team": "AZ Alkmaar",
-      "away_team": "Sturm Graz",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_05fkqQ",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "home_team": "Omonia Nicosia",
-      "away_team": "Celtic",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "no",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "yes",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
       "match_id": "m_090OP5",
       "competition": "uefa-europa-league",
       "season": "2026/2027",
@@ -26304,8 +26118,8 @@
           },
           "calculation_status": "available",
           "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
           "thresholds": {
             "over_1_5": 73,
             "over_2_5": 70,
@@ -26333,379 +26147,10 @@
           "calibration_status": "descriptive_not_probability"
         }
       },
-      "actual": null
-    },
-    {
-      "match_id": "m_1JnZiH",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "home_team": "Anderlecht",
-      "away_team": "Hoffenheim",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1VBF8p",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "home_team": "Hapoel Beer Sheva",
-      "away_team": "Juventus",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "no",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1aMAzH",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "home_team": "Jagiellonia Białystok",
-      "away_team": "Crystal Palace",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_2CPCaL",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T17:45:00Z",
-      "home_team": "Ararat Armenia",
-      "away_team": "NEC Nijmegen",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
       "match_id": "m_3airsW",
@@ -26769,8 +26214,8 @@
           },
           "calculation_status": "available",
           "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
           "thresholds": {
             "over_1_5": 73,
             "over_2_5": 70,
@@ -26798,7 +26243,106 @@
           "calibration_status": "descriptive_not_probability"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_05fkqQ",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home_team": "Omonia Nicosia",
+      "away_team": "Celtic",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "yes",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
       "match_id": "m_44Kcmh",
@@ -26862,8 +26406,8 @@
           },
           "calculation_status": "available",
           "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
           "thresholds": {
             "over_1_5": 73,
             "over_2_5": 70,
@@ -26891,21 +26435,24 @@
           "calibration_status": "descriptive_not_probability"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
-      "match_id": "m_06YKvN",
+      "match_id": "m_1aMAzH",
       "competition": "uefa-europa-league",
       "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "AFC Bournemouth",
-      "away_team": "Viktoria Plzeň",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home_team": "Jagiellonia Białystok",
+      "away_team": "Crystal Palace",
       "historical": false,
       "engines": {
         "v1_1": {
           "prediction": {
             "over_1_5": {
-              "status": "no",
+              "status": "yes",
               "threshold": 73,
               "home_frequency": {
                 "matches": 2,
@@ -26915,28 +26462,12 @@
               },
               "away_frequency": {
                 "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
                 "count": 2,
                 "percentage": 100.0,
                 "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
               }
             },
-            "btts": {
+            "over_2_5": {
               "status": "yes",
               "threshold": 70,
               "home_frequency": {
@@ -26951,12 +26482,28 @@
                 "percentage": 100.0,
                 "status": "yes"
               }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
             }
           },
           "calculation_status": "available",
           "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
           "thresholds": {
             "over_1_5": 73,
             "over_2_5": 70,
@@ -26984,7 +26531,394 @@
           "calibration_status": "descriptive_not_probability"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_1VBF8p",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home_team": "Hapoel Beer Sheva",
+      "away_team": "Juventus",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_007YHc",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home_team": "AZ Alkmaar",
+      "away_team": "Sturm Graz",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "yes",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_2CPCaL",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home_team": "Ararat Armenia",
+      "away_team": "NEC Nijmegen",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "yes",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_1JnZiH",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "home_team": "Anderlecht",
+      "away_team": "Hoffenheim",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
       "match_id": "m_0jpLtD",
@@ -27048,8 +26982,8 @@
           },
           "calculation_status": "available",
           "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
           "thresholds": {
             "over_1_5": 73,
             "over_2_5": 70,
@@ -27077,565 +27011,10 @@
           "calibration_status": "descriptive_not_probability"
         }
       },
-      "actual": null
-    },
-    {
-      "match_id": "m_0k3fTw",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "Real Sociedad",
-      "away_team": "Torreense",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "yes",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_0rmU60",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "Bayer Leverkusen",
-      "away_team": "Beşiktaş",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "no",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1eQCIZ",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "Salzburg",
-      "away_team": "Sparta Prague",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "no",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1qfnTG",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "Milan",
-      "away_team": "Sunderland",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1r7fIV",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "Levski Sofia",
-      "away_team": "Lillestrøm",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "no",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 0,
-                "percentage": 0.0,
-                "status": "no"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_2Iu7iy",
-      "competition": "uefa-europa-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-10T20:00:00Z",
-      "home_team": "Lyon",
-      "away_team": "Union St.Gilloise",
-      "historical": false,
-      "engines": {
-        "v1_1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "no",
-              "threshold": 73,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 70,
-              "home_frequency": {
-                "matches": 2,
-                "count": 1,
-                "percentage": 50.0,
-                "status": "no"
-              },
-              "away_frequency": {
-                "matches": 2,
-                "count": 2,
-                "percentage": 100.0,
-                "status": "yes"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
-          "thresholds": {
-            "over_1_5": 73,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "exception_thresholds": {
-            "over_1_5": 85,
-            "over_2_5": 80,
-            "btts": 80
-          },
-          "exception_floors": {
-            "over_1_5": 65,
-            "over_2_5": 65,
-            "btts": 60
-          },
-          "exception_inclusive": {
-            "over_1_5": true,
-            "over_2_5": true,
-            "btts": false
-          },
-          "minimum_sample_per_team": 2,
-          "maximum_sample_per_team": 10,
-          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
-          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
-          "calibration_status": "descriptive_not_probability"
-        }
-      },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
       "match_id": "m_3x2xlm",
@@ -27699,8 +27078,8 @@
           },
           "calculation_status": "available",
           "evaluation_status": "pending",
-          "snapshot_at_utc": null,
-          "snapshot_stage": null,
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
           "thresholds": {
             "over_1_5": 73,
             "over_2_5": 70,
@@ -27728,7 +27107,682 @@
           "calibration_status": "descriptive_not_probability"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_0rmU60",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "Bayer Leverkusen",
+      "away_team": "Beşiktaş",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_06YKvN",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Viktoria Plzeň",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "yes",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_1qfnTG",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "Milan",
+      "away_team": "Sunderland",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_2Iu7iy",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "Lyon",
+      "away_team": "Union St.Gilloise",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_0k3fTw",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "Real Sociedad",
+      "away_team": "Torreense",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            },
+            "btts": {
+              "status": "yes",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_1eQCIZ",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "Salzburg",
+      "away_team": "Sparta Prague",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 2,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_1r7fIV",
+      "competition": "uefa-europa-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-10T20:00:00Z",
+      "home_team": "Levski Sofia",
+      "away_team": "Lillestrøm",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 0,
+                "percentage": 0.0,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 2,
+                "count": 1,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": "2026-12-09T04:56:13.904079Z",
+          "snapshot_stage": "J-1",
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
       "match_id": "m_0g2zVt",
@@ -42079,6 +42133,192 @@
                 "count": 7,
                 "percentage": 100.0,
                 "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": null,
+          "snapshot_stage": null,
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_4LWU5f",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "home_team": "Braga",
+      "away_team": "Académico Viseu",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "no",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 6,
+                "count": 4,
+                "percentage": 66.67,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 6,
+                "count": 4,
+                "percentage": 66.67,
+                "status": "no"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 6,
+                "count": 4,
+                "percentage": 66.67,
+                "status": "no"
+              },
+              "away_frequency": {
+                "matches": 6,
+                "count": 3,
+                "percentage": 50.0,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "yes",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 6,
+                "count": 6,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 6,
+                "count": 5,
+                "percentage": 83.33,
+                "status": "yes"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "snapshot_at_utc": null,
+          "snapshot_stage": null,
+          "thresholds": {
+            "over_1_5": 73,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "exception_thresholds": {
+            "over_1_5": 85,
+            "over_2_5": 80,
+            "btts": 80
+          },
+          "exception_floors": {
+            "over_1_5": 65,
+            "over_2_5": 65,
+            "btts": 60
+          },
+          "exception_inclusive": {
+            "over_1_5": true,
+            "over_2_5": true,
+            "btts": false
+          },
+          "minimum_sample_per_team": 2,
+          "maximum_sample_per_team": 10,
+          "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
+          "source_engine": "v1_specialized_market_feeds_with_archived_v1_fallback",
+          "calibration_status": "descriptive_not_probability"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3DNHoi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "home_team": "Sporting CP",
+      "away_team": "Estoril",
+      "historical": false,
+      "engines": {
+        "v1_1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 73,
+              "home_frequency": {
+                "matches": 7,
+                "count": 6,
+                "percentage": 85.71,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 6,
+                "count": 5,
+                "percentage": 83.33,
+                "status": "yes"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 7,
+                "count": 5,
+                "percentage": 71.43,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 6,
+                "count": 4,
+                "percentage": 66.67,
+                "status": "no"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 70,
+              "home_frequency": {
+                "matches": 7,
+                "count": 7,
+                "percentage": 100.0,
+                "status": "yes"
+              },
+              "away_frequency": {
+                "matches": 6,
+                "count": 3,
+                "percentage": 50.0,
+                "status": "no"
               }
             }
           },
