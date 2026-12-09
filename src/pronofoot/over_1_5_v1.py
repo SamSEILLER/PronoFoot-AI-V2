@@ -193,7 +193,7 @@ def build_o15_predictions(
             exception_yes = (home_pct >= 90 and away_pct >= 65) or (away_pct >= 90 and home_pct >= 65)
             if normal_yes or exception_yes:
                 selection_verdict = "yes"
-            elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
+            elif home_pct <= 30 and away_pct <= 30:
                 selection_verdict = "no"
             else:
                 selection_verdict = "neutral"
@@ -226,7 +226,7 @@ def build_o15_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65", "no_rule": "both_side_frequencies_lte_20; no_exception"},
+                                 "exception_rule": "one_side_gte_90_and_other_side_gte_65", "no_rule": "both_side_frequencies_lte_30; no_exception"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
