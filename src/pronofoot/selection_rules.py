@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import Any
 
-NO_RULE_TEXT = "NON sans exception : les deux fréquences doivent être inférieures ou égales au seuil NON applicable ; sinon NEUTRE si le OUI n’est pas validé."
+NO_RULE_TEXT = "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé."
 
 
 def build_historical_frequencies(features: dict[str, Any], market: str) -> dict[str, Any]:
@@ -46,7 +46,7 @@ def apply_frequency_selection(result: dict[str, Any], frequencies: dict[str, Any
         return result
     if isinstance(threshold_pct, bool) or not isinstance(threshold_pct, (int, float)) or not 0 <= float(threshold_pct) <= 100:
         raise ValueError("Le seuil OUI doit être compris entre 0 et 100.")
-    no_threshold = round(100.0 - float(threshold_pct), 2)
+    no_threshold = 70.0
     snapshot = frequencies if isinstance(frequencies, dict) else {"status": "unavailable", "market": market}
     home = snapshot.get("home") if isinstance(snapshot.get("home"), dict) else {}
     away = snapshot.get("away") if isinstance(snapshot.get("away"), dict) else {}
@@ -57,14 +57,15 @@ def apply_frequency_selection(result: dict[str, Any], frequencies: dict[str, Any
     p = result.get("probability_yes")
     if isinstance(p, (int, float)) and not isinstance(p, bool) and p >= threshold_pct:
         selection = "OUI"
-    elif both_available and hp <= no_threshold and ap <= no_threshold:
-        selection = "NON"
     else:
-        selection = "NEUTRE"
+        probability_no = result.get("probability_no")
+        if not isinstance(probability_no, (int, float)) or isinstance(probability_no, bool):
+            probability_no = round(100.0 - float(p), 2) if isinstance(p, (int, float)) and not isinstance(p, bool) else None
+        selection = "NON" if isinstance(probability_no, (int, float)) and not isinstance(probability_no, bool) and probability_no > no_threshold else "NEUTRE"
     updated = dict(result)
     updated.update({"selection": selection, "no_threshold_pct": no_threshold,
         "no_rule": NO_RULE_TEXT,
-        "selection_rule": "oui_probability_threshold_then_two_historical_frequencies_for_no",
+        "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
         "historical_frequencies": snapshot,
-        "frequency_gate_status": "available" if both_available else "unavailable"})
+        "frequency_gate_status": "not_used_for_no_verdict"})
     return updated
