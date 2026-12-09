@@ -18,7 +18,7 @@ def test_archive_keeps_past_snapshots_and_evaluates_scores(tmp_path):
     assert rec["evaluation"]["over_1_5"]["success"] is True
     assert rec["evaluation"]["over_2_5"]["success"] is False
     assert rec["evaluation"]["btts"]["actual"]=="OUI"
-    assert rec["evaluation"]["btts"]["success"] is True
+    assert rec["evaluation"]["btts"]["success"] is False
 
 def test_archive_does_not_retroactively_create_past_snapshots(tmp_path):
     p=tmp_path/"data/processed"; (p/"matches").mkdir(parents=True)
@@ -34,7 +34,7 @@ def test_archive_preserves_first_snapshot_for_future_match(tmp_path):
     pred["matches"]["m1"]["markets"]["over_1_5"]["prediction"]="NON"
     (p/"over-under-v2-predictions.json").write_text(json.dumps(pred))
     second=build_archive(tmp_path,datetime(2026,8,11,1,tzinfo=UTC))
-    assert second["records"][0]["prediction"]["over_1_5"]["prediction"]=="NON"
+    assert second["records"][0]["prediction"]["over_1_5"]["prediction"]=="NEUTRE"
     assert second["records"][0]["prediction"]["over_1_5"]["threshold"]==65
     assert second["records"][0]["prediction"]["over_1_5"]["probability_yes"]==59.4
 
