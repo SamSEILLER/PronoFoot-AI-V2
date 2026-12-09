@@ -18,6 +18,7 @@ THRESHOLDS = {"over_1_5": 73, "over_2_5": 70, "btts": 70}
 EXCEPTION_THRESHOLDS = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
 EXCEPTION_FLOORS = {"over_1_5": 65, "over_2_5": 65, "btts": 60}
 EXCEPTION_INCLUSIVE = {"over_1_5": True, "over_2_5": True, "btts": False}
+NO_FREQUENCY_MAX_PCT = 30
 MIN_SAMPLE = 2
 MARKETS = ("over_1_5", "over_2_5", "btts")
 
@@ -53,7 +54,7 @@ def _market_v1_1(market: Any, threshold: int, exception_threshold: int = 80, exc
         )
         if normal_rule or exception_rule:
             status = "yes"
-        elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
+        elif home_pct <= NO_FREQUENCY_MAX_PCT and away_pct <= NO_FREQUENCY_MAX_PCT:
             status = "no"
         else:
             status = "neutral"
@@ -166,7 +167,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "exception_thresholds": EXCEPTION_THRESHOLDS,
                     "exception_floors": EXCEPTION_FLOORS,
                     "exception_inclusive": EXCEPTION_INCLUSIVE,
-                    "no_rule": "both_side_frequencies_lte_complement_of_normal_threshold; no_exception",
+                    "no_rule": "both_side_frequencies_lte_30; no_exception",
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "maximum_sample_per_team": 10,
                     "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
@@ -188,7 +189,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 "exception_thresholds": EXCEPTION_THRESHOLDS,
                 "exception_floors": EXCEPTION_FLOORS,
                 "exception_inclusive": EXCEPTION_INCLUSIVE,
-                "no_rule": "both_side_frequencies_lte_complement_of_normal_threshold; no_exception",
+                "no_rule": "both_side_frequencies_lte_30; no_exception",
                 "minimum_sample_per_team": MIN_SAMPLE,
                 "source_engine": "v1_specialized_market_feeds",
                 "calibration_status": "descriptive_not_probability",
