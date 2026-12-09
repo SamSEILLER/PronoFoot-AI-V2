@@ -3,7 +3,7 @@
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
   "generated_at_utc": "2026-12-09T13:27:18.496300Z",
-  "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
+  "description": "Archive permanente V2 Poisson : snapshots J-1; décisions OUI aux seuils propres aux marchés, NON uniquement si probabilité NON strictement supérieure à 70 %, sinon NEUTRE si OUI non validé.",
   "markets": [
     "over_1_5",
     "over_2_5",
@@ -29,7 +29,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.5,
       "lambda_away": 2.5,
-      "lambda_total": 3.0,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -38,21 +38,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 36.12,
           "probability_no": 63.88,
-          "prediction": "NON",
-          "prediction_probability": 63.88,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -87,21 +93,27 @@
           "probability_no": 13.59,
           "prediction": "OUI",
           "prediction_probability": 86.41,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 67.92,
           "probability_no": 32.08,
-          "prediction": "NON",
-          "prediction_probability": 32.08,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 63.83,
           "probability_no": 36.17,
-          "prediction": "NON",
-          "prediction_probability": 36.17,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -136,21 +148,27 @@
           "probability_no": 16.48,
           "prediction": "OUI",
           "prediction_probability": 83.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 63.04,
           "probability_no": 36.96,
-          "prediction": "NON",
-          "prediction_probability": 36.96,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 64.19,
           "probability_no": 35.81,
-          "prediction": "NON",
-          "prediction_probability": 35.81,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -174,7 +192,7 @@
       "snapshot_at_utc": "2026-12-09T04:56:14.195971Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
+      "lambda_home": 2,
       "lambda_away": 0.5,
       "lambda_total": 2.5,
       "threshold": 70,
@@ -185,21 +203,27 @@
           "probability_no": 28.73,
           "prediction": "OUI",
           "prediction_probability": 71.27,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 45.62,
           "probability_no": 54.38,
-          "prediction": "NON",
-          "prediction_probability": 54.38,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 34.02,
           "probability_no": 65.98,
-          "prediction": "NON",
-          "prediction_probability": 65.98,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -234,21 +258,27 @@
           "probability_no": 34.25,
           "prediction": "OUI",
           "prediction_probability": 65.75,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 39.07,
           "probability_no": 60.93,
-          "prediction": "NON",
-          "prediction_probability": 60.93,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 32.51,
           "probability_no": 67.49,
-          "prediction": "NON",
-          "prediction_probability": 67.49,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -272,7 +302,7 @@
       "snapshot_at_utc": "2026-12-09T04:56:14.195971Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 1.0,
+      "lambda_home": 1,
       "lambda_away": 1.75,
       "lambda_total": 2.75,
       "threshold": 70,
@@ -283,21 +313,27 @@
           "probability_no": 23.97,
           "prediction": "OUI",
           "prediction_probability": 76.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 51.85,
           "probability_no": 48.15,
-          "prediction": "NON",
-          "prediction_probability": 48.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 52.23,
           "probability_no": 47.77,
-          "prediction": "NON",
-          "prediction_probability": 47.77,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -332,21 +368,27 @@
           "probability_no": 16.48,
           "prediction": "OUI",
           "prediction_probability": 83.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 63.04,
           "probability_no": 36.96,
-          "prediction": "NON",
-          "prediction_probability": 36.96,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 64.19,
           "probability_no": 35.81,
-          "prediction": "NON",
-          "prediction_probability": 35.81,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -370,9 +412,9 @@
       "snapshot_at_utc": "2026-12-09T04:56:14.195971Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 1.0,
-      "lambda_away": 2.0,
-      "lambda_total": 3.0,
+      "lambda_home": 1,
+      "lambda_away": 2,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -381,21 +423,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 54.66,
           "probability_no": 45.34,
-          "prediction": "NON",
-          "prediction_probability": 45.34,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -421,7 +469,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.5,
       "lambda_away": 0.5,
-      "lambda_total": 1.0,
+      "lambda_total": 1,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -430,21 +478,27 @@
           "probability_no": 73.58,
           "prediction": "NON",
           "prediction_probability": 73.58,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 8.03,
           "probability_no": 91.97,
           "prediction": "NON",
           "prediction_probability": 91.97,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 15.48,
           "probability_no": 84.52,
           "prediction": "NON",
           "prediction_probability": 84.52,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -477,23 +531,29 @@
         "over_1_5": {
           "probability_yes": 44.22,
           "probability_no": 55.78,
-          "prediction": "NON",
-          "prediction_probability": 55.78,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 19.12,
           "probability_no": 80.88,
           "prediction": "NON",
           "prediction_probability": 80.88,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 27.84,
           "probability_no": 72.16,
           "prediction": "NON",
           "prediction_probability": 72.16,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -526,23 +586,29 @@
         "over_1_5": {
           "probability_yes": 35.54,
           "probability_no": 64.46,
-          "prediction": "NON",
-          "prediction_probability": 64.46,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 13.15,
           "probability_no": 86.85,
           "prediction": "NON",
           "prediction_probability": 86.85,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 20.76,
           "probability_no": 79.24,
           "prediction": "NON",
           "prediction_probability": 79.24,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -577,21 +643,27 @@
           "probability_no": 13.59,
           "prediction": "OUI",
           "prediction_probability": 86.41,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 67.92,
           "probability_no": 32.08,
-          "prediction": "NON",
-          "prediction_probability": 32.08,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 68.26,
           "probability_no": 31.74,
-          "prediction": "NON",
-          "prediction_probability": 31.74,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -617,30 +689,36 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.5,
       "lambda_away": 1.5,
-      "lambda_total": 2.0,
+      "lambda_total": 2,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
         "over_1_5": {
           "probability_yes": 59.4,
           "probability_no": 40.6,
-          "prediction": "NON",
-          "prediction_probability": 40.6,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 32.33,
           "probability_no": 67.67,
-          "prediction": "NON",
-          "prediction_probability": 67.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 30.57,
           "probability_no": 69.43,
-          "prediction": "NON",
-          "prediction_probability": 69.43,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -664,9 +742,9 @@
       "snapshot_at_utc": "2026-12-09T04:56:14.195971Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
-      "lambda_away": 2.0,
-      "lambda_total": 4.0,
+      "lambda_home": 2,
+      "lambda_away": 2,
+      "lambda_total": 4,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -675,21 +753,27 @@
           "probability_no": 9.16,
           "prediction": "OUI",
           "prediction_probability": 90.84,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 76.19,
           "probability_no": 23.81,
           "prediction": "OUI",
           "prediction_probability": 76.19,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 74.76,
           "probability_no": 25.24,
           "prediction": "OUI",
           "prediction_probability": 74.76,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -715,30 +799,36 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.5,
       "lambda_away": 1.5,
-      "lambda_total": 2.0,
+      "lambda_total": 2,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
         "over_1_5": {
           "probability_yes": 59.4,
           "probability_no": 40.6,
-          "prediction": "NON",
-          "prediction_probability": 40.6,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 32.33,
           "probability_no": 67.67,
-          "prediction": "NON",
-          "prediction_probability": 67.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 30.57,
           "probability_no": 69.43,
-          "prediction": "NON",
-          "prediction_probability": 69.43,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -763,7 +853,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.25,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 3.25,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -773,21 +863,27 @@
           "probability_no": 16.48,
           "prediction": "OUI",
           "prediction_probability": 83.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 63.04,
           "probability_no": 36.96,
-          "prediction": "NON",
-          "prediction_probability": 36.96,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 56.55,
           "probability_no": 43.45,
-          "prediction": "NON",
-          "prediction_probability": 43.45,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -811,9 +907,9 @@
       "snapshot_at_utc": "2026-12-09T04:56:14.195971Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
-      "lambda_away": 3.0,
-      "lambda_total": 5.0,
+      "lambda_home": 2,
+      "lambda_away": 3,
+      "lambda_total": 5,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -822,21 +918,27 @@
           "probability_no": 4.04,
           "prediction": "OUI",
           "prediction_probability": 95.96,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 87.53,
           "probability_no": 12.47,
           "prediction": "OUI",
           "prediction_probability": 87.53,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 82.16,
           "probability_no": 17.84,
           "prediction": "OUI",
           "prediction_probability": 82.16,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -871,21 +973,27 @@
           "probability_no": 34.25,
           "prediction": "OUI",
           "prediction_probability": 65.75,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 39.07,
           "probability_no": 60.93,
-          "prediction": "NON",
-          "prediction_probability": 60.93,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 40.99,
           "probability_no": 59.01,
-          "prediction": "NON",
-          "prediction_probability": 59.01,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -920,21 +1028,27 @@
           "probability_no": 34.25,
           "prediction": "OUI",
           "prediction_probability": 65.75,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 39.07,
           "probability_no": 60.93,
-          "prediction": "NON",
-          "prediction_probability": 60.93,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 32.51,
           "probability_no": 67.49,
-          "prediction": "NON",
-          "prediction_probability": 67.49,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -969,21 +1083,27 @@
           "probability_no": 28.73,
           "prediction": "OUI",
           "prediction_probability": 71.27,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 45.62,
           "probability_no": 54.38,
-          "prediction": "NON",
-          "prediction_probability": 54.38,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 50.91,
           "probability_no": 49.09,
-          "prediction": "NON",
-          "prediction_probability": 49.09,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1008,7 +1128,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.25,
-      "lambda_away": 2.0,
+      "lambda_away": 2,
       "lambda_total": 4.25,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -1018,21 +1138,27 @@
           "probability_no": 7.49,
           "prediction": "OUI",
           "prediction_probability": 92.51,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 79.63,
           "probability_no": 20.37,
           "prediction": "OUI",
           "prediction_probability": 79.63,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 77.35,
           "probability_no": 22.65,
           "prediction": "OUI",
           "prediction_probability": 77.35,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1067,21 +1193,27 @@
           "probability_no": 13.59,
           "prediction": "OUI",
           "prediction_probability": 86.41,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 67.92,
           "probability_no": 32.08,
-          "prediction": "NON",
-          "prediction_probability": 32.08,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 68.26,
           "probability_no": 31.74,
-          "prediction": "NON",
-          "prediction_probability": 31.74,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1107,7 +1239,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 3.25,
       "lambda_away": 1.75,
-      "lambda_total": 5.0,
+      "lambda_total": 5,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -1116,21 +1248,27 @@
           "probability_no": 4.04,
           "prediction": "OUI",
           "prediction_probability": 95.96,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 87.53,
           "probability_no": 12.47,
           "prediction": "OUI",
           "prediction_probability": 87.53,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 79.42,
           "probability_no": 20.58,
           "prediction": "OUI",
           "prediction_probability": 79.42,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1156,7 +1294,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.5,
       "lambda_away": 3.5,
-      "lambda_total": 6.0,
+      "lambda_total": 6,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -1165,21 +1303,27 @@
           "probability_no": 1.74,
           "prediction": "OUI",
           "prediction_probability": 98.26,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 93.8,
           "probability_no": 6.2,
           "prediction": "OUI",
           "prediction_probability": 93.8,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 89.02,
           "probability_no": 10.98,
           "prediction": "OUI",
           "prediction_probability": 89.02,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1205,7 +1349,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.25,
       "lambda_away": 1.75,
-      "lambda_total": 4.0,
+      "lambda_total": 4,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -1214,21 +1358,27 @@
           "probability_no": 9.16,
           "prediction": "OUI",
           "prediction_probability": 90.84,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 76.19,
           "probability_no": 23.81,
           "prediction": "OUI",
           "prediction_probability": 76.19,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 73.91,
           "probability_no": 26.09,
           "prediction": "OUI",
           "prediction_probability": 73.91,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1263,21 +1413,27 @@
           "probability_no": 22.35,
           "prediction": "OUI",
           "prediction_probability": 77.65,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 54.13,
           "probability_no": 45.87,
-          "prediction": "NON",
-          "prediction_probability": 45.87,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 57.29,
           "probability_no": 42.71,
-          "prediction": "NON",
-          "prediction_probability": 42.71,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1303,30 +1459,36 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.5,
       "lambda_away": 1.5,
-      "lambda_total": 2.0,
+      "lambda_total": 2,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
         "over_1_5": {
           "probability_yes": 59.4,
           "probability_no": 40.6,
-          "prediction": "NON",
-          "prediction_probability": 40.6,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 32.33,
           "probability_no": 67.67,
-          "prediction": "NON",
-          "prediction_probability": 67.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 30.57,
           "probability_no": 69.43,
-          "prediction": "NON",
-          "prediction_probability": 69.43,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1350,7 +1512,7 @@
       "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
+      "lambda_home": 2,
       "lambda_away": 3.25,
       "lambda_total": 5.25,
       "threshold": 70,
@@ -1361,21 +1523,27 @@
           "probability_no": 3.28,
           "prediction": "OUI",
           "prediction_probability": 96.72,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 89.49,
           "probability_no": 10.51,
           "prediction": "OUI",
           "prediction_probability": 89.49,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 83.11,
           "probability_no": 16.89,
           "prediction": "OUI",
           "prediction_probability": 83.11,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1400,7 +1568,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 3.75,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 4.75,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -1410,21 +1578,27 @@
           "probability_no": 4.97,
           "prediction": "OUI",
           "prediction_probability": 95.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 85.27,
           "probability_no": 14.73,
           "prediction": "OUI",
           "prediction_probability": 85.27,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 61.73,
           "probability_no": 38.27,
-          "prediction": "NON",
-          "prediction_probability": 38.27,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1476,21 +1650,27 @@
           "probability_no": 13.59,
           "prediction": "OUI",
           "prediction_probability": 86.41,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 67.92,
           "probability_no": 32.08,
-          "prediction": "NON",
-          "prediction_probability": 32.08,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 68.26,
           "probability_no": 31.74,
-          "prediction": "NON",
-          "prediction_probability": 31.74,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1531,7 +1711,7 @@
       "snapshot_at_utc": "2026-12-07T07:47:36.988979Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
+      "lambda_home": 2,
       "lambda_away": 2.5,
       "lambda_total": 4.5,
       "threshold": 70,
@@ -1542,21 +1722,27 @@
           "probability_no": 6.11,
           "prediction": "OUI",
           "prediction_probability": 93.89,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 82.64,
           "probability_no": 17.36,
           "prediction": "OUI",
           "prediction_probability": 82.64,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 79.37,
           "probability_no": 20.63,
           "prediction": "OUI",
           "prediction_probability": 79.37,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1597,9 +1783,9 @@
       "snapshot_at_utc": "2026-12-07T07:47:36.988979Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
-      "lambda_away": 2.0,
-      "lambda_total": 4.0,
+      "lambda_home": 2,
+      "lambda_away": 2,
+      "lambda_total": 4,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -1608,21 +1794,27 @@
           "probability_no": 9.16,
           "prediction": "OUI",
           "prediction_probability": 90.84,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 76.19,
           "probability_no": 23.81,
           "prediction": "OUI",
           "prediction_probability": 76.19,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 74.76,
           "probability_no": 25.24,
           "prediction": "OUI",
           "prediction_probability": 74.76,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1665,7 +1857,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.5,
       "lambda_away": 1.5,
-      "lambda_total": 4.0,
+      "lambda_total": 4,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -1674,21 +1866,27 @@
           "probability_no": 9.16,
           "prediction": "OUI",
           "prediction_probability": 90.84,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 76.19,
           "probability_no": 23.81,
           "prediction": "OUI",
           "prediction_probability": 76.19,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 71.31,
           "probability_no": 28.69,
           "prediction": "OUI",
           "prediction_probability": 71.31,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1730,7 +1928,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.75,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 3.75,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -1740,21 +1938,27 @@
           "probability_no": 11.17,
           "prediction": "OUI",
           "prediction_probability": 88.83,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 72.29,
           "probability_no": 27.71,
           "prediction": "OUI",
           "prediction_probability": 72.29,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.17,
           "probability_no": 40.83,
-          "prediction": "NON",
-          "prediction_probability": 40.83,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1806,21 +2010,27 @@
           "probability_no": 2.66,
           "prediction": "OUI",
           "prediction_probability": 97.34,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 91.16,
           "probability_no": 8.84,
           "prediction": "OUI",
           "prediction_probability": 91.16,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 87.62,
           "probability_no": 12.38,
           "prediction": "OUI",
           "prediction_probability": 87.62,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1872,21 +2082,27 @@
           "probability_no": 6.11,
           "prediction": "OUI",
           "prediction_probability": 93.89,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 82.64,
           "probability_no": 17.36,
           "prediction": "OUI",
           "prediction_probability": 82.64,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 68.58,
           "probability_no": 31.42,
-          "prediction": "NON",
-          "prediction_probability": 31.42,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -1928,7 +2144,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.75,
-      "lambda_away": 2.0,
+      "lambda_away": 2,
       "lambda_total": 4.75,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -1938,21 +2154,27 @@
           "probability_no": 4.97,
           "prediction": "OUI",
           "prediction_probability": 95.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 85.27,
           "probability_no": 14.73,
           "prediction": "OUI",
           "prediction_probability": 85.27,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 80.94,
           "probability_no": 19.06,
           "prediction": "OUI",
           "prediction_probability": 80.94,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2004,21 +2226,27 @@
           "probability_no": 32.32,
           "prediction": "OUI",
           "prediction_probability": 67.68,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 41.28,
           "probability_no": 58.72,
-          "prediction": "NON",
-          "prediction_probability": 58.72,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 47.2,
           "probability_no": 52.8,
-          "prediction": "NON",
-          "prediction_probability": 52.8,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2068,23 +2296,29 @@
         "over_1_5": {
           "probability_yes": 64.89,
           "probability_no": 35.11,
-          "prediction": "NON",
-          "prediction_probability": 35.11,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 38.11,
           "probability_no": 61.89,
-          "prediction": "NON",
-          "prediction_probability": 61.89,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 41.38,
           "probability_no": 58.62,
-          "prediction": "NON",
-          "prediction_probability": 58.62,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2136,21 +2370,27 @@
           "probability_no": 18.54,
           "prediction": "OUI",
           "prediction_probability": 81.46,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 59.78,
           "probability_no": 40.22,
-          "prediction": "NON",
-          "prediction_probability": 40.22,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 61.95,
           "probability_no": 38.05,
-          "prediction": "NON",
-          "prediction_probability": 38.05,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2202,21 +2442,27 @@
           "probability_no": 18.47,
           "prediction": "OUI",
           "prediction_probability": 81.53,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 59.88,
           "probability_no": 40.12,
-          "prediction": "NON",
-          "prediction_probability": 40.12,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.43,
           "probability_no": 40.57,
-          "prediction": "NON",
-          "prediction_probability": 40.57,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2268,21 +2514,27 @@
           "probability_no": 21.57,
           "prediction": "OUI",
           "prediction_probability": 78.43,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 55.24,
           "probability_no": 44.76,
-          "prediction": "NON",
-          "prediction_probability": 44.76,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 57.85,
           "probability_no": 42.15,
-          "prediction": "NON",
-          "prediction_probability": 42.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2334,21 +2586,27 @@
           "probability_no": 15.26,
           "prediction": "OUI",
           "prediction_probability": 84.74,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 65.05,
           "probability_no": 34.95,
-          "prediction": "NON",
-          "prediction_probability": 34.95,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 60.76,
           "probability_no": 39.24,
-          "prediction": "NON",
-          "prediction_probability": 39.24,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2398,23 +2656,29 @@
         "over_1_5": {
           "probability_yes": 64.54,
           "probability_no": 35.46,
-          "prediction": "NON",
-          "prediction_probability": 35.46,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 37.73,
           "probability_no": 62.27,
-          "prediction": "NON",
-          "prediction_probability": 62.27,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 41.49,
           "probability_no": 58.51,
-          "prediction": "NON",
-          "prediction_probability": 58.51,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2466,21 +2730,27 @@
           "probability_no": 17.12,
           "prediction": "OUI",
           "prediction_probability": 82.88,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 62.01,
           "probability_no": 37.99,
-          "prediction": "NON",
-          "prediction_probability": 37.99,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 63.24,
           "probability_no": 36.76,
-          "prediction": "NON",
-          "prediction_probability": 36.76,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2532,21 +2802,27 @@
           "probability_no": 26.15,
           "prediction": "OUI",
           "prediction_probability": 73.85,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 48.93,
           "probability_no": 51.07,
-          "prediction": "NON",
-          "prediction_probability": 51.07,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.76,
           "probability_no": 48.24,
-          "prediction": "NON",
-          "prediction_probability": 48.24,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2598,21 +2874,27 @@
           "probability_no": 12.73,
           "prediction": "OUI",
           "prediction_probability": 87.27,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 69.43,
           "probability_no": 30.57,
-          "prediction": "NON",
-          "prediction_probability": 30.57,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 60.72,
           "probability_no": 39.28,
-          "prediction": "NON",
-          "prediction_probability": 39.28,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2664,21 +2946,27 @@
           "probability_no": 15.07,
           "prediction": "OUI",
           "prediction_probability": 84.93,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 65.38,
           "probability_no": 34.62,
-          "prediction": "NON",
-          "prediction_probability": 34.62,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 64.97,
           "probability_no": 35.03,
-          "prediction": "NON",
-          "prediction_probability": 35.03,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2730,21 +3018,27 @@
           "probability_no": 34.85,
           "prediction": "OUI",
           "prediction_probability": 65.15,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 38.4,
           "probability_no": 61.6,
-          "prediction": "NON",
-          "prediction_probability": 61.6,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 44.93,
           "probability_no": 55.07,
-          "prediction": "NON",
-          "prediction_probability": 55.07,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2786,7 +3080,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.0715,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 2.0715,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -2794,23 +3088,29 @@
         "over_1_5": {
           "probability_yes": 61.3,
           "probability_no": 38.7,
-          "prediction": "NON",
-          "prediction_probability": 38.7,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 34.27,
           "probability_no": 65.73,
-          "prediction": "NON",
-          "prediction_probability": 65.73,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 41.56,
           "probability_no": 58.44,
-          "prediction": "NON",
-          "prediction_probability": 58.44,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2853,7 +3153,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.9166,
       "lambda_away": 1.0834,
-      "lambda_total": 3.0,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -2862,21 +3162,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 56.42,
           "probability_no": 43.58,
-          "prediction": "NON",
-          "prediction_probability": 43.58,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2928,21 +3234,27 @@
           "probability_no": 17.12,
           "prediction": "OUI",
           "prediction_probability": 82.88,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 62.01,
           "probability_no": 37.99,
-          "prediction": "NON",
-          "prediction_probability": 37.99,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.54,
           "probability_no": 40.46,
-          "prediction": "NON",
-          "prediction_probability": 40.46,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -2992,23 +3304,29 @@
         "over_1_5": {
           "probability_yes": 64.89,
           "probability_no": 35.11,
-          "prediction": "NON",
-          "prediction_probability": 35.11,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 38.11,
           "probability_no": 61.89,
-          "prediction": "NON",
-          "prediction_probability": 61.89,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 44.78,
           "probability_no": 55.22,
-          "prediction": "NON",
-          "prediction_probability": 55.22,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3060,21 +3378,27 @@
           "probability_no": 12.57,
           "prediction": "OUI",
           "prediction_probability": 87.43,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 69.73,
           "probability_no": 30.27,
-          "prediction": "NON",
-          "prediction_probability": 30.27,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 68.77,
           "probability_no": 31.23,
-          "prediction": "NON",
-          "prediction_probability": 31.23,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3117,7 +3441,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.6666,
       "lambda_away": 1.3334,
-      "lambda_total": 3.0,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -3126,21 +3450,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.73,
           "probability_no": 40.27,
-          "prediction": "NON",
-          "prediction_probability": 40.27,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3192,21 +3522,27 @@
           "probability_no": 24.27,
           "prediction": "OUI",
           "prediction_probability": 75.73,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 51.45,
           "probability_no": 48.55,
-          "prediction": "NON",
-          "prediction_probability": 48.55,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 49.86,
           "probability_no": 50.14,
-          "prediction": "NON",
-          "prediction_probability": 50.14,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3258,21 +3594,27 @@
           "probability_no": 24.87,
           "prediction": "OUI",
           "prediction_probability": 75.13,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 50.64,
           "probability_no": 49.36,
-          "prediction": "NON",
-          "prediction_probability": 49.36,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 53.24,
           "probability_no": 46.76,
-          "prediction": "NON",
-          "prediction_probability": 46.76,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3324,21 +3666,27 @@
           "probability_no": 23.51,
           "prediction": "OUI",
           "prediction_probability": 76.49,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 52.5,
           "probability_no": 47.5,
-          "prediction": "NON",
-          "prediction_probability": 47.5,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 55.65,
           "probability_no": 44.35,
-          "prediction": "NON",
-          "prediction_probability": 44.35,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3380,7 +3728,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.4,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 1.4,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -3388,23 +3736,29 @@
         "over_1_5": {
           "probability_yes": 40.82,
           "probability_no": 59.18,
-          "prediction": "NON",
-          "prediction_probability": 59.18,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 16.65,
           "probability_no": 83.35,
           "prediction": "NON",
           "prediction_probability": 83.35,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 20.84,
           "probability_no": 79.16,
           "prediction": "NON",
           "prediction_probability": 79.16,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3454,23 +3808,29 @@
         "over_1_5": {
           "probability_yes": 60.36,
           "probability_no": 39.64,
-          "prediction": "NON",
-          "prediction_probability": 39.64,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 33.3,
           "probability_no": 66.7,
-          "prediction": "NON",
-          "prediction_probability": 66.7,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 39.85,
           "probability_no": 60.15,
-          "prediction": "NON",
-          "prediction_probability": 60.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3522,21 +3882,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 58.52,
           "probability_no": 41.48,
-          "prediction": "NON",
-          "prediction_probability": 41.48,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3579,7 +3945,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.9167,
       "lambda_away": 1.0833,
-      "lambda_total": 3.0,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -3588,21 +3954,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 56.42,
           "probability_no": 43.58,
-          "prediction": "NON",
-          "prediction_probability": 43.58,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3654,21 +4026,27 @@
           "probability_no": 28.73,
           "prediction": "OUI",
           "prediction_probability": 71.27,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 45.62,
           "probability_no": 54.38,
-          "prediction": "NON",
-          "prediction_probability": 54.38,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 50.71,
           "probability_no": 49.29,
-          "prediction": "NON",
-          "prediction_probability": 49.29,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3718,23 +4096,29 @@
         "over_1_5": {
           "probability_yes": 59.4,
           "probability_no": 40.6,
-          "prediction": "NON",
-          "prediction_probability": 40.6,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 32.33,
           "probability_no": 67.67,
-          "prediction": "NON",
-          "prediction_probability": 67.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 39.77,
           "probability_no": 60.23,
-          "prediction": "NON",
-          "prediction_probability": 60.23,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3786,21 +4170,27 @@
           "probability_no": 29.72,
           "prediction": "OUI",
           "prediction_probability": 70.28,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 44.39,
           "probability_no": 55.61,
-          "prediction": "NON",
-          "prediction_probability": 55.61,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 49.78,
           "probability_no": 50.22,
-          "prediction": "NON",
-          "prediction_probability": 50.22,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3843,7 +4233,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.95,
       "lambda_away": 1.05,
-      "lambda_total": 3.0,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -3852,21 +4242,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 55.76,
           "probability_no": 44.24,
-          "prediction": "NON",
-          "prediction_probability": 44.24,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3918,21 +4314,27 @@
           "probability_no": 27.72,
           "prediction": "OUI",
           "prediction_probability": 72.28,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 46.89,
           "probability_no": 53.11,
-          "prediction": "NON",
-          "prediction_probability": 53.11,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.06,
           "probability_no": 48.94,
-          "prediction": "NON",
-          "prediction_probability": 48.94,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -3984,21 +4386,27 @@
           "probability_no": 29.77,
           "prediction": "OUI",
           "prediction_probability": 70.23,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 44.33,
           "probability_no": 55.67,
-          "prediction": "NON",
-          "prediction_probability": 55.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 49.71,
           "probability_no": 50.29,
-          "prediction": "NON",
-          "prediction_probability": 50.29,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4039,7 +4447,7 @@
       "snapshot_at_utc": "2026-12-05T09:00:23.885178Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
+      "lambda_home": 2,
       "lambda_away": 1.05,
       "lambda_total": 3.05,
       "threshold": 70,
@@ -4050,21 +4458,27 @@
           "probability_no": 19.18,
           "prediction": "OUI",
           "prediction_probability": 80.82,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 58.79,
           "probability_no": 41.21,
-          "prediction": "NON",
-          "prediction_probability": 41.21,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 56.21,
           "probability_no": 43.79,
-          "prediction": "NON",
-          "prediction_probability": 43.79,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4116,21 +4530,27 @@
           "probability_no": 14.13,
           "prediction": "OUI",
           "prediction_probability": 85.87,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 66.98,
           "probability_no": 33.02,
-          "prediction": "NON",
-          "prediction_probability": 33.02,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 67.53,
           "probability_no": 32.47,
-          "prediction": "NON",
-          "prediction_probability": 32.47,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4173,30 +4593,36 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.2,
       "lambda_away": 0.8,
-      "lambda_total": 2.0,
+      "lambda_total": 2,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
         "over_1_5": {
           "probability_yes": 59.4,
           "probability_no": 40.6,
-          "prediction": "NON",
-          "prediction_probability": 40.6,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 32.33,
           "probability_no": 67.67,
-          "prediction": "NON",
-          "prediction_probability": 67.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 38.48,
           "probability_no": 61.52,
-          "prediction": "NON",
-          "prediction_probability": 61.52,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4248,21 +4674,27 @@
           "probability_no": 19.56,
           "prediction": "OUI",
           "prediction_probability": 80.44,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 58.21,
           "probability_no": 41.79,
-          "prediction": "NON",
-          "prediction_probability": 41.79,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.63,
           "probability_no": 40.37,
-          "prediction": "NON",
-          "prediction_probability": 40.37,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4314,21 +4746,27 @@
           "probability_no": 18.41,
           "prediction": "OUI",
           "prediction_probability": 81.59,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 59.97,
           "probability_no": 40.03,
-          "prediction": "NON",
-          "prediction_probability": 40.03,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 49.27,
           "probability_no": 50.73,
-          "prediction": "NON",
-          "prediction_probability": 50.73,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4370,7 +4808,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.7619,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 2.7619,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -4380,21 +4818,27 @@
           "probability_no": 23.76,
           "prediction": "OUI",
           "prediction_probability": 76.24,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 52.14,
           "probability_no": 47.86,
-          "prediction": "NON",
-          "prediction_probability": 47.86,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 52.36,
           "probability_no": 47.64,
-          "prediction": "NON",
-          "prediction_probability": 47.64,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4446,21 +4890,27 @@
           "probability_no": 33.86,
           "prediction": "OUI",
           "prediction_probability": 66.14,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 39.51,
           "probability_no": 60.49,
-          "prediction": "NON",
-          "prediction_probability": 60.49,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 45.65,
           "probability_no": 54.35,
-          "prediction": "NON",
-          "prediction_probability": 54.35,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4512,21 +4962,27 @@
           "probability_no": 13.77,
           "prediction": "OUI",
           "prediction_probability": 86.23,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 67.6,
           "probability_no": 32.4,
-          "prediction": "NON",
-          "prediction_probability": 32.4,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 65.53,
           "probability_no": 34.47,
-          "prediction": "NON",
-          "prediction_probability": 34.47,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4578,21 +5034,27 @@
           "probability_no": 14.5,
           "prediction": "OUI",
           "prediction_probability": 85.5,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 66.35,
           "probability_no": 33.65,
-          "prediction": "NON",
-          "prediction_probability": 33.65,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.74,
           "probability_no": 40.26,
-          "prediction": "NON",
-          "prediction_probability": 40.26,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4633,7 +5095,7 @@
       "snapshot_at_utc": "2026-12-04T01:59:22.937704Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
+      "lambda_home": 2,
       "lambda_away": 0.9,
       "lambda_total": 2.9,
       "threshold": 70,
@@ -4644,21 +5106,27 @@
           "probability_no": 21.46,
           "prediction": "OUI",
           "prediction_probability": 78.54,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 55.4,
           "probability_no": 44.6,
-          "prediction": "NON",
-          "prediction_probability": 44.6,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.31,
           "probability_no": 48.69,
-          "prediction": "NON",
-          "prediction_probability": 48.69,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4710,21 +5178,27 @@
           "probability_no": 18.24,
           "prediction": "OUI",
           "prediction_probability": 81.76,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 60.24,
           "probability_no": 39.76,
-          "prediction": "NON",
-          "prediction_probability": 39.76,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 60.53,
           "probability_no": 39.47,
-          "prediction": "NON",
-          "prediction_probability": 39.47,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4765,7 +5239,7 @@
       "snapshot_at_utc": "2026-12-04T01:59:22.937704Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 1.0,
+      "lambda_home": 1,
       "lambda_away": 1.6666,
       "lambda_total": 2.6666,
       "threshold": 70,
@@ -4776,21 +5250,27 @@
           "probability_no": 25.48,
           "prediction": "OUI",
           "prediction_probability": 74.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 49.82,
           "probability_no": 50.18,
-          "prediction": "NON",
-          "prediction_probability": 50.18,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.27,
           "probability_no": 48.73,
-          "prediction": "NON",
-          "prediction_probability": 48.73,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4842,21 +5322,27 @@
           "probability_no": 31.79,
           "prediction": "OUI",
           "prediction_probability": 68.21,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 41.91,
           "probability_no": 58.09,
-          "prediction": "NON",
-          "prediction_probability": 58.09,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 47.57,
           "probability_no": 52.43,
-          "prediction": "NON",
-          "prediction_probability": 52.43,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4908,21 +5394,27 @@
           "probability_no": 17.12,
           "prediction": "OUI",
           "prediction_probability": 82.88,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 62.01,
           "probability_no": 37.99,
-          "prediction": "NON",
-          "prediction_probability": 37.99,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 62.89,
           "probability_no": 37.11,
-          "prediction": "NON",
-          "prediction_probability": 37.11,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -4974,21 +5466,27 @@
           "probability_no": 13.97,
           "prediction": "OUI",
           "prediction_probability": 86.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 67.25,
           "probability_no": 32.75,
-          "prediction": "NON",
-          "prediction_probability": 32.75,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 67.64,
           "probability_no": 32.36,
-          "prediction": "NON",
-          "prediction_probability": 32.36,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5040,21 +5538,27 @@
           "probability_no": 11.6,
           "prediction": "OUI",
           "prediction_probability": 88.4,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 71.5,
           "probability_no": 28.5,
           "prediction": "OUI",
           "prediction_probability": 71.5,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 69.23,
           "probability_no": 30.77,
-          "prediction": "NON",
-          "prediction_probability": 30.77,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5106,21 +5610,27 @@
           "probability_no": 16.48,
           "prediction": "OUI",
           "prediction_probability": 83.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 63.05,
           "probability_no": 36.95,
-          "prediction": "NON",
-          "prediction_probability": 36.95,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 58.58,
           "probability_no": 41.42,
-          "prediction": "NON",
-          "prediction_probability": 41.42,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5172,21 +5682,27 @@
           "probability_no": 12.73,
           "prediction": "OUI",
           "prediction_probability": 87.27,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 69.43,
           "probability_no": 30.57,
-          "prediction": "NON",
-          "prediction_probability": 30.57,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 60.73,
           "probability_no": 39.27,
-          "prediction": "NON",
-          "prediction_probability": 39.27,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5238,21 +5754,27 @@
           "probability_no": 33.69,
           "prediction": "OUI",
           "prediction_probability": 66.31,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 39.7,
           "probability_no": 60.3,
-          "prediction": "NON",
-          "prediction_probability": 60.3,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 44.02,
           "probability_no": 55.98,
-          "prediction": "NON",
-          "prediction_probability": 55.98,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5302,23 +5824,29 @@
         "over_1_5": {
           "probability_yes": 64.02,
           "probability_no": 35.98,
-          "prediction": "NON",
-          "prediction_probability": 35.98,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 37.15,
           "probability_no": 62.85,
-          "prediction": "NON",
-          "prediction_probability": 62.85,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 42.39,
           "probability_no": 57.61,
-          "prediction": "NON",
-          "prediction_probability": 57.61,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5370,21 +5898,27 @@
           "probability_no": 14.5,
           "prediction": "OUI",
           "prediction_probability": 85.5,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 66.35,
           "probability_no": 33.65,
-          "prediction": "NON",
-          "prediction_probability": 33.65,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 66.26,
           "probability_no": 33.74,
-          "prediction": "NON",
-          "prediction_probability": 33.74,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5436,21 +5970,27 @@
           "probability_no": 20.82,
           "prediction": "OUI",
           "prediction_probability": 79.18,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 56.33,
           "probability_no": 43.67,
-          "prediction": "NON",
-          "prediction_probability": 43.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.43,
           "probability_no": 48.57,
-          "prediction": "NON",
-          "prediction_probability": 48.57,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5492,7 +6032,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.7143,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 2.7143,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -5502,21 +6042,27 @@
           "probability_no": 24.61,
           "prediction": "OUI",
           "prediction_probability": 75.39,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 50.99,
           "probability_no": 49.01,
-          "prediction": "NON",
-          "prediction_probability": 49.01,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.83,
           "probability_no": 48.17,
-          "prediction": "NON",
-          "prediction_probability": 48.17,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5557,7 +6103,7 @@
       "snapshot_at_utc": "2026-12-04T01:59:22.937704Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 2.0,
+      "lambda_home": 2,
       "lambda_away": 1.3334,
       "lambda_total": 3.3334,
       "threshold": 70,
@@ -5568,21 +6114,27 @@
           "probability_no": 15.46,
           "prediction": "OUI",
           "prediction_probability": 84.54,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 64.72,
           "probability_no": 35.28,
-          "prediction": "NON",
-          "prediction_probability": 35.28,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 63.68,
           "probability_no": 36.32,
-          "prediction": "NON",
-          "prediction_probability": 36.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5634,21 +6186,27 @@
           "probability_no": 5.18,
           "prediction": "OUI",
           "prediction_probability": 94.82,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 84.77,
           "probability_no": 15.23,
           "prediction": "OUI",
           "prediction_probability": 84.77,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 72.56,
           "probability_no": 27.44,
           "prediction": "OUI",
           "prediction_probability": 72.56,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5700,21 +6258,27 @@
           "probability_no": 20.42,
           "prediction": "OUI",
           "prediction_probability": 79.58,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 56.93,
           "probability_no": 43.07,
-          "prediction": "NON",
-          "prediction_probability": 43.07,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 55.78,
           "probability_no": 44.22,
-          "prediction": "NON",
-          "prediction_probability": 44.22,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5766,21 +6330,27 @@
           "probability_no": 8.68,
           "prediction": "OUI",
           "prediction_probability": 91.32,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 77.15,
           "probability_no": 22.85,
           "prediction": "OUI",
           "prediction_probability": 77.15,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 65.07,
           "probability_no": 34.93,
-          "prediction": "NON",
-          "prediction_probability": 34.93,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5832,21 +6402,27 @@
           "probability_no": 14.49,
           "prediction": "OUI",
           "prediction_probability": 85.51,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 66.35,
           "probability_no": 33.65,
-          "prediction": "NON",
-          "prediction_probability": 33.65,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.74,
           "probability_no": 40.26,
-          "prediction": "NON",
-          "prediction_probability": 40.26,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5898,21 +6474,27 @@
           "probability_no": 15.6,
           "prediction": "OUI",
           "prediction_probability": 84.4,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 64.49,
           "probability_no": 35.51,
-          "prediction": "NON",
-          "prediction_probability": 35.51,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 65.6,
           "probability_no": 34.4,
-          "prediction": "NON",
-          "prediction_probability": 34.4,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -5964,21 +6546,27 @@
           "probability_no": 16.03,
           "prediction": "OUI",
           "prediction_probability": 83.97,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 63.77,
           "probability_no": 36.23,
-          "prediction": "NON",
-          "prediction_probability": 36.23,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 64.66,
           "probability_no": 35.34,
-          "prediction": "NON",
-          "prediction_probability": 35.34,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6030,21 +6618,27 @@
           "probability_no": 28.73,
           "prediction": "OUI",
           "prediction_probability": 71.27,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 45.62,
           "probability_no": 54.38,
-          "prediction": "NON",
-          "prediction_probability": 54.38,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 50.91,
           "probability_no": 49.09,
-          "prediction": "NON",
-          "prediction_probability": 49.09,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6096,21 +6690,27 @@
           "probability_no": 14.63,
           "prediction": "OUI",
           "prediction_probability": 85.37,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 66.12,
           "probability_no": 33.88,
-          "prediction": "NON",
-          "prediction_probability": 33.88,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 66.5,
           "probability_no": 33.5,
-          "prediction": "NON",
-          "prediction_probability": 33.5,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6162,21 +6762,27 @@
           "probability_no": 29.51,
           "prediction": "OUI",
           "prediction_probability": 70.49,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 44.65,
           "probability_no": 55.35,
-          "prediction": "NON",
-          "prediction_probability": 55.35,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 49.02,
           "probability_no": 50.98,
-          "prediction": "NON",
-          "prediction_probability": 50.98,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6228,21 +6834,27 @@
           "probability_no": 22.09,
           "prediction": "OUI",
           "prediction_probability": 77.91,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 54.5,
           "probability_no": 45.5,
-          "prediction": "NON",
-          "prediction_probability": 45.5,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 53.95,
           "probability_no": 46.05,
-          "prediction": "NON",
-          "prediction_probability": 46.05,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6294,21 +6906,27 @@
           "probability_no": 27.96,
           "prediction": "OUI",
           "prediction_probability": 72.04,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 46.59,
           "probability_no": 53.41,
-          "prediction": "NON",
-          "prediction_probability": 53.41,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.62,
           "probability_no": 48.38,
-          "prediction": "NON",
-          "prediction_probability": 48.38,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6360,21 +6978,27 @@
           "probability_no": 18.72,
           "prediction": "OUI",
           "prediction_probability": 81.28,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 59.49,
           "probability_no": 40.51,
-          "prediction": "NON",
-          "prediction_probability": 40.51,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 61.44,
           "probability_no": 38.56,
-          "prediction": "NON",
-          "prediction_probability": 38.56,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6426,21 +7050,27 @@
           "probability_no": 21.04,
           "prediction": "OUI",
           "prediction_probability": 78.96,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 56.01,
           "probability_no": 43.99,
-          "prediction": "NON",
-          "prediction_probability": 43.99,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 58.77,
           "probability_no": 41.23,
-          "prediction": "NON",
-          "prediction_probability": 41.23,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6492,21 +7122,27 @@
           "probability_no": 16.06,
           "prediction": "OUI",
           "prediction_probability": 83.94,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 63.72,
           "probability_no": 36.28,
-          "prediction": "NON",
-          "prediction_probability": 36.28,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 58.83,
           "probability_no": 41.17,
-          "prediction": "NON",
-          "prediction_probability": 41.17,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6558,21 +7194,27 @@
           "probability_no": 27.29,
           "prediction": "OUI",
           "prediction_probability": 72.71,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 47.44,
           "probability_no": 52.56,
-          "prediction": "NON",
-          "prediction_probability": 52.56,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.08,
           "probability_no": 48.92,
-          "prediction": "NON",
-          "prediction_probability": 48.92,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6624,21 +7266,27 @@
           "probability_no": 14.49,
           "prediction": "OUI",
           "prediction_probability": 85.51,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 66.35,
           "probability_no": 33.65,
-          "prediction": "NON",
-          "prediction_probability": 33.65,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 59.74,
           "probability_no": 40.26,
-          "prediction": "NON",
-          "prediction_probability": 40.26,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6690,21 +7338,27 @@
           "probability_no": 15.32,
           "prediction": "OUI",
           "prediction_probability": 84.68,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 64.96,
           "probability_no": 35.04,
-          "prediction": "NON",
-          "prediction_probability": 35.04,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 64.5,
           "probability_no": 35.5,
-          "prediction": "NON",
-          "prediction_probability": 35.5,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6745,7 +7399,7 @@
       "snapshot_at_utc": "2026-12-03T07:52:44.676968Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
-      "lambda_home": 3.0,
+      "lambda_home": 3,
       "lambda_away": 0.7,
       "lambda_total": 3.7,
       "threshold": 70,
@@ -6756,21 +7410,27 @@
           "probability_no": 11.62,
           "prediction": "OUI",
           "prediction_probability": 88.38,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 71.46,
           "probability_no": 28.54,
           "prediction": "OUI",
           "prediction_probability": 71.46,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 47.84,
           "probability_no": 52.16,
-          "prediction": "NON",
-          "prediction_probability": 52.16,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6822,21 +7482,27 @@
           "probability_no": 22.55,
           "prediction": "OUI",
           "prediction_probability": 77.45,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 53.85,
           "probability_no": 46.15,
-          "prediction": "NON",
-          "prediction_probability": 46.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 56.32,
           "probability_no": 43.68,
-          "prediction": "NON",
-          "prediction_probability": 43.68,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6888,21 +7554,27 @@
           "probability_no": 26.6,
           "prediction": "OUI",
           "prediction_probability": 73.4,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 48.34,
           "probability_no": 51.66,
-          "prediction": "NON",
-          "prediction_probability": 51.66,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 52.14,
           "probability_no": 47.86,
-          "prediction": "NON",
-          "prediction_probability": 47.86,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -6954,21 +7626,27 @@
           "probability_no": 28.05,
           "prediction": "OUI",
           "prediction_probability": 71.95,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 46.47,
           "probability_no": 53.53,
-          "prediction": "NON",
-          "prediction_probability": 53.53,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 51.58,
           "probability_no": 48.42,
-          "prediction": "NON",
-          "prediction_probability": 48.42,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7020,21 +7698,27 @@
           "probability_no": 30.12,
           "prediction": "OUI",
           "prediction_probability": 69.88,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 43.9,
           "probability_no": 56.1,
-          "prediction": "NON",
-          "prediction_probability": 56.1,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 49.52,
           "probability_no": 50.48,
-          "prediction": "NON",
-          "prediction_probability": 50.48,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7084,23 +7768,29 @@
         "over_1_5": {
           "probability_yes": 63.73,
           "probability_no": 36.27,
-          "prediction": "NON",
-          "prediction_probability": 36.27,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 36.84,
           "probability_no": 63.16,
-          "prediction": "NON",
-          "prediction_probability": 63.16,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 43.77,
           "probability_no": 56.23,
-          "prediction": "NON",
-          "prediction_probability": 56.23,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7152,21 +7842,27 @@
           "probability_no": 30.13,
           "prediction": "OUI",
           "prediction_probability": 69.87,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 43.9,
           "probability_no": 56.1,
-          "prediction": "NON",
-          "prediction_probability": 56.1,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 48.86,
           "probability_no": 51.14,
-          "prediction": "NON",
-          "prediction_probability": 51.14,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7218,21 +7914,27 @@
           "probability_no": 24.89,
           "prediction": "OUI",
           "prediction_probability": 75.11,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 50.61,
           "probability_no": 49.39,
-          "prediction": "NON",
-          "prediction_probability": 49.39,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 53.68,
           "probability_no": 46.32,
-          "prediction": "NON",
-          "prediction_probability": 46.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7275,30 +7977,36 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.1666,
       "lambda_away": 0.8334,
-      "lambda_total": 2.0,
+      "lambda_total": 2,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
         "over_1_5": {
           "probability_yes": 59.4,
           "probability_no": 40.6,
-          "prediction": "NON",
-          "prediction_probability": 40.6,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 32.33,
           "probability_no": 67.67,
-          "prediction": "NON",
-          "prediction_probability": 67.67,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 38.93,
           "probability_no": 61.07,
-          "prediction": "NON",
-          "prediction_probability": 61.07,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7350,21 +8058,27 @@
           "probability_no": 17.56,
           "prediction": "OUI",
           "prediction_probability": 82.44,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 61.31,
           "probability_no": 38.69,
-          "prediction": "NON",
-          "prediction_probability": 38.69,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 62.76,
           "probability_no": 37.24,
-          "prediction": "NON",
-          "prediction_probability": 37.24,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7416,21 +8130,27 @@
           "probability_no": 18.7,
           "prediction": "OUI",
           "prediction_probability": 81.3,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 59.52,
           "probability_no": 40.48,
-          "prediction": "NON",
-          "prediction_probability": 40.48,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 60.58,
           "probability_no": 39.42,
-          "prediction": "NON",
-          "prediction_probability": 39.42,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7482,21 +8202,27 @@
           "probability_no": 14.81,
           "prediction": "OUI",
           "prediction_probability": 85.19,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 65.81,
           "probability_no": 34.19,
-          "prediction": "NON",
-          "prediction_probability": 34.19,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 65.94,
           "probability_no": 34.06,
-          "prediction": "NON",
-          "prediction_probability": 34.06,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7548,21 +8274,27 @@
           "probability_no": 8.65,
           "prediction": "OUI",
           "prediction_probability": 91.35,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 77.22,
           "probability_no": 22.78,
           "prediction": "OUI",
           "prediction_probability": 77.22,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 74.15,
           "probability_no": 25.85,
           "prediction": "OUI",
           "prediction_probability": 74.15,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7614,21 +8346,27 @@
           "probability_no": 30.48,
           "prediction": "OUI",
           "prediction_probability": 69.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 43.46,
           "probability_no": 56.54,
-          "prediction": "NON",
-          "prediction_probability": 56.54,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 44.93,
           "probability_no": 55.07,
-          "prediction": "NON",
-          "prediction_probability": 55.07,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7680,21 +8418,27 @@
           "probability_no": 25.48,
           "prediction": "OUI",
           "prediction_probability": 74.52,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 49.82,
           "probability_no": 50.18,
-          "prediction": "NON",
-          "prediction_probability": 50.18,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 54.04,
           "probability_no": 45.96,
-          "prediction": "NON",
-          "prediction_probability": 45.96,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7746,21 +8490,27 @@
           "probability_no": 23.97,
           "prediction": "OUI",
           "prediction_probability": 76.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 51.85,
           "probability_no": 48.15,
-          "prediction": "NON",
-          "prediction_probability": 48.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 53.66,
           "probability_no": 46.34,
-          "prediction": "NON",
-          "prediction_probability": 46.34,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7810,23 +8560,29 @@
         "over_1_5": {
           "probability_yes": 63.72,
           "probability_no": 36.28,
-          "prediction": "NON",
-          "prediction_probability": 36.28,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 36.83,
           "probability_no": 63.17,
-          "prediction": "NON",
-          "prediction_probability": 63.17,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 42.82,
           "probability_no": 57.18,
-          "prediction": "NON",
-          "prediction_probability": 57.18,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7878,21 +8634,27 @@
           "probability_no": 27.06,
           "prediction": "OUI",
           "prediction_probability": 72.94,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 47.73,
           "probability_no": 52.27,
-          "prediction": "NON",
-          "prediction_probability": 52.27,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 48.68,
           "probability_no": 51.32,
-          "prediction": "NON",
-          "prediction_probability": 51.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -7944,21 +8706,27 @@
           "probability_no": 23.97,
           "prediction": "OUI",
           "prediction_probability": 76.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 51.85,
           "probability_no": 48.15,
-          "prediction": "NON",
-          "prediction_probability": 48.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 55.43,
           "probability_no": 44.57,
-          "prediction": "NON",
-          "prediction_probability": 44.57,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8010,21 +8778,27 @@
           "probability_no": 11.17,
           "prediction": "OUI",
           "prediction_probability": 88.83,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 72.29,
           "probability_no": 27.71,
           "prediction": "OUI",
           "prediction_probability": 72.29,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 68.4,
           "probability_no": 31.6,
-          "prediction": "NON",
-          "prediction_probability": 31.6,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8066,7 +8840,7 @@
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.75,
-      "lambda_away": 1.0,
+      "lambda_away": 1,
       "lambda_total": 2.75,
       "threshold": 70,
       "calibration_status": "not_calibrated",
@@ -8076,21 +8850,27 @@
           "probability_no": 23.97,
           "prediction": "OUI",
           "prediction_probability": 76.03,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 51.85,
           "probability_no": 48.15,
-          "prediction": "NON",
-          "prediction_probability": 48.15,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 52.23,
           "probability_no": 47.77,
-          "prediction": "NON",
-          "prediction_probability": 47.77,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8133,7 +8913,7 @@
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.2143,
       "lambda_away": 1.7857,
-      "lambda_total": 3.0,
+      "lambda_total": 3,
       "threshold": 70,
       "calibration_status": "not_calibrated",
       "prediction": {
@@ -8142,21 +8922,27 @@
           "probability_no": 19.91,
           "prediction": "OUI",
           "prediction_probability": 80.09,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 57.68,
           "probability_no": 42.32,
-          "prediction": "NON",
-          "prediction_probability": 42.32,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 58.52,
           "probability_no": 41.48,
-          "prediction": "NON",
-          "prediction_probability": 41.48,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8208,21 +8994,27 @@
           "probability_no": 11.17,
           "prediction": "OUI",
           "prediction_probability": 88.83,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 72.29,
           "probability_no": 27.71,
           "prediction": "OUI",
           "prediction_probability": 72.29,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 71.01,
           "probability_no": 28.99,
           "prediction": "OUI",
           "prediction_probability": 71.01,
-          "threshold": 70
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8274,22 +9066,28 @@
           "probability_no": 22.27,
           "prediction": "OUI",
           "prediction_probability": 77.73,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 54.24,
           "probability_no": 45.76,
-          "prediction": "NON",
-          "prediction_probability": 45.76,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 56.94,
           "probability_no": 43.06,
-          "prediction": "NON",
-          "prediction_probability": 56.94,
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
           "threshold": 70,
-          "retrocalculated": true
+          "retrocalculated": true,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8342,22 +9140,28 @@
           "probability_no": 30.84,
           "prediction": "OUI",
           "prediction_probability": 69.16,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 43.03,
           "probability_no": 56.97,
-          "prediction": "NON",
-          "prediction_probability": 56.97,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 33.46,
           "probability_no": 66.54,
-          "prediction": "NON",
-          "prediction_probability": 66.54,
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
           "threshold": 70,
-          "retrocalculated": true
+          "retrocalculated": true,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8410,22 +9214,28 @@
           "probability_no": 34.25,
           "prediction": "OUI",
           "prediction_probability": 65.75,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 39.07,
           "probability_no": 60.93,
-          "prediction": "NON",
-          "prediction_probability": 60.93,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 35.85,
           "probability_no": 64.15,
-          "prediction": "NON",
-          "prediction_probability": 64.15,
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
           "threshold": 70,
-          "retrocalculated": true
+          "retrocalculated": true,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8476,24 +9286,30 @@
         "over_1_5": {
           "probability_yes": 60.3,
           "probability_no": 39.7,
-          "prediction": "NON",
-          "prediction_probability": 39.7,
-          "threshold": 65
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 33.24,
           "probability_no": 66.76,
-          "prediction": "NON",
-          "prediction_probability": 66.76,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 39.03,
           "probability_no": 60.97,
-          "prediction": "NON",
-          "prediction_probability": 60.97,
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
           "threshold": 70,
-          "retrocalculated": true
+          "retrocalculated": true,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8546,22 +9362,28 @@
           "probability_no": 17.12,
           "prediction": "OUI",
           "prediction_probability": 82.88,
-          "threshold": 65
+          "threshold": 65,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "over_2_5": {
           "probability_yes": 62.01,
           "probability_no": 37.99,
-          "prediction": "NON",
-          "prediction_probability": 37.99,
-          "threshold": 70
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
+          "threshold": 70,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         },
         "btts": {
           "probability_yes": 62.89,
           "probability_no": 37.11,
-          "prediction": "NON",
-          "prediction_probability": 62.89,
+          "prediction": "NEUTRE",
+          "prediction_probability": null,
           "threshold": 70,
-          "retrocalculated": true
+          "retrocalculated": true,
+          "no_threshold_pct": 70,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
         }
       },
       "actual": {
@@ -8598,5 +9420,7 @@
   "evaluated_this_run": 0,
   "o15_reclassified_this_run": 0,
   "btts_backfilled_this_run": 0,
-  "legacy_invalid_removed_this_run": 0
+  "legacy_invalid_removed_this_run": 0,
+  "no_threshold_pct": 70,
+  "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
 }
