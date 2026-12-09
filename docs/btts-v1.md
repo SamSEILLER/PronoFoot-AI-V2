@@ -51,3 +51,8 @@ Les valeurs sont des **fréquences historiques**, pas des probabilités prédict
 Le chargement de l'historique réutilise le lecteur commun. La sortie expose les effectifs, occurrences de buts marqués par l'équipe évaluée, fréquences domicile/extérieur, moyenne informative, règle appliquée et indicateurs de qualité.
 
 Aucune cote n'est requise ni calculée. Les critères météo, repos, absences et compositions ne sont pas injectés dans cette version.
+
+
+## Verdict OUI / NEUTRE / NON
+
+Les règles OUI existantes sont conservées : les deux fréquences ≥70 %, ou exception stricte avec une fréquence >90 % et l'autre ≥60 %. Le NON n'a aucune exception : les deux fréquences doivent être ≤30 % (complément du seuil normal de 70 %). Tous les autres cas avec historique suffisant sont NEUTRES. Historique insuffisant reste indisponible. La moyenne combinée n'est jamais utilisée pour décider.
