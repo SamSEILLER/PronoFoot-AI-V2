@@ -51,7 +51,12 @@ def _market_v1_1(market: Any, threshold: int, exception_threshold: int = 80, exc
             (trigger(home_pct) and away_pct >= exception_floor)
             or (trigger(away_pct) and home_pct >= exception_floor)
         )
-        status = "yes" if normal_rule or exception_rule else "no"
+        if normal_rule or exception_rule:
+            status = "yes"
+        elif home_pct <= 100 - threshold and away_pct <= 100 - threshold:
+            status = "no"
+        else:
+            status = "neutral"
     return {
         "status": status,
         "threshold": threshold,
@@ -161,6 +166,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                     "exception_thresholds": EXCEPTION_THRESHOLDS,
                     "exception_floors": EXCEPTION_FLOORS,
                     "exception_inclusive": EXCEPTION_INCLUSIVE,
+                    "no_rule": "both_side_frequencies_lte_complement_of_normal_threshold; no_exception",
                     "minimum_sample_per_team": MIN_SAMPLE,
                     "maximum_sample_per_team": 10,
                     "exception_rule": "O15: one_team_at_least_85_and_other_at_least_65; O25: one_team_at_least_80_and_other_at_least_65; BTTS: one_team_strictly_above_80_and_other_at_least_60",
@@ -182,6 +188,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 "exception_thresholds": EXCEPTION_THRESHOLDS,
                 "exception_floors": EXCEPTION_FLOORS,
                 "exception_inclusive": EXCEPTION_INCLUSIVE,
+                "no_rule": "both_side_frequencies_lte_complement_of_normal_threshold; no_exception",
                 "minimum_sample_per_team": MIN_SAMPLE,
                 "source_engine": "v1_specialized_market_feeds",
                 "calibration_status": "descriptive_not_probability",
