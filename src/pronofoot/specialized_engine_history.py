@@ -284,6 +284,23 @@ def update(root: Path = ROOT) -> dict:
         if row.get("forecast") != previous_forecast:
             reclassified_v1 += 1
 
+    # Conserver le reclassement historique déjà en place pour O15 V2/V2.1.
+    reclassified_o15 = reclassified_v1
+    for row in indexed.values():
+        if row.get("market") != "o15" or row.get("engine") not in {"v2", "v2_1"}:
+            continue
+        previous_forecast = row.get("forecast")
+        previous_threshold = row.get("selection_threshold_pct")
+        probability = row.get("probability_yes")
+        if (row.get("snapshot_status") == "available"
+                and isinstance(probability, (int, float))
+                and not isinstance(probability, bool)):
+            row["selection_threshold_pct"] = 65
+            row["forecast"] = "yes" if probability >= 65 else "no"
+            row["selection_status"] = row["forecast"]
+        if row.get("forecast") != previous_forecast or row.get("selection_threshold_pct") != previous_threshold:
+            reclassified_o15 += 1
+
     scores = load_final_scores(root)
     evaluated = 0
     for row in indexed.values():
@@ -327,7 +344,7 @@ def update(root: Path = ROOT) -> dict:
         "method": "first_pre_kickoff_snapshot_per_engine_market_match; V1 decisions use both venue frequencies, preserve OUI exceptions, and apply a no-exception NON complement rule; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
         "records": ordered, "summary": summary, "diagnostics": diagnostics,
         "quality": {"snapshots_total": len(ordered), "snapshots_added": added,
-                    "newly_evaluated": evaluated, "v1_reclassified": reclassified_v1, "o15_reclassified": reclassified_v1,
+                    "newly_evaluated": evaluated, "v1_reclassified": reclassified_v1, "o15_reclassified": reclassified_o15,
                     "snapshots_with_missing_or_unavailable_forecast": sum(r.get("forecast") is None for r in ordered)},
     }
     archive_path.parent.mkdir(parents=True, exist_ok=True)
