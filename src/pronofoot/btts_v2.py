@@ -167,7 +167,7 @@ def predict_btts(expected_goals: dict[str, Any], minimum_probability_pct: float 
         "status": "available", "market": "btts",
         "probability_yes": percentage, "probability_no": round(100 - percentage, 2),
         "threshold_pct": float(minimum_probability_pct),
-        "selection": "OUI" if percentage >= minimum_probability_pct else "NON" if percentage <= 100 - minimum_probability_pct else "NEUTRE",
+        "selection": "OUI" if percentage >= minimum_probability_pct else "NON" if percentage <= 100 - minimum_probability_pct else "NEUTRE" if percentage <= 100 - minimum_probability_pct else "NEUTRE",
         "calibration_status": "not_calibrated",
     }
 
