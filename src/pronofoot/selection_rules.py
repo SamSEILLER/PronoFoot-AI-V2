@@ -1,4 +1,4 @@
-"""Règle de sélection commune : OUI probabiliste, NON sur deux fréquences historiques."""
+"""Règle de sélection V2 : OUI au seuil du marché, NON si P(NON) > 70 %."""
 from __future__ import annotations
 from typing import Any
 
@@ -41,19 +41,13 @@ def build_historical_frequencies(features: dict[str, Any], market: str) -> dict[
 
 def apply_frequency_selection(result: dict[str, Any], frequencies: dict[str, Any] | None,
                               threshold_pct: float, market: str) -> dict[str, Any]:
-    """OUI prioritaire ; sinon NON si les deux fréquences sont sous le seuil ; sinon NEUTRE."""
+    """OUI prioritaire ; sinon NON si la probabilité NON est strictement supérieure à 70 %."""
     if not isinstance(result, dict) or result.get("status") != "available":
         return result
     if isinstance(threshold_pct, bool) or not isinstance(threshold_pct, (int, float)) or not 0 <= float(threshold_pct) <= 100:
         raise ValueError("Le seuil OUI doit être compris entre 0 et 100.")
     no_threshold = 70.0
     snapshot = frequencies if isinstance(frequencies, dict) else {"status": "unavailable", "market": market}
-    home = snapshot.get("home") if isinstance(snapshot.get("home"), dict) else {}
-    away = snapshot.get("away") if isinstance(snapshot.get("away"), dict) else {}
-    hp, ap = home.get("frequency_pct"), away.get("frequency_pct")
-    both_available = (snapshot.get("status") == "available"
-        and isinstance(hp, (int, float)) and not isinstance(hp, bool)
-        and isinstance(ap, (int, float)) and not isinstance(ap, bool))
     p = result.get("probability_yes")
     if isinstance(p, (int, float)) and not isinstance(p, bool) and p >= threshold_pct:
         selection = "OUI"
