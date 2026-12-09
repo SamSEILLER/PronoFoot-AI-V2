@@ -5,7 +5,9 @@
   "model": "historical_same_competition_season_venue_frequency_v1",
   "selection": {
     "minimum_frequency_pct": 80,
-    "minimum_matches_per_team": 2
+    "minimum_matches_per_team": 2,
+    "no_frequency_max_pct": 30,
+    "no_rule": "both_venue_frequencies_lte_30_no_exception_else_neutral_if_yes_not_validated"
   },
   "method": {
     "home_team_sample": "up to the 10 most recent prior finished home matches in the same competition and season",
