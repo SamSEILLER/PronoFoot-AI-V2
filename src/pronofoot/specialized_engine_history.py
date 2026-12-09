@@ -261,14 +261,20 @@ def update(root: Path = ROOT) -> dict:
                 row["forecast"] = "yes"
                 row["selection_status"] = "candidate"
                 row["selection_verdict"] = "yes"
+                row["selection_rule"] = (
+                    "both_sides_at_threshold" if normal_yes
+                    else "one_side_exception_for_yes"
+                )
             elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
                 row["forecast"] = "no"
                 row["selection_status"] = "below_threshold"
                 row["selection_verdict"] = "no"
+                row["selection_rule"] = "both_sides_at_or_below_complement_no_exception"
             else:
                 row["forecast"] = "neutral"
                 row["selection_status"] = "neutral"
                 row["selection_verdict"] = "neutral"
+                row["selection_rule"] = "intermediate_zone"
             row["selection_threshold_pct"] = rule["threshold"]
         else:
             row["forecast"] = None
@@ -321,7 +327,7 @@ def update(root: Path = ROOT) -> dict:
         "method": "first_pre_kickoff_snapshot_per_engine_market_match; V1 decisions use both venue frequencies, preserve OUI exceptions, and apply a no-exception NON complement rule; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
         "records": ordered, "summary": summary, "diagnostics": diagnostics,
         "quality": {"snapshots_total": len(ordered), "snapshots_added": added,
-                    "newly_evaluated": evaluated, "v1_reclassified": reclassified_v1,
+                    "newly_evaluated": evaluated, "v1_reclassified": reclassified_v1, "o15_reclassified": reclassified_v1,
                     "snapshots_with_missing_or_unavailable_forecast": sum(r.get("forecast") is None for r in ordered)},
     }
     archive_path.parent.mkdir(parents=True, exist_ok=True)
