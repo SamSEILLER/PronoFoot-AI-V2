@@ -386,23 +386,36 @@ jobs:
             # pendant ce job. Ce statut agrégé est régénérable : en cas de conflit,
             # conserver la version déjà publiée sur main plutôt que bloquer toutes
             # les archives de matchs et de pronostics.
-            git fetch origin main
             # Le commit peut contenir des changements locaux non commités générés
             # après le commit (notamment site-status.json). Les isoler avant rebase.
             git stash push --include-untracked -m "pitchapi-historical pre-rebase generated state"
-            if ! git rebase origin/main; then
-              if git diff --name-only --diff-filter=U | grep -qx 'data/processed/site-status.json'; then
-                git checkout --ours -- data/processed/site-status.json
-                git add data/processed/site-status.json
-                GIT_EDITOR=true git rebase --continue
-              else
-                echo "::error::Conflit Git inattendu pendant la publication des données."
-                git rebase --abort || true
-                git stash pop || true
-                exit 1
+            pushed=false
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                if git diff --name-only --diff-filter=U | grep -qx 'data/processed/site-status.json'; then
+                  # Le statut est agrégé et régénérable : garder la version de main.
+                  git checkout --ours -- data/processed/site-status.json
+                  git add data/processed/site-status.json
+                  GIT_EDITOR=true git rebase --continue
+                else
+                  echo "::error::Conflit Git inattendu pendant la publication des données."
+                  git rebase --abort || true
+                  git stash pop || true
+                  exit 1
+                fi
               fi
-            fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              echo "Push concurrent détecté (tentative $attempt/5)."
+              sleep $((attempt * 2))
+            done
             git stash pop || true
-            git push origin HEAD:main
+            if [ "$pushed" != true ]; then
+              echo "::error::Impossible de publier les données PitchAPI après 5 tentatives."
+              exit 1
+            fi
           fi
 
