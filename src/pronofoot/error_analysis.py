@@ -13,11 +13,12 @@ from typing import Any
 
 ARCHIVE = Path("data/processed/specialized-engine-history.json")
 POISSON_ARCHIVE = Path("data/processed/prediction-history-v2-poisson.json")
+V11_ARCHIVE = Path("data/processed/prediction-engine-v1-1.json")
 HISTORY_OUTPUT = Path("data/processed/error-analysis-history.json")
 RESULTS_OUTPUT = Path("data/processed/error-analysis-results.json")
 MARKETS = ("o15", "o25", "btts")
 MARKET_LABELS = {"o15": "O1.5", "o25": "O2.5", "btts": "BTTS"}
-ENGINE_ORDER = ("v1", "v2", "v2_1", "v2_2", "v2_3")
+ENGINE_ORDER = ("v1", "v1_1", "v2", "v2_1", "v2_2", "v2_3")
 BINS = ((0, 10), (10, 20), (20, 30), (30, 40), (40, 50),
         (50, 60), (60, 70), (70, 80), (80, 90), (90, 100.000001))
 
@@ -125,6 +126,48 @@ def _specialized_rows(payload: Any) -> list[dict]:
         row["criteria_status"] = {key: _criterion_status(row, key)
                                   for key in ("fatigue", "team_dynamics", "weather")}
         output.append(row)
+    return output
+
+
+def _v1_1_rows(payload: Any) -> list[dict]:
+    """Adapt the separate V1.1 historical-frequency archive without inventing probabilities."""
+    matches = payload.get("matches", []) if isinstance(payload, dict) else []
+    output = []
+    market_map = {"over_1_5": "o15", "over_2_5": "o25", "btts": "btts"}
+    for source in matches if isinstance(matches, list) else []:
+        if not isinstance(source, dict):
+            continue
+        engine = (source.get("engines") or {}).get("v1_1")
+        if not isinstance(engine, dict):
+            continue
+        for source_market, market in market_map.items():
+            prediction = (engine.get("prediction") or {}).get(source_market)
+            if not isinstance(prediction, dict):
+                continue
+            row = {
+                "market": market, "engine": "v1_1", "match_id": source.get("match_id"),
+                "competition": source.get("competition"), "season": source.get("season"),
+                "kickoff_utc": source.get("kickoff_utc"),
+                "snapshot_at_utc": engine.get("snapshot_at_utc"),
+                "home_team": source.get("home_team"), "away_team": source.get("away_team"),
+                "forecast": _forecast(prediction.get("status")),
+                "probability_yes": None, "actual": source.get("actual"),
+                "source_archive": "v1_1", "snapshot_valid": False, "criteria_status": {},
+            }
+            row["snapshot_valid"] = _snapshot_valid(row)
+            row["actual_yes"] = _actual(row)
+            row["error_type"] = None
+            if row["snapshot_valid"] and row["actual_yes"] is not None:
+                if row["forecast"] == "yes" and not row["actual_yes"]:
+                    row["error_type"] = "FALSE_POSITIVE"
+                elif row["forecast"] == "no" and row["actual_yes"]:
+                    row["error_type"] = "FALSE_NEGATIVE"
+            row["correct_binary"] = (
+                row["forecast"] in {"yes", "no"} and row["actual_yes"] is not None
+                and row["forecast"] == ("yes" if row["actual_yes"] else "no")
+                and row["snapshot_valid"]
+            )
+            output.append(row)
     return output
 
 
@@ -268,7 +311,8 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
     current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     archive = _read(base / ARCHIVE, {})
     poisson = _read(base / POISSON_ARCHIVE, {})
-    rows = _specialized_rows(archive) + _poisson_rows(poisson)
+    v11 = _read(base / V11_ARCHIVE, {})
+    rows = _specialized_rows(archive) + _v1_1_rows(v11) + _poisson_rows(poisson)
     by_market_engine: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_market_engine[f"{row.get('market')}:{row.get('engine')}"].append(row)
