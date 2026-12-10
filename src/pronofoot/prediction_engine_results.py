@@ -1,4 +1,4 @@
-"""Build the single precomputed V1/V2/V3 result feed used by the web interface.
+"""Build the single precomputed V1/V2 result feed used by the web interface.
 
 Historical and future snapshots share one normalized engine-status contract.
 """
@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 from . import prediction_history as v1
-from . import prediction_history_v3_poisson as v3
 
 OUTPUT = Path("data/processed/prediction-engine-results.json")
 MARKETS = ("over_1_5", "over_2_5", "btts")
@@ -125,13 +124,11 @@ def _prediction_status(markets: Any, engine: str) -> str:
     return "partial" if any(valid) else "unavailable"
 
 
-def _historical_records(base: Path, diagnostics_by_match: dict | None = None) -> dict[str, dict]:
+def _historical_records(base: Path) -> dict[str, dict]:
     sources = {
         "v1": _read(base / "data/processed/prediction-history.json", {}),
         "v2": _read(base / "data/processed/prediction-history-v2-poisson.json", {}),
-        "v3": _read(base / "data/processed/prediction-history-v3-poisson.json", {}),
     }
-    diagnostics_by_match = diagnostics_by_match if isinstance(diagnostics_by_match, dict) else {}
     combined: dict[str, dict] = {}
     for engine, payload in sources.items():
         for record in payload.get("records", []) if isinstance(payload, dict) else []:
@@ -161,13 +158,6 @@ def _historical_records(base: Path, diagnostics_by_match: dict | None = None) ->
                 "threshold": record.get("threshold", v1.THRESHOLD_V1),
                 "thresholds": record.get("thresholds", {}),
                 "calibration_status": record.get("calibration_status", "descriptive_not_probability" if engine == "v1" else "not_calibrated"),
-                "context_adjustments": record.get("context_adjustments") if engine == "v3" else None,
-                "team_diagnostics": (
-                    (diagnostics_by_match.get(mid) or {}).get("teams")
-                    if engine == "v3" and isinstance(diagnostics_by_match.get(mid), dict) else None
-                ),
-                "probability_stage": record.get("probability_stage") if engine == "v3" else None,
-                "context_adjustments_archived": record.get("context_adjustments_archived") if engine == "v3" else None,
             }
             if record.get("actual"):
                 target["actual"] = record["actual"]
@@ -184,11 +174,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     v2_payload = _read(base / "data/processed/over-under-v2-predictions.json", {})
     goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
     v2_matches = v2_payload.get("matches", {}) if isinstance(v2_payload, dict) else {}
-    recent_form = _read(base / "data/processed/recent-form.json", {})
-    diagnostics_payload = _read(base / "data/processed/team-diagnostics.json", {})
-    diagnostics_by_match = diagnostics_payload.get("matches", {}) if isinstance(diagnostics_payload, dict) else {}
-
-    records = _historical_records(base, diagnostics_by_match)
+    records = _historical_records(base)
     archived_v1_backfilled = _backfill_archived_v1(records, rows_by_comp, current)
     # "historical" describes the match date, not which archive supplied it.
     # A pending J-1 V3 snapshot remains a future match until kickoff.
@@ -264,53 +250,10 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 record["engines"]["v2"] = {"prediction": None, "calculation_status": "unavailable",
                                            "reason": poisson.get("reason", "prediction_not_available")}
 
-        if "v3" not in record["engines"]:
-            # V3 consumes the independent diagnostic feed; it never classifies teams.
-            diagnostic_record = diagnostics_by_match.get(str(mid))
-            team_diagnostics = diagnostic_record.get("teams") if isinstance(diagnostic_record, dict) else None
-            if not isinstance(team_diagnostics, list) or len(team_diagnostics) != 2:
-                team_diagnostics = [
-                    {"status": "insufficient", "offense": "neutral", "defense": "neutral",
-                     "label": "Diagnostics indépendants indisponibles"},
-                    {"status": "insufficient", "offense": "neutral", "defense": "neutral",
-                     "label": "Diagnostics indépendants indisponibles"},
-                ]
-            if poisson.get("status") == "available" and isinstance(poisson.get("markets"), dict):
-                match_context = {
-                    **source, **poisson,
-                    "match_id": mid,
-                    "competition_slug": comp,
-                    "season": season,
-                    "home_team_id": home_id or "",
-                    "away_team_id": away_id or "",
-                }
-                try:
-                    final, breakdown = v3._contextual_predictions(
-                        poisson["markets"], match_context, poisson, kickoff, base, current,
-                        recent_form, {}, team_diagnostics,
-                    )
-                    record["engines"]["v3"] = {
-                        "prediction": final,
-                        "team_diagnostics": team_diagnostics,
-                        "calculation_status": "available",
-                        "probability_stage": "final_after_context_adjustments",
-                        "context_adjustments": breakdown,
-                        "threshold": 70,
-                        "calibration_status": "not_calibrated",
-                    }
-                except (TypeError, ValueError, KeyError, OverflowError) as exc:
-                    record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
-                                               "reason": type(exc).__name__,
-                                               "team_diagnostics": team_diagnostics}
-            else:
-                record["engines"]["v3"] = {"prediction": None, "calculation_status": "unavailable",
-                                           "reason": "v2_base_probabilities_unavailable",
-                                           "team_diagnostics": team_diagnostics}
-
         created_future += 1
 
     for record in records.values():
-        for engine in ("v1", "v2", "v3"):
+        for engine in ("v1", "v2"):
             record["engines"].setdefault(engine, {
                 "prediction": None,
                 "calculation_status": "unavailable",
@@ -321,12 +264,11 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
     payload = {
         "schema_version": 1,
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "description": "Source unique pré-calculée V1/V2/V3 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
+        "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
         "engines": {
             "v1": {"name": "Fréquences historiques", "threshold": 70, "minimum_sample_per_team": 2,
                    "calibration_status": "descriptive_not_probability"},
             "v2": {"name": "Poisson indépendant", "threshold": 70, "calibration_status": "not_calibrated"},
-            "v3": {"name": "Poisson + contexte", "threshold": 70, "calibration_status": "not_calibrated"},
         },
         "markets": list(MARKETS),
         "archive_v1_backfilled": archived_v1_backfilled,

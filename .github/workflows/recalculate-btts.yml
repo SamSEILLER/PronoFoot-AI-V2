@@ -1,0 +1,126 @@
+name: Recalcul BTTS - tous les moteurs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/pronofoot/**'
+      - 'config/btts-v1.json'
+      - 'config/btts-v2*.json'
+      - 'tests/**'
+      - 'data/processed/weather/**'
+      - '.github/workflows/recalculate-btts.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronofoot-data-main-writes
+  cancel-in-progress: false
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout moteur
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet et les tests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+          python -m pip install pytest
+
+      - name: Vérifier les sources partagées
+        run: |
+          set -e
+          for file in data/processed/goal-predictions.json data/processed/over-under-v2-predictions.json data/processed/prediction-history.json data/processed/prediction-history-v2-poisson.json data/processed/match-analytics-manifest.json data/processed/recent-form.json; do
+            test -s "$file"
+            python -m json.tool "$file" >/dev/null
+          done
+
+      - name: Tester les moteurs BTTS
+        run: pytest -q tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py tests/test_btts_v2_2.py tests/test_btts_v2_3.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_team_diagnostics.py
+
+      - name: Recalculer les diagnostics d'équipes partagés
+        run: |
+          python -m pronofoot.team_diagnostics
+          python -m json.tool data/processed/team-diagnostics.json >/dev/null
+
+      - name: Recalculer tous les moteurs BTTS
+        run: |
+          python -m pronofoot.btts_v1
+          python -m pronofoot.btts_v2
+          python -m pronofoot.btts_v2_1
+          python -m pronofoot.btts_v2_2
+          python -m pronofoot.btts_v2_3
+
+      - name: Recalculer les flux consolidés V1/V2 et V1.1
+        run: |
+          python -m pronofoot.prediction_engine_results
+          python -m pronofoot.prediction_engine_v1_1
+          python -m json.tool data/processed/prediction-engine-results.json >/dev/null
+          python -m json.tool data/processed/prediction-engine-v1-1.json >/dev/null
+
+      - name: Valider les sorties BTTS
+        run: |
+          set -e
+          python -m json.tool data/processed/btts-v1-predictions.json >/dev/null
+          python -m json.tool data/processed/btts-v2-predictions.json >/dev/null
+          python -m json.tool data/processed/btts-v2-1-predictions.json >/dev/null
+          python -m json.tool data/processed/btts-v2-2-predictions.json >/dev/null
+          python -m json.tool data/processed/btts-v2-3-predictions.json >/dev/null
+          git diff --check
+
+      - name: Committer les résultats dans V2
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/btts-v1-predictions.json data/processed/btts-v2-predictions.json data/processed/btts-v2-1-predictions.json data/processed/btts-v2-2-predictions.json data/processed/btts-v2-3-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-engine-v1-1.json data/processed/team-diagnostics.json
+          if git diff --cached --quiet; then
+            echo "Les résultats BTTS sont déjà à jour."
+          else
+            git commit -m "data: recalculate all BTTS engines"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Checkout interface
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          path: interface
+
+      - name: Publier les résultats BTTS dans l'interface
+        run: |
+          set -e
+          mkdir -p interface/data
+          cp data/processed/btts-v1-predictions.json interface/data/btts-v1-predictions.json
+          cp data/processed/btts-v2-predictions.json interface/data/btts-v2-predictions.json
+          cp data/processed/btts-v2-1-predictions.json interface/data/btts-v2-1-predictions.json
+          cp data/processed/btts-v2-2-predictions.json interface/data/btts-v2-2-predictions.json
+          cp data/processed/btts-v2-3-predictions.json interface/data/btts-v2-3-predictions.json
+          cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
+          cp data/processed/prediction-engine-v1-1.json interface/data/prediction-engine-v1-1.json
+          cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/btts-v1-predictions.json data/btts-v2-predictions.json data/btts-v2-1-predictions.json data/btts-v2-2-predictions.json data/btts-v2-3-predictions.json data/prediction-engine-results.json data/prediction-engine-v1-1.json data/team-diagnostics.json
+          if git -C interface diff --cached --quiet; then
+            echo "Les résultats BTTS de l'interface sont déjà à jour."
+          else
+            git -C interface commit -m "data: publish all BTTS engines"
+            git -C interface push origin HEAD:main
+          fi
