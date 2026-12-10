@@ -108,7 +108,7 @@ def build_btts_predictions(
         else:
             status = "below_threshold"
             reason = f"Les deux fréquences historiques BTTS n'atteignent pas le seuil de {threshold:g} %."
-            selection_rule = "threshold_and_exception_not_met"
+            selection_rule = "threshold_not_met"
             quality["below_threshold"] += 1
         selection_verdict = None
         if status != "insufficient_history":
@@ -142,7 +142,8 @@ def build_btts_predictions(
             "minimum_frequency_pct": threshold, "minimum_matches_per_team": minimum,
             "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
             "standard_rule": "both_side_frequencies_gte_threshold",
-                    },
+            "no_rule": "no_non_verdict; neutral_if_yes_not_validated",
+        },
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
