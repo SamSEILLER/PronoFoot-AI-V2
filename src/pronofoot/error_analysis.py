@@ -257,6 +257,8 @@ def _summarize(rows: list[dict], minimum_bin_sample: int = 10, minimum_interpret
     return {
         "snapshots": len(rows), "valid_pre_kickoff_snapshots": sum(r.get("snapshot_valid") for r in rows),
         "evaluated": len(evaluated), "decided": len(decided), "neutral": neutral,
+        "yes_predictions": sum(r.get("forecast") == "yes" for r in evaluated),
+        "no_predictions": sum(r.get("forecast") == "no" for r in evaluated),
         "unavailable": unavailable, "correct": correct, "incorrect": len(decided) - correct,
         "accuracy_pct": _rate(correct, len(decided)),
         "false_positives": fp, "false_negatives": fn,
@@ -317,6 +319,8 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
     minimum_interpretation_sample = max(1, int(config.get("minimum_sample_for_interpretation", 30))) if isinstance(config, dict) else 30
     minimum_bin_sample = max(1, int(config.get("minimum_calibration_bin_sample", 10))) if isinstance(config, dict) else 10
     include_poisson = config.get("include_poisson_archive", True) is not False if isinstance(config, dict) else True
+    error_rate_alert_threshold = max(0.0, float(config.get("error_rate_alert_threshold_pct", 30))) if isinstance(config, dict) else 30.0
+    calibration_gap_alert_points = max(0.0, float(config.get("calibration_gap_alert_points", 15))) if isinstance(config, dict) else 15.0
     archive = _read(base / ARCHIVE, {})
     poisson = _read(base / POISSON_ARCHIVE, {}) if include_poisson else {}
     v11 = _read(base / V11_ARCHIVE, {})
@@ -332,6 +336,34 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
             subset = by_market_engine.get(f"{market}:{engine}", [])
             if subset:
                 summary[market][engine] = _summarize(subset, minimum_bin_sample, minimum_interpretation_sample)
+
+    alerts = []
+    for market, engines in summary.items():
+        for engine, stat in engines.items():
+            label = f"{MARKET_LABELS[market]} {engine}"
+            if stat["decided"] < minimum_interpretation_sample:
+                alerts.append({"severity": "info", "code": "SMALL_SAMPLE", "market": market,
+                               "engine": engine, "message": f"{label} : {stat['decided']} décisions, échantillon inférieur au seuil descriptif de {minimum_interpretation_sample}."})
+                continue
+            if (stat["yes_predictions"] >= minimum_interpretation_sample
+                    and stat["false_positive_rate_among_yes"] is not None
+                    and stat["false_positive_rate_among_yes"] >= error_rate_alert_threshold):
+                alerts.append({"severity": "warning", "code": "FALSE_POSITIVE_CONCENTRATION", "market": market,
+                               "engine": engine, "message": f"{label} : {stat['false_positive_rate_among_yes']} % de faux positifs parmi les OUI."})
+            if (stat["no_predictions"] >= minimum_interpretation_sample
+                    and stat["false_negative_rate_among_no"] is not None
+                    and stat["false_negative_rate_among_no"] >= error_rate_alert_threshold):
+                alerts.append({"severity": "warning", "code": "FALSE_NEGATIVE_CONCENTRATION", "market": market,
+                               "engine": engine, "message": f"{label} : {stat['false_negative_rate_among_no']} % de faux négatifs parmi les NON."})
+            for bin_item in stat["calibration"].get("bins", []):
+                if (bin_item["sample_assessment"] == "sufficient_for_descriptive_bin"
+                        and abs(bin_item["gap_points"]) >= calibration_gap_alert_points):
+                    alerts.append({"severity": "warning", "code": "CALIBRATION_GAP", "market": market,
+                                   "engine": engine, "message": f"{label} : écart de {bin_item['gap_points']} points sur la tranche {bin_item['range']} (n={bin_item['count']})."})
+    if legacy_without_criteria:
+        alerts.append({"severity": "info", "code": "LEGACY_CRITERIA_MISSING", "market": None,
+                       "engine": None, "message": f"{legacy_without_criteria} snapshots historiques ne conservent pas les critères détaillés."})
+    alerts.sort(key=lambda item: (0 if item["severity"] == "warning" else 1, item["market"] or "", item["engine"] or "", item["code"]))
 
     errors = [r for r in rows if r.get("error_type")]
     errors.sort(key=lambda r: (str(r.get("kickoff_utc") or ""), str(r.get("market")), str(r.get("engine"))), reverse=True)
@@ -364,6 +396,8 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
         "legacy_snapshots_without_criterion_payload": legacy_without_criteria,
         "minimum_sample_for_interpretation": minimum_interpretation_sample,
         "minimum_calibration_bin_sample": minimum_bin_sample,
+        "error_rate_alert_threshold_pct": error_rate_alert_threshold,
+        "calibration_gap_alert_points": calibration_gap_alert_points,
         "poisson_archive_included": include_poisson,
         "limitations": [
             "Les archives historiques ne sont pas réécrites : les critères absents restent non disponibles.",
@@ -377,6 +411,9 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
     results = {
         "schema_version": 1, "generated_at_utc": history["generated_at_utc"],
         "summary_by_market_engine": summary,
+        "alerts": alerts,
+        "alert_thresholds": {"error_rate_alert_threshold_pct": error_rate_alert_threshold,
+                             "calibration_gap_alert_points": calibration_gap_alert_points},
         "paired_version_comparisons": _paired_comparisons(rows),
         "criterion_diagnostics": {
             market: {engine: _criteria(by_market_engine.get(f"{market}:{engine}", []))
