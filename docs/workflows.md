@@ -11,9 +11,9 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
 | Publication des données du site public | Après la collecte des compositions PitchAPI (`workflow_run`) ; manuel | Publie les JSON utiles dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
-| Recalcul O1.5 | Manuel ou changements ciblés | Recalcule tous les moteurs O1.5 : V1, V1.1, V2, V2.1, V2.2 et V2.3 |
-| Recalcul O2.5 | Manuel ou changements ciblés | Recalcule tous les moteurs O2.5 : V1, V1.1, V2, V2.1, V2.2 et V2.3 |
-| Recalcul BTTS | Manuel ou changements ciblés | Recalcule tous les moteurs BTTS : V1, V1.1, V2, V2.1, V2.2 et V2.3 |
+| Recalcul O1.5 | Manuel ou changements ciblés | Recalcule tous les moteurs O1.5 : V1, V2, V2.1, V2.2 et V2.3 |
+| Recalcul O2.5 | Manuel ou changements ciblés | Recalcule tous les moteurs O2.5 : V1, V2, V2.1, V2.2 et V2.3 |
+| Recalcul BTTS | Manuel ou changements ciblés | Recalcule tous les moteurs BTTS : V1, V2, V2.1, V2.2 et V2.3 |
 | Recalcul O15 V2.1/V2.2, O15 V2.3, O25 V2.2/V2.3, BTTS V2.2/V2.3 | Appelés uniquement par le workflow central (`workflow_call`) | Sous-workflows techniques conservant les calculs, validations et publications propres à chaque marché |
 
 | Tests Python | Push, pull request ou manuel | Exécute la suite pytest complète |
@@ -105,9 +105,9 @@ Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin
 
 Les recalculs sont séparés en trois workflows autonomes, chacun couvrant toutes les versions du marché concerné :
 
-- `.github/workflows/recalculate-o15.yml` : O1.5 V1, V1.1, V2, V2.1, V2.2 et V2.3 ;
-- `.github/workflows/recalculate-o25.yml` : O2.5 V1, V1.1, V2, V2.1, V2.2 et V2.3 ;
-- `.github/workflows/recalculate-btts.yml` : BTTS V1, V1.1, V2, V2.1, V2.2 et V2.3.
+- `.github/workflows/recalculate-o15.yml` : O1.5 V1, V2, V2.1, V2.2 et V2.3 ;
+- `.github/workflows/recalculate-o25.yml` : O2.5 V1, V2, V2.1, V2.2 et V2.3 ;
+- `.github/workflows/recalculate-btts.yml` : BTTS V1, V2, V2.1, V2.2 et V2.3.
 
 Chaque workflow est déclenchable manuellement et par les changements de code, configuration ou données météo de son marché. Il exécute les tests ciblés, régénère les diagnostics d'équipes nécessaires aux variantes concernées, vérifie les JSON, commit les résultats dans V2 puis les publie dans le dépôt de l'interface. Les détails BTTS V2.1 sont décrits dans [la documentation dédiée](btts-v2-1.md).
 
@@ -125,9 +125,9 @@ Secrets du dépôt V2 :
 Les JSON commités dans V2 constituent le stockage permanent. Les artifacts GitHub Actions sont des copies de diagnostic temporaires, conservées 30 jours.
 
 
-### Verdicts V1 et V1.1
+### Verdicts V1
 
-Les moteurs de fréquences historiques V1 et V1.1 distinguent OUI, NEUTRE et NON. Les règles OUI normales et leurs exceptions sont conservées. Le NON n'utilise aucune exception : les deux fréquences domicile/extérieur doivent être chacune ≤30 %. Si le OUI n'est pas validé et que l'une des deux fréquences dépasse 30 %, le verdict est NEUTRE. Un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
+Les moteurs de fréquences historiques V1 utilisent la même règle sur les trois marchés : OUI uniquement si les deux fréquences domicile/extérieur atteignent au moins 80 %. Aucune exception OUI et aucun verdict NON : si le OUI n'est pas validé, le verdict est NEUTRE. Un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
 
 
 Détails : [Analyse rétrospective des erreurs](error-analysis.md).
