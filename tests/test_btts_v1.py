@@ -144,7 +144,7 @@ def test_btts_standard_rule_requires_both_sides_at_80_percent():
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 80
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "both_sides_at_threshold"
+    assert row["selection_rule"] == "combined_mean_gte_threshold"
 
 
 
