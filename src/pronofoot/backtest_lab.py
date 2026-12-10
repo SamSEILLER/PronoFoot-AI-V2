@@ -12,7 +12,6 @@ ARCHIVES = {
     "v1": "data/processed/prediction-history.json",
     "v1_1": "data/processed/prediction-engine-v1-1.json",
     "v2": "data/processed/prediction-history-v2-poisson.json",
-    "v3": "data/processed/prediction-history-v3-poisson.json",
 }
 MARKETS = ("over_1_5", "over_2_5", "btts")
 FINISHED = {"evaluated", "finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
@@ -48,7 +47,7 @@ def _records(payload: Any) -> list[dict]:
 
 
 def _engine_record(record: dict, engine: str) -> dict:
-    if engine in {"v1", "v2", "v3"}:
+    if engine in {"v1", "v2"}:
         return record
     engines = record.get("engines") if isinstance(record.get("engines"), dict) else {}
     return engines.get("v1_1") or record
@@ -158,9 +157,9 @@ def _normalise_record(record: dict, engine: str, duplicate_match_id: bool = Fals
         raw = predictions.get(market)
         raw = raw if isinstance(raw, dict) else {}
         verdict = _yes_no(raw.get("status") or raw.get("prediction"))
-        probability = _probability(raw) if engine in {"v2", "v3"} else None
+        probability = _probability(raw) if engine == "v2" else None
         # The selection verdict and the probability are kept separate.
-        # For V2/V3 the binary forecast is derived from the explicit prediction field,
+        # For V2 the binary forecast is derived from the explicit prediction field,
         # not from prediction_probability (which can refer to the selected side).
         if verdict is None and probability is not None:
             verdict = _yes_no(raw.get("prediction"))
@@ -284,8 +283,6 @@ def audit_archive(path: Path, engine: str) -> dict:
             counters["evaluation_status_pending"] += 1
         else:
             counters["evaluation_status_other_or_missing"] += 1
-        if engine == "v3":
-            provenance[str(record.get("source_type") or "unspecified")] += 1
         for market in MARKETS:
             raw = _prediction(record, engine).get(market)
             if not isinstance(raw, dict):
@@ -402,7 +399,7 @@ def _confidence_metrics(rows: list[dict]) -> dict:
         ("90-100", 90.0, 100.0000001),
     )
     output: dict[str, dict] = {}
-    for engine in ("v2", "v3"):
+    for engine in ("v2",)
         output[engine] = {}
         for market in MARKETS:
             market_rows = [
@@ -452,16 +449,13 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             normalized_matches.append(match)
             normalized_markets.extend(rows)
 
-    # Always expose a stable "all" metric for every engine/market pair,
-    # including empty samples. V3 additionally gets provenance-split metrics.
+    # Always expose a stable "all" metric for every active engine/market pair.
     grouped: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
     for engine in ARCHIVES:
         for market in MARKETS:
             grouped[(engine, market, "all")] = []
     for row in normalized_markets:
         grouped[(row["engine"], row["market"], "all")].append(row)
-        if row["engine"] == "v3" and row["source_type"]:
-            grouped[(row["engine"], row["market"], row["source_type"])].append(row)
     summaries = {
         f"{engine}:{market}:{source}": _metrics(rows)
         for (engine, market, source), rows in grouped.items()
@@ -496,21 +490,21 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             per_engine[engine] = _metrics(paired_rows)
         probability_ids = sorted(
             match_id for match_id in common_outcome_ids
-            if all(market_rows[engine][match_id]["forecast_yes_probability_pct"] is not None
-                   for engine in ("v2", "v3"))
+            if match_id in market_rows["v2"]
+            and market_rows["v2"][match_id]["forecast_yes_probability_pct"] is not None
         )
         per_probability_engine = {}
-        for engine in ("v2", "v3"):
+        for engine in ("v2",)
             paired_rows = [market_rows[engine][match_id] for match_id in probability_ids]
             per_probability_engine[engine] = _metrics(paired_rows)
         matched_by_market[market] = {
             "common_outcome_match_count": len(common_outcome_ids),
             "common_verdict_match_count": len(common_verdict_ids),
-            "common_probability_match_count_v2_v3": len(probability_ids),
+            "common_probability_match_count_v2": len(probability_ids),
             "common_verdict_match_ids": common_verdict_ids,
-            "common_probability_match_ids_v2_v3": probability_ids,
+            "common_probability_match_ids_v2": probability_ids,
             "metrics_by_engine_on_common_verdict_sample": per_engine,
-            "probability_metrics_v2_v3_on_common_probability_sample": per_probability_engine,
+            "probability_metrics_v2_on_common_probability_sample": per_probability_engine,
         }
     # Segment analysis: all-segment metrics are descriptive; paired metrics
     # require every engine to have an eligible categorical prediction.
@@ -550,10 +544,9 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             "V1 and V1.1 are categorical frequency/threshold systems, not calibrated probability forecasts.",
             "V1.1 future records without a stored pre-match snapshot are counted but excluded from historical backtest rows.",
             "Only records with a verified pre-kickoff snapshot, valid final score, and finished evaluation status enter accuracy metrics.",
-            "V2/V3 Brier and Log Loss use probability_yes only; prediction_probability is intentionally ignored.",
-            "V3 bootstrap and live contextual records are separated by source_type.",
+            "V2 Brier and Log Loss use probability_yes only; prediction_probability is intentionally ignored.",
             "Competition, season and month metrics are descriptive; paired metrics use identical match IDs within each segment.",
-            "Confidence bands are calculated only from explicit numeric V2/V3 probabilities; V1/V1.1 do not expose calibrated probabilities.",
+            "Confidence bands are calculated only from explicit numeric V2 probabilities; V1/V1.1 do not expose calibrated probabilities.",
             "Engine version metadata reflects the archive schema/model metadata; it is not proof of calibration or causal performance improvement.",
         ],
     }

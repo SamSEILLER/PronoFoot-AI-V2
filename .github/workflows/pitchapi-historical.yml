@@ -85,8 +85,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".[dev]"
 
-      - name: Tester le calcul indépendant et son intégration V3
-        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_history_v3_poisson.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_backtest_lab.py tests/test_over_1_5_v1.py tests/test_over_1_5_v2.py tests/test_over_1_5_v2_1.py tests/test_over_1_5_v2_2.py tests/test_over_1_5_v2_3.py tests/test_over_under_model_v2.py tests/test_prediction_history_v2_poisson.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_over_2_5_v2_2.py tests/test_over_2_5_v2_3.py tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py tests/test_btts_v2_2.py tests/test_btts_v2_3.py tests/test_specialized_engine_history.py
+      - name: Tester les diagnostics indépendants et les flux V1/V2
+        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_backtest_lab.py tests/test_over_1_5_v1.py tests/test_over_1_5_v2.py tests/test_over_1_5_v2_1.py tests/test_over_1_5_v2_2.py tests/test_over_1_5_v2_3.py tests/test_over_under_model_v2.py tests/test_prediction_history_v2_poisson.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_over_2_5_v2_2.py tests/test_over_2_5_v2_3.py tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py tests/test_btts_v2_2.py tests/test_btts_v2_3.py tests/test_specialized_engine_history.py
 
       - name: Récupérer les matchs passés et futurs
         env:
@@ -197,13 +197,10 @@ jobs:
       - name: Calculer les diagnostics équipes dans leur module indépendant
         run: python -m pronofoot.team_diagnostics
 
-      - name: Maintenir l'archive permanente V3 Poisson (snapshots et évaluations)
-        run: python -m pronofoot.prediction_history_v3_poisson
-
       - name: Vérifier la syntaxe des modules Python
         run: python -m compileall -q src/pronofoot
 
-      - name: Générer la source unique des résultats V1/V2/V3
+      - name: Générer la source unique des résultats V1/V2
         run: python -m pronofoot.prediction_engine_results
 
       - name: Générer le moteur V1.1 indépendant avec seuils par marché
@@ -226,7 +223,6 @@ jobs:
           python -m json.tool data/processed/goal-predictions.json > /dev/null
           python -m json.tool data/processed/over-under-v2-predictions.json > /dev/null
           python -m json.tool data/processed/prediction-history-v2-poisson.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v3-poisson.json > /dev/null
           python -m json.tool data/processed/team-diagnostics.json > /dev/null
           python -m json.tool data/processed/prediction-engine-results.json > /dev/null
           python -m json.tool data/processed/prediction-engine-v1-1.json > /dev/null
@@ -238,51 +234,12 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
           now = datetime.now(timezone.utc)
-          v3_archive = json.loads(Path("data/processed/prediction-history-v3-poisson.json").read_text(encoding="utf-8"))
-          v3_records = v3_archive.get("records", [])
           diagnostics_payload = json.loads(Path("data/processed/team-diagnostics.json").read_text(encoding="utf-8"))
           diagnostics_by_match = diagnostics_payload.get("matches", {})
           if not isinstance(diagnostics_by_match, dict):
               raise SystemExit("Fichier de diagnostics indépendant invalide.")
           if any(len(item.get("teams", [])) != 2 for item in diagnostics_by_match.values()):
               raise SystemExit("Fichier de diagnostics indépendant : nombre d'équipes invalide.")
-          if any(
-              r.get("source_type") != "bootstrap_from_v2_initial_history"
-              and (r.get("context_adjustments_archived") is not True or r.get("probability_stage") != "final_after_context_adjustments")
-              for r in v3_records
-          ):
-              raise SystemExit("Archive V3: snapshot live sans ajustements contextuels finaux.")
-          if any(
-              r.get("source_type") == "bootstrap_from_v2_initial_history"
-              and (r.get("context_adjustments_archived") is not False or r.get("probability_stage") != "bootstrap_v2_base_not_context_adjusted")
-              for r in v3_records
-          ):
-              raise SystemExit("Archive V3: provenance du bootstrap initial invalide.")
-          for record in v3_records:
-              shared = diagnostics_by_match.get(str(record.get("match_id")))
-              if shared and record.get("source_type") != "bootstrap_from_v2_initial_history":
-                  if record.get("team_diagnostics") != shared.get("teams"):
-                      raise SystemExit("V3 archive et fichier indépendant divergent pour {}.".format(record.get("match_id")))
-              for market, prediction in record.get("prediction", {}).items():
-                  yes, no = prediction.get("probability_yes"), prediction.get("probability_no")
-                  if not isinstance(yes, (int, float)) or not isinstance(no, (int, float)) or round(yes + no, 2) != 100:
-                      raise SystemExit("Archive V3: probabilités invalides {} {}.".format(record.get("match_id"), market))
-          print("Archive V3 contextuelle validée: {} snapshots.".format(len(v3_records)))
-          # V3 must archive its own J-1 upcoming fixtures from goal-predictions,
-          # independently of the V2 archive and V2 prediction output.
-          goal_source = json.loads(Path("data/processed/goal-predictions.json").read_text(encoding="utf-8"))
-          goal_matches = goal_source.get("matches", {})
-          v3_expected_ids = {
-              str(mid) for mid, item in goal_matches.items()
-              if isinstance(item, dict)
-              and isinstance(item.get("kickoff_utc"), str)
-              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
-              and (datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")).date() - now.date()).days == 1
-              and (item.get("expected_goals") or {}).get("status") == "estimated"
-          }
-          v3_archive_ids = {str(record.get("match_id")) for record in v3_records}
-          if v3_expected_ids - v3_archive_ids:
-              raise SystemExit("Archive V3 J-1 incomplète: {} snapshots autonomes manquants.".format(len(v3_expected_ids - v3_archive_ids)))
           archive = json.loads(Path("data/processed/prediction-history-v2-poisson.json").read_text(encoding="utf-8"))
           records = archive.get("records", [])
           source = json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8"))
@@ -315,10 +272,10 @@ jobs:
               raise SystemExit("Source unifiée vide ou match_id dupliqués.")
           for item in matches:
               engines = item.get("engines", {})
-              for engine in ("v1", "v2", "v3"):
+              for engine in ("v1", "v2"):
                   if engine not in engines:
                       raise SystemExit(f"Source unifiée: moteur {engine} absent pour {item.get('match_id')}.")
-              for engine in ("v2", "v3"):
+              for engine in ("v2",)
                   for market, values in (engines[engine].get("prediction") or {}).items():
                       yes, no = values.get("probability_yes"), values.get("probability_no")
                       if yes is not None and no is not None and round(float(yes) + float(no), 2) != 100:
@@ -385,7 +342,7 @@ jobs:
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
-            git -C interface commit -m "data: publish unified V1 V2 V3 prediction results"
+            git -C interface commit -m "data: publish unified V1 V2 prediction results"
             git -C interface push origin HEAD:main
           fi
 
@@ -408,7 +365,6 @@ jobs:
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
           [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
           [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
-          [ ! -e data/processed/prediction-history-v3-poisson.json ] || git add -A -- data/processed/prediction-history-v3-poisson.json
           [ ! -e data/processed/prediction-engine-v1-1.json ] || git add -A -- data/processed/prediction-engine-v1-1.json
           [ ! -e data/processed/backtest/backtest-report.json ] || git add -A -- data/processed/backtest/backtest-report.json
           [ ! -e data/processed/backtest/backtest-matches.json ] || git add -A -- data/processed/backtest/backtest-matches.json
