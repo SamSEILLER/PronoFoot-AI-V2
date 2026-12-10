@@ -263,6 +263,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         )
         frequencies = build_historical_frequencies(feature, "over_2_5")
         market = predict_o25(expected, float(threshold))
+        # Centralize OUI/NON/NEUTRE semantics for every V2 market.
         market = apply_frequency_selection(market, frequencies, float(threshold), "over_2_5")
         predictions[key] = {
             "match_id": key,
