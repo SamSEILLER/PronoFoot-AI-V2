@@ -1,21 +1,7 @@
 name: Recalcul O15 V2.1 et V2.2
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/pronofoot/over_1_5_v2.py'
-      - 'src/pronofoot/selection_rules.py'
-      - 'src/pronofoot/over_1_5_v2_1.py'
-      - 'src/pronofoot/over_1_5_v2_2.py'
-      - 'config/o15-v2-1.json'
-      - 'config/o15-v2-2.json'
-      - 'tests/test_over_1_5_v2_1.py'
-      - 'tests/test_over_1_5_v2_2.py'
-      - 'data/processed/o15-v2-predictions.json'
-      - 'data/processed/team-diagnostics.json'
-      - '.github/workflows/recalculate-o15-v2-adjustments.yml'
+  workflow_call:
 
 # Vérification stricte : OUI au seuil du marché, NON uniquement si P(NON) > 70 %, sinon NEUTRE.
 permissions:
