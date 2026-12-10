@@ -1,4 +1,4 @@
-"""Snapshots immuables créés la veille des matchs pour trois expérimentations de buts."""
+"""Snapshots J-1 à fréquences figées ; verdicts V1 recalculés selon les seuils en vigueur."""
 from __future__ import annotations
 
 import json
@@ -10,7 +10,8 @@ from .status import ROOT
 
 ARCHIVE_PATH = Path("data/processed/prediction-history.json")
 MIN_SAMPLE = 2
-THRESHOLD_V1 = 80
+THRESHOLD_V1 = 75
+NO_THRESHOLD_V1 = 50
 FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 MARKETS = {
     "over_1_5": lambda hs, aws: hs + aws >= 2,
@@ -29,10 +30,12 @@ def _dt(value: Any) -> datetime | None:
         return None
 
 
-def _status(home_pct: float | None, away_pct: float | None, home_n: int, away_n: int, threshold: int = THRESHOLD_V1) -> str:
+def _status(home_pct: float | None, away_pct: float | None, home_n: int, away_n: int,
+            threshold: int = THRESHOLD_V1, no_threshold: int = NO_THRESHOLD_V1) -> str:
     if home_pct is None or away_pct is None or min(home_n, away_n) < MIN_SAMPLE:
         return "unavailable"
-    return "yes" if home_pct >= threshold and away_pct >= threshold else "neutral"
+    mean = (float(home_pct) + float(away_pct)) / 2
+    return "yes" if mean >= threshold else "no" if mean < no_threshold else "neutral"
 
 def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
           season: str, predicate: Any) -> dict[str, Any]:
@@ -70,7 +73,9 @@ def _market_snapshot(rows: list[dict[str, Any]], home_id: str, away_id: str,
     home = _rate(rows, home_id, kickoff, season, predicate)
     away = _rate(rows, away_id, kickoff, season, predicate)
     status = _status(home["percentage"], away["percentage"], home["matches"], away["matches"])
-    return {"status": status, "threshold": THRESHOLD_V1,
+    return {"status": status, "threshold": THRESHOLD_V1, "no_threshold": NO_THRESHOLD_V1,
+            "combined_mean_pct": round((home["percentage"] + away["percentage"]) / 2, 2)
+                if home["percentage"] is not None and away["percentage"] is not None else None,
             "home_frequency": home, "away_frequency": away}
 
 
@@ -137,6 +142,11 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
             market["status"] = _status(home.get("percentage"), away.get("percentage"),
                                        int(home.get("matches") or 0), int(away.get("matches") or 0))
             market["threshold"] = THRESHOLD_V1
+            market["no_threshold"] = NO_THRESHOLD_V1
+            market["combined_mean_pct"] = (
+                round((float(home["percentage"]) + float(away["percentage"])) / 2, 2)
+                if home.get("percentage") is not None and away.get("percentage") is not None else None
+            )
             market.pop("tier", None)
             market.pop("tier_label", None)
             for obsolete in ("pick", "probability", "pick_threshold"):
@@ -163,7 +173,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux fréquences atteignent 80 %, sinon NEUTRE; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
+              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si la moyenne atteint 75 %, NON si elle est strictement inférieure à 50 %, sinon NEUTRE ; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

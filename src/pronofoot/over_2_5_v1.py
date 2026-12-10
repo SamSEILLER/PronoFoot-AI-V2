@@ -14,21 +14,24 @@ DEFAULT_CONFIG = {
     "engine": "O25 V1",
     "market": "over_2_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 2},
 }
 
 
-def _selection_config(config: dict[str, Any]) -> tuple[float, int]:
+def _selection_config(config: dict[str, Any]) -> tuple[float, float, int]:
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_frequency_pct", 80)
-    minimum = selection.get("minimum_matches_per_team", 5)
+    threshold = selection.get("minimum_frequency_pct", 75)
+    no_threshold = selection.get("no_threshold_pct", 50)
+    minimum = selection.get("minimum_matches_per_team", 2)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
         raise ValueError("selection.minimum_frequency_pct doit être compris entre 0 et 100.")
+    if isinstance(no_threshold, bool) or not isinstance(no_threshold, (int, float)) or not 0 <= no_threshold < threshold:
+        raise ValueError("selection.no_threshold_pct doit être compris entre 0 et le seuil OUI (exclu).")
     if isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1:
         raise ValueError("selection.minimum_matches_per_team doit être un entier positif.")
-    return float(threshold), minimum
+    return float(threshold), float(no_threshold), minimum
 
 
 def _side_frequency(
@@ -69,13 +72,14 @@ def build_o25_predictions(
 ) -> dict[str, Any]:
     """Build O25 candidates from earlier same-competition/season home and away frequencies."""
     settings = config if isinstance(config, dict) else DEFAULT_CONFIG
-    threshold, minimum = _selection_config(settings)
+    threshold, no_threshold, minimum = _selection_config(settings)
     source_matches = goal_predictions.get("matches", {})
     if not isinstance(source_matches, dict):
         source_matches = {}
     output: dict[str, dict[str, Any]] = {}
     quality = {"fixtures_received": len(source_matches), "fixtures_evaluated": 0,
                "selection_candidates": 0, "below_threshold": 0,
+               "selection_no_verdicts": 0, "selection_neutral_verdicts": 0,
                "insufficient_history": 0, "invalid_fixtures": 0}
     for match_id, fixture in source_matches.items():
         if not isinstance(fixture, dict):
@@ -99,19 +103,26 @@ def build_o25_predictions(
             reason = "Historique domicile ou extérieur insuffisant dans cette compétition et cette saison."
             selection_rule = "insufficient_history"
             quality["insufficient_history"] += 1
-        elif home_pct >= threshold and away_pct >= threshold:
+        elif combined >= threshold:
             status = "candidate"
-            reason = "Les deux fréquences historiques atteignent le seuil du marché."
-            selection_rule = "both_sides_at_threshold"
+            reason = f"La moyenne des deux fréquences historiques atteint le seuil OUI de {threshold:g} %."
+            selection_rule = "combined_mean_gte_threshold"
             quality["selection_candidates"] += 1
+        elif combined < no_threshold:
+            status = "below_threshold"
+            reason = f"La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de {no_threshold:g} %."
+            selection_rule = "combined_mean_lt_no_threshold"
+            quality["below_threshold"] += 1
+            quality["selection_no_verdicts"] += 1
         else:
             status = "below_threshold"
-            reason = "Les deux fréquences n'atteignent pas le seuil de 80 %."
-            selection_rule = "threshold_not_met"
+            reason = f"La moyenne est comprise entre {no_threshold:g} % inclus et {threshold:g} % exclu : NEUTRE."
+            selection_rule = "combined_mean_between_thresholds_neutral"
             quality["below_threshold"] += 1
+            quality["selection_neutral_verdicts"] += 1
         selection_verdict = None
         if status != "insufficient_history":
-            selection_verdict = "yes" if home_pct >= threshold and away_pct >= threshold else "neutral"
+            selection_verdict = "yes" if combined >= threshold else "no" if combined < no_threshold else "neutral"
         quality["fixtures_evaluated"] += 1
         output[str(match_id)] = {
             "match_id": str(fixture.get("match_id") or match_id),
@@ -121,7 +132,8 @@ def build_o25_predictions(
             "market": "over_2_5",
             "historical_frequency": {"home_team_home": home, "away_team_away": away,
                                      "combined_mean_pct": combined},
-            "selection_threshold_pct": threshold, "minimum_matches_per_side": minimum,
+            "selection_threshold_pct": threshold, "selection_no_threshold_pct": no_threshold,
+            "minimum_matches_per_side": minimum,
             "selection_status": status, "selection_verdict": selection_verdict, "selection_reason": reason,
             "selection_rule": selection_rule,
             "metric_type": "historical_frequency_not_prediction_probability",
@@ -136,12 +148,16 @@ def build_o25_predictions(
         "market": "over_2_5",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
-        "selection_parameters": {"minimum_frequency_pct": threshold,
-                                 "minimum_matches_per_team": minimum,
-                                 "maximum_matches_per_team": 10,
-                                 "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
-                                 "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "no_rule": "no_non_verdict; neutral_if_yes_not_validated"},
+        "selection_parameters": {
+            "minimum_frequency_pct": threshold,
+            "no_threshold_pct": no_threshold,
+            "minimum_matches_per_team": minimum,
+            "maximum_matches_per_team": 10,
+            "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
+            "standard_rule": "combined_mean_gte_threshold",
+            "no_rule": "combined_mean_strictly_lt_no_threshold",
+            "neutral_rule": "combined_mean_gte_no_threshold_and_lt_threshold",
+        },
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }

@@ -4,27 +4,30 @@
   "market": "team_to_score",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "selection": {
-    "minimum_frequency_pct": 80,
-    "minimum_matches_per_team": 2
+    "minimum_frequency_pct": 75,
+    "minimum_matches_per_team": 2,
+    "no_threshold_pct": 50
   },
   "method": {
     "market_definition": "team_to_score: the team being evaluated scores at least one goal, regardless of opponent scoring",
     "home_team_sample": "up to the 10 most recent prior finished home matches in the same competition and season; count the home team when it scores at least one goal",
     "away_team_sample": "up to the 10 most recent prior finished away matches in the same competition and season; count the away team when it scores at least one goal",
-    "aggregation": "simple arithmetic mean of the two venue-specific team-scoring frequencies (display only; not sufficient alone for selection)",
-    "standard_selection_rule": "both venue-specific frequencies must be >= 80%",
+    "aggregation": "simple arithmetic mean of the two venue-specific team-scoring frequencies",
+    "standard_selection_rule": "combined arithmetic mean of home and away frequencies >= 75%",
     "exception_selection_rule": "none",
     "chronology": "strictly earlier kickoff; matches at the same kickoff are excluded",
     "maximum_sample": "10 most recent admissible matches per side, ordered by kickoff descending",
     "minimum_sample": "at least 2 matches on each side; use fewer than 10 if fewer are available",
-    "no_rule": "none; if OUI is not validated, verdict is NEUTRAL"
+    "no_rule": "NON if combined mean < 50%; otherwise NEUTRE when OUI is not validated",
+    "no_selection_rule": "combined arithmetic mean of home and away frequencies < 50% (strict)",
+    "neutral_selection_rule": "combined arithmetic mean >= 50% and < 75%"
   },
   "notes": [
-    "OUI requires both venue-specific frequencies to be at least 80%.",
-    "No OUI exception is applied.",
-    "If OUI is not validated, verdict is NEUTRAL; no NON verdict is produced.",
-    "80% is a historical-frequency selection threshold, not a predicted or calibrated match probability.",
-    "No Poisson model, expected-goals lambda, fair odds or value calculation is used.",
-    "Règle V1 uniformisée le 10 décembre 2026 : OUI si les deux fréquences atteignent au moins 80 %, sans exception ; sinon NEUTRE, sans verdict NON."
+    "OUI if the arithmetic mean of the two venue-specific historical frequencies is >= 75%.",
+    "NON if that mean is strictly < 50%.",
+    "NEUTRE if the mean is >= 50% and < 75%.",
+    "No OUI exceptions; at least 2 admissible historical matches are required for each side.",
+    "Thresholds apply to historical frequencies, not predicted or calibrated match probabilities.",
+    "No Poisson model, expected-goals lambda, fair odds or value calculation is used."
   ]
 }

@@ -41,16 +41,22 @@ def _enrich_v1(markets: Any) -> Any:
     for market in markets.values():
         if not isinstance(market, dict):
             continue
-        for side in ("home_frequency", "away_frequency"):
-            frequency = market.get(side)
-            if not isinstance(frequency, dict):
-                continue
-            matches = int(frequency.get("matches") or 0)
-            percentage = frequency.get("percentage")
+        home, away = market.get("home_frequency"), market.get("away_frequency")
+        if not isinstance(home, dict) or not isinstance(away, dict):
+            continue
+        home_n, away_n = int(home.get("matches") or 0), int(away.get("matches") or 0)
+        home_pct, away_pct = home.get("percentage"), away.get("percentage")
+        for frequency, count, percentage in ((home, home_n, home_pct), (away, away_n, away_pct)):
             frequency["status"] = (
-                "unavailable" if matches < v1.MIN_SAMPLE or percentage is None
-                else "yes" if float(percentage) >= v1.THRESHOLD_V1 else "no"
+                "available" if count >= v1.MIN_SAMPLE and percentage is not None else "unavailable"
             )
+        market["combined_mean_pct"] = (
+            round((float(home_pct) + float(away_pct)) / 2, 2)
+            if home_pct is not None and away_pct is not None else None
+        )
+        market["threshold"] = v1.THRESHOLD_V1
+        market["no_threshold"] = v1.NO_THRESHOLD_V1
+        market["status"] = v1._status(home_pct, away_pct, home_n, away_n)
     return markets
 def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list[dict]],
                             current: datetime) -> int:
@@ -80,6 +86,13 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
             if not isinstance(record.get("actual"), dict) or not record.get("actual"):
                 record["actual"] = {"home_score": home_score, "away_score": away_score}
             engines = record.setdefault("engines", {})
+            existing_v1 = engines.get("v1")
+            if isinstance(existing_v1, dict) and isinstance(existing_v1.get("prediction"), dict):
+                existing_v1["prediction"] = _enrich_v1(existing_v1["prediction"])
+                existing_v1["calculation_status"] = _prediction_status(existing_v1["prediction"], "v1")
+                existing_v1["threshold"] = v1.THRESHOLD_V1
+                existing_v1["no_threshold"] = v1.NO_THRESHOLD_V1
+                continue
             if "v1" in engines:
                 continue
             markets = {
@@ -155,7 +168,8 @@ def _historical_records(base: Path) -> dict[str, dict]:
                 "snapshot_at_utc": record.get("snapshot_at_utc"),
                 "snapshot_stage": record.get("snapshot_stage"),
                 "model": record.get("model"),
-                "threshold": record.get("threshold", v1.THRESHOLD_V1),
+                "threshold": v1.THRESHOLD_V1,
+                "no_threshold": v1.NO_THRESHOLD_V1,
                 "thresholds": record.get("thresholds", {}),
                 "calibration_status": record.get("calibration_status", "descriptive_not_probability" if engine == "v1" else "not_calibrated"),
             }
@@ -266,7 +280,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
         "engines": {
-            "v1": {"name": "Fréquences historiques", "threshold": 80, "minimum_sample_per_team": 2,
+            "v1": {"name": "Fréquences historiques", "threshold": 75, "no_threshold": 50, "minimum_sample_per_team": 2,
                    "calibration_status": "descriptive_not_probability"},
             "v2": {"name": "Poisson indépendant", "threshold": 70, "calibration_status": "not_calibrated"},
         },

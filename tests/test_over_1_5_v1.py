@@ -129,10 +129,34 @@ def test_o15_requires_both_sides_at_standard_threshold():
 
 
 
-def test_o15_no_exception_and_no_non_verdict():
+def test_o15_uses_mean_thresholds_and_non_verdict():
     rows=_history()
     result=build_o15_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
     assert result["matches"]["future"]["selection_verdict"]=="yes"
     for row in rows: row["home_score"],row["away_score"]=0,0
     result=build_o15_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
-    assert result["matches"]["future"]["selection_verdict"]=="neutral"
+    assert result["matches"]["future"]["selection_verdict"]=="no"
+
+
+
+def test_o15_mean_exactly_50_is_neutral():
+    rows = _history()
+    for row in rows:
+        if row["home_team_id"] == "H":
+            row["home_score"], row["away_score"] = 0, 0
+        else:
+            row["home_score"], row["away_score"] = 0, 2
+    result = build_o15_predictions(_fixture(), rows,
+        {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
+    row = result["matches"]["future"]
+    assert row["historical_frequency"]["combined_mean_pct"] == 50
+    assert row["selection_verdict"] == "neutral"
+
+
+def test_o15_mean_below_50_is_non():
+    rows = _history()
+    for row in rows:
+        row["home_score"], row["away_score"] = 0, 0
+    result = build_o15_predictions(_fixture(), rows,
+        {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
+    assert result["matches"]["future"]["selection_verdict"] == "no"
