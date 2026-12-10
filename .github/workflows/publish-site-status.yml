@@ -219,7 +219,7 @@ jobs:
                         and int(away.get("matches_count") or 0) >= minimum
                         and isinstance(h, (int, float)) and isinstance(a, (int, float)))
               expected = ("candidate" if mean >= 75 else "below_threshold") if enough else "insufficient_history"
-              verdict = ("yes" if mean >= 80 else "no" if mean < 50 else "neutral") if enough else None
+              verdict = ("yes" if mean >= 75 else "no" if mean < 50 else "neutral") if enough else None
               if (item.get("selection_threshold_pct") != 75
                       or item.get("selection_no_threshold_pct") != 50
                       or item.get("selection_status") != expected
