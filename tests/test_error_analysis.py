@@ -118,3 +118,24 @@ def test_v1_1_frequency_archive_is_analyzed_without_probability(tmp_path):
     stats = results["summary_by_market_engine"]["o25"]["v1_1"]
     assert stats["false_negatives"] == 1
     assert stats["calibration"]["sample_size"] == 0
+
+def test_obsolete_v3_snapshots_are_excluded(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {"records": [_record(engine="v3_3", forecast="yes", actual=False)]}
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    history, results = build_analysis(tmp_path)
+    assert history["records"] == []
+    assert results["global"]["snapshots"] == 0
+
+
+def test_v1_1_rows_without_a_pre_match_snapshot_are_ignored(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {"matches": [{
+        "match_id": "no-snapshot", "kickoff_utc": "2026-12-01T12:00:00Z",
+        "engines": {"v1_1": {"prediction": {"over_2_5": {"status": "no"}}}},
+        "actual": {"home_score": 0, "away_score": 0}
+    }]}
+    (tmp_path / "data/processed/prediction-engine-v1-1.json").write_text(__import__("json").dumps(archive))
+    history, results = build_analysis(tmp_path)
+    assert history["records"] == []
+    assert results["global"]["snapshots"] == 0
