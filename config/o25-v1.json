@@ -4,7 +4,7 @@
   "market": "over_2_5",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "selection": {
-    "minimum_frequency_pct": 75,
+    "minimum_frequency_pct": 80,
     "minimum_matches_per_team": 2,
     "no_threshold_pct": 50
   },
@@ -13,19 +13,19 @@
     "home_team_sample": "up to the 10 most recent prior finished home matches in the same competition and season",
     "away_team_sample": "up to the 10 most recent prior finished away matches in the same competition and season",
     "aggregation": "simple arithmetic mean of the two venue-specific Over 2.5 frequencies",
-    "standard_selection_rule": "combined arithmetic mean of home and away frequencies >= 75%",
+    "standard_selection_rule": "combined arithmetic mean of home and away frequencies >= 80%",
     "exception_selection_rule": "none",
     "chronology": "strictly earlier kickoff; matches at the same kickoff are excluded",
     "maximum_sample": "10 most recent admissible matches per team in its relevant venue context",
     "minimum_sample": "at least 2 matches on each side",
     "no_rule": "NON if combined mean < 50%; otherwise NEUTRE when OUI is not validated",
     "no_selection_rule": "combined arithmetic mean of home and away frequencies < 50% (strict)",
-    "neutral_selection_rule": "combined arithmetic mean >= 50% and < 75%"
+    "neutral_selection_rule": "combined arithmetic mean >= 50% and < 80%"
   },
   "notes": [
-    "OUI if the arithmetic mean of the two venue-specific historical frequencies is >= 75%.",
+    "OUI if the arithmetic mean of the two venue-specific historical frequencies is >= 80%.",
     "NON if that mean is strictly < 50%.",
-    "NEUTRE if the mean is >= 50% and < 75%.",
+    "NEUTRE if the mean is >= 50% and < 80%.",
     "No OUI exceptions; at least 2 admissible historical matches are required for each side.",
     "Thresholds apply to historical frequencies, not predicted or calibrated match probabilities.",
     "No Poisson model, expected-goals lambda, fair odds or value calculation is used."
