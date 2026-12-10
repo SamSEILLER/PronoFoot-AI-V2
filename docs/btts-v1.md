@@ -24,10 +24,8 @@ La moyenne arithmétique des deux fréquences est conservée à titre informatif
 ## Règle de sélection
 
 - Marché technique : `team_to_score` (équipe évaluée marque au moins un but).
-- Seuil initial : **70 %**, indépendant des seuils O15 et O25.
-- Règle normale : les deux fréquences (recevant à domicile et visiteur à l'extérieur) doivent atteindre au moins 70 %.
-- Exception : si l'une dépasse strictement 90 %, l'autre doit être au moins égale à 60 %.
-- Une fréquence égale à 90 % ne déclenche pas l'exception.
+- Seuil OUI : **80 %** pour les deux équipes.
+- Aucune exception OUI.
 **Minimum : 2 matchs par équipe ; maximum : 10 matchs par équipe.**
 
 ## Périmètre et chronologie
@@ -55,4 +53,4 @@ Aucune cote n'est requise ni calculée. Les critères météo, repos, absences e
 
 ## Verdict OUI / NEUTRE / NON
 
-Les règles OUI existantes sont conservées : les deux fréquences ≥70 %, ou exception stricte avec une fréquence >90 % et l'autre ≥60 %. Le NON n'a aucune exception : les deux fréquences doivent être ≤30 % (règle NON indépendante du seuil OUI). Si le OUI n'est pas validé et que les deux fréquences ne sont pas ≤30 %, le verdict est NEUTRE. Historique insuffisant reste indisponible. La moyenne combinée n'est jamais utilisée pour décider.
+Le OUI est validé uniquement si les deux fréquences atteignent au moins 80 %. Aucune exception OUI. Aucun verdict NON n'est produit : si le OUI n'est pas validé, le verdict est NEUTRE. Un historique insuffisant reste indisponible. La moyenne combinée n'est jamais utilisée pour décider.
