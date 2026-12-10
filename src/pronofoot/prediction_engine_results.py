@@ -266,7 +266,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
         "engines": {
-            "v1": {"name": "Fréquences historiques", "threshold": 70, "minimum_sample_per_team": 2,
+            "v1": {"name": "Fréquences historiques", "threshold": 80, "minimum_sample_per_team": 2,
                    "calibration_status": "descriptive_not_probability"},
             "v2": {"name": "Poisson indépendant", "threshold": 70, "calibration_status": "not_calibrated"},
         },
