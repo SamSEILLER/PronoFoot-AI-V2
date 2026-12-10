@@ -107,4 +107,4 @@ Consulter la [feuille de route d'amélioration des prédictions](docs/roadmap-am
 
 ## Règles de décision NON
 
-Les seuils communs des verdicts NON pour les moteurs V1/V1.1 et V2/V2.x sont documentés dans [docs/regles-selection-non.md](docs/regles-selection-non.md).
+Les règles de sélection V1 et les règles NON des moteurs V2/V2.x sont documentées dans [docs/regles-selection-non.md](docs/regles-selection-non.md).
