@@ -6,6 +6,10 @@ Le module `pronofoot.error_analysis` analyse les snapshots pré-match immuables 
 
 Les moteurs spécialisés V1, V2, V2.1, V2.2 et V2.3 sont séparés par marché et version. Le moteur V1.1, archivé dans `prediction-engine-v1-1.json`, est intégré séparément sans lui attribuer de probabilité. L'archive Poisson V2 est également lue ; ses matchs ne contribuent aux performances qu'une fois un score final disponible.
 
+## Configuration
+
+`config/error-analysis.json` fixe le seuil minimal d'effectif pour l'interprétation descriptive, l'effectif minimal d'une tranche de calibration et l'inclusion de l'archive Poisson. Ces paramètres ne modifient jamais les seuils de sélection des pronostics.
+
 ## Fichiers produits
 
 - `data/processed/error-analysis-history.json` : détail normalisé des snapshots, résultats et erreurs.
