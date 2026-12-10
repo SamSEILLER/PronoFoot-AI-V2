@@ -180,7 +180,7 @@ def build_o15_predictions(
         else:
             status = "below_threshold"
             reason = "Les deux fréquences n'atteignent pas le seuil de 80 %."
-            selection_rule = "threshold_and_exception_not_met"
+            selection_rule = "threshold_not_met"
             quality["below_threshold"] += 1
         selection_verdict = None
         if status != "insufficient_history":
