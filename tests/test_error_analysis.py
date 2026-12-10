@@ -153,3 +153,15 @@ def test_config_controls_sample_assessment_and_poisson_inclusion(tmp_path):
     assert stats["sample_assessment"] == "exploratory_small_sample"
     assert results["quality"]["poisson_archive_included"] is False
     assert results["quality"]["minimum_sample_for_interpretation"] == 3
+
+def test_recurring_false_positive_rate_generates_review_alert(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    records = []
+    for index in range(30):
+        records.append(_record(forecast="yes", actual=index >= 10, match=f"fp-{index}"))
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps({"records": records}))
+    _, results = build_analysis(tmp_path)
+    alerts = [a for a in results["alerts"] if a["code"] == "FALSE_POSITIVE_CONCENTRATION"]
+    assert alerts
+    assert alerts[0]["market"] == "o25"
+    assert alerts[0]["engine"] == "v2"
