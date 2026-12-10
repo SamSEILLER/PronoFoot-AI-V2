@@ -1,16 +1,14 @@
-# Règles de sélection NON — référence commune
+# Règles de décision NON — moteurs V2 et variantes V2.x
 
-Version applicable à compter du 9 décembre 2026.
+Version applicable à compter du 10 décembre 2026.
 
-## Moteurs V1 et V1.1 — fréquences historiques
+## Moteurs V1 — fréquences historiques
 
-Pour chacun des marchés O1.5, O2.5 et BTTS :
-
-- **NON sans exception** si la fréquence historique de l'équipe à domicile dans son contexte domicile **et** celle de l'équipe visiteuse dans son contexte extérieur sont toutes deux **inférieures ou égales à 30 %**.
-- **Sinon NEUTRE si le OUI n'est pas validé.**
-- L'historique insuffisant reste indisponible ; il ne produit pas un NON.
-
-Cette règle remplace les anciens seuils NON de 20 %, 27 % et 35 %. Les seuils OUI et les exceptions OUI propres à chaque moteur restent inchangés.
+Pour O1.5, O2.5 et BTTS :
+- OUI uniquement si les deux fréquences historiques atteignent chacune 80 %.
+- Aucune exception OUI.
+- Aucun verdict NON : si le OUI n'est pas validé, le verdict est NEUTRE.
+- Un historique insuffisant reste indisponible.
 
 ## Moteurs V2 et toutes les variantes V2.x — probabilités
 
