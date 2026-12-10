@@ -36,7 +36,7 @@ Les matchs au même coup d'envoi ou postérieurs sont exclus. Seuls les matchs t
 
 ## Interprétation et limites
 
-Les valeurs sont des **fréquences historiques**, pas des probabilités prédictives. Le seuil de 70 % est un filtre de sélection et non une performance démontrée. Le moteur ne calcule ni probabilité calibrée, ni cote juste, ni value. Aucun modèle de Poisson n'est utilisé.
+Les valeurs sont des **fréquences historiques**, pas des probabilités prédictives. Le seuil de 80 % est un filtre de sélection et non une performance démontrée. Le moteur ne calcule ni probabilité calibrée, ni cote juste, ni value. Aucun modèle de Poisson n'est utilisé.
 
 ## Données et exécution
 
