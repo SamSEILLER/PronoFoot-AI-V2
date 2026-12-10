@@ -13,6 +13,7 @@ from typing import Any
 
 ARCHIVE = Path("data/processed/specialized-engine-history.json")
 POISSON_ARCHIVE = Path("data/processed/prediction-history-v2-poisson.json")
+CONFIG = Path("config/error-analysis.json")
 V11_ARCHIVE = Path("data/processed/prediction-engine-v1-1.json")
 HISTORY_OUTPUT = Path("data/processed/error-analysis-history.json")
 RESULTS_OUTPUT = Path("data/processed/error-analysis-results.json")
@@ -217,7 +218,7 @@ def _rate(numerator: int, denominator: int) -> float | None:
     return round(100 * numerator / denominator, 2) if denominator else None
 
 
-def _calibration(rows: list[dict]) -> dict:
+def _calibration(rows: list[dict], minimum_bin_sample: int = 10) -> dict:
     eligible = [r for r in rows if r.get("snapshot_valid") and r.get("actual_yes") is not None
                 and _number(r.get("probability_yes")) is not None]
     bins = []
@@ -230,7 +231,8 @@ def _calibration(rows: list[dict]) -> dict:
         bins.append({"range": f"{int(low)}-{min(100, int(high))}%", "count": len(subset),
                      "mean_probability_yes": round(mean_probability, 2),
                      "observed_yes_pct": round(observed, 2),
-                     "gap_points": round(mean_probability - observed, 2)})
+                     "gap_points": round(mean_probability - observed, 2),
+                     "sample_assessment": "sufficient_for_descriptive_bin" if len(subset) >= minimum_bin_sample else "small_sample"})
     if not eligible:
         return {"sample_size": 0, "brier_score": None, "log_loss": None, "bins": []}
     brier = []
@@ -244,7 +246,7 @@ def _calibration(rows: list[dict]) -> dict:
             "log_loss": round(sum(logloss) / len(logloss), 5), "bins": bins}
 
 
-def _summarize(rows: list[dict]) -> dict:
+def _summarize(rows: list[dict], minimum_bin_sample: int = 10, minimum_interpretation_sample: int = 30) -> dict:
     evaluated = [r for r in rows if r.get("snapshot_valid") and r.get("actual_yes") is not None]
     decided = [r for r in evaluated if r.get("forecast") in {"yes", "no"}]
     neutral = sum(r.get("forecast") == "neutral" for r in evaluated)
@@ -260,7 +262,8 @@ def _summarize(rows: list[dict]) -> dict:
         "false_positives": fp, "false_negatives": fn,
         "false_positive_rate_among_yes": _rate(fp, sum(r.get("forecast") == "yes" for r in evaluated)),
         "false_negative_rate_among_no": _rate(fn, sum(r.get("forecast") == "no" for r in evaluated)),
-        "calibration": _calibration(rows),
+        "sample_assessment": "descriptive_sample" if len(decided) >= minimum_interpretation_sample else "exploratory_small_sample",
+        "calibration": _calibration(rows, minimum_bin_sample),
     }
 
 
@@ -310,10 +313,14 @@ def _paired_comparisons(rows: list[dict]) -> dict:
 def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple[dict, dict]:
     base = Path(root)
     current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    config = _read(base / CONFIG, {})
+    minimum_interpretation_sample = max(1, int(config.get("minimum_sample_for_interpretation", 30))) if isinstance(config, dict) else 30
+    minimum_bin_sample = max(1, int(config.get("minimum_calibration_bin_sample", 10))) if isinstance(config, dict) else 10
+    include_poisson = config.get("include_poisson_archive", True) is not False if isinstance(config, dict) else True
     archive = _read(base / ARCHIVE, {})
-    poisson = _read(base / POISSON_ARCHIVE, {})
+    poisson = _read(base / POISSON_ARCHIVE, {}) if include_poisson else {}
     v11 = _read(base / V11_ARCHIVE, {})
-    rows = _specialized_rows(archive) + _v1_1_rows(v11) + _poisson_rows(poisson)
+    rows = _specialized_rows(archive) + _v1_1_rows(v11) + (_poisson_rows(poisson) if include_poisson else [])
     by_market_engine: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_market_engine[f"{row.get('market')}:{row.get('engine')}"].append(row)
@@ -324,7 +331,7 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
         for engine in ENGINE_ORDER + ("poisson_v2",):
             subset = by_market_engine.get(f"{market}:{engine}", [])
             if subset:
-                summary[market][engine] = _summarize(subset)
+                summary[market][engine] = _summarize(subset, minimum_bin_sample, minimum_interpretation_sample)
 
     errors = [r for r in rows if r.get("error_type")]
     errors.sort(key=lambda r: (str(r.get("kickoff_utc") or ""), str(r.get("market")), str(r.get("engine"))), reverse=True)
@@ -355,6 +362,9 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
         "evaluated": len(evaluated), "pending_or_without_result": len(valid_snapshots) - len(evaluated),
         "invalid_or_missing_snapshot_timestamp": len(rows) - len(valid_snapshots),
         "legacy_snapshots_without_criterion_payload": legacy_without_criteria,
+        "minimum_sample_for_interpretation": minimum_interpretation_sample,
+        "minimum_calibration_bin_sample": minimum_bin_sample,
+        "poisson_archive_included": include_poisson,
         "limitations": [
             "Les archives historiques ne sont pas réécrites : les critères absents restent non disponibles.",
             "Les regroupements par critère sont descriptifs et ne démontrent pas une causalité.",
