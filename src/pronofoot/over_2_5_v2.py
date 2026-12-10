@@ -176,9 +176,8 @@ def predict_o25(
         "probability_yes": percentage,
         "probability_no": round(100 - percentage, 2),
         "threshold_pct": float(minimum_probability_pct),
-        # Apply the shared V2 rule: OUI at the market threshold; otherwise
-        # NON only when P(NON) is strictly greater than 70%, else NEUTRE.
-        "selection": "OUI" if percentage >= minimum_probability_pct else "NON" if round(100 - percentage, 2) > 70.0 else "NEUTRE",
+        # Selection is finalized by apply_frequency_selection below.
+        "selection": "OUI" if percentage >= minimum_probability_pct else "NEUTRE",
         "calibration_status": "not_calibrated",
     }
 
