@@ -6,9 +6,9 @@ from pronofoot.prediction_history import _rate, _status, build_prediction_histor
 
 
 def test_binary_v1_threshold_and_minimum_sample():
-    assert _status(70, 70, 2, 2) == "yes"
-    assert _status(80, 70, 2, 10) == "yes"
-    assert _status(70, 69, 10, 10) == "neutral"
+    assert _status(80, 80, 2, 2) == "yes"
+    assert _status(80, 70, 2, 10) == "neutral"
+    assert _status(79, 80, 10, 10) == "neutral"
     assert _status(59, 59, 2, 2) == "neutral"
     assert _status(100, 100, 1, 10) == "unavailable"
 
@@ -109,13 +109,13 @@ def test_over_2_5_boundary(scores, expected_hit):
 
 
 def test_over_2_5_exact_80_percent_threshold_and_below():
-    assert _status(70, 70, 10, 10) == "yes"
+    assert _status(80, 80, 10, 10) == "yes"
     assert _status(70, 69, 10, 10) == "neutral"
     assert _status(69, 70, 10, 10) == "neutral"
 
 
 def test_over_2_5_requires_both_teams_and_minimum_sample():
-    assert _status(80, 70, 2, 2) == "yes"
+    assert _status(80, 80, 2, 2) == "yes"
     assert _status(80, 69, 2, 2) == "neutral"
     assert _status(100, 100, 1, 10) == "unavailable"
     assert _status(100, 100, 10, 1) == "unavailable"
@@ -158,8 +158,8 @@ def test_btts_historical_event_definition(scores, expected_btts):
 
 
 def test_btts_v1_uses_80_percent_threshold_and_minimum_two_matches():
-    assert _status(70, 70, 2, 2) == "yes"
-    assert _status(70, 69, 2, 2) == "neutral"
-    assert _status(69, 70, 2, 2) == "neutral"
+    assert _status(80, 80, 2, 2) == "yes"
+    assert _status(80, 79, 2, 2) == "neutral"
+    assert _status(79, 80, 2, 2) == "neutral"
     assert _status(100, 100, 1, 2) == "unavailable"
     assert _status(100, 100, 2, 1) == "unavailable"
