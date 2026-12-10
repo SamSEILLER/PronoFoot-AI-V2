@@ -1,4 +1,7 @@
-"""Moteur spécialisé O25 V1 — fréquences historiques pré-match, sans Poisson."""
+"""Moteur spécialisé O25 V1 — fréquences historiques pré-match, sans Poisson.
+
+Verdict : OUI si la moyenne atteint 75 %, NON si elle est strictement sous 50 %, sinon NEUTRE.
+"""
 from __future__ import annotations
 
 import json
