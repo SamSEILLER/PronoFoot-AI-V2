@@ -8,8 +8,8 @@ from pronofoot.prediction_history import _rate, _status, build_prediction_histor
 def test_binary_v1_threshold_and_minimum_sample():
     assert _status(70, 70, 2, 2) == "yes"
     assert _status(80, 70, 2, 10) == "yes"
-    assert _status(70, 69, 10, 10) == "no"
-    assert _status(59, 59, 2, 2) == "no"
+    assert _status(70, 69, 10, 10) == "neutral"
+    assert _status(59, 59, 2, 2) == "neutral"
     assert _status(100, 100, 1, 10) == "unavailable"
 
 
@@ -46,8 +46,8 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
     for market in ("over_1_5", "over_2_5", "btts"):
         prediction = record["prediction"][market]
-        assert prediction["status"] in ("yes", "no", "unavailable")
-        assert prediction["threshold"] == 70
+        assert prediction["status"] in ("yes", "neutral", "unavailable")
+        assert prediction["threshold"] == 80
         assert "tier" not in prediction
         assert "tier_label" not in prediction
         assert "pick" not in prediction
@@ -108,15 +108,15 @@ def test_over_2_5_boundary(scores, expected_hit):
     assert result["percentage"] == (100 if expected_hit else 0)
 
 
-def test_over_2_5_exact_70_percent_threshold_and_below():
+def test_over_2_5_exact_80_percent_threshold_and_below():
     assert _status(70, 70, 10, 10) == "yes"
-    assert _status(70, 69, 10, 10) == "no"
-    assert _status(69, 70, 10, 10) == "no"
+    assert _status(70, 69, 10, 10) == "neutral"
+    assert _status(69, 70, 10, 10) == "neutral"
 
 
 def test_over_2_5_requires_both_teams_and_minimum_sample():
     assert _status(80, 70, 2, 2) == "yes"
-    assert _status(80, 69, 2, 2) == "no"
+    assert _status(80, 69, 2, 2) == "neutral"
     assert _status(100, 100, 1, 10) == "unavailable"
     assert _status(100, 100, 10, 1) == "unavailable"
     assert _status(None, 100, 0, 10) == "unavailable"
@@ -157,9 +157,9 @@ def test_btts_historical_event_definition(scores, expected_btts):
     assert result["percentage"] == (100 if expected_btts else 0)
 
 
-def test_btts_v1_uses_70_percent_threshold_and_minimum_two_matches():
+def test_btts_v1_uses_80_percent_threshold_and_minimum_two_matches():
     assert _status(70, 70, 2, 2) == "yes"
-    assert _status(70, 69, 2, 2) == "no"
-    assert _status(69, 70, 2, 2) == "no"
+    assert _status(70, 69, 2, 2) == "neutral"
+    assert _status(69, 70, 2, 2) == "neutral"
     assert _status(100, 100, 1, 2) == "unavailable"
     assert _status(100, 100, 2, 1) == "unavailable"
