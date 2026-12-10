@@ -325,6 +325,10 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
     poisson = _read(base / POISSON_ARCHIVE, {}) if include_poisson else {}
     v11 = _read(base / V11_ARCHIVE, {})
     rows = _specialized_rows(archive) + _v1_1_rows(v11) + (_poisson_rows(poisson) if include_poisson else [])
+    legacy_without_criteria = sum(
+        not any(k in r for k in ("fatigue_adjustment_points", "team_dynamics", "weather", "weather_adjustment_points"))
+        for r in _specialized_rows(archive)
+    )
     by_market_engine: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_market_engine[f"{row.get('market')}:{row.get('engine')}"].append(row)
@@ -383,10 +387,6 @@ def build_analysis(root: Path | str = ".", now: datetime | None = None) -> tuple
 
     valid_snapshots = [r for r in rows if r.get("snapshot_valid")]
     evaluated = [r for r in valid_snapshots if r.get("actual_yes") is not None]
-    legacy_without_criteria = sum(
-        not any(k in r for k in ("fatigue_adjustment_points", "team_dynamics", "weather", "weather_adjustment_points"))
-        for r in _specialized_rows(archive)
-    )
     quality = {
         "specialized_archive_generated_at_utc": archive.get("generated_at_utc") if isinstance(archive, dict) else None,
         "poisson_archive_generated_at_utc": poisson.get("generated_at_utc") if isinstance(poisson, dict) else None,
