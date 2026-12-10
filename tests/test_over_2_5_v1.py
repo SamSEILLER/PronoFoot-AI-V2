@@ -35,7 +35,7 @@ def _history():
 
 def test_o25_uses_mean_of_home_and_away_over_2_5_frequencies():
     result = build_o25_predictions(_fixture(), _history(),
-        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}},
+        {"selection": {"minimum_frequency_pct": 80, "no_threshold_pct": 50, "minimum_matches_per_team": 5}},
         datetime(2026, 12, 3, tzinfo=UTC))
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
@@ -123,8 +123,7 @@ def test_o25_still_rejects_one_match_on_either_side():
 def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     history = _history()
     result = build_o25_predictions(_fixture(), history,
-        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90,
-                       "exception_floor_pct": 60, "exception_inclusive": False,
+        {"selection": {"minimum_frequency_pct": 80, "no_threshold_pct": 50,
                        "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
