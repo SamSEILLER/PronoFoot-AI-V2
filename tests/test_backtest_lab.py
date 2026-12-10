@@ -197,7 +197,7 @@ def test_matched_metrics_exclude_engine_with_missing_market_verdict(tmp_path):
         "snapshot_at_utc": base["snapshot_at_utc"], "evaluation_status": "evaluated",
         "prediction": {"over_1_5": {"status": "yes"}}}}}]})
     _write(tmp_path / ARCHIVES["v2"], {"records": [{**base, "prediction": {
-        "over_1_5": {"probability_yes": 80, "prediction": "OUI"}}}]})
+        "over_1_5": {"probability_yes": 80}}}]})
     report, _, _ = build_outputs(tmp_path, "2026-01-03T00:00:00Z")
     paired = report["matched_metrics_by_market"]["over_1_5"]
     assert paired["common_outcome_match_count"] == 1
