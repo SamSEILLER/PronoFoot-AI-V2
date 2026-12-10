@@ -98,3 +98,23 @@ def test_neutral_records_do_not_enter_calibration_when_probability_is_present():
 def test_criteria_status_does_not_claim_causality():
     rows = _specialized_rows({"records": [_record()]})
     assert rows[0]["criteria_status"]["team_dynamics"] == "insufficient"
+
+def test_v1_1_frequency_archive_is_analyzed_without_probability(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {
+        "matches": [{
+            "match_id": "v11-match", "competition": "fr-ligue-1", "season": "2026/2027",
+            "kickoff_utc": "2026-12-01T12:00:00Z", "home_team": "Home", "away_team": "Away",
+            "engines": {"v1_1": {
+                "snapshot_at_utc": "2026-12-01T10:00:00Z",
+                "prediction": {"over_2_5": {"status": "no", "home_frequency": {"percentage": 10},
+                    "away_frequency": {"percentage": 20}}}
+            }},
+            "actual": {"home_score": 2, "away_score": 2}
+        }]
+    }
+    (tmp_path / "data/processed/prediction-engine-v1-1.json").write_text(__import__("json").dumps(archive))
+    _, results = build_analysis(tmp_path)
+    stats = results["summary_by_market_engine"]["o25"]["v1_1"]
+    assert stats["false_negatives"] == 1
+    assert stats["calibration"]["sample_size"] == 0
