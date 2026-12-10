@@ -11,7 +11,6 @@ on:
       - 'src/pronofoot/btts_v2_2.py'
       - 'src/pronofoot/btts_v2_3.py'
       - 'src/pronofoot/prediction_engine_results.py'
-      - 'src/pronofoot/prediction_engine_v1_1.py'
       - 'src/pronofoot/team_diagnostics.py'
       - 'src/pronofoot/selection_rules.py'
       - 'src/pronofoot/season_stats.py'
@@ -19,7 +18,6 @@ on:
       - 'config/btts-v2*.json'
       - 'tests/test_btts_*.py'
       - 'tests/test_prediction_engine_results.py'
-      - 'tests/test_prediction_engine_v1_1.py'
       - 'tests/test_team_diagnostics.py'
       - 'tests/test_selection_rules.py'
       - 'data/processed/weather/**'
@@ -63,7 +61,7 @@ jobs:
           done
 
       - name: Tester les moteurs BTTS
-        run: pytest -q tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py tests/test_btts_v2_2.py tests/test_btts_v2_3.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_team_diagnostics.py
+        run: pytest -q tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py tests/test_btts_v2_2.py tests/test_btts_v2_3.py tests/test_prediction_engine_results.py tests/test_team_diagnostics.py
 
       - name: Recalculer les diagnostics d'équipes partagés
         run: |
@@ -78,12 +76,10 @@ jobs:
           python -m pronofoot.btts_v2_2
           python -m pronofoot.btts_v2_3
 
-      - name: Recalculer les flux consolidés V1/V2 et V1.1
+      - name: Recalculer les flux consolidés V1/V2
         run: |
           python -m pronofoot.prediction_engine_results
-          python -m pronofoot.prediction_engine_v1_1
-          python -m json.tool data/processed/prediction-engine-results.json >/dev/null
-          python -m json.tool data/processed/prediction-engine-v1-1.json >/dev/null
+                    python -m json.tool data/processed/prediction-engine-results.json >/dev/null
 
       - name: Valider les sorties BTTS
         run: |
@@ -99,7 +95,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/btts-v1-predictions.json data/processed/btts-v2-predictions.json data/processed/btts-v2-1-predictions.json data/processed/btts-v2-2-predictions.json data/processed/btts-v2-3-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-engine-v1-1.json data/processed/team-diagnostics.json
+          git add data/processed/btts-v1-predictions.json data/processed/btts-v2-predictions.json data/processed/btts-v2-1-predictions.json data/processed/btts-v2-2-predictions.json data/processed/btts-v2-3-predictions.json data/processed/prediction-engine-results.json data/processed/team-diagnostics.json
           if git diff --cached --quiet; then
             echo "Les résultats BTTS sont déjà à jour."
           else
@@ -134,11 +130,11 @@ jobs:
           cp data/processed/btts-v2-2-predictions.json interface/data/btts-v2-2-predictions.json
           cp data/processed/btts-v2-3-predictions.json interface/data/btts-v2-3-predictions.json
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
-          cp data/processed/prediction-engine-v1-1.json interface/data/prediction-engine-v1-1.json
+          cp interface/data/prediction-engine-v1-1.json
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/btts-v1-predictions.json data/btts-v2-predictions.json data/btts-v2-1-predictions.json data/btts-v2-2-predictions.json data/btts-v2-3-predictions.json data/prediction-engine-results.json data/prediction-engine-v1-1.json data/team-diagnostics.json
+          git -C interface add data/btts-v1-predictions.json data/btts-v2-predictions.json data/btts-v2-1-predictions.json data/btts-v2-2-predictions.json data/btts-v2-3-predictions.json data/prediction-engine-results.json data/team-diagnostics.json
           if git -C interface diff --cached --quiet; then
             echo "Les résultats BTTS de l'interface sont déjà à jour."
           else
