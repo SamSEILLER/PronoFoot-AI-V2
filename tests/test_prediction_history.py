@@ -47,7 +47,7 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     assert set(record["prediction"]) >= {"over_1_5", "over_2_5", "btts"}
     for market in ("over_1_5", "over_2_5", "btts"):
         prediction = record["prediction"][market]
-        assert prediction["status"] in ("yes", "neutral", "unavailable")
+        assert prediction["status"] in ("yes", "no", "neutral", "unavailable")
         assert prediction["threshold"] == 75
         assert prediction["no_threshold"] == 50
         assert isinstance(prediction["combined_mean_pct"], (int, float))
