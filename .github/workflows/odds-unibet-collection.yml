@@ -10,8 +10,9 @@ on:
 permissions:
   contents: write
 
+# Même verrou que les autres workflows qui publient des données sur main.
 concurrency:
-  group: odds-unibet-collection
+  group: pronofoot-data-main-writes
   cancel-in-progress: false
 
 jobs:
@@ -128,7 +129,26 @@ jobs:
             echo "Aucune donnée Odds API modifiée."
           else
             git commit -m "data: collect Unibet odds for next 48 hours"
-            git push origin HEAD:main
+            # Rejouer le push si une écriture extérieure au verrou a avancé main.
+            pushed=false
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "::error::Conflit de rebase Odds API; aucune donnée ne sera écrasée."
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              echo "Push concurrent détecté (tentative $attempt/5)."
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != true ]; then
+              echo "::error::Impossible de publier les snapshots Odds après 5 tentatives."
+              exit 1
+            fi
           fi
 
       - name: Artifact de diagnostic
