@@ -36,14 +36,13 @@ on:
       - tests/test_over_2_5_v2_1.py
       - tests/test_btts_v1.py
       - tests/test_btts_v2.py
+      - tests/test_btts_v2_1.py
       - src/pronofoot/prediction_history_v2_poisson.py
       - data/processed/prediction-history-v2-poisson.json
-      - data/processed/prediction-history-v3-poisson.json
   workflow_run:
     workflows:
       - Synchronisation quotidienne PitchAPI et archives historiques
       - Collecte météo Open-Meteo - J-7, J-2 et J-1
-      - Refresh V3 contextual prediction archive
       - Backtest historique sans API
     types:
       - completed
@@ -62,7 +61,6 @@ permissions:
 
 jobs:
   publish:
-    # Publier aussi les statuts produits par les workflows terminés en échec.
     if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) }}
     runs-on: ubuntu-latest
     steps:
@@ -140,10 +138,9 @@ jobs:
             cp public-site/data/prediction-history.json data/processed/prediction-history.json
           fi
           python -m pronofoot.prediction_history
-          # Réévaluer les archives V2/V3 à chaque publication horaire avec les derniers scores collectés.
-          # Ces modules conservent les snapshots existants et ne créent de nouveaux snapshots qu'à J-1.
+          # Réévaluer uniquement l'archive V2 Poisson à chaque publication.
+          # Les snapshots existants sont conservés et les nouveaux ne sont créés qu'à J-1.
           python -m pronofoot.prediction_history_v2_poisson
-          python -m pronofoot.prediction_history_v3_poisson
           # Publier l'archive V1 dans un fichier versionné distinct.
           cp data/processed/prediction-history.json public-site/data/prediction-history-v1.json
           # Les fixtures publiques ne sont pas générées par un module séparé.
@@ -363,7 +360,6 @@ jobs:
           cp data/processed/btts-v2-1-predictions.json public-site/data/btts-v2-1-predictions.json
           cp data/processed/over-under-v2-predictions.json public-site/data/over-under-v2-predictions.json
           cp data/processed/prediction-history-v2-poisson.json public-site/data/prediction-history-v2-poisson.json
-          if [ -s data/processed/prediction-history-v3-poisson.json ]; then cp data/processed/prediction-history-v3-poisson.json public-site/data/prediction-history-v3-poisson.json; fi
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
           mkdir -p public-site/data/backtest
           cp data/processed/backtest/archive-quality-audit.json public-site/data/backtest/archive-quality-audit.json
@@ -437,7 +433,6 @@ jobs:
           git add data/o15-v1-predictions.json data/o15-v2-predictions.json data/o15-v2-1-predictions.json data/o15-v2-validation.json data/o25-v1-predictions.json data/o25-v2-predictions.json data/o25-v2-1-predictions.json data/btts-v1-predictions.json data/btts-v2-predictions.json data/btts-v2-1-predictions.json data/prediction-history-v1.json data/prediction-history-v2-poisson.json data/site-status.json data/standings.json data/matches_future.json data/recent-form.json data/head-to-head.json data/weather.json data/season-goals.json data/goal-predictions.json data/over-under-v2-predictions.json data/prediction-history.json data/odds_latest.json
           [ ! -f data/compositions.json ] || git add data/compositions.json
           [ ! -f data/player-availability.json ] || git add data/player-availability.json
-          [ ! -e data/prediction-history-v3-poisson.json ] || git add data/prediction-history-v3-poisson.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
           if [ -f data/match-analytics-manifest.json ]; then git add data/match-analytics-manifest.json data/match-analytics/; fi
           if git diff --cached --quiet; then
