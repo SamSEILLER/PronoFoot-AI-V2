@@ -265,6 +265,16 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         market = predict_o25(expected, float(threshold))
         # Centralize OUI/NON/NEUTRE semantics for every V2 market.
         market = apply_frequency_selection(market, frequencies, float(threshold), "over_2_5")
+        if market.get("status") == "available":
+            probability_yes = market.get("probability_yes")
+            expected_selection = (
+                "OUI" if isinstance(probability_yes, (int, float)) and probability_yes >= float(threshold)
+                else "NON" if isinstance(market.get("probability_no"), (int, float))
+                and market["probability_no"] > 70.0
+                else "NEUTRE"
+            )
+            if market.get("selection") != expected_selection:
+                raise RuntimeError(f"O25 V2: règle de sélection incohérente pour {key}.")
         predictions[key] = {
             "match_id": key,
             "competition_slug": fixture.get("competition_slug"),
