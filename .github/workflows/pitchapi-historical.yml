@@ -306,7 +306,7 @@ jobs:
                       or set(predictions) != set(thresholds)):
                   raise SystemExit("V1.1: structure ou seuils invalides pour {}.".format(item.get("match_id")))
               for key, market in predictions.items():
-                  if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "unavailable"}:
+                  if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "neutral", "unavailable"}:
                       raise SystemExit("V1.1: seuil ou verdict invalide pour {} / {}.".format(item.get("match_id"), key))
                   if key == "over_2_5" and market.get("status") in {"yes", "no"}:
                       home = market.get("home_frequency") or {}
