@@ -16,17 +16,15 @@ Audit réalisé à partir des fichiers du dépôt privé consultés le 3 décemb
 |---|---|---|---|
 | `data/processed/prediction-history.json` | V1 | Snapshots de fréquences historiques, marchés +1,5, +2,5 et BTTS, scores finaux ajoutés après le match | Fréquences descriptives, pas des probabilités ; seuil historique V1 de 70 % ; snapshots créés à J-1 |
 | `data/processed/prediction-history-v2-poisson.json` | V2 | Probabilités Poisson, lambdas domicile/extérieur, prédictions et évaluations | Archive J-1 ; statut de calibration déclaré `not_calibrated` ; BTTS a pu être reconstitué à partir des lambdas pour d'anciens enregistrements |
-| `data/processed/prediction-history-v3-poisson.json` | V3 | Probabilités Poisson après ajustements contextuels, diagnostics et décomposition des ajustements | Archive mêlant un bootstrap historique V2 explicitement identifié et des snapshots V3 contextualisés ; calibration non démontrée |
-| `data/processed/prediction-engine-results.json` | Flux commun | Normalisation des snapshots historiques et données futures V1/V2/V3 pour l'interface | Vue de publication, pas une archive statistique indépendante ; ne doit pas devenir la source de vérité si elle perd des détails d'archive |
+| `data/processed/prediction-engine-results.json` | Flux commun | Normalisation des snapshots historiques et données futures V1/V2 pour l'interface | Vue de publication, pas une archive statistique indépendante ; ne doit pas devenir la source de vérité si elle perd des détails d'archive |
 | `data/processed/prediction-engine-v1-1.json` | V1.1 | Variante indépendante basée sur les fréquences V1, seuils par marché 85 % / 75 % / 65 % | Même information prédictive sous-jacente que V1 ; variante de sélection, pas modèle probabiliste indépendant |
 
 ### Points de vigilance confirmés
 
-1. **Comparabilité temporelle :** les archives V1 et V2 créent leurs snapshots à J-1. V3 utilise aussi des snapshots J-1 et conserve une provenance explicite pour les entrées importées lors du bootstrap depuis V2.
+1. **Comparabilité temporelle :** les archives V1 et V2 créent leurs snapshots à J-1.
 2. **V1 et V1.1 ne produisent pas de probabilités calibrées.** Leur taux de réussite et leur couverture peuvent être comparés, mais Brier Score et Log Loss ne doivent pas être calculés à partir des seuls verdicts/fréquences comme s'il s'agissait de probabilités de match.
 3. **V1.1 n'est pas indépendant statistiquement de V1.** Il reprend ses fréquences et change les seuils de décision ; les deux résultats ne doivent pas être présentés comme deux modèles indépendants dans un ensemble.
-4. **V2 et V3 déclarent `not_calibrated`.** Le laboratoire doit mesurer leur calibration, sans présumer qu'elle est bonne.
-5. **Bootstrap V3 :** les enregistrements importés de V2 doivent rester identifiés et être séparés des véritables snapshots V3 contextualisés dans les rapports V3.
+4. **V2 déclare `not_calibrated`.** Le laboratoire doit mesurer sa calibration, sans présumer qu’elle est bonne.
 6. **Évaluations incomplètes :** un match sans score final valide, ou avec statut non terminé/incertain, doit rester exclu des métriques et apparaître dans les compteurs d'exclusion.
 7. **Données communes :** la comparaison directe doit se faire sur le même ensemble de matchs évaluables pour les moteurs comparés, en plus des résultats sur l'ensemble propre à chaque moteur.
 
@@ -38,7 +36,6 @@ Moteurs suivis :
 - V1 — fréquences historiques ;
 - V1.1 — seuils différenciés appliqués aux fréquences V1 ;
 - V2 — Poisson indépendant ;
-- V3 — Poisson avec ajustements contextuels.
 
 Marchés suivis :
 - Over 1,5 buts ;
@@ -55,7 +52,7 @@ Marchés suivis :
 - précision, rappel et spécificité, lorsque les effectifs le permettent ;
 - résultats par compétition, saison, mois et période glissante.
 
-**Pour V2 et V3 uniquement lorsque la probabilité pré-match est réellement présente :**
+**Pour V2 uniquement lorsque la probabilité pré-match est réellement présente :**
 - Brier Score ;
 - Log Loss avec protection numérique documentée ;
 - courbe de calibration par classes de probabilité ;
@@ -85,8 +82,8 @@ Les comparaisons entre moteurs doivent signaler les différences d'effectifs et 
 
 ## 5. Architecture technique proposée
 
-Le module `src/pronofoot/backtest_lab.py` audite les quatre archives en lecture seule, normalise les snapshots et produit les évaluations binaires par match et marché. Les sorties sont `archive-quality-audit.json`, `backtest-report.json`, `backtest-matches.json` et `backtest-predictions-by-market.json` dans `data/processed/backtest/`. Le workflow conserve désormais aussi l'archive V1.1 générée dans le dépôt privé pour rendre le backtest reproductible. Le module doit :
-- lit les archives V1, V2 et V3, ainsi que l'archive V1.1 publiée ou recopiée dans le dépôt privé par un flux contrôlé ;
+Le module `src/pronofoot/backtest_lab.py` audite les trois archives actives en lecture seule, normalise les snapshots et produit les évaluations binaires par match et marché. Les sorties sont `archive-quality-audit.json`, `backtest-report.json`, `backtest-matches.json` et `backtest-predictions-by-market.json` dans `data/processed/backtest/`. Le workflow conserve désormais aussi l'archive V1.1 générée dans le dépôt privé pour rendre le backtest reproductible. Le module doit :
+- lit les archives V1 et V2, ainsi que l'archive V1.1 publiée ou recopiée dans le dépôt privé par un flux contrôlé ;
 - normalise les snapshots dans un schéma commun sans écraser les champs propres à chaque moteur ;
 - construit les évaluations par match et marché ;
 - calcule les métriques déterministes et probabilistes adaptées ;
@@ -113,15 +110,14 @@ Le laboratoire doit être en lecture seule vis-à-vis des archives sources.
 - [ ] exécuter le workflow avec la normalisation/évaluation corrigées et contrôler les rapports ;
 - recenser le nombre de snapshots par moteur, leur période et leurs statuts ;
 - mesurer les champs manquants, doublons, scores invalides et horodatages incohérents ;
-- distinguer V3 bootstrap V2 et V3 contextualisé ;
-- vérifier l'alignement des identifiants et marchés ;
+- - vérifier l'alignement des identifiants et marchés ;
 - publier un rapport de qualité avant de calculer les performances.
 
 ### Étape 2 — Normalisation et évaluations
 - [x] créer le schéma interne commun ;
 - [x] produire une ligne par match et moteur et une ligne par match, moteur et marché ;
 - [x] définir les exclusions et motifs d'exclusion ;
-- [x] calculer les premières métriques de classification et les métriques probabilistes V2/V3 ;
+- [x] calculer les premières métriques de classification et les métriques probabilistes V2 ;
 - [x] construire la liste des identifiants éligibles communs aux quatre moteurs ;
 - [ ] contrôler les effectifs réels et les métriques après exécution du workflow.
 
@@ -158,8 +154,7 @@ Le laboratoire sera considéré comme opérationnel lorsque :
 ## 8. Hors périmètre de la Phase 1
 
 - modifier les seuils V1.1 ;
-- modifier les pondérations ou barèmes V3 ;
-- réentraîner ou recalibrer V2/V3 ;
+- - réentraîner ou recalibrer V2 ;
 - créer V4 ou Dixon-Coles ;
 - publier des recommandations de paris ou de value sans cotes vérifiées.
 
@@ -177,4 +172,4 @@ Pour chaque ligne historique, l'éligibilité exige :
 - deux scores finaux entiers et non négatifs ;
 - un statut d'évaluation terminé.
 
-Les verdicts V1/V1.1 restent catégoriels. Aucune probabilité n'est fabriquée à partir des fréquences ou des seuils. Pour V2/V3, Brier Score et Log Loss utilisent uniquement `probability_yes`, jamais `prediction_probability` qui peut représenter la probabilité du côté sélectionné et non celle du OUI. Les enregistrements V3 restent ventilés par `source_type`.
+Les verdicts V1/V1.1 restent catégoriels. Aucune probabilité n'est fabriquée à partir des fréquences ou des seuils. Pour V2, Brier Score et Log Loss utilisent uniquement `probability_yes`, jamais `prediction_probability` qui peut représenter la probabilité du côté sélectionné et non celle du OUI. 

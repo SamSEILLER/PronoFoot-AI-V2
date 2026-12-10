@@ -8,7 +8,7 @@ Améliorer la qualité prédictive de PronoFoot-AI en mesurant les performances 
 
 ### Phase 1 — Laboratoire de backtest (en cours)
 
-Construire un laboratoire indépendant des moteurs qui évalue V1, V1.1, V2 et V3 sur leurs snapshots historiques réellement disponibles.
+Construire un laboratoire indépendant des moteurs qui évalue V1, V1.1 et V2 sur leurs snapshots historiques réellement disponibles.
 
 Livrables :
 - audit de couverture, fraîcheur, intégrité et comparabilité des archives ;
@@ -24,7 +24,7 @@ Spécification et audit initial : [Laboratoire de backtest](backtest-lab.md).
 - améliorer l'estimation des buts attendus domicile / extérieur (λ) ;
 - étudier la pondération temporelle, la force des adversaires et la séparation domicile/extérieur ;
 - comparer Poisson indépendant et Dixon-Coles ;
-- conserver V1, V1.1, V2 et V3 comme références, sans remplacement automatique.
+- conserver V1, V1.1 et V2 comme références, sans remplacement automatique.
 
 ### Phase 3 — Calibration des probabilités
 
