@@ -5,10 +5,23 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/pronofoot/**'
+      - 'src/pronofoot/over_2_5_v1.py'
+      - 'src/pronofoot/over_2_5_v2.py'
+      - 'src/pronofoot/over_2_5_v2_1.py'
+      - 'src/pronofoot/over_2_5_v2_2.py'
+      - 'src/pronofoot/over_2_5_v2_3.py'
+      - 'src/pronofoot/prediction_engine_results.py'
+      - 'src/pronofoot/prediction_engine_v1_1.py'
+      - 'src/pronofoot/team_diagnostics.py'
+      - 'src/pronofoot/selection_rules.py'
+      - 'src/pronofoot/season_stats.py'
       - 'config/o25-v1.json'
       - 'config/o25-v2*.json'
-      - 'tests/**'
+      - 'tests/test_over_2_5_*.py'
+      - 'tests/test_prediction_engine_results.py'
+      - 'tests/test_prediction_engine_v1_1.py'
+      - 'tests/test_team_diagnostics.py'
+      - 'tests/test_selection_rules.py'
       - 'data/processed/weather/**'
       - '.github/workflows/recalculate-o25.yml'
 
@@ -91,8 +104,16 @@ jobs:
             echo "Les résultats O2.5 sont déjà à jour."
           else
             git commit -m "data: recalculate all O2.5 engines"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push concurrent détecté (tentative $attempt/5)."
+              sleep $((attempt * 2))
+            done
+            echo "::error::Impossible de publier après 5 tentatives."
+            exit 1
           fi
 
       - name: Checkout interface
