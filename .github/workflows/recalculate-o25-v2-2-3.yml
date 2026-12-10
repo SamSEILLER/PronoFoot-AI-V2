@@ -2,21 +2,7 @@ name: Recalcul O25 V2.2 et V2.3
 # Recalcul des moteurs O25 avec seuil dédié de 70 %.
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/pronofoot/over_2_5_v2.py'
-      - 'src/pronofoot/selection_rules.py'
-      - 'src/pronofoot/over_2_5_v2_2.py'
-      - 'src/pronofoot/over_2_5_v2_3.py'
-      - 'src/pronofoot/team_diagnostics.py'
-      - 'config/o25-v2*.json'
-      - 'tests/test_over_2_5_v2_2.py'
-      - 'tests/test_over_2_5_v2_3.py'
-      - 'data/processed/weather/**'
-      - 'data/processed/team-diagnostics.json'
-      - '.github/workflows/recalculate-o25-v2-2-3.yml'
+  workflow_call:
 
 # Vérification stricte : OUI au seuil du marché, NON uniquement si P(NON) > 70 %, sinon NEUTRE.
 permissions:

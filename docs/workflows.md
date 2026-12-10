@@ -11,9 +11,14 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
 | Publication des données du site public | Après la collecte des compositions PitchAPI (`workflow_run`) ; manuel | Publie les JSON utiles dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
-| Recalcul O15 V2.3 météo | Manuel ou changements ciblés | Recalcule O15 V2 puis O15 V2.3 météo et publie son JSON |
-| Recalcul O25 V2.2/V2.3 | Manuel ou changements ciblés | Recalcule O25 V2, diagnostics, dynamique V2.2 et météo V2.3 |
-| Recalcul BTTS V2.2/V2.3 | Manuel ou changements ciblés | Recalcule BTTS V2, diagnostics, dynamique V2.2 et météo V2.3 |
+| Recalcul centralisé des moteurs spécialisés | Manuel (tous/O15/O25/BTTS) ou mise à jour météo | Orchestre séquentiellement les quatre traitements réutilisables O15 V2.1/V2.2, O15 V2.3, O25 V2.2/V2.3 et BTTS V2.2/V2.3 |
+| Recalcul O15 V2.1/V2.2, O15 V2.3, O25 V2.2/V2.3, BTTS V2.2/V2.3 | Appelés uniquement par le workflow central (`workflow_call`) | Sous-workflows techniques conservant les calculs, validations et publications propres à chaque marché |
+| Recalcul indépendant des moteurs V1/V2/V3 | Manuel ou changements ciblés | Recalcule les diagnostics, archives et résultats consolidés V1/V1.1/V2/V3 |
+| Tests Python | Push, pull request ou manuel | Exécute la suite pytest complète |
+| Backtest historique | Manuel ou changements ciblés | Produit les rapports d'audit et de comparaison des moteurs |
+| Disponibilités joueurs | Toutes les heures ou manuel | Importe et valide les disponibilités communiquées via ChatGPT |
+| Expérience de calibration O1.5 | Manuel ou changements ciblés | Exécute l'expérience walk-forward et publie un artifact de validation |
+
 | Collecte des compositions PitchAPI | Après la fin de la météo ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
 
 Les horaires cron GitHub Actions sont exprimés en UTC. 05:30 UTC correspond à 06:30 à Paris en hiver et 07:30 en été ; 06:00 UTC correspond à 07:00 à Paris en hiver et 08:00 en été.
@@ -22,7 +27,7 @@ V2 est la source de vérité. La chaîne quotidienne est séquentielle : PitchAP
 
 ## 2. Collecte PitchAPI
 
-Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow initialise ou répare uniquement les saisons historiques absentes/incomplètes, puis récupère les nouveaux résultats via l'endpoint documenté PitchAPI `/v1/date/{date}?status=played`. Les réponses quotidiennes sont filtrées par ID de compétition et fusionnées dans les historiques normalisés par identifiant de match. Les saisons déjà complètes ne sont donc plus retéléchargées à chaque exécution. Les fixtures `upcoming` sont actualisées séparément pour la saison courante. Le workflow calcule ensuite les statistiques descriptives de saison et les estimations pré-match de buts attendus. Avant le calcul des moteurs V2.1, il régénère aussi les diagnostics partagés des équipes ; O15 V2.1 réutilise ces diagnostics pour son ajustement dynamique, en plus du repos/fatigue. Les moteurs spécialisés O15/O25/BTTS V2.1 sont calculés après la mise à jour des données et des diagnostics d'équipes. Les workflows `.github/workflows/recalculate-o15-v2-3.yml`, `.github/workflows/recalculate-o25-v2-2-3.yml` et `.github/workflows/recalculate-btts-v2-2-3.yml` calculent et publient les variantes récentes : O15 V2.2 (dynamique uniquement, seuil 65 %) et O15 V2.3 (météo uniquement, seuil 65 %), O25 V2.2 (dynamique) et V2.3 (météo), BTTS V2.2 (dynamique) et V2.3 (météo), avec seuils O25/BTTS à 70 %. Le workflow PitchAPI central recalcule ces six variantes avant d'actualiser l'archive spécialisée. `data/processed/specialized-engine-history.json` conserve le premier snapshot pré-match par marché/moteur/match, le verdict, la probabilité et les éléments du critère dynamique ou météo ; les scores finaux sont ajoutés ensuite. Les anciens snapshots incomplets ne sont pas réécrits rétroactivement. Pour O15/O25/BTTS V2, V2.1, V2.2 et V2.3, le verdict est ternaire : OUI si la probabilité du modèle atteint le seuil OUI applicable ; sinon NON uniquement si la probabilité NON calculée par `100 % − probabilité OUI` est strictement supérieure à 70 % ; dans les autres cas, NEUTRE. À 70 % exactement, le verdict est NEUTRE. Les fréquences historiques ne déclenchent pas le NON des moteurs V2.x. Le seuil NON numérique est exposé dans chaque prédiction (`no_threshold_pct: 70`). Les états indisponibles restent distincts et les NEUTRE ne sont comptés ni comme OUI ni comme NON dans les taux de réussite. Les changements sont commités dans V2. Un artifact de diagnostic est conservé 30 jours.
+Fichier : `.github/workflows/pitchapi-historical.yml`. Le workflow initialise ou répare uniquement les saisons historiques absentes/incomplètes, puis récupère les nouveaux résultats via l'endpoint documenté PitchAPI `/v1/date/{date}?status=played`. Les réponses quotidiennes sont filtrées par ID de compétition et fusionnées dans les historiques normalisés par identifiant de match. Les saisons déjà complètes ne sont donc plus retéléchargées à chaque exécution. Les fixtures `upcoming` sont actualisées séparément pour la saison courante. Le workflow calcule ensuite les statistiques descriptives de saison et les estimations pré-match de buts attendus. Avant le calcul des moteurs V2.1, il régénère aussi les diagnostics partagés des équipes ; O15 V2.1 réutilise ces diagnostics pour son ajustement dynamique, en plus du repos/fatigue. Les moteurs spécialisés O15/O25/BTTS V2.1 sont calculés après la mise à jour des données et des diagnostics d'équipes. Le workflow `.github/workflows/recalculate-specialized-engines.yml` est le point d'entrée des recalculs ciblés ; il appelle les sous-workflows réutilisables dédiés. Ces traitements calculent et publient les variantes récentes : O15 V2.2 (dynamique uniquement, seuil 65 %) et O15 V2.3 (météo uniquement, seuil 65 %), O25 V2.2 (dynamique) et V2.3 (météo), BTTS V2.2 (dynamique) et V2.3 (météo), avec seuils O25/BTTS à 70 %. Le workflow PitchAPI central recalcule ces six variantes avant d'actualiser l'archive spécialisée. `data/processed/specialized-engine-history.json` conserve le premier snapshot pré-match par marché/moteur/match, le verdict, la probabilité et les éléments du critère dynamique ou météo ; les scores finaux sont ajoutés ensuite. Les anciens snapshots incomplets ne sont pas réécrits rétroactivement. Pour O15/O25/BTTS V2, V2.1, V2.2 et V2.3, le verdict est ternaire : OUI si la probabilité du modèle atteint le seuil OUI applicable ; sinon NON uniquement si la probabilité NON calculée par `100 % − probabilité OUI` est strictement supérieure à 70 % ; dans les autres cas, NEUTRE. À 70 % exactement, le verdict est NEUTRE. Les fréquences historiques ne déclenchent pas le NON des moteurs V2.x. Le seuil NON numérique est exposé dans chaque prédiction (`no_threshold_pct: 70`). Les états indisponibles restent distincts et les NEUTRE ne sont comptés ni comme OUI ni comme NON dans les taux de réussite. Les changements sont commités dans V2. Un artifact de diagnostic est conservé 30 jours.
 
 Le cron est unique : `01:00 UTC` chaque jour, soit 02:00 à Paris en hiver et 03:00 en été. Le lancement manuel reste disponible. Cette exécution unique évite de déclencher deux fois la chaîne aval avec deux événements cron.
 
@@ -93,7 +98,21 @@ Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`. Lancement manuel dep
 
 Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin de la collecte météo. Il collecte uniquement les compositions PitchAPI pour les matchs futurs ; `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
 
-## 8. Secrets et stockage
+## 8. Regroupement des recalculs spécialisés
+
+Le point d'entrée unique est `.github/workflows/recalculate-specialized-engines.yml`. Depuis l'onglet Actions, le paramètre `market` permet de choisir `all`, `o15`, `o25` ou `btts`. Une modification des données météo déclenche automatiquement les recalculs concernés.
+
+Le workflow central appelle en séquence les sous-workflows réutilisables :
+- `recalculate-o15-v2-adjustments.yml` : O1.5 V2.1 et V2.2 ;
+- `recalculate-o15-v2-3.yml` : O1.5 V2.3 météo ;
+- `recalculate-o25-v2-2-3.yml` : O2.5 V2.2 et V2.3 ;
+- `recalculate-btts-v2-2-3.yml` : BTTS V2.2 et V2.3.
+
+Ces quatre fichiers ne sont plus déclenchables directement : ils utilisent `workflow_call`. Leur logique de calcul, leurs tests, leurs contrôles JSON, leurs commits et leurs publications ne sont pas modifiés. L'exécution séquentielle préserve le verrou partagé d'écriture sur `main` et évite les publications concurrentes.
+
+La synchronisation quotidienne PitchAPI continue, indépendamment, à recalculer l'ensemble des moteurs et à mettre à jour les archives. Le regroupement concerne donc le point d'entrée des recalculs ciblés, pas la chaîne quotidienne de collecte.
+
+## 9. Secrets et stockage
 
 Secrets du dépôt V2 :
 - `PITCHAPI_KEY` : collecte PitchAPI, compositions et audit catalogue ;
