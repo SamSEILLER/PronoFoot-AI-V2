@@ -119,50 +119,6 @@ def test_o25_still_rejects_one_match_on_either_side():
         {"selection": {"minimum_frequency_pct": 75, "minimum_matches_per_team": 2}})
     assert result["matches"]["future"]["selection_status"] == "insufficient_history"
 
-def test_o25_hybrid_selection_rules():
-    history = _history()
-    # Build exactly 5/5 = 100% on one side and 3/5 = 60% on the other.
-    adjusted = []
-    for row in history:
-        row = dict(row)
-        if row["home_team_id"] == "H":
-            row["home_score"], row["away_score"] = 4, 0
-        elif row["away_team_id"] == "A":
-            is_over = row["match_id"] in {"a0", "a1", "a2"}
-            row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)
-        adjusted.append(row)
-    result = build_o25_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90, "exception_floor_pct": 60, "exception_inclusive": False, "minimum_matches_per_team": 5}})
-    row = result["matches"]["future"]
-    assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_at_least_75_other_at_least_60"
-
-    # Exactly 90% does not activate the exception: 9 of 10 home matches.
-    for i in range(5):
-        adjusted.append({"match_id": f"extra-home-{i}", "competition_slug": "league",
-                         "season": "2026/2027", "kickoff_utc": f"2026-11-{10+i:02d}T12:00:00Z",
-                         "status": "finished", "home_team_id": "H", "away_team_id": f"EX{i}",
-                         "home_score": 4, "away_score": 0})
-    # Exactly 90% does not activate the exception.
-    for item in adjusted:
-        if item["home_team_id"] == "H" and item["match_id"].startswith("h"):
-            item["home_score"], item["away_score"] = (4, 0) if item["match_id"] != "h4" else (0, 0)
-    result = build_o25_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90,
-                       "exception_floor_pct": 60, "exception_inclusive": False,
-                       "minimum_matches_per_team": 5}})
-    assert result["matches"]["future"]["selection_status"] == "below_threshold"
-
-    # 100% cannot compensate for a side below the 60% floor.
-    for item in adjusted:
-        if item["away_team_id"] == "A":
-            item["home_score"], item["away_score"] = 0, 0
-    result = build_o25_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 75, "exception_frequency_pct": 90,
-                       "exception_floor_pct": 60, "exception_inclusive": False,
-                       "minimum_matches_per_team": 5}})
-    assert result["matches"]["future"]["selection_status"] == "below_threshold"
-
 
 def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     history = _history()
@@ -176,38 +132,16 @@ def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
     assert row["selection_status"] == "below_threshold"
 
 
-def test_o25_new_default_rule_uses_65_and_inclusive_75_60_exception():
-    assert DEFAULT_CONFIG["selection"]["minimum_frequency_pct"] == 65
-    assert DEFAULT_CONFIG["selection"]["exception_frequency_pct"] == 75
-    assert DEFAULT_CONFIG["selection"]["exception_floor_pct"] == 60
-    assert DEFAULT_CONFIG["selection"]["exception_inclusive"] is True
-    history = _history()
-    adjusted = []
-    for row in history:
-        row = dict(row)
-        if row["home_team_id"] == "H":
-            row["home_score"], row["away_score"] = 4, 0  # 80 %
-        elif row["away_team_id"] == "A":
-            is_over = row["match_id"] in {"a0", "a1", "a2"}
-            row["home_score"], row["away_score"] = (4, 0) if is_over else (0, 0)  # 60 %
-        adjusted.append(row)
-    result = build_o25_predictions(_fixture(), adjusted)
-    row = result["matches"]["future"]
-    assert row["selection_threshold_pct"] == 65
-    assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_at_least_75_other_at_least_60"
 
 
 
-def test_o25_v1_no_requires_both_sides_at_or_below_30_and_middle_is_neutral():
-    history = _history()
-    low = []
-    for row in history:
-        row = dict(row)
-        if row["home_team_id"] == "H":
-            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"h0", "h1", "h2", "h3"} else (1, 0)
-        elif row["away_team_id"] == "A":
-            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] in {"a0", "a1", "a2", "a3"} else (1, 0)
-        low.append(row)
-    result = build_o25_predictions(_fixture(), low)
-    assert result["matches"]["future"]["selection_verdict"] == "no"
+
+def test_o25_uses_80_percent_both_sides_and_no_non_verdict():
+    rows=_history()
+    for row in rows:
+        if row["away_team_id"]=="A" and row["home_score"]<3: row["home_score"]=3
+    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    assert result["matches"]["future"]["selection_verdict"]=="yes"
+    for row in rows: row["home_score"],row["away_score"]=0,0
+    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    assert result["matches"]["future"]["selection_verdict"]=="neutral"
