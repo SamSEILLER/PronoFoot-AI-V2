@@ -35,13 +35,14 @@ def _history():
 
 def test_o25_uses_mean_of_home_and_away_over_2_5_frequencies():
     result = build_o25_predictions(_fixture(), _history(),
-        {"selection": {"minimum_frequency_pct": 80, "no_threshold_pct": 50, "minimum_matches_per_team": 5}},
+        {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 5}},
         datetime(2026, 12, 3, tzinfo=UTC))
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
     assert row["historical_frequency"]["combined_mean_pct"] == 70
     assert row["selection_status"] == "below_threshold"
+    assert row["selection_verdict"] == "neutral"
     assert row["metric_type"] == "historical_frequency_not_prediction_probability"
     assert "probability_yes_pct" not in row
     assert "fair_odds_estimate" not in row
@@ -120,29 +121,37 @@ def test_o25_still_rejects_one_match_on_either_side():
     assert result["matches"]["future"]["selection_status"] == "insufficient_history"
 
 
-def test_o25_does_not_select_by_mean_when_one_side_is_below_threshold():
+def test_o25_combined_mean_of_70_percent_is_neutral_below_75_percent():
     history = _history()
     result = build_o25_predictions(_fixture(), history,
-        {"selection": {"minimum_frequency_pct": 80, "no_threshold_pct": 50,
+        {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50,
                        "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 60
     assert row["selection_status"] == "below_threshold"
+    assert row["selection_verdict"] == "neutral"
 
 
 
-
+def test_o25_default_threshold_matches_shared_v1_rule():
+    result = build_o25_predictions(_fixture(), _history(), DEFAULT_CONFIG,
+        datetime(2026, 12, 3, tzinfo=UTC))
+    row = result["matches"]["future"]
+    assert DEFAULT_CONFIG["selection"]["minimum_frequency_pct"] == 75
+    assert row["selection_threshold_pct"] == 75
+    assert row["historical_frequency"]["combined_mean_pct"] == 70
+    assert row["selection_verdict"] == "neutral"
 
 
 def test_o25_uses_mean_thresholds_and_non_verdict():
     rows=_history()
     for row in rows:
         if row["away_team_id"]=="A" and row["home_score"]<3: row["home_score"]=3
-    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":75,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
     assert result["matches"]["future"]["selection_verdict"]=="yes"
     for row in rows: row["home_score"],row["away_score"]=0,0
-    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":75,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
     assert result["matches"]["future"]["selection_verdict"]=="no"
 
 

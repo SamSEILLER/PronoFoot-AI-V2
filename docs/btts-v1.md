@@ -19,13 +19,14 @@ Pour chaque côté, le moteur calcule :
 
 Exemple : si l'équipe a marqué dans 8 de ses 10 matchs à domicile admissibles, sa fréquence est de 80 %.
 
-La moyenne arithmétique des deux fréquences est conservée à titre informatif, mais ne suffit jamais à valider le match.
+Le verdict est calculé à partir de la moyenne arithmétique des deux fréquences de buts marqués (recevant à domicile et visiteur à l’extérieur).
 
 ## Règle de sélection
 
 - Marché technique : `team_to_score` (équipe évaluée marque au moins un but).
-- Seuil OUI : **80 %** pour les deux équipes.
-- Aucune exception OUI.
+- **OUI** : moyenne arithmétique des deux fréquences de buts marqués ≥ **75 %**.
+- **NON** : moyenne arithmétique strictement < **50 %**.
+- **NEUTRE** : moyenne ≥ **50 %** et < **75 %** lorsque le OUI n’est pas validé.
 **Minimum : 2 matchs par équipe ; maximum : 10 matchs par équipe.**
 
 ## Périmètre et chronologie
@@ -36,7 +37,7 @@ Les matchs au même coup d'envoi ou postérieurs sont exclus. Seuls les matchs t
 
 ## Interprétation et limites
 
-Les valeurs sont des **fréquences historiques**, pas des probabilités prédictives. Le seuil de 80 % est un filtre de sélection et non une performance démontrée. Le moteur ne calcule ni probabilité calibrée, ni cote juste, ni value. Aucun modèle de Poisson n'est utilisé.
+La moyenne combinée détermine le verdict, mais reste une **fréquence historique**, pas une probabilité prédictive. Les seuils de 75 % et 50 % sont des filtres de sélection et non une performance démontrée. Le moteur ne calcule ni probabilité calibrée, ni cote juste, ni value. Aucun modèle de Poisson n'est utilisé.
 
 ## Données et exécution
 
@@ -53,4 +54,4 @@ Aucune cote n'est requise ni calculée. Les critères météo, repos, absences e
 
 ## Verdict OUI / NEUTRE / NON
 
-Le OUI est validé uniquement si les deux fréquences atteignent au moins 80 %. Aucune exception OUI. Aucun verdict NON n'est produit : si le OUI n'est pas validé, le verdict est NEUTRE. Un historique insuffisant reste indisponible. La moyenne combinée n'est jamais utilisée pour décider.
+La moyenne arithmétique des deux fréquences détermine le verdict : OUI si elle atteint au moins 75 %, NON si elle est strictement inférieure à 50 %, sinon NEUTRE. Un historique insuffisant reste indisponible.

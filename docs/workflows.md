@@ -127,7 +127,7 @@ Les JSON commités dans V2 constituent le stockage permanent. Les artifacts GitH
 
 ### Verdicts V1
 
-Les moteurs de fréquences historiques V1 utilisent la même règle sur les trois marchés : OUI uniquement si les deux fréquences domicile/extérieur atteignent au moins 80 %. Aucune exception OUI et aucun verdict NON : si le OUI n'est pas validé, le verdict est NEUTRE. Un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
+Les moteurs de fréquences historiques V1 utilisent la même règle sur les trois marchés : OUI si la moyenne arithmétique des fréquences domicile/extérieur atteint au moins 75 % ; NON si cette moyenne est strictement inférieure à 50 % ; sinon NEUTRE. Un historique insuffisant reste indisponible. La moyenne et les fréquences restent des mesures historiques, pas des probabilités prédictives.
 
 
 Détails : [Analyse rétrospective des erreurs](error-analysis.md).
