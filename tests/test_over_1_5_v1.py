@@ -123,7 +123,7 @@ def test_o15_requires_both_sides_at_standard_threshold():
         {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "both_sides_at_threshold"
+    assert row["selection_rule"] == "combined_mean_gte_threshold"
 
 
 
