@@ -3,21 +3,7 @@ name: Recalcul BTTS V2.2 et V2.3
 # Recalcul des moteurs BTTS avec seuil dédié de 70 %.
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/pronofoot/btts_v2.py'
-      - 'src/pronofoot/selection_rules.py'
-      - 'src/pronofoot/btts_v2_2.py'
-      - 'src/pronofoot/btts_v2_3.py'
-      - 'src/pronofoot/team_diagnostics.py'
-      - 'config/btts-v2*.json'
-      - 'tests/test_btts_v2_2.py'
-      - 'tests/test_btts_v2_3.py'
-      - 'data/processed/weather/**'
-      - 'data/processed/team-diagnostics.json'
-      - '.github/workflows/recalculate-btts-v2-2-3.yml'
+  workflow_call:
 
 # Vérification stricte : OUI au seuil du marché, NON uniquement si P(NON) > 70 %, sinon NEUTRE.
 permissions:
