@@ -8,8 +8,9 @@ on:
 permissions:
   contents: write
 
+# Sérialisation commune de toutes les écritures sur les dépôts PronoFoot.
 concurrency:
-  group: player-availability
+  group: pronofoot-data-main-writes
   cancel-in-progress: false
 
 jobs:
