@@ -18,6 +18,7 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 
 | Tests Python | Push, pull request ou manuel | Exécute la suite pytest complète |
 | Backtest historique | Manuel ou changements ciblés | Produit les rapports d'audit et de comparaison des moteurs |
+| Analyse rétrospective des erreurs | Après synchronisation PitchAPI/recalculs, quotidiennement ou manuel | Produit les bilans FP/FN, comparaisons appariées, diagnostics descriptifs des critères et calibration |
 | Disponibilités joueurs | Toutes les heures ou manuel | Importe et valide les disponibilités communiquées via ChatGPT |
 
 
@@ -127,3 +128,6 @@ Les JSON commités dans V2 constituent le stockage permanent. Les artifacts GitH
 ### Verdicts V1 et V1.1
 
 Les moteurs de fréquences historiques V1 et V1.1 distinguent OUI, NEUTRE et NON. Les règles OUI normales et leurs exceptions sont conservées. Le NON n'utilise aucune exception : les deux fréquences domicile/extérieur doivent être chacune ≤30 %. Si le OUI n'est pas validé et que l'une des deux fréquences dépasse 30 %, le verdict est NEUTRE. Un historique insuffisant reste indisponible. Les fréquences historiques ne sont pas des probabilités prédictives.
+
+
+Détails : [Analyse rétrospective des erreurs](error-analysis.md).
