@@ -1,4 +1,8 @@
-"""Moteur spécialisé BTTS V1 — fréquences historiques pré-match, sans Poisson."""
+"""Moteur spécialisé BTTS V1 — fréquences historiques pré-match, sans Poisson.
+
+Sélection : les deux fréquences doivent atteindre 80 % ; aucune exception OUI,
+et aucun verdict NON (sinon NEUTRE si l’historique est suffisant).
+"""
 from __future__ import annotations
 
 import json
