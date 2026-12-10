@@ -1,18 +1,7 @@
 name: Recalcul O15 V2.3 météo
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/pronofoot/over_1_5_v2.py'
-      - 'src/pronofoot/selection_rules.py'
-      - 'src/pronofoot/over_1_5_v2_3.py'
-      - 'config/o15-v2-3.json'
-      - 'tests/test_over_1_5_v2_3.py'
-      - 'data/processed/weather/**'
-      - 'data/processed/o15-v2-predictions.json'
-      - '.github/workflows/recalculate-o15-v2-3.yml'
+  workflow_call:
 
 # Vérification stricte : OUI au seuil du marché, NON uniquement si P(NON) > 70 %, sinon NEUTRE.
 permissions:
