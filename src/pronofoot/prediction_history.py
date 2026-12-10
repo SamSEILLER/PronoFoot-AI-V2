@@ -10,7 +10,7 @@ from .status import ROOT
 
 ARCHIVE_PATH = Path("data/processed/prediction-history.json")
 MIN_SAMPLE = 2
-THRESHOLD_V1 = 70
+THRESHOLD_V1 = 80
 FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 MARKETS = {
     "over_1_5": lambda hs, aws: hs + aws >= 2,
@@ -32,7 +32,7 @@ def _dt(value: Any) -> datetime | None:
 def _status(home_pct: float | None, away_pct: float | None, home_n: int, away_n: int, threshold: int = THRESHOLD_V1) -> str:
     if home_pct is None or away_pct is None or min(home_n, away_n) < MIN_SAMPLE:
         return "unavailable"
-    return "yes" if home_pct >= threshold and away_pct >= threshold else "no"
+    return "yes" if home_pct >= threshold and away_pct >= threshold else "neutral"
 
 def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
           season: str, predicate: Any) -> dict[str, Any]:
@@ -163,7 +163,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
+              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux fréquences atteignent 80 %, sinon NEUTRE; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
