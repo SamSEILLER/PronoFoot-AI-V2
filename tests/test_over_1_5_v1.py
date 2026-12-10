@@ -116,34 +116,6 @@ def test_o15_still_rejects_one_match_on_either_side():
         {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 2}})
     assert result["matches"]["future"]["selection_status"] == "insufficient_history"
 
-def test_o15_hybrid_selection_rules_use_inclusive_90_and_65_floor():
-    adjusted = []
-    # Exactement 90 % côté domicile (9/10) et 70 % côté extérieur (7/10).
-    # Avec un maximum de 10 matchs, 65 % n'est pas une fréquence réalisable.
-    for i in range(10):
-        adjusted.append({"match_id": f"h{i}", "competition_slug": "league",
-                         "season": "2026/2027", "kickoff_utc": f"2026-09-{10+i:02d}T12:00:00Z",
-                         "status": "finished", "home_team_id": "H", "away_team_id": f"X{i}",
-                         "home_score": 2 if i < 9 else 0, "away_score": 0})
-        adjusted.append({"match_id": f"a{i}", "competition_slug": "league",
-                         "season": "2026/2027", "kickoff_utc": f"2026-10-{10+i:02d}T12:00:00Z",
-                         "status": "finished", "home_team_id": f"Y{i}", "away_team_id": "A",
-                         "home_score": 1 if i < 7 else 0, "away_score": 1 if i < 7 else 0})
-    result = build_o15_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
-    row = result["matches"]["future"]
-    assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 90
-    assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 70
-    assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "one_side_at_least_90_other_at_least_65"
-
-    # 90 % ne compense pas une fréquence extérieure sous le plancher de 65 %.
-    for item in adjusted:
-        if item["away_team_id"] == "A":
-            item["home_score"], item["away_score"] = 0, 0
-    result = build_o15_predictions(_fixture(), adjusted,
-        {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
-    assert result["matches"]["future"]["selection_status"] == "below_threshold"
 
 def test_o15_requires_both_sides_at_standard_threshold():
     history = _history()
@@ -154,21 +126,13 @@ def test_o15_requires_both_sides_at_standard_threshold():
     assert row["selection_rule"] == "both_sides_at_threshold"
 
 
-def test_o15_v1_no_requires_both_sides_at_or_below_30_and_middle_is_neutral():
-    history = _history()
-    # Existing fixture frequencies are both above the normal threshold.
-    positive = build_o15_predictions(_fixture(), history,
-        {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
-    assert positive["matches"]["future"]["selection_verdict"] == "yes"
-    # Force both venue-specific frequencies to 20% or less.
-    low = []
-    for row in history:
-        row = dict(row)
-        if row["home_team_id"] == "H":
-            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] == "h0" else (0, 1)
-        elif row["away_team_id"] == "A":
-            row["home_score"], row["away_score"] = (0, 0) if row["match_id"] == "a0" else (0, 1)
-        low.append(row)
-    result = build_o15_predictions(_fixture(), low,
-        {"selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 5}})
-    assert result["matches"]["future"]["selection_verdict"] == "no"
+
+
+
+def test_o15_no_exception_and_no_non_verdict():
+    rows=_history()
+    result=build_o15_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    assert result["matches"]["future"]["selection_verdict"]=="yes"
+    for row in rows: row["home_score"],row["away_score"]=0,0
+    result=build_o15_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":80,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    assert result["matches"]["future"]["selection_verdict"]=="neutral"
