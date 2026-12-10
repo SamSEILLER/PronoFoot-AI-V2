@@ -50,65 +50,6 @@
       },
       "source_provenance": {}
     },
-    "v1_1": {
-      "engine": "v1_1",
-      "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-engine-v1-1.json",
-      "exists": true,
-      "readable": true,
-      "schema_version": 1,
-      "generated_at_utc": "2026-12-10T07:45:52.760773Z",
-      "engine_metadata": {
-        "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=80 % et autre équipe >=65 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
-        "name": "Fréquences historiques V1.1",
-        "thresholds": {
-          "over_1_5": 73,
-          "over_2_5": 70,
-          "btts": 70
-        },
-        "minimum_sample_per_team": 2,
-        "source_engine": "v1_specialized_market_feeds",
-        "calibration_status": "descriptive_not_probability"
-      },
-      "records": 446,
-      "unique_match_ids": 446,
-      "missing_match_ids": 0,
-      "duplicate_match_ids": [],
-      "duplicate_record_count": 0,
-      "counters": {
-        "valid_final_score": 271,
-        "evaluation_status_finished": 271,
-        "non_historical_or_future_record": 175,
-        "missing_or_invalid_final_score": 175,
-        "evaluation_status_pending": 175,
-        "missing_snapshot_time_non_historical": 146
-      },
-      "historical_records": 271,
-      "eligible_match_records": 271,
-      "markets": {
-        "over_1_5": {
-          "present": 446,
-          "verdict_available": 246,
-          "descriptive_frequency": 445
-        },
-        "over_2_5": {
-          "present": 446,
-          "verdict_available": 81,
-          "descriptive_frequency": 445
-        },
-        "btts": {
-          "present": 446,
-          "verdict_available": 127,
-          "descriptive_frequency": 445
-        }
-      },
-      "snapshot_lag_hours": {
-        "count": 300,
-        "mean": 33.17,
-        "min": 15.38,
-        "max": 60.1
-      },
-      "source_provenance": {}
-    },
     "v2": {
       "engine": "v2",
       "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-history-v2-poisson.json",
