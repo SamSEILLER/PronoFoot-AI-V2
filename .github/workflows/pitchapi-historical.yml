@@ -5,7 +5,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/pitchapi-historical.yml"
       - "src/pronofoot/specialized_engine_history.py"
       - "src/pronofoot/over_1_5_v2_2.py"
       - "src/pronofoot/over_1_5_v2_3.py"
@@ -40,8 +39,6 @@ on:
       - "src/pronofoot/btts_v1.py"
       - "src/pronofoot/btts_v2.py"
       - "src/pronofoot/btts_v2_1.py"
-      - "src/pronofoot/prediction_engine_v1_1.py"
-      - "tests/test_prediction_engine_v1_1.py"
       - "tests/test_over_1_5_v1.py"
       - "tests/test_over_1_5_v2.py"
       - "tests/test_over_1_5_v2_1.py"
@@ -86,7 +83,6 @@ jobs:
           python -m pip install ".[dev]"
 
       - name: Tester les diagnostics indépendants et les flux V1/V2
-        run: python -m pytest -q tests/test_team_diagnostics.py tests/test_prediction_engine_results.py tests/test_prediction_engine_v1_1.py tests/test_backtest_lab.py tests/test_over_1_5_v1.py tests/test_over_1_5_v2.py tests/test_over_1_5_v2_1.py tests/test_over_1_5_v2_2.py tests/test_over_1_5_v2_3.py tests/test_over_under_model_v2.py tests/test_prediction_history_v2_poisson.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_over_2_5_v2_2.py tests/test_over_2_5_v2_3.py tests/test_btts_v1.py tests/test_btts_v2.py tests/test_btts_v2_1.py tests/test_btts_v2_2.py tests/test_btts_v2_3.py tests/test_specialized_engine_history.py
 
       - name: Récupérer les matchs passés et futurs
         env:
@@ -203,8 +199,6 @@ jobs:
       - name: Générer la source unique des résultats V1/V2
         run: python -m pronofoot.prediction_engine_results
 
-      - name: Générer le moteur V1.1 indépendant avec seuils par marché
-        run: python -m pronofoot.prediction_engine_v1_1
 
       - name: Auditer la qualité des archives historiques sans les modifier
         run: python -m pronofoot.backtest_lab
@@ -225,7 +219,6 @@ jobs:
           python -m json.tool data/processed/prediction-history-v2-poisson.json > /dev/null
           python -m json.tool data/processed/team-diagnostics.json > /dev/null
           python -m json.tool data/processed/prediction-engine-results.json > /dev/null
-          python -m json.tool data/processed/prediction-engine-v1-1.json > /dev/null
           python -m json.tool data/processed/o15-v1-predictions.json > /dev/null
           python -m json.tool data/processed/o25-v1-predictions.json > /dev/null
           python -m json.tool data/processed/btts-v1-predictions.json > /dev/null
@@ -281,46 +274,7 @@ jobs:
                       if yes is not None and no is not None and round(float(yes) + float(no), 2) != 100:
                           raise SystemExit(f"Probabilités invalides {engine}/{market}/{item.get('match_id')}.")
           print("Source unifiée validée: {} matchs.".format(len(matches)))
-          v11 = json.loads(Path("data/processed/prediction-engine-v1-1.json").read_text(encoding="utf-8"))
-          v11_matches = v11.get("matches", [])
-          v11_ids = [str(item.get("match_id")) for item in v11_matches]
-          if len(v11_ids) != len(set(v11_ids)) or set(v11_ids) != set(ids):
-              raise SystemExit("V1.1: identifiants absents, supplémentaires ou dupliqués.")
-          thresholds = {"over_1_5": 73, "over_2_5": 70, "btts": 70}
-          exceptions = {"over_1_5": 85, "over_2_5": 80, "btts": 80}
-          floors = {"over_1_5": 65, "over_2_5": 65, "btts": 60}
-          inclusive = {"over_1_5": True, "over_2_5": True, "btts": False}
-          metadata = v11.get("engines", {}).get("v1_1", {})
-          if (metadata.get("thresholds") != thresholds
-                  or metadata.get("exception_thresholds") != exceptions
-                  or metadata.get("exception_floors") != floors
-                  or metadata.get("exception_inclusive") != inclusive):
-              raise SystemExit("V1.1: seuils normaux ou exceptions publiés différents des règles attendues.")
-          for item in v11_matches:
-              engine = item.get("engines", {}).get("v1_1", {})
-              predictions = engine.get("prediction") or {}
-              if (engine.get("thresholds") != thresholds
-                      or engine.get("exception_thresholds") != exceptions
-                      or engine.get("exception_floors") != floors
-                      or engine.get("exception_inclusive") != inclusive
-                      or set(predictions) != set(thresholds)):
-                  raise SystemExit("V1.1: structure ou seuils invalides pour {}.".format(item.get("match_id")))
-              for key, market in predictions.items():
-                  if market.get("threshold") != thresholds[key] or market.get("status") not in {"yes", "no", "neutral", "unavailable"}:
-                      raise SystemExit("V1.1: seuil ou verdict invalide pour {} / {}.".format(item.get("match_id"), key))
-                  if key == "over_2_5" and market.get("status") in {"yes", "no"}:
-                      home = market.get("home_frequency") or {}
-                      away = market.get("away_frequency") or {}
-                      h, a = home.get("percentage"), away.get("percentage")
-                      if (not isinstance(h, (int, float)) or not isinstance(a, (int, float))
-                              or int(home.get("matches") or 0) < 2 or int(away.get("matches") or 0) < 2):
-                          raise SystemExit("V1.1 O25: fréquences insuffisantes pour {}.".format(item.get("match_id")))
-                      expected = "yes" if ((h >= 70 and a >= 70)
-                                           or (h >= 80 and a >= 65)
-                                           or (a >= 80 and h >= 65)) else "no"
-                      if market.get("status") != expected:
-                          raise SystemExit("V1.1 O25: verdict incohérent pour {}.".format(item.get("match_id")))
-          print("V1.1 indépendante validée: {} matchs; O15 >=73 %, exception >=85/65; O25 >=70 %, exception >=80/65; BTTS >=70 %, exception >80/60.".format(len(v11_matches)))
+
           PY
 
 
@@ -330,7 +284,6 @@ jobs:
         run: |
           mkdir -p interface/data
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
-          cp data/processed/prediction-engine-v1-1.json interface/data/prediction-engine-v1-1.json
           cp data/processed/o15-v1-predictions.json interface/data/o15-v1-predictions.json
           cp data/processed/o25-v1-predictions.json interface/data/o25-v1-predictions.json
           cp data/processed/btts-v1-predictions.json interface/data/btts-v1-predictions.json
@@ -338,7 +291,7 @@ jobs:
           cp data/processed/specialized-engine-history.json interface/data/specialized-engine-history.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json data/prediction-engine-v1-1.json data/o15-v1-predictions.json data/o25-v1-predictions.json data/btts-v1-predictions.json data/team-diagnostics.json data/specialized-engine-history.json
+          git -C interface add data/prediction-engine-results.json data/o15-v1-predictions.json data/o25-v1-predictions.json data/btts-v1-predictions.json data/team-diagnostics.json data/specialized-engine-history.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
@@ -365,7 +318,6 @@ jobs:
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
           [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
           [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
-          [ ! -e data/processed/prediction-engine-v1-1.json ] || git add -A -- data/processed/prediction-engine-v1-1.json
           [ ! -e data/processed/backtest/backtest-report.json ] || git add -A -- data/processed/backtest/backtest-report.json
           [ ! -e data/processed/backtest/backtest-matches.json ] || git add -A -- data/processed/backtest/backtest-matches.json
           [ ! -e data/processed/backtest/backtest-predictions-by-market.json ] || git add -A -- data/processed/backtest/backtest-predictions-by-market.json
