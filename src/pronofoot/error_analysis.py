@@ -104,7 +104,8 @@ def _specialized_rows(payload: Any) -> list[dict]:
     records = payload.get("records", []) if isinstance(payload, dict) else []
     output = []
     for source in records if isinstance(records, list) else []:
-        if not isinstance(source, dict) or source.get("market") not in MARKETS:
+        if (not isinstance(source, dict) or source.get("market") not in MARKETS
+                or source.get("engine") not in ENGINE_ORDER):
             continue
         row = dict(source)
         row["forecast"] = _forecast(row.get("forecast"))
@@ -138,7 +139,7 @@ def _v1_1_rows(payload: Any) -> list[dict]:
         if not isinstance(source, dict):
             continue
         engine = (source.get("engines") or {}).get("v1_1")
-        if not isinstance(engine, dict):
+        if not isinstance(engine, dict) or not engine.get("snapshot_at_utc"):
             continue
         for source_market, market in market_map.items():
             prediction = (engine.get("prediction") or {}).get(source_market)
