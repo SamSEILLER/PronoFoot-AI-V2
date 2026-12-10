@@ -139,3 +139,17 @@ def test_v1_1_rows_without_a_pre_match_snapshot_are_ignored(tmp_path):
     history, results = build_analysis(tmp_path)
     assert history["records"] == []
     assert results["global"]["snapshots"] == 0
+
+def test_config_controls_sample_assessment_and_poisson_inclusion(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    (tmp_path / "config").mkdir(parents=True)
+    archive = {"records": [_record(forecast="yes", actual=True, match=f"m{i}") for i in range(2)]}
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    config = {"minimum_sample_for_interpretation": 3, "minimum_calibration_bin_sample": 2,
+              "include_poisson_archive": False}
+    (tmp_path / "config/error-analysis.json").write_text(__import__("json").dumps(config))
+    _, results = build_analysis(tmp_path)
+    stats = results["summary_by_market_engine"]["o25"]["v2"]
+    assert stats["sample_assessment"] == "exploratory_small_sample"
+    assert results["quality"]["poisson_archive_included"] is False
+    assert results["quality"]["minimum_sample_for_interpretation"] == 3
