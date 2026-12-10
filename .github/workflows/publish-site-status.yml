@@ -107,7 +107,7 @@ jobs:
           # Validation walk-forward O15 V2 : chaque historique est pré-match, sans fuite temporelle.
           python -m pytest -q tests/test_o15_v2_validation.py
           python -m pronofoot.o15_v2_validation
-          # Les moteurs O15/O25 utilisent désormais 2 observations minimales par côté et par lieu.
+          # Les moteurs O15/O25 V1 utilisent la moyenne des fréquences domicile/extérieur et 2 observations minimales par côté.
           python -m pytest -q tests/test_over_1_5_v1.py
           python -m pytest -q tests/test_over_2_5_v1.py
           python -m pronofoot.over_1_5_v1
@@ -118,7 +118,7 @@ jobs:
           # O25 V2.1 : base O25 V2 ajustée par le repos et la fatigue.
           python -m pytest -q tests/test_over_2_5_v2_1.py
           python -m pronofoot.over_2_5_v2_1
-          # BTTS V1 applique la règle uniformisée : les deux fréquences doivent atteindre 80 %, sans exception OUI ni verdict NON.
+          # BTTS V1 applique la règle moyenne : OUI >= 75 %, NON < 50 %, sinon NEUTRE.
           python -m pytest -q tests/test_btts_v1.py
           python -m pronofoot.btts_v1
           # BTTS V2 : marché classique les deux équipes marquent, Poisson indépendant, seuil 70 %.
@@ -226,7 +226,7 @@ jobs:
           test -s data/processed/o25-v1-predictions.json
           test -s data/processed/o25-v2-predictions.json
           test -s data/processed/o25-v2-1-predictions.json
-          # Garde-fou : les trois moteurs O25 doivent publier les seuils et verdicts attendus.
+          # Garde-fou : O25 V1 applique les critères communs V1 sur la moyenne des fréquences.
           python - <<'PY'
           import json
           from pathlib import Path
@@ -238,24 +238,26 @@ jobs:
 
           params = v1.get("selection_parameters", {})
           if (params.get("minimum_frequency_pct") != 80
-                  or params.get("no_rule") != "no_non_verdict; neutral_if_yes_not_validated"):
-              raise SystemExit("O25 V1 : seuil 80 % sans exception et sans verdict NON non conforme.")
+                  or params.get("no_threshold_pct") != 50
+                  or params.get("aggregation") != "simple_mean_home_venue_and_away_venue_frequencies"):
+              raise SystemExit("O25 V1 : configuration de moyenne/seuils non conforme.")
           for match_id, item in (v1.get("matches") or {}).items():
               frequency = item.get("historical_frequency") or {}
               home = frequency.get("home_team_home") or {}
               away = frequency.get("away_team_away") or {}
               minimum = int(item.get("minimum_matches_per_side") or 2)
               h, a = home.get("frequency_pct"), away.get("frequency_pct")
+              mean = frequency.get("combined_mean_pct")
               enough = (int(home.get("matches_count") or 0) >= minimum
                         and int(away.get("matches_count") or 0) >= minimum
                         and isinstance(h, (int, float)) and isinstance(a, (int, float)))
-              expected = ("candidate" if (h >= 80 and a >= 80)
-                          else "below_threshold") if enough else "insufficient_history"
-              expected_verdict = ("yes" if h >= 80 and a >= 80 else "neutral") if enough else None
+              expected = ("candidate" if mean >= 80 else "below_threshold") if enough else "insufficient_history"
+              verdict = ("yes" if mean >= 80 else "no" if mean < 50 else "neutral") if enough else None
               if (item.get("selection_threshold_pct") != 80
+                      or item.get("selection_no_threshold_pct") != 50
                       or item.get("selection_status") != expected
-                      or item.get("selection_verdict") != expected_verdict):
-                  raise SystemExit(f"O25 V1 : seuil/verdict incohérent pour {match_id}.")
+                      or item.get("selection_verdict") != verdict):
+                  raise SystemExit(f"O25 V1 : moyenne/seuil/verdict incohérent pour {match_id}.")
 
           if (v2.get("selection") or {}).get("minimum_probability_pct") != 70:
               raise SystemExit("O25 V2 : seuil configuré différent de 70 %.")
