@@ -26,7 +26,7 @@ permissions:
 jobs:
   o15_adjustments:
     name: O1.5 V2.1 et V2.2
-    if: ${{ github.event_name == 'push' || inputs.market == 'all' || inputs.market == 'o15' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.market == 'all' || inputs.market == 'o15') }}
     uses: ./.github/workflows/recalculate-o15-v2-adjustments.yml
     permissions:
       contents: write
