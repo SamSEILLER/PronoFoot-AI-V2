@@ -399,7 +399,7 @@ def _confidence_metrics(rows: list[dict]) -> dict:
         ("90-100", 90.0, 100.0000001),
     )
     output: dict[str, dict] = {}
-    for engine in ("v2",)
+    for engine in ("v2",):
         output[engine] = {}
         for market in MARKETS:
             market_rows = [
@@ -494,7 +494,7 @@ def build_outputs(root: Path | str, generated_at_utc: str | None = None) -> tupl
             and market_rows["v2"][match_id]["forecast_yes_probability_pct"] is not None
         )
         per_probability_engine = {}
-        for engine in ("v2",)
+        for engine in ("v2",):
             paired_rows = [market_rows[engine][match_id] for match_id in probability_ids]
             per_probability_engine[engine] = _metrics(paired_rows)
         matched_by_market[market] = {
