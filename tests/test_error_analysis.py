@@ -1,0 +1,100 @@
+from datetime import datetime, timezone
+
+from pronofoot.error_analysis import build_analysis, _calibration, _specialized_rows
+
+
+def _record(market="o25", engine="v2", forecast="no", yes=55.0, actual=True, match="m1",
+            snapshot="2026-12-01T10:00:00Z", kickoff="2026-12-01T12:00:00Z"):
+    return {
+        "market": market, "engine": engine, "match_id": match,
+        "kickoff_utc": kickoff, "snapshot_at_utc": snapshot,
+        "home_team": "Home", "away_team": "Away",
+        "forecast": forecast, "probability_yes": yes,
+        "actual": {"yes": actual}, "snapshot_status": "available",
+        "team_dynamics": {"status": "insufficient"},
+    }
+
+
+def test_false_negative_and_neutral_are_separate(tmp_path):
+    archive = {"records": [
+        _record(forecast="no", actual=True),
+        _record(forecast="neutral", actual=False, match="m2"),
+    ]}
+    (tmp_path / "data/processed").mkdir(parents=True)
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    history, results = build_analysis(tmp_path, datetime(2026, 12, 2, tzinfo=timezone.utc))
+    assert len(history["errors"]) == 1
+    assert history["errors"][0]["error_type"] == "FALSE_NEGATIVE"
+    stats = results["summary_by_market_engine"]["o25"]["v2"]
+    assert stats["false_negatives"] == 1
+    assert stats["neutral"] == 1
+    assert stats["decided"] == 1
+
+
+def test_false_positive_is_identified(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {"records": [_record(forecast="yes", actual=False)]}
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    history, _ = build_analysis(tmp_path)
+    assert history["errors"][0]["error_type"] == "FALSE_POSITIVE"
+
+
+def test_snapshots_after_kickoff_are_excluded(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {"records": [_record(snapshot="2026-12-01T13:00:00Z")]}
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    _, results = build_analysis(tmp_path)
+    assert results["global"]["evaluated"] == 0
+    assert results["quality"]["invalid_or_missing_snapshot_timestamp"] == 1
+
+
+def test_v1_frequencies_are_not_calibrated(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {"records": [_record(engine="v1", yes=None)]}
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    _, results = build_analysis(tmp_path)
+    assert "v1" in results["summary_by_market_engine"]["o25"]
+    assert results["summary_by_market_engine"]["o25"]["v1"]["calibration"]["sample_size"] == 0
+
+
+def test_paired_comparison_uses_same_match_only(tmp_path):
+    (tmp_path / "data/processed").mkdir(parents=True)
+    archive = {"records": [
+        _record(engine="v2", forecast="no", actual=True, match="same"),
+        _record(engine="v2_1", forecast="yes", actual=True, match="same"),
+        _record(engine="v2", forecast="yes", actual=True, match="other"),
+    ]}
+    (tmp_path / "data/processed/specialized-engine-history.json").write_text(__import__("json").dumps(archive))
+    _, results = build_analysis(tmp_path)
+    pair = results["paired_version_comparisons"]["o25"]["v2_vs_v2_1"]
+    assert pair["paired_matches"] == 1
+    assert pair["verdicts_changed"] == 1
+
+
+def test_missing_archives_produce_empty_valid_result(tmp_path):
+    history, results = build_analysis(tmp_path)
+    assert history["records"] == []
+    assert results["global"]["snapshots"] == 0
+
+
+def test_calibration_uses_probability_yes_and_actual_outcome():
+    rows = [
+        {"snapshot_valid": True, "actual_yes": True, "probability_yes": 80},
+        {"snapshot_valid": True, "actual_yes": False, "probability_yes": 80},
+    ]
+    report = _calibration(rows)
+    assert report["sample_size"] == 2
+    assert report["brier_score"] == 0.34
+
+
+def test_neutral_records_do_not_enter_calibration_when_probability_is_present():
+    rows = [
+        {"snapshot_valid": True, "actual_yes": True, "probability_yes": 60, "forecast": "neutral"},
+    ]
+    report = _calibration(rows)
+    assert report["sample_size"] == 1
+
+
+def test_criteria_status_does_not_claim_causality():
+    rows = _specialized_rows({"records": [_record()]})
+    assert rows[0]["criteria_status"]["team_dynamics"] == "insufficient"
