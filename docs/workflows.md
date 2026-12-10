@@ -11,9 +11,14 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Collecte météo Open-Meteo - J-7 et J-2 | Après la fin d'Odds ou manuel | Collecte les prévisions météo et versionne les fichiers dans V2 |
 | Publication des données du site public | Après la collecte des compositions PitchAPI (`workflow_run`) ; manuel | Publie les JSON utiles dans `SamSEILLER/PronoFoot-AI-interface` |
 | Audit catalogue PitchAPI | Manuel uniquement | Vérifie le catalogue et publie un artifact de diagnostic |
-| Recalcul O15 V2.3 météo | Manuel ou changements ciblés | Recalcule O15 V2 puis O15 V2.3 météo et publie son JSON |
-| Recalcul O25 V2.2/V2.3 | Manuel ou changements ciblés | Recalcule O25 V2, diagnostics, dynamique V2.2 et météo V2.3 |
-| Recalcul BTTS V2.2/V2.3 | Manuel ou changements ciblés | Recalcule BTTS V2, diagnostics, dynamique V2.2 et météo V2.3 |
+| Recalcul centralisé des moteurs spécialisés | Manuel (tous/O15/O25/BTTS) ou mise à jour météo | Orchestre séquentiellement les quatre traitements réutilisables O15 V2.1/V2.2, O15 V2.3, O25 V2.2/V2.3 et BTTS V2.2/V2.3 |
+| Recalcul O15 V2.1/V2.2, O15 V2.3, O25 V2.2/V2.3, BTTS V2.2/V2.3 | Appelés uniquement par le workflow central (`workflow_call`) | Sous-workflows techniques conservant les calculs, validations et publications propres à chaque marché |
+| Recalcul indépendant des moteurs V1/V2/V3 | Manuel ou changements ciblés | Recalcule les diagnostics, archives et résultats consolidés V1/V1.1/V2/V3 |
+| Tests Python | Push, pull request ou manuel | Exécute la suite pytest complète |
+| Backtest historique | Manuel ou changements ciblés | Produit les rapports d'audit et de comparaison des moteurs |
+| Disponibilités joueurs | Toutes les heures ou manuel | Importe et valide les disponibilités communiquées via ChatGPT |
+| Expérience de calibration O1.5 | Manuel ou changements ciblés | Exécute l'expérience walk-forward et publie un artifact de validation |
+
 | Collecte des compositions PitchAPI | Après la fin de la météo ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
 
 Les horaires cron GitHub Actions sont exprimés en UTC. 05:30 UTC correspond à 06:30 à Paris en hiver et 07:30 en été ; 06:00 UTC correspond à 07:00 à Paris en hiver et 08:00 en été.
@@ -92,6 +97,20 @@ Fichier : `.github/workflows/pitchapi-catalogue-audit.yml`. Lancement manuel dep
 ## 7. Compositions d'équipe
 
 Le workflow `.github/workflows/pitchapi-compositions.yml` démarre après la fin de la collecte météo. Il collecte uniquement les compositions PitchAPI pour les matchs futurs ; `data/processed/compositions.json` ne contient que les instantanés PitchAPI.
+
+## 9. Regroupement des recalculs spécialisés
+
+Le point d'entrée unique est `.github/workflows/recalculate-specialized-engines.yml`. Depuis l'onglet Actions, le paramètre `market` permet de choisir `all`, `o15`, `o25` ou `btts`. Une modification des données météo déclenche automatiquement les recalculs concernés.
+
+Le workflow central appelle en séquence les sous-workflows réutilisables :
+- `recalculate-o15-v2-adjustments.yml` : O1.5 V2.1 et V2.2 ;
+- `recalculate-o15-v2-3.yml` : O1.5 V2.3 météo ;
+- `recalculate-o25-v2-2-3.yml` : O2.5 V2.2 et V2.3 ;
+- `recalculate-btts-v2-2-3.yml` : BTTS V2.2 et V2.3.
+
+Ces quatre fichiers ne sont plus déclenchables directement : ils utilisent `workflow_call`. Leur logique de calcul, leurs tests, leurs contrôles JSON, leurs commits et leurs publications ne sont pas modifiés. L'exécution séquentielle préserve le verrou partagé d'écriture sur `main` et évite les publications concurrentes.
+
+La synchronisation quotidienne PitchAPI continue, indépendamment, à recalculer l'ensemble des moteurs et à mettre à jour les archives. Le regroupement concerne donc le point d'entrée des recalculs ciblés, pas la chaîne quotidienne de collecte.
 
 ## 8. Secrets et stockage
 
