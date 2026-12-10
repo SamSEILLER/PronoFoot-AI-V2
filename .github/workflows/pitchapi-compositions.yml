@@ -12,8 +12,9 @@ on:
 permissions:
   contents: write
 
+# Sérialisation commune de toutes les écritures sur les dépôts PronoFoot.
 concurrency:
-  group: pitchapi-compositions
+  group: pronofoot-data-main-writes
   cancel-in-progress: false
 
 jobs:
