@@ -8,7 +8,7 @@ Les moteurs spécialisés V1, V2, V2.1, V2.2 et V2.3 sont séparés par marché 
 
 ## Configuration
 
-`config/error-analysis.json` fixe le seuil minimal d'effectif pour l'interprétation descriptive, l'effectif minimal d'une tranche de calibration et l'inclusion de l'archive Poisson. Ces paramètres ne modifient jamais les seuils de sélection des pronostics.
+`config/error-analysis.json` fixe le seuil minimal d'effectif pour l'interprétation descriptive, l'effectif minimal d'une tranche de calibration, les seuils des signaux d'erreur/calibration et l'inclusion de l'archive Poisson. Les alertes sont des signaux de revue, pas des diagnostics causaux. Ces paramètres ne modifient jamais les seuils de sélection des pronostics.
 
 ## Fichiers produits
 
