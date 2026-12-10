@@ -275,7 +275,7 @@ jobs:
               for engine in ("v1", "v2"):
                   if engine not in engines:
                       raise SystemExit(f"Source unifiée: moteur {engine} absent pour {item.get('match_id')}.")
-              for engine in ("v2",)
+              for engine in ("v2",):
                   for market, values in (engines[engine].get("prediction") or {}).items():
                       yes, no = values.get("probability_yes"), values.get("probability_no")
                       if yes is not None and no is not None and round(float(yes) + float(no), 2) != 100:
