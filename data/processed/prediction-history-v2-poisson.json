@@ -2,7 +2,7 @@
   "schema_version": 4,
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
-  "generated_at_utc": "2026-12-09T14:47:18.116529Z",
+  "generated_at_utc": "2026-12-10T06:57:01.690720Z",
   "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
   "markets": [
     "over_1_5",
@@ -17,6 +17,611 @@
   },
   "calibration_status": "not_calibrated",
   "records": [
+    {
+      "match_id": "m_12nr90",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T20:15:00Z",
+      "home_team": "Académico Viseu",
+      "away_team": "Arouca",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.25,
+      "lambda_away": 1.1666,
+      "lambda_total": 2.4166,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 69.52,
+          "probability_no": 30.48,
+          "prediction": "OUI",
+          "prediction_probability": 69.52,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 43.46,
+          "probability_no": 56.54,
+          "prediction": "NEUTRE",
+          "prediction_probability": 56.54,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 49.13,
+          "probability_no": 50.87,
+          "prediction": "NEUTRE",
+          "prediction_probability": 50.87,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_2431vy",
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T20:00:00Z",
+      "home_team": "Elche",
+      "away_team": "Sevilla",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.4285,
+      "lambda_away": 2.2143,
+      "lambda_total": 3.6428,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 87.85,
+          "probability_no": 12.15,
+          "prediction": "OUI",
+          "prediction_probability": 87.85,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 70.48,
+          "probability_no": 29.52,
+          "prediction": "OUI",
+          "prediction_probability": 70.48,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 67.73,
+          "probability_no": 32.27,
+          "prediction": "NEUTRE",
+          "prediction_probability": 67.73,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_4P6LBN",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:45:00Z",
+      "home_team": "Udinese",
+      "away_team": "Frosinone",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.5238,
+      "lambda_away": 1.75,
+      "lambda_total": 3.2738,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 83.82,
+          "probability_no": 16.18,
+          "prediction": "OUI",
+          "prediction_probability": 83.82,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 63.53,
+          "probability_no": 36.47,
+          "prediction": "NEUTRE",
+          "prediction_probability": 63.53,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 64.62,
+          "probability_no": 35.38,
+          "prediction": "NEUTRE",
+          "prediction_probability": 64.62,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_2CxXPa",
+      "competition_slug": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:45:00Z",
+      "home_team": "Auxerre",
+      "away_team": "Toulouse",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.1666,
+      "lambda_away": 1.5,
+      "lambda_total": 2.6666,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 74.52,
+          "probability_no": 25.48,
+          "prediction": "OUI",
+          "prediction_probability": 74.52,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 49.82,
+          "probability_no": 50.18,
+          "prediction": "NEUTRE",
+          "prediction_probability": 50.18,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 53.49,
+          "probability_no": 46.51,
+          "prediction": "NEUTRE",
+          "prediction_probability": 53.49,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_0gX3Nz",
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:45:00Z",
+      "home_team": "Genk",
+      "away_team": "OH Leuven",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 2.1667,
+      "lambda_away": 0.6667,
+      "lambda_total": 2.8334,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 77.45,
+          "probability_no": 22.55,
+          "prediction": "OUI",
+          "prediction_probability": 77.45,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 53.85,
+          "probability_no": 46.15,
+          "prediction": "NEUTRE",
+          "prediction_probability": 53.85,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 43.09,
+          "probability_no": 56.91,
+          "prediction": "NEUTRE",
+          "prediction_probability": 56.91,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_20Jxs2",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:30:00Z",
+      "home_team": "Hamburger SV",
+      "away_team": "Schalke 04",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.9333,
+      "lambda_away": 1.2,
+      "lambda_total": 3.1333,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 81.99,
+          "probability_no": 18.01,
+          "prediction": "OUI",
+          "prediction_probability": 81.99,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 60.6,
+          "probability_no": 39.4,
+          "prediction": "NEUTRE",
+          "prediction_probability": 60.6,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 59.77,
+          "probability_no": 40.23,
+          "prediction": "NEUTRE",
+          "prediction_probability": 59.77,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_1tEkgm",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:00:00Z",
+      "home_team": "Nancy",
+      "away_team": "Clermont Foot",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.5834,
+      "lambda_away": 0.9643,
+      "lambda_total": 2.5477,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 72.24,
+          "probability_no": 27.76,
+          "prediction": "OUI",
+          "prediction_probability": 72.24,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 46.84,
+          "probability_no": 53.16,
+          "prediction": "NEUTRE",
+          "prediction_probability": 53.16,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 49.17,
+          "probability_no": 50.83,
+          "prediction": "NEUTRE",
+          "prediction_probability": 50.83,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_16YLt9",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:00:00Z",
+      "home_team": "Nantes",
+      "away_team": "Annecy FC",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.4167,
+      "lambda_away": 1.4166,
+      "lambda_total": 2.8333,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 77.45,
+          "probability_no": 22.55,
+          "prediction": "OUI",
+          "prediction_probability": 77.45,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 53.84,
+          "probability_no": 46.16,
+          "prediction": "NEUTRE",
+          "prediction_probability": 53.84,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 57.38,
+          "probability_no": 42.62,
+          "prediction": "NEUTRE",
+          "prediction_probability": 57.38,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_0g2zVt",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:00:00Z",
+      "home_team": "Laval",
+      "away_team": "Dunkerque",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.6429,
+      "lambda_away": 1.4643,
+      "lambda_total": 3.1072,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 81.63,
+          "probability_no": 18.37,
+          "prediction": "OUI",
+          "prediction_probability": 81.63,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 60.04,
+          "probability_no": 39.96,
+          "prediction": "NEUTRE",
+          "prediction_probability": 60.04,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 62.01,
+          "probability_no": 37.99,
+          "prediction": "NEUTRE",
+          "prediction_probability": 62.01,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_4TXf2K",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:00:00Z",
+      "home_team": "Guingamp",
+      "away_team": "Dijon",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.6071,
+      "lambda_away": 1.6071,
+      "lambda_total": 3.2142,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 83.06,
+          "probability_no": 16.94,
+          "prediction": "OUI",
+          "prediction_probability": 83.06,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 62.31,
+          "probability_no": 37.69,
+          "prediction": "NEUTRE",
+          "prediction_probability": 62.31,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 63.93,
+          "probability_no": 36.07,
+          "prediction": "NEUTRE",
+          "prediction_probability": 63.93,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_1uSuJY",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-11T19:00:00Z",
+      "home_team": "Boulogne",
+      "away_team": "Rodez",
+      "snapshot_at_utc": "2026-12-10T06:57:01.690720Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.8452,
+      "lambda_away": 1.4524,
+      "lambda_total": 3.2976,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 84.11,
+          "probability_no": 15.89,
+          "prediction": "OUI",
+          "prediction_probability": 84.11,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 64.01,
+          "probability_no": 35.99,
+          "prediction": "NEUTRE",
+          "prediction_probability": 64.01,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 64.5,
+          "probability_no": 35.5,
+          "prediction": "NEUTRE",
+          "prediction_probability": 64.5,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
     {
       "match_id": "m_0jpLtD",
       "competition_slug": "uefa-europa-league",
@@ -1052,14 +1657,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1107,14 +1729,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1162,14 +1801,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 4
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        }
       }
     },
     {
@@ -1217,14 +1873,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1272,14 +1945,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        }
       }
     },
     {
@@ -1327,14 +2017,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 4,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        }
       }
     },
     {
@@ -1382,14 +2089,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        }
       }
     },
     {
@@ -1437,14 +2161,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 5
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1492,14 +2233,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1547,14 +2305,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        }
       }
     },
     {
@@ -9416,8 +10191,8 @@
       }
     }
   ],
-  "snapshots_created_this_run": 0,
-  "evaluated_this_run": 0,
+  "snapshots_created_this_run": 11,
+  "evaluated_this_run": 10,
   "o15_reclassified_this_run": 0,
   "btts_backfilled_this_run": 0,
   "legacy_invalid_removed_this_run": 0
