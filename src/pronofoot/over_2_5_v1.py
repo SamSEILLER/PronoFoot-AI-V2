@@ -14,7 +14,7 @@ DEFAULT_CONFIG = {
     "engine": "O25 V1",
     "market": "over_2_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 65, "exception_frequency_pct": 75, "exception_floor_pct": 60, "exception_inclusive": True, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 2},
 }
 
 
@@ -22,21 +22,13 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, float, float, bool
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_frequency_pct", 65)
-    exception_threshold = selection.get("exception_frequency_pct", 75)
-    exception_floor = selection.get("exception_floor_pct", 60)
-    exception_inclusive = selection.get("exception_inclusive", True)
+    threshold = selection.get("minimum_frequency_pct", 80)
     minimum = selection.get("minimum_matches_per_team", 5)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
         raise ValueError("selection.minimum_frequency_pct doit être compris entre 0 et 100.")
     if isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1:
         raise ValueError("selection.minimum_matches_per_team doit être un entier positif.")
-    for name, value in (("exception_frequency_pct", exception_threshold), ("exception_floor_pct", exception_floor)):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 100:
-            raise ValueError(f"selection.{name} doit être compris entre 0 et 100.")
-    if not isinstance(exception_inclusive, bool):
-        raise ValueError("selection.exception_inclusive doit être un booléen.")
-    return float(threshold), float(exception_threshold), float(exception_floor), exception_inclusive, minimum
+    return float(threshold), minimum
 
 
 def _side_frequency(
@@ -77,7 +69,7 @@ def build_o25_predictions(
 ) -> dict[str, Any]:
     """Build O25 candidates from earlier same-competition/season home and away frequencies."""
     settings = config if isinstance(config, dict) else DEFAULT_CONFIG
-    threshold, exception_threshold, exception_floor, exception_inclusive, minimum = _selection_config(settings)
+    threshold, minimum = _selection_config(settings)
     source_matches = goal_predictions.get("matches", {})
     if not isinstance(source_matches, dict):
         source_matches = {}
@@ -112,29 +104,14 @@ def build_o25_predictions(
             reason = "Les deux fréquences historiques atteignent le seuil du marché."
             selection_rule = "both_sides_at_threshold"
             quality["selection_candidates"] += 1
-        elif (((home_pct >= exception_threshold if exception_inclusive else home_pct > exception_threshold) and away_pct >= exception_floor)
-              or ((away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold) and home_pct >= exception_floor)):
-            status = "candidate"
-            reason = "Exception : une fréquence atteint au moins 75 % et l'autre reste au moins à 60 %."
-            selection_rule = "one_side_at_least_75_other_at_least_60"
-            quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
-            reason = "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=75 % / >=60 % ne sont pas réunies."
+            reason = "Les deux fréquences n'atteignent pas le seuil de 80 %."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
         selection_verdict = None
         if status != "insufficient_history":
-            normal_yes = home_pct >= threshold and away_pct >= threshold
-            trigger_home = home_pct >= exception_threshold if exception_inclusive else home_pct > exception_threshold
-            trigger_away = away_pct >= exception_threshold if exception_inclusive else away_pct > exception_threshold
-            exception_yes = (trigger_home and away_pct >= exception_floor) or (trigger_away and home_pct >= exception_floor)
-            if normal_yes or exception_yes:
-                selection_verdict = "yes"
-            elif home_pct <= 30 and away_pct <= 30:
-                selection_verdict = "no"
-            else:
-                selection_verdict = "neutral"
+            selection_verdict = "yes" if home_pct >= threshold and away_pct >= threshold else "neutral"
         quality["fixtures_evaluated"] += 1
         output[str(match_id)] = {
             "match_id": str(fixture.get("match_id") or match_id),
@@ -164,7 +141,7 @@ def build_o25_predictions(
                                  "maximum_matches_per_team": 10,
                                  "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
                                  "standard_rule": "both_side_frequencies_gte_threshold",
-                                 "exception_rule": "one_side_gte_75_and_other_side_gte_60"},
+                                 "no_rule": "no_non_verdict; neutral_if_yes_not_validated"},
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }

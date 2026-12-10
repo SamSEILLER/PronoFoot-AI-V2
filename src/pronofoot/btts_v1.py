@@ -14,7 +14,7 @@ DEFAULT_CONFIG = {
     "engine": "BTTS V1 · équipe marque",
     "market": "team_to_score",
     "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
-    "selection": {"minimum_frequency_pct": 70, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 80, "minimum_matches_per_team": 2},
 }
 
 
@@ -22,7 +22,7 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, int]:
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_frequency_pct", 70)
+    threshold = selection.get("minimum_frequency_pct", 80)
     minimum = selection.get("minimum_matches_per_team", 2)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
         raise ValueError("selection.minimum_frequency_pct doit être compris entre 0 et 100.")
@@ -105,28 +105,14 @@ def build_btts_predictions(
             reason = f"Les deux fréquences historiques BTTS atteignent le seuil de {threshold:g} %."
             selection_rule = "both_sides_at_threshold"
             quality["selection_candidates"] += 1
-        elif (home_pct > 90 and away_pct >= 60) or (away_pct > 90 and home_pct >= 60):
-            status = "candidate"
-            reason = "Exception : une fréquence dépasse strictement 90 % et l'autre atteint au moins 60 %."
-            selection_rule = "one_side_over_90_other_at_least_60"
-            quality["selection_candidates"] += 1
         else:
             status = "below_threshold"
-            reason = f"Les conditions du seuil BTTS de {threshold:g} % ou de l'exception >90 % / >=60 % ne sont pas réunies."
+            reason = f"Les deux fréquences historiques BTTS n'atteignent pas le seuil de {threshold:g} %."
             selection_rule = "threshold_and_exception_not_met"
             quality["below_threshold"] += 1
         selection_verdict = None
         if status != "insufficient_history":
-            normal_yes = home_pct >= threshold and away_pct >= threshold
-            trigger_home = home_pct > 90
-            trigger_away = away_pct > 90
-            exception_yes = (trigger_home and away_pct >= 60) or (trigger_away and home_pct >= 60)
-            if normal_yes or exception_yes:
-                selection_verdict = "yes"
-            elif home_pct <= 30 and away_pct <= 30:
-                selection_verdict = "no"
-            else:
-                selection_verdict = "neutral"
+            selection_verdict = "yes" if home_pct >= threshold and away_pct >= threshold else "neutral"
         quality["fixtures_evaluated"] += 1
         output[str(match_id)] = {
             "match_id": str(fixture.get("match_id") or match_id),
@@ -156,8 +142,7 @@ def build_btts_predictions(
             "minimum_frequency_pct": threshold, "minimum_matches_per_team": minimum,
             "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
             "standard_rule": "both_side_frequencies_gte_threshold",
-            "exception_rule": "one_side_strictly_gt_90_and_other_side_gte_60",
-        },
+                    },
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
     }
