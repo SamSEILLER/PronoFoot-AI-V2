@@ -1,0 +1,22 @@
+name: Diagnostic runner GitHub Actions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/runner-probe.yml"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  runner_probe:
+    name: Probe ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirmer le démarrage du runner
+        run: |
+          echo "RUNNER_PROBE_OK"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner architecture: $RUNNER_ARCH"
