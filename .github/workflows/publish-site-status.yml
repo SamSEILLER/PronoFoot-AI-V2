@@ -22,14 +22,14 @@ on:
 # Verrou partagé avec PitchAPI, Odds et les moteurs qui publient sur les dépôts.
 concurrency:
   group: pronofoot-data-main-writes
-  cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read
 
 jobs:
   publish:
-    if: ${{ github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Vérifier le secret de publication
