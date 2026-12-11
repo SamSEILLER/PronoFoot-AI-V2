@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_run:
-    workflows: ["Collecte météo Open-Meteo - J-7 et J-2"]
+    workflows: ["Collecte météo Open-Meteo - J-7, J-2 et J-1"]
     types: [completed]
     branches: [main]
 
@@ -15,11 +15,11 @@ permissions:
 # Sérialisation commune de toutes les écritures sur les dépôts PronoFoot.
 concurrency:
   group: pronofoot-data-main-writes
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   collect:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'workflow_run' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
