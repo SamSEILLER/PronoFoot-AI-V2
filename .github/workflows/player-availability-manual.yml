@@ -11,7 +11,7 @@ permissions:
 # Sérialisation commune de toutes les écritures sur les dépôts PronoFoot.
 concurrency:
   group: pronofoot-data-main-writes
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   import:
