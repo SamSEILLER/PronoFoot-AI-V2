@@ -73,7 +73,7 @@ permissions:
 # Sérialiser les écritures de données de tous les workflows qui poussent sur main.
 concurrency:
   group: pronofoot-data-main-writes
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   collect:
