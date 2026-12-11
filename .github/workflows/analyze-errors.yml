@@ -25,11 +25,10 @@ permissions:
 
 concurrency:
   group: pronofoot-data-main-writes
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   analyze:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
