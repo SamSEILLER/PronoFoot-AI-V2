@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - .github/workflows/publish-site-status.yml
+      # Déclencher aussi la publication dès qu'un collecteur ou moteur met à jour
+      # les données sources, sans dépendre du nom exact de son workflow GitHub.
+      - data/processed/**
+      - data/raw/**
   workflow_run:
     workflows:
       - Synchronisation quotidienne PitchAPI et archives historiques
