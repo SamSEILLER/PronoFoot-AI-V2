@@ -2,7 +2,7 @@
   "schema_version": 4,
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
-  "generated_at_utc": "2026-12-10T14:55:21.527523Z",
+  "generated_at_utc": "2026-12-13T09:41:24.414512Z",
   "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
   "markets": [
     "over_1_5",
@@ -17,6 +17,336 @@
   },
   "calibration_status": "not_calibrated",
   "records": [
+    {
+      "match_id": "m_3aTcYX",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T20:15:00Z",
+      "home_team": "Benfica",
+      "away_team": "Braga",
+      "snapshot_at_utc": "2026-12-13T09:41:24.414512Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.6166,
+      "lambda_away": 0.6167,
+      "lambda_total": 2.2333,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 65.35,
+          "probability_no": 34.65,
+          "prediction": "OUI",
+          "prediction_probability": 65.35,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 38.62,
+          "probability_no": 61.38,
+          "prediction": "NEUTRE",
+          "prediction_probability": 61.38,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 36.89,
+          "probability_no": 63.11,
+          "prediction": "NEUTRE",
+          "prediction_probability": 63.11,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_1AVQBI",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "home_team": "Hull City",
+      "away_team": "Tottenham Hotspur",
+      "snapshot_at_utc": "2026-12-13T09:41:24.414512Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.131,
+      "lambda_away": 0.8452,
+      "lambda_total": 1.9762,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 58.75,
+          "probability_no": 41.25,
+          "prediction": "NEUTRE",
+          "prediction_probability": 58.75,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 31.69,
+          "probability_no": 68.31,
+          "prediction": "NEUTRE",
+          "prediction_probability": 68.31,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 38.64,
+          "probability_no": 61.36,
+          "prediction": "NEUTRE",
+          "prediction_probability": 61.36,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_0c0TBD",
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "home_team": "Espanyol",
+      "away_team": "Celta Vigo",
+      "snapshot_at_utc": "2026-12-13T09:41:24.414512Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.1429,
+      "lambda_away": 0.7143,
+      "lambda_total": 1.8572,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 55.4,
+          "probability_no": 44.6,
+          "prediction": "NEUTRE",
+          "prediction_probability": 55.4,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 28.47,
+          "probability_no": 71.53,
+          "prediction": "NON",
+          "prediction_probability": 71.53,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 34.77,
+          "probability_no": 65.23,
+          "prediction": "NEUTRE",
+          "prediction_probability": 65.23,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_3cM3xk",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T19:45:00Z",
+      "home_team": "Juventus",
+      "away_team": "Monza",
+      "snapshot_at_utc": "2026-12-13T09:41:24.414512Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 2.5,
+      "lambda_away": 0.8572,
+      "lambda_total": 3.3572,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 84.82,
+          "probability_no": 15.18,
+          "prediction": "OUI",
+          "prediction_probability": 84.82,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 65.19,
+          "probability_no": 34.81,
+          "prediction": "NEUTRE",
+          "prediction_probability": 65.19,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 52.84,
+          "probability_no": 47.16,
+          "prediction": "NEUTRE",
+          "prediction_probability": 52.84,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_0ZTtrP",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T19:45:00Z",
+      "home_team": "Sochaux",
+      "away_team": "Montpellier",
+      "snapshot_at_utc": "2026-12-13T09:41:24.414512Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 0.9571,
+      "lambda_away": 1.4143,
+      "lambda_total": 2.3714,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 68.53,
+          "probability_no": 31.47,
+          "prediction": "OUI",
+          "prediction_probability": 68.53,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 42.28,
+          "probability_no": 57.72,
+          "prediction": "NEUTRE",
+          "prediction_probability": 57.72,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 46.62,
+          "probability_no": 53.38,
+          "prediction": "NEUTRE",
+          "prediction_probability": 53.38,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_32GhsV",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T17:30:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Genoa",
+      "snapshot_at_utc": "2026-12-13T09:41:24.414512Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.9048,
+      "lambda_away": 1.4881,
+      "lambda_total": 3.3929,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 85.23,
+          "probability_no": 14.77,
+          "prediction": "OUI",
+          "prediction_probability": 85.23,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 65.89,
+          "probability_no": 34.11,
+          "prediction": "NEUTRE",
+          "prediction_probability": 65.89,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 65.9,
+          "probability_no": 34.1,
+          "prediction": "NEUTRE",
+          "prediction_probability": 65.9,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
     {
       "match_id": "m_12nr90",
       "competition_slug": "pt-primeira-liga",
@@ -62,14 +392,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -117,14 +464,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -172,14 +536,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -227,14 +608,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -282,14 +680,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -337,14 +752,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -392,14 +824,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -447,14 +896,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -502,14 +968,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 4
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -557,14 +1040,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -612,14 +1112,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -667,14 +1184,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -722,14 +1256,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 6,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -777,14 +1328,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 4,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -832,14 +1400,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -887,14 +1472,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -942,14 +1544,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -997,14 +1616,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1052,14 +1688,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1107,14 +1760,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
       }
     },
     {
@@ -1162,14 +1832,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
       }
     },
     {
@@ -1217,14 +1904,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
       }
     },
     {
@@ -1272,14 +1976,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1327,14 +2048,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1382,14 +2120,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        }
       }
     },
     {
@@ -1437,14 +2192,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 5
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1492,14 +2264,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -1547,14 +2336,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 3
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        }
       }
     },
     {
@@ -1602,14 +2408,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 4
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -10191,9 +11014,9 @@
       }
     }
   ],
-  "snapshots_created_this_run": 0,
-  "evaluated_this_run": 0,
-  "o15_reclassified_this_run": 0,
+  "snapshots_created_this_run": 6,
+  "evaluated_this_run": 29,
+  "o15_reclassified_this_run": 2,
   "btts_backfilled_this_run": 0,
   "legacy_invalid_removed_this_run": 0
 }
