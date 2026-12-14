@@ -111,16 +111,16 @@ def test_four_box_shot_indicators_are_calculated_per_team():
     away = _team_box_shot_metrics(match, "away")
     assert home["box_shots"] == 3
     assert home["box_shots_on_target"] == 2
-    assert home["box_xg_per_shot"] == 0.2
+    assert abs(home["box_xg_per_shot"] - 0.2) < 1e-9
     assert home["box_xgot"] == 1.0
     assert away["box_shots"] == 1
     assert away["box_shots_on_target"] == 1
-    assert away["box_xg_per_shot"] == 0.3
+    assert abs(away["box_xg_per_shot"] - 0.3) < 1e-9
     assert away["box_xgot"] == 0.5
 
     aggregate = _aggregate_box_shot_metrics([home, away])
     assert aggregate["box_shots"]["value"] == 2.0
     assert aggregate["box_shots_on_target"]["value"] == 1.5
-    assert aggregate["box_xg_per_shot"]["value"] == 0.225
-    assert aggregate["box_xgot"]["value"] == 0.75
+    assert abs(aggregate["box_xg_per_shot"]["value"] - 0.225) < 1e-9
+    assert abs(aggregate["box_xgot"]["value"] - 0.75) < 1e-9
     assert aggregate["matches_available"] == 2
