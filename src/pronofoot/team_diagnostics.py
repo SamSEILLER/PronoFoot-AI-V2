@@ -86,13 +86,14 @@ def _team_box_shot_metrics(match: dict, side: str) -> dict[str, Any]:
         for shot in box_on_target if _finite(shot.get("expected_goals_on_target"))
     ]
     return {
-        "box_shots": len(box_shots) if shots else None,
-        "box_shots_on_target": len(box_on_target) if shots else None,
+        "box_shots": len(box_shots) if isinstance(periods, list) else None,
+        "box_shots_on_target": len(box_on_target) if isinstance(periods, list) else None,
         "box_xg_per_shot": sum(xg_values) / len(xg_values) if xg_values else None,
         "box_xg_per_shot_count": len(xg_values),
-        "box_xgot": sum(xgot_values) if xgot_values else None,
+        "box_xgot": (sum(xgot_values) if xgot_values else 0.0)
+                    if not box_on_target or xgot_values else None,
         "box_xgot_count": len(xgot_values),
-        "shots_available": bool(shots),
+        "shots_available": isinstance(periods, list),
     }
 
 
