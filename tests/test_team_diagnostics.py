@@ -33,8 +33,21 @@ def test_independent_calculator_classifies_goal_market_direction():
         datetime(2026, 1, 10, tzinfo=UTC), _analytics(),
     )
     assert result["status"] == "ok"
-    assert result["offense"] == "favorable"
-    assert result["defense"] == "favorable"
+    assert result["offense"] == "neutre"  # xG indisponible : pas de convergence vérifiable
+    assert result["defense"] == "neutre"  # xGA indisponible : pas de convergence vérifiable
+    assert result["individual_states"]["points"] == "hausse"
+    assert result["individual_states"]["goals"] == "hausse"
+    assert result["individual_states"]["conceded"] == "hausse"
+    assert result["individual_states"]["xg"] == "indisponible"
+    assert result["individual_states"]["xga"] == "indisponible"
+
+
+def test_defensive_global_diagnostic_uses_inverse_direction():
+    from pronofoot.team_diagnostics import shared_signal
+
+    assert shared_signal(-0.3, -0.2, 0.15, 0.15, inverse=True) == "favorable"
+    assert shared_signal(0.3, 0.2, 0.15, 0.15, inverse=True) == "défavorable"
+    assert shared_signal(-0.3, 0.2, 0.15, 0.15, inverse=True) == "neutre"
 
 
 def test_builder_writes_one_shared_json_and_preserves_archived_diagnostics(tmp_path, monkeypatch):
