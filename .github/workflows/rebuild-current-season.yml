@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: pronofoot-data-main-writes
@@ -71,14 +72,28 @@ jobs:
           PY
           git diff --check
 
-      - name: Enregistrer les données reconstruites sur main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/pitchapi data/processed/matches data/processed/current-season-rebuild-report.json data/processed/season-goals.json
-          if git diff --cached --quiet; then
-            echo "Aucune différence à enregistrer."
-          else
-            git commit -m "data: rebuild PitchAPI current season history"
-            git push origin HEAD:main
-          fi
+      - name: Créer une Pull Request avec les données reconstruites
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          base: main
+          branch: data/rebuild-current-season
+          delete-branch: true
+          add-paths: |
+            data/raw/pitchapi
+            data/processed/matches
+            data/processed/current-season-rebuild-report.json
+            data/processed/season-goals.json
+          commit-message: "data: rebuild PitchAPI current season history"
+          title: "data: reconstruction PitchAPI de la saison en cours"
+          body: |
+            Cette Pull Request contient la reconstruction PitchAPI limitée aux saisons actives.
+
+            Contrôles effectués par le workflow :
+            - Tests du reconstructeur et du collecteur
+            - Validation des JSON générés
+            - Vérification des identifiants de matchs sans doublons
+            - Vérification des statistiques recalculées pour chaque compétition
+
+            Fusionner uniquement après vérification des contrôles GitHub.
+          labels: data,reconstruction
