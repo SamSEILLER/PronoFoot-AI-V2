@@ -19,6 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          token: ${{ secrets.MAIN_BYPASS_TOKEN }}
 
       - name: Installer Python
         uses: actions/setup-python@v5
