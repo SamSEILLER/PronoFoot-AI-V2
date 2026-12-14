@@ -78,3 +78,49 @@ def test_builder_writes_one_shared_json_and_preserves_archived_diagnostics(tmp_p
     assert result["matches"]["future"]["teams"][0]["status"] == "ok"
     saved = json.loads((processed / "team-diagnostics.json").read_text(encoding="utf-8"))
     assert saved == result
+
+
+
+def test_four_box_shot_indicators_are_calculated_per_team():
+    from pronofoot.team_diagnostics import _team_box_shot_metrics, _aggregate_box_shot_metrics
+
+    match = {
+        "home_team_id": "home",
+        "away_team_id": "away",
+        "shots": {
+            "periods": [
+                {"period": "FirstHalf", "shots": [
+                    {"team_id": "home", "is_inside_box": True, "is_on_target": True,
+                     "expected_goals": 0.20, "expected_goals_on_target": 0.40},
+                    {"team_id": "home", "is_inside_box": True, "is_on_target": False,
+                     "expected_goals": 0.10, "expected_goals_on_target": 0.0},
+                    {"team_id": "home", "is_inside_box": False, "is_on_target": True,
+                     "expected_goals": 0.05, "expected_goals_on_target": 0.15},
+                    {"team_id": "away", "is_inside_box": True, "is_on_target": True,
+                     "expected_goals": 0.30, "expected_goals_on_target": 0.50},
+                ]},
+                {"period": "SecondHalf", "shots": [
+                    {"team_id": "home", "is_inside_box": True, "is_on_target": True,
+                     "expected_goals": 0.30, "expected_goals_on_target": 0.60},
+                ]},
+            ]
+        },
+    }
+
+    home = _team_box_shot_metrics(match, "home")
+    away = _team_box_shot_metrics(match, "away")
+    assert home["box_shots"] == 3
+    assert home["box_shots_on_target"] == 2
+    assert home["box_xg_per_shot"] == 0.2
+    assert home["box_xgot"] == 1.0
+    assert away["box_shots"] == 1
+    assert away["box_shots_on_target"] == 1
+    assert away["box_xg_per_shot"] == 0.3
+    assert away["box_xgot"] == 0.5
+
+    aggregate = _aggregate_box_shot_metrics([home, away])
+    assert aggregate["box_shots"]["value"] == 2.0
+    assert aggregate["box_shots_on_target"]["value"] == 1.5
+    assert aggregate["box_xg_per_shot"]["value"] == 0.225
+    assert aggregate["box_xgot"]["value"] == 0.75
+    assert aggregate["matches_available"] == 2
