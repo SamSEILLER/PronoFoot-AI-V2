@@ -1,0 +1,84 @@
+name: Reconstruction PitchAPI - saison en cours
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronofoot-data-main-writes
+  queue: max
+
+jobs:
+  rebuild-current-season:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[dev]"
+
+      - name: Tester le reconstructeur
+        run: python -m pytest -q tests/test_rebuild_current_season.py tests/test_collector.py
+
+      - name: Reconstruire uniquement les saisons actives
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python -m pronofoot.rebuild_current_season
+
+      - name: Recalculer les statistiques de saison
+        run: python -m pronofoot.season_stats
+
+      - name: Valider les fichiers générés
+        run: |
+          python -m json.tool data/processed/current-season-rebuild-report.json > /dev/null
+          python -m json.tool data/processed/season-goals.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/processed/current-season-rebuild-report.json").read_text(encoding="utf-8"))
+          stats = json.loads(Path("data/processed/season-goals.json").read_text(encoding="utf-8"))
+          if report.get("status") != "COMPLETE" or not report.get("competitions"):
+              raise SystemExit("Rapport de reconstruction absent, vide ou incomplet.")
+          if report.get("competitions_total") != len(report["competitions"]):
+              raise SystemExit("Nombre de compétitions incohérent dans le rapport.")
+          for item in report["competitions"]:
+              rows = json.loads(Path(item["normalized_file"]).read_text(encoding="utf-8"))
+              selected = [row for row in rows if str(row.get("season")) == item["season"]]
+              ids = [str(row.get("provider_match_id")) for row in selected]
+              if len(ids) != item["matches_downloaded"] or len(ids) != len(set(ids)):
+                  raise SystemExit(f"Contrôle des matchs échoué pour {item['slug']}/{item['season']}.")
+          stats_by_slug = {item.get("id"): item for item in stats.get("competitions", [])}
+          for item in report["competitions"]:
+              stat = stats_by_slug.get(item["slug"])
+              if stat is None or stat.get("season") != item["season"]:
+                  raise SystemExit(f"Statistiques non recalculées sur la saison active: {item['slug']}.")
+          print(f"Reconstruction validée: {report['competitions_total']} compétitions, {report['matches_downloaded']} matchs.")
+          PY
+          git diff --check
+
+      - name: Enregistrer les données reconstruites sur main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/pitchapi data/processed/matches data/processed/current-season-rebuild-report.json data/processed/season-goals.json
+          if git diff --cached --quiet; then
+            echo "Aucune différence à enregistrer."
+          else
+            git commit -m "data: rebuild PitchAPI current season history"
+            git push origin HEAD:main
+          fi
