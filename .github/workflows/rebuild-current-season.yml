@@ -5,7 +5,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: pronofoot-data-main-writes
@@ -72,27 +71,56 @@ jobs:
           PY
           git diff --check
 
-      - name: Créer une Pull Request avec les données reconstruites
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ github.token }}
-          base: main
-          branch: data/rebuild-current-season
-          delete-branch: true
-          add-paths: |
-            data/raw/pitchapi
-            data/processed/matches
-            data/processed/current-season-rebuild-report.json
-            data/processed/season-goals.json
-          commit-message: "data: rebuild PitchAPI current season history"
-          title: "data: reconstruction PitchAPI de la saison en cours"
-          body: |
-            Cette Pull Request contient la reconstruction PitchAPI limitée aux saisons actives.
+      - name: Préparer le commit de reconstruction
+        id: prepare
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/pitchapi data/processed/matches data/processed/current-season-rebuild-report.json data/processed/season-goals.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Aucune donnée modifiée."
+          else
+            git commit -m "data: rebuild PitchAPI current season history"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
 
-            Contrôles effectués par le workflow :
-            - Tests du reconstructeur et du collecteur
-            - Validation des JSON générés
-            - Vérification des identifiants de matchs sans doublons
-            - Vérification des statistiques recalculées pour chaque compétition
+      - name: Créer ou actualiser la branche de publication
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch="data/rebuild-current-season"
+          sha="${{ steps.prepare.outputs.sha }}"
+          git push --force-with-lease origin "HEAD:refs/heads/$branch" || git push origin "HEAD:refs/heads/$branch"
+          echo "Branche publiée : $branch"
 
-            Fusionner uniquement après vérification des contrôles GitHub.
+      - name: Créer la Pull Request via l’API GitHub
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          title="data: reconstruction PitchAPI de la saison en cours"
+          body=$(cat <<'EOF'
+          Cette Pull Request contient la reconstruction PitchAPI limitée aux saisons actives.
+
+          Contrôles effectués par le workflow :
+          - Tests du reconstructeur et du collecteur
+          - Validation des JSON générés
+          - Vérification des identifiants de matchs sans doublons
+          - Vérification des statistiques recalculées pour chaque compétition
+
+          Fusionner uniquement après vérification des contrôles GitHub.
+          EOF
+          )
+          existing=$(gh pr list --repo "$REPOSITORY" --base main --head data/rebuild-current-season --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --repo "$REPOSITORY" --title "$title" --body "$body"
+            echo "Pull Request actualisée : $existing"
+          else
+            gh pr create --repo "$REPOSITORY" --base main --head data/rebuild-current-season --title "$title" --body "$body"
+          fi
