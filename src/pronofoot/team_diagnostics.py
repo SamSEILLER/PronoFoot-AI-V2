@@ -63,6 +63,79 @@ def _team_stats(match: dict, side: str) -> tuple[float | None, float | None]:
     return xg, xga
 
 
+
+def _team_box_shot_metrics(match: dict, side: str) -> dict[str, Any]:
+    """Calcule les quatre indicateurs de tirs dans la surface pour une équipe."""
+    team_id = str(match.get(side + "_team_id") or "")
+    periods = (match.get("shots") or {}).get("periods") or []
+    shots = [
+        shot
+        for period in periods if isinstance(period, dict)
+        for shot in (period.get("shots") or [])
+        if isinstance(shot, dict) and team_id
+        and str(shot.get("team_id") or "") == team_id
+    ]
+    box_shots = [shot for shot in shots if shot.get("is_inside_box") is True]
+    box_on_target = [shot for shot in box_shots if shot.get("is_on_target") is True]
+    xg_values = [
+        float(shot["expected_goals"])
+        for shot in box_shots if _finite(shot.get("expected_goals"))
+    ]
+    xgot_values = [
+        float(shot["expected_goals_on_target"])
+        for shot in box_on_target if _finite(shot.get("expected_goals_on_target"))
+    ]
+    return {
+        "box_shots": len(box_shots) if shots else None,
+        "box_shots_on_target": len(box_on_target) if shots else None,
+        "box_xg_per_shot": sum(xg_values) / len(xg_values) if xg_values else None,
+        "box_xg_per_shot_count": len(xg_values),
+        "box_xgot": sum(xgot_values) if xgot_values else None,
+        "box_xgot_count": len(xgot_values),
+        "shots_available": bool(shots),
+    }
+
+
+def _aggregate_box_shot_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Agrège les volumes par match et les xG par tentative sur la période récente."""
+    available = [row for row in rows if row.get("shots_available")]
+    box_shots = [row["box_shots"] for row in available if row.get("box_shots") is not None]
+    box_on_target = [
+        row["box_shots_on_target"] for row in available
+        if row.get("box_shots_on_target") is not None
+    ]
+    xg_weighted_sum = 0.0
+    xg_shot_count = 0
+    for row in available:
+        value = row.get("box_xg_per_shot")
+        count = int(row.get("box_xg_per_shot_count") or 0)
+        if value is not None and count > 0:
+            xg_weighted_sum += float(value) * count
+            xg_shot_count += count
+    xgot_per_match = [row["box_xgot"] for row in available if row.get("box_xgot") is not None]
+    xgot_shot_count = sum(int(row.get("box_xgot_count") or 0) for row in available)
+    return {
+        "box_shots": {
+            "value": sum(box_shots) / len(box_shots) if box_shots else None,
+            "matches_count": len(box_shots),
+        },
+        "box_shots_on_target": {
+            "value": sum(box_on_target) / len(box_on_target) if box_on_target else None,
+            "matches_count": len(box_on_target),
+        },
+        "box_xg_per_shot": {
+            "value": xg_weighted_sum / xg_shot_count if xg_shot_count else None,
+            "shots_count": xg_shot_count,
+        },
+        "box_xgot": {
+            "value": sum(xgot_per_match) / len(xgot_per_match) if xgot_per_match else None,
+            "matches_count": len(xgot_per_match),
+            "shots_count": xgot_shot_count,
+        },
+        "matches_available": len(available),
+        "matches_total": len(rows),
+    }
+
 def _load_analytics(base: Path) -> dict[str, dict]:
     manifest = _read(base / "data/processed/match-analytics-manifest.json", {})
     teams_by_comp: dict[str, dict[str, dict]] = {}
@@ -152,8 +225,10 @@ def calculate_team_diagnostic(team_id: str, team_name: str, competition: str, se
         if not _finite(gf) or not _finite(ga):
             gf = ga = None
         xg, xga = _team_stats(item, side)
+        box_shots = _team_box_shot_metrics(item, side)
         points = 3 if gf is not None and gf > ga else 1 if gf is not None and gf == ga else 0 if gf is not None else None
-        side_values.append({"goals": gf, "conceded": ga, "points": points, "xg": xg, "xga": xga})
+        side_values.append({"goals": gf, "conceded": ga, "points": points, "xg": xg, "xga": xga,
+                            "box_shots_metrics": box_shots})
     previous, latest = side_values[:-5], side_values[-5:]
 
     def period_metrics(rows):
@@ -180,8 +255,12 @@ def calculate_team_diagnostic(team_id: str, team_name: str, competition: str, se
     offense = shared_signal(goal_delta, xg_delta, 0.25, 0.20)
     # En défense, une baisse des buts encaissés et du xGA est favorable.
     defense = shared_signal(conceded_delta, xga_delta, 0.15, 0.15, inverse=True)
+    shot_indicators = _aggregate_box_shot_metrics(
+        [row["box_shots_metrics"] for row in side_values]
+    )
     return {"status": "ok" if enough else "insufficient", "offense": offense,
             "defense": defense, "individual_states": individual_states,
+            "shot_indicators": shot_indicators,
             "label": "Diagnostic indépendant calculé"}
 
 
