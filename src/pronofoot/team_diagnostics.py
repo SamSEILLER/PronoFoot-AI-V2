@@ -97,21 +97,28 @@ def _load_analytics(base: Path) -> dict[str, dict]:
     return result
 
 
-def shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold):
-    """Classifie une tendance seulement si les signaux disponibles convergent."""
-    signals = []
-    for value, threshold in ((primary_delta, primary_threshold), (secondary_delta, secondary_threshold)):
-        if value is None:
-            continue
-        if value >= threshold:
-            signals.append("positive")
-        elif value <= -threshold:
-            signals.append("negative")
-        else:
-            signals.append("neutral")
-    if not signals or ("positive" in signals and "negative" in signals) or "neutral" in signals:
+def classify_state(delta: float | None, threshold: float, inverse: bool = False) -> str:
+    """État de la variation numérique : hausse, neutre ou baisse."""
+    if delta is None:
+        return "indisponible"
+    if delta >= threshold:
+        return "baisse" if inverse else "hausse"
+    if delta <= -threshold:
+        return "hausse" if inverse else "baisse"
+    return "neutre"
+
+
+def shared_signal(primary_delta, secondary_delta, primary_threshold, secondary_threshold, inverse=False):
+    """Diagnostic global : favorable/défavorable seulement si les deux signaux convergent."""
+    if primary_delta is None or secondary_delta is None:
         return "neutre"
-    return "favorable" if signals[0] == "positive" else "défavorable"
+    first = classify_state(primary_delta, primary_threshold, inverse)
+    second = classify_state(secondary_delta, secondary_threshold, inverse)
+    if first == second == "hausse":
+        return "favorable"
+    if first == second == "baisse":
+        return "défavorable"
+    return "neutre"
 
 
 def calculate_team_diagnostic(team_id: str, team_name: str, competition: str, season: str,
@@ -163,10 +170,19 @@ def calculate_team_diagnostic(team_id: str, team_name: str, competition: str, se
     ]
     enough = (len(previous) >= 3 and len(latest) >= 3
               and after["points"]["count"] >= 3 and before["points"]["count"] >= 3)
-    offense = shared_signal(goal_delta, xg_delta, 0.25, 0.2)
-    defense = shared_signal(conceded_delta, xga_delta, 0.15, 0.15)
+    individual_states = {
+        "points": classify_state(result_delta, 0.45),
+        "xg": classify_state(xg_delta, 0.20),
+        "goals": classify_state(goal_delta, 0.25),
+        "conceded": classify_state(conceded_delta, 0.15),
+        "xga": classify_state(xga_delta, 0.15),
+    }
+    offense = shared_signal(goal_delta, xg_delta, 0.25, 0.20)
+    # En défense, une baisse des buts encaissés et du xGA est favorable.
+    defense = shared_signal(conceded_delta, xga_delta, 0.15, 0.15, inverse=True)
     return {"status": "ok" if enough else "insufficient", "offense": offense,
-            "defense": defense, "label": "Diagnostic indépendant calculé"}
+            "defense": defense, "individual_states": individual_states,
+            "label": "Diagnostic indépendant calculé"}
 
 
 def build_team_diagnostics(root: Path | str | None = None, now: datetime | None = None) -> dict:
