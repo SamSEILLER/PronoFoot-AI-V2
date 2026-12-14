@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-13T14:08:37.146849Z",
+  "generated_at_utc": "2026-12-14T06:05:57.231165Z",
   "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -23,8 +23,8 @@
   ],
   "archive_v1_backfilled": 0,
   "counts": {
-    "total_matches": 407,
-    "future_matches": 107,
+    "total_matches": 396,
+    "future_matches": 96,
     "historical_matches": 300
   },
   "matches": [
@@ -34722,2077 +34722,6 @@
       }
     },
     {
-      "match_id": "m_4dn4R5",
-      "competition": "de-bundesliga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T14:30:00Z",
-      "home_team": "Mainz 05",
-      "away_team": "Freiburg",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 90.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 80.58,
-              "probability_no": 19.42,
-              "prediction": "OUI",
-              "prediction_probability": 80.58,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 58.42,
-              "probability_no": 41.58,
-              "prediction": "NON",
-              "prediction_probability": 41.58,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 59.36,
-              "probability_no": 40.64,
-              "prediction": "NON",
-              "prediction_probability": 40.64,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.25,
-          "lambda_away": 1.7833,
-          "lambda_total": 3.0333,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_0XQ3wo",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T15:00:00Z",
-      "home_team": "Club Brugge",
-      "away_team": "Westerlo",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 90.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 75.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 83.52,
-              "probability_no": 16.48,
-              "prediction": "OUI",
-              "prediction_probability": 83.52,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 63.04,
-              "probability_no": 36.96,
-              "prediction": "NON",
-              "prediction_probability": 36.96,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 58.58,
-              "probability_no": 41.42,
-              "prediction": "NON",
-              "prediction_probability": 41.42,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.1666,
-          "lambda_away": 1.0834,
-          "lambda_total": 3.25,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_3XVYnj",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T15:15:00Z",
-      "home_team": "Deportivo A Coruña",
-      "away_team": "Athletic Club",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 80.08,
-              "probability_no": 19.92,
-              "prediction": "OUI",
-              "prediction_probability": 80.08,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 57.68,
-              "probability_no": 42.32,
-              "prediction": "NON",
-              "prediction_probability": 42.32,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 59.32,
-              "probability_no": 40.68,
-              "prediction": "NON",
-              "prediction_probability": 40.68,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.2857,
-          "lambda_away": 1.7142,
-          "lambda_total": 2.9999,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_0szjse",
-      "competition": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T15:30:00Z",
-      "home_team": "Moreirense",
-      "away_team": "Famalicão",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 65.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 81.06,
-              "probability_no": 18.94,
-              "prediction": "OUI",
-              "prediction_probability": 81.06,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 59.16,
-              "probability_no": 40.84,
-              "prediction": "NON",
-              "prediction_probability": 40.84,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 60.63,
-              "probability_no": 39.37,
-              "prediction": "NON",
-              "prediction_probability": 39.37,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.3334,
-          "lambda_away": 1.7334,
-          "lambda_total": 3.0668,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_3hFxWc",
-      "competition": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T15:30:00Z",
-      "home_team": "Casa Pia AC",
-      "away_team": "Nacional",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 45.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 3,
-                "percentage": 30,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 45.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 77.45,
-              "probability_no": 22.55,
-              "prediction": "OUI",
-              "prediction_probability": 77.45,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 53.85,
-              "probability_no": 46.15,
-              "prediction": "NON",
-              "prediction_probability": 46.15,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 53.11,
-              "probability_no": 46.89,
-              "prediction": "NON",
-              "prediction_probability": 46.89,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.0,
-          "lambda_away": 1.8334,
-          "lambda_total": 2.8334,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_46NjNS",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T16:15:00Z",
-      "home_team": "Rennes",
-      "away_team": "Monaco",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 90.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 65.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 83.07,
-              "probability_no": 16.93,
-              "prediction": "OUI",
-              "prediction_probability": 83.07,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 62.31,
-              "probability_no": 37.69,
-              "prediction": "NON",
-              "prediction_probability": 37.69,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 62.67,
-              "probability_no": 37.33,
-              "prediction": "NON",
-              "prediction_probability": 37.33,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.8572,
-          "lambda_away": 1.3572,
-          "lambda_total": 3.2144,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1MO504",
-      "competition": "de-bundesliga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T16:30:00Z",
-      "home_team": "Hoffenheim",
-      "away_team": "Bayern München",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 85.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 65.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 81.3,
-              "probability_no": 18.7,
-              "prediction": "OUI",
-              "prediction_probability": 81.3,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 59.52,
-              "probability_no": 40.48,
-              "prediction": "NON",
-              "prediction_probability": 40.48,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 60.84,
-              "probability_no": 39.16,
-              "prediction": "NON",
-              "prediction_probability": 39.16,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.3333,
-          "lambda_away": 1.75,
-          "lambda_total": 3.0833,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_3IC4zT",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T16:30:00Z",
-      "home_team": "Coventry City",
-      "away_team": "Aston Villa",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 86.16,
-              "probability_no": 13.84,
-              "prediction": "OUI",
-              "prediction_probability": 86.16,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 67.47,
-              "probability_no": 32.53,
-              "prediction": "NON",
-              "prediction_probability": 32.53,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 67.67,
-              "probability_no": 32.33,
-              "prediction": "NON",
-              "prediction_probability": 32.33,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.8571,
-          "lambda_away": 1.6191,
-          "lambda_total": 3.4762,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_49hnCr",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T17:00:00Z",
-      "home_team": "Parma",
-      "away_team": "Fiorentina",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 85.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 82.12,
-              "probability_no": 17.88,
-              "prediction": "OUI",
-              "prediction_probability": 82.12,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 60.81,
-              "probability_no": 39.19,
-              "prediction": "NON",
-              "prediction_probability": 39.19,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 62.66,
-              "probability_no": 37.34,
-              "prediction": "NON",
-              "prediction_probability": 37.34,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.5,
-          "lambda_away": 1.6429,
-          "lambda_total": 3.1429,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_0XSCpa",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T17:30:00Z",
-      "home_team": "Real Sociedad",
-      "away_team": "Getafe",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 2,
-                "percentage": 20,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 72.53,
-              "probability_no": 27.47,
-              "prediction": "OUI",
-              "prediction_probability": 72.53,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 47.21,
-              "probability_no": 52.79,
-              "prediction": "NON",
-              "prediction_probability": 52.79,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 48.86,
-              "probability_no": 51.14,
-              "prediction": "NON",
-              "prediction_probability": 51.14,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.625,
-          "lambda_away": 0.9375,
-          "lambda_total": 2.5625,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1tQuZj",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T17:30:00Z",
-      "home_team": "KV Mechelen",
-      "away_team": "Union St.Gilloise",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 75.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 88.83,
-              "probability_no": 11.17,
-              "prediction": "OUI",
-              "prediction_probability": 88.83,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 72.29,
-              "probability_no": 27.71,
-              "prediction": "OUI",
-              "prediction_probability": 72.29,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 61.56,
-              "probability_no": 38.44,
-              "prediction": "NON",
-              "prediction_probability": 38.44,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.0834,
-          "lambda_away": 2.6667,
-          "lambda_total": 3.7501,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_3mvPl9",
-      "competition": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T18:00:00Z",
-      "home_team": "Vitória de Guimarães",
-      "away_team": "Alverca",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 65.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 40.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 3,
-                "percentage": 30,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 55.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 76.61,
-              "probability_no": 23.39,
-              "prediction": "OUI",
-              "prediction_probability": 76.61,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 52.66,
-              "probability_no": 47.34,
-              "prediction": "NON",
-              "prediction_probability": 47.34,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 56.37,
-              "probability_no": 43.63,
-              "prediction": "NON",
-              "prediction_probability": 43.63,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.45,
-          "lambda_away": 1.3334,
-          "lambda_total": 2.7834,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_2Dag49",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T18:15:00Z",
-      "home_team": "Gent",
-      "away_team": "St.Truiden",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 85.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 10,
-                "percentage": 100,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 45.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 3,
-                "percentage": 30,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 87.27,
-              "probability_no": 12.73,
-              "prediction": "OUI",
-              "prediction_probability": 87.27,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 69.43,
-              "probability_no": 30.57,
-              "prediction": "NON",
-              "prediction_probability": 30.57,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 65.88,
-              "probability_no": 34.12,
-              "prediction": "NON",
-              "prediction_probability": 34.12,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.25,
-          "lambda_away": 1.3333,
-          "lambda_total": 3.5833,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1CKhEo",
-      "competition": "de-bundesliga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T18:30:00Z",
-      "home_team": "Werder Bremen",
-      "away_team": "Bayer Leverkusen",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 95.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 10,
-                "percentage": 100,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 91.99,
-              "probability_no": 8.01,
-              "prediction": "OUI",
-              "prediction_probability": 91.99,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 78.53,
-              "probability_no": 21.47,
-              "prediction": "OUI",
-              "prediction_probability": 78.53,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 74.45,
-              "probability_no": 25.55,
-              "prediction": "OUI",
-              "prediction_probability": 74.45,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.5,
-          "lambda_away": 1.6666,
-          "lambda_total": 4.1666,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_19lbOW",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T19:00:00Z",
-      "home_team": "Crystal Palace",
-      "away_team": "Manchester United",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 95.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 10,
-                "percentage": 100,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 65.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 85.77,
-              "probability_no": 14.23,
-              "prediction": "OUI",
-              "prediction_probability": 85.77,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 66.8,
-              "probability_no": 33.2,
-              "prediction": "NON",
-              "prediction_probability": 33.2,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 67.38,
-              "probability_no": 32.62,
-              "prediction": "NON",
-              "prediction_probability": 32.62,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.75,
-          "lambda_away": 1.6905,
-          "lambda_total": 3.4405,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_07uFXC",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T19:45:00Z",
-      "home_team": "Napoli",
-      "away_team": "Milan",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 70.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 45.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 3,
-                "percentage": 30,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 69.77,
-              "probability_no": 30.23,
-              "prediction": "OUI",
-              "prediction_probability": 69.77,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 43.77,
-              "probability_no": 56.23,
-              "prediction": "NON",
-              "prediction_probability": 56.23,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 49.28,
-              "probability_no": 50.72,
-              "prediction": "NON",
-              "prediction_probability": 50.72,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.1429,
-          "lambda_away": 1.2857,
-          "lambda_total": 2.4286,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_2idWzA",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T19:45:00Z",
-      "home_team": "Lyon",
-      "away_team": "Marseille",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 80.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 45.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 4,
-                "percentage": 40,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 80.09,
-              "probability_no": 19.91,
-              "prediction": "OUI",
-              "prediction_probability": 80.09,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 57.68,
-              "probability_no": 42.32,
-              "prediction": "NON",
-              "prediction_probability": 42.32,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 60.2,
-              "probability_no": 39.8,
-              "prediction": "NON",
-              "prediction_probability": 39.8,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.5834,
-          "lambda_away": 1.4166,
-          "lambda_total": 3.0,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_0ZUVTx",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T20:00:00Z",
-      "home_team": "Real Madrid",
-      "away_team": "Osasuna",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 90.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 55.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 3,
-                "percentage": 30,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 55.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 89.74,
-              "probability_no": 10.26,
-              "prediction": "OUI",
-              "prediction_probability": 89.74,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 74.02,
-              "probability_no": 25.98,
-              "prediction": "OUI",
-              "prediction_probability": 74.02,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 59.58,
-              "probability_no": 40.42,
-              "prediction": "NON",
-              "prediction_probability": 40.42,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.8571,
-          "lambda_away": 1.0,
-          "lambda_total": 3.8571,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
-      "match_id": "m_1oC23w",
-      "competition": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T20:30:00Z",
-      "home_team": "FC Porto",
-      "away_team": "Estrela da Amadora",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "yes",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 85.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 9,
-                "percentage": 90,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 65.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 8,
-                "percentage": 80,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 83.52,
-              "probability_no": 16.48,
-              "prediction": "OUI",
-              "prediction_probability": 83.52,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 63.04,
-              "probability_no": 36.96,
-              "prediction": "NON",
-              "prediction_probability": 36.96,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 57.4,
-              "probability_no": 42.6,
-              "prediction": "NON",
-              "prediction_probability": 42.6,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.2167,
-          "lambda_away": 1.0333,
-          "lambda_total": 3.25,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
       "match_id": "m_32GhsV",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -37917,10 +35846,10 @@
               }
             },
             "over_2_5": {
-              "status": "neutral",
+              "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 70.0,
+              "combined_mean_pct": 75.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 7,
@@ -37929,8 +35858,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               }
             },
@@ -37938,7 +35867,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 70.0,
+              "combined_mean_pct": 65.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 7,
@@ -37947,8 +35876,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               }
             }
@@ -38218,100 +36147,100 @@
       "match_id": "m_3RCAjx",
       "competition": "us-mls",
       "season": "2026",
-      "kickoff_utc": "2026-12-18T21:00:00Z",
-      "home_team": "New England Revolution/Charlotte FC",
-      "away_team": "Vancouver Whitecaps/St. Louis City",
+      "kickoff_utc": "2026-12-19T02:00:00Z",
+      "home_team": "Vancouver Whitecaps",
+      "away_team": "New England Revolution",
       "historical": false,
       "engines": {
         "v1": {
           "prediction": {
             "over_1_5": {
-              "status": "unavailable",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": null,
+              "combined_mean_pct": 70.0,
               "home_frequency": {
-                "matches": 0,
-                "count": 0,
-                "percentage": null,
-                "status": "unavailable"
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
               },
               "away_frequency": {
-                "matches": 0,
-                "count": 0,
-                "percentage": null,
-                "status": "unavailable"
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
               }
             },
             "over_2_5": {
-              "status": "unavailable",
+              "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": null,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
-                "matches": 0,
-                "count": 0,
-                "percentage": null,
-                "status": "unavailable"
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
               },
               "away_frequency": {
-                "matches": 0,
-                "count": 0,
-                "percentage": null,
-                "status": "unavailable"
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
               }
             },
             "btts": {
-              "status": "unavailable",
+              "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": null,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
-                "matches": 0,
-                "count": 0,
-                "percentage": null,
-                "status": "unavailable"
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
               },
               "away_frequency": {
-                "matches": 0,
-                "count": 0,
-                "percentage": null,
-                "status": "unavailable"
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
               }
             }
           },
-          "calculation_status": "partial",
+          "calculation_status": "available",
           "source": "same_competition_season_last_10_finished_matches"
         },
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 83.23,
-              "probability_no": 16.77,
+              "probability_yes": 86.93,
+              "probability_no": 13.07,
               "prediction": "OUI",
-              "prediction_probability": 83.23,
+              "prediction_probability": 86.93,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 62.57,
-              "probability_no": 37.43,
+              "probability_yes": 68.83,
+              "probability_no": 31.17,
               "prediction": "NON",
-              "prediction_probability": 37.43,
+              "prediction_probability": 31.17,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 63.11,
-              "probability_no": 36.89,
+              "probability_yes": 66.56,
+              "probability_no": 33.44,
               "prediction": "NON",
-              "prediction_probability": 36.89,
+              "prediction_probability": 33.44,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.8399,
-          "lambda_away": 1.3873,
-          "lambda_total": 3.2272,
+          "lambda_home": 2.15,
+          "lambda_away": 1.4,
+          "lambda_total": 3.55,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -39646,7 +37575,7 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 80.0,
+              "combined_mean_pct": 75.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 8,
@@ -39655,8 +37584,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             },
@@ -39664,7 +37593,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 65.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 5,
@@ -39673,8 +37602,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             },
@@ -39682,7 +37611,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 40.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 5,
@@ -39691,8 +37620,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 3,
+                "percentage": 30,
                 "status": "available"
               }
             }
@@ -39791,11 +37720,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 65.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -40139,32 +38068,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 81.3,
-              "probability_no": 18.7,
+              "probability_yes": 82.6,
+              "probability_no": 17.4,
               "prediction": "OUI",
-              "prediction_probability": 81.3,
+              "prediction_probability": 82.6,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 59.52,
-              "probability_no": 40.48,
+              "probability_yes": 61.56,
+              "probability_no": 38.44,
               "prediction": "NON",
-              "prediction_probability": 40.48,
+              "prediction_probability": 38.44,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 61.44,
-              "probability_no": 38.56,
+              "probability_yes": 63.31,
+              "probability_no": 36.69,
               "prediction": "NON",
-              "prediction_probability": 38.56,
+              "prediction_probability": 36.69,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.6666,
-          "lambda_away": 1.4167,
-          "lambda_total": 3.0833,
+          "lambda_home": 1.6309,
+          "lambda_away": 1.5476,
+          "lambda_total": 3.1785,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -40300,17 +38229,17 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 80.0,
+              "combined_mean_pct": 90.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 9,
+                "percentage": 90,
                 "status": "available"
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 9,
+                "percentage": 90,
                 "status": "available"
               }
             },
@@ -40318,29 +38247,29 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 55.0,
+              "combined_mean_pct": 65.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               }
             },
             "btts": {
-              "status": "no",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 50.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 3,
-                "percentage": 30,
+                "count": 4,
+                "percentage": 40,
                 "status": "available"
               },
               "away_frequency": {
@@ -40445,7 +38374,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 35.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 3,
@@ -40454,8 +38383,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 4,
+                "percentage": 40,
                 "status": "available"
               }
             }
@@ -40627,11 +38556,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 55.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               },
               "away_frequency": {
@@ -40642,14 +38571,14 @@
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 50.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -40660,14 +38589,14 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 50.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               },
               "away_frequency": {
@@ -40751,14 +38680,14 @@
               }
             },
             "over_2_5": {
-              "status": "neutral",
+              "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               },
               "away_frequency": {
@@ -40769,14 +38698,14 @@
               }
             },
             "btts": {
-              "status": "no",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 50.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               },
               "away_frequency": {
@@ -41299,11 +39228,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 55.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -41644,11 +39573,11 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 40.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               },
               "away_frequency": {
@@ -41735,7 +39664,7 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 95.0,
+              "combined_mean_pct": 90.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 10,
@@ -41744,8 +39673,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 9,
-                "percentage": 90,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               }
             },
@@ -41753,7 +39682,7 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 80.0,
+              "combined_mean_pct": 75.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 8,
@@ -41762,8 +39691,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             }
@@ -41935,11 +39864,11 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 85.0,
+              "combined_mean_pct": 80.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 9,
-                "percentage": 90,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
@@ -41968,14 +39897,14 @@
               }
             },
             "btts": {
-              "status": "yes",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 75.0,
+              "combined_mean_pct": 70.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               },
               "away_frequency": {
@@ -42044,7 +39973,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 65.0,
+              "combined_mean_pct": 70.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 8,
@@ -42053,8 +39982,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               }
             },
@@ -42062,7 +39991,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 55.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 7,
@@ -42071,8 +40000,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               }
             },
@@ -42262,35 +40191,35 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 75.0,
+              "combined_mean_pct": 85.0,
               "home_frequency": {
-                "matches": 10,
-                "count": 7,
-                "percentage": 70,
-                "status": "available"
-              },
-              "away_frequency": {
                 "matches": 10,
                 "count": 8,
                 "percentage": 80,
                 "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
               }
             },
             "over_2_5": {
-              "status": "no",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 50.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 3,
-                "percentage": 30,
+                "count": 4,
+                "percentage": 40,
                 "status": "available"
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               }
             },
@@ -42298,17 +40227,17 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               }
             }
@@ -42319,32 +40248,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 59.4,
-              "probability_no": 40.6,
+              "probability_yes": 60.59,
+              "probability_no": 39.41,
               "prediction": "NON",
-              "prediction_probability": 40.6,
+              "prediction_probability": 39.41,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 32.33,
-              "probability_no": 67.67,
+              "probability_yes": 33.54,
+              "probability_no": 66.46,
               "prediction": "NON",
-              "prediction_probability": 67.67,
+              "prediction_probability": 66.46,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 38.26,
-              "probability_no": 61.74,
+              "probability_yes": 39.26,
+              "probability_no": 60.74,
               "prediction": "NON",
-              "prediction_probability": 61.74,
+              "prediction_probability": 60.74,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.2142,
-          "lambda_away": 0.7857,
-          "lambda_total": 1.9999,
+          "lambda_home": 1.241,
+          "lambda_away": 0.8035,
+          "lambda_total": 2.0445,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -42407,11 +40336,11 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 35.0,
+              "combined_mean_pct": 40.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 0,
-                "percentage": 0,
+                "count": 1,
+                "percentage": 10,
                 "status": "available"
               },
               "away_frequency": {
@@ -42428,32 +40357,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 83.26,
-              "probability_no": 16.74,
+              "probability_yes": 83.41,
+              "probability_no": 16.59,
               "prediction": "OUI",
-              "prediction_probability": 83.26,
+              "prediction_probability": 83.41,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 62.61,
-              "probability_no": 37.39,
+              "probability_yes": 62.86,
+              "probability_no": 37.14,
               "prediction": "NON",
-              "prediction_probability": 37.39,
+              "prediction_probability": 37.14,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 49.91,
-              "probability_no": 50.09,
+              "probability_yes": 51.66,
+              "probability_no": 48.34,
               "prediction": "NON",
-              "prediction_probability": 50.09,
+              "prediction_probability": 48.34,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.4375,
-          "lambda_away": 0.7916,
-          "lambda_total": 3.2291,
+          "lambda_home": 2.4018,
+          "lambda_away": 0.8393,
+          "lambda_total": 3.2411,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -42589,7 +40518,7 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 75.0,
+              "combined_mean_pct": 80.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 6,
@@ -42598,12 +40527,30 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 9,
-                "percentage": 90,
+                "count": 10,
+                "percentage": 100,
                 "status": "available"
               }
             },
             "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "btts": {
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
@@ -42620,24 +40567,6 @@
                 "percentage": 70,
                 "status": "available"
               }
-            },
-            "btts": {
-              "status": "no",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 45.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 3,
-                "percentage": 30,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
             }
           },
           "calculation_status": "available",
@@ -42646,32 +40575,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 69.52,
-              "probability_no": 30.48,
+              "probability_yes": 73.4,
+              "probability_no": 26.6,
               "prediction": "OUI",
-              "prediction_probability": 69.52,
+              "prediction_probability": 73.4,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 43.46,
-              "probability_no": 56.54,
+              "probability_yes": 48.34,
+              "probability_no": 51.66,
               "prediction": "NON",
-              "prediction_probability": 56.54,
+              "prediction_probability": 51.66,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 48.55,
-              "probability_no": 51.45,
+              "probability_yes": 52.28,
+              "probability_no": 47.72,
               "prediction": "NON",
-              "prediction_probability": 51.45,
+              "prediction_probability": 47.72,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.3541,
-          "lambda_away": 1.0625,
-          "lambda_total": 2.4166,
+          "lambda_home": 1.4732,
+          "lambda_away": 1.134,
+          "lambda_total": 2.6072,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -42716,11 +40645,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 55.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               },
               "away_frequency": {
@@ -42843,11 +40772,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 60.0,
+              "combined_mean_pct": 65.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
@@ -42952,11 +40881,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 55.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               },
               "away_frequency": {
@@ -43131,14 +41060,14 @@
         "v1": {
           "prediction": {
             "over_1_5": {
-              "status": "yes",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 75.0,
+              "combined_mean_pct": 70.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -43152,11 +41081,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 60.0,
+              "combined_mean_pct": 55.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               },
               "away_frequency": {
@@ -43167,14 +41096,14 @@
               }
             },
             "btts": {
-              "status": "neutral",
+              "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 3,
+                "percentage": 30,
                 "status": "available"
               },
               "away_frequency": {
@@ -43261,7 +41190,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 55.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 4,
@@ -43270,8 +41199,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             },
@@ -43279,11 +41208,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 55.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -43300,32 +41229,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 74.96,
-              "probability_no": 25.04,
+              "probability_yes": 78.14,
+              "probability_no": 21.86,
               "prediction": "OUI",
-              "prediction_probability": 74.96,
+              "prediction_probability": 78.14,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 50.4,
-              "probability_no": 49.6,
+              "probability_yes": 54.83,
+              "probability_no": 45.17,
               "prediction": "NON",
-              "prediction_probability": 49.6,
+              "prediction_probability": 45.17,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 43.12,
-              "probability_no": 56.88,
+              "probability_yes": 45.82,
+              "probability_no": 54.18,
               "prediction": "NON",
-              "prediction_probability": 56.88,
+              "prediction_probability": 54.18,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.0,
-          "lambda_away": 0.6905,
-          "lambda_total": 2.6905,
+          "lambda_home": 2.1429,
+          "lambda_away": 0.7322,
+          "lambda_total": 2.8751,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -43679,11 +41608,11 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 80.0,
+              "combined_mean_pct": 85.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
@@ -44006,7 +41935,7 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 80.0,
+              "combined_mean_pct": 85.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 9,
@@ -44015,8 +41944,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               }
             },
@@ -44024,7 +41953,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 55.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 7,
@@ -44033,16 +41962,16 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               }
             },
             "btts": {
-              "status": "no",
+              "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 45.0,
+              "combined_mean_pct": 50.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 6,
@@ -44051,8 +41980,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 3,
-                "percentage": 30,
+                "count": 4,
+                "percentage": 40,
                 "status": "available"
               }
             }
@@ -44333,11 +42262,11 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 80.0,
+              "combined_mean_pct": 85.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
@@ -44372,14 +42301,14 @@
               "combined_mean_pct": 65.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               }
             }
@@ -44390,32 +42319,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 78.99,
-              "probability_no": 21.01,
+              "probability_yes": 78.14,
+              "probability_no": 21.86,
               "prediction": "OUI",
-              "prediction_probability": 78.99,
+              "prediction_probability": 78.14,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 56.06,
-              "probability_no": 43.94,
+              "probability_yes": 54.82,
+              "probability_no": 45.18,
               "prediction": "NON",
-              "prediction_probability": 43.94,
+              "prediction_probability": 45.18,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 55.77,
-              "probability_no": 44.23,
+              "probability_yes": 54.88,
+              "probability_no": 45.12,
               "prediction": "NON",
-              "prediction_probability": 44.23,
+              "prediction_probability": 45.12,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.0873,
-          "lambda_away": 1.8413,
-          "lambda_total": 2.9286,
+          "lambda_home": 1.0695,
+          "lambda_away": 1.8055,
+          "lambda_total": 2.875,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -44439,10 +42368,10 @@
         "v1": {
           "prediction": {
             "over_1_5": {
-              "status": "neutral",
+              "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 70.0,
+              "combined_mean_pct": 75.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 8,
@@ -44451,8 +42380,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             },
@@ -44460,7 +42389,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 5,
@@ -44469,8 +42398,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 3,
-                "percentage": 30,
+                "count": 4,
+                "percentage": 40,
                 "status": "available"
               }
             },
@@ -44478,7 +42407,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 4,
@@ -44487,8 +42416,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               }
             }
@@ -44660,11 +42589,11 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 75.0,
+              "combined_mean_pct": 80.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
@@ -44696,11 +42625,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 60.0,
+              "combined_mean_pct": 65.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -44805,7 +42734,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 65.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 5,
@@ -44814,8 +42743,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             }
@@ -44826,32 +42755,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 89.54,
-              "probability_no": 10.46,
+              "probability_yes": 90.84,
+              "probability_no": 9.16,
               "prediction": "OUI",
-              "prediction_probability": 89.54,
+              "prediction_probability": 90.84,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 73.65,
-              "probability_no": 26.35,
+              "probability_yes": 76.19,
+              "probability_no": 23.81,
               "prediction": "OUI",
-              "prediction_probability": 73.65,
+              "prediction_probability": 76.19,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 71.66,
-              "probability_no": 28.34,
+              "probability_yes": 74.74,
+              "probability_no": 25.26,
               "prediction": "OUI",
-              "prediction_probability": 71.66,
+              "prediction_probability": 74.74,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 2.1875,
-          "lambda_away": 1.6459,
-          "lambda_total": 3.8334,
+          "lambda_home": 2.0446,
+          "lambda_away": 1.9553,
+          "lambda_total": 3.9999,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -44878,11 +42807,11 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 85.0,
+              "combined_mean_pct": 90.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 9,
+                "percentage": 90,
                 "status": "available"
               },
               "away_frequency": {
@@ -44896,11 +42825,11 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 75.0,
+              "combined_mean_pct": 80.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 7,
-                "percentage": 70,
+                "count": 8,
+                "percentage": 80,
                 "status": "available"
               },
               "away_frequency": {
@@ -44914,17 +42843,17 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 50.0,
+              "combined_mean_pct": 60.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               }
             }
@@ -45241,7 +43170,7 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 70.0,
+              "combined_mean_pct": 65.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 8,
@@ -45250,8 +43179,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 6,
-                "percentage": 60,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               }
             }
@@ -45262,32 +43191,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 77.45,
-              "probability_no": 22.55,
+              "probability_yes": 77.85,
+              "probability_no": 22.15,
               "prediction": "OUI",
-              "prediction_probability": 77.45,
+              "prediction_probability": 77.85,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 53.84,
-              "probability_no": 46.16,
+              "probability_yes": 54.4,
+              "probability_no": 45.6,
               "prediction": "NON",
-              "prediction_probability": 46.16,
+              "prediction_probability": 45.6,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 56.7,
-              "probability_no": 43.3,
+              "probability_yes": 55.84,
+              "probability_no": 44.16,
               "prediction": "NON",
-              "prediction_probability": 43.3,
+              "prediction_probability": 44.16,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.5833,
-          "lambda_away": 1.25,
-          "lambda_total": 2.8333,
+          "lambda_home": 1.7143,
+          "lambda_away": 1.1428,
+          "lambda_total": 2.8571,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -45350,11 +43279,11 @@
               "status": "neutral",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 60.0,
+              "combined_mean_pct": 55.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 7,
+                "percentage": 70,
                 "status": "available"
               },
               "away_frequency": {
@@ -45568,7 +43497,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 35.0,
+              "combined_mean_pct": 40.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 7,
@@ -45577,8 +43506,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 0,
-                "percentage": 0,
+                "count": 1,
+                "percentage": 10,
                 "status": "available"
               }
             }
@@ -45750,7 +43679,7 @@
               "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 85.0,
+              "combined_mean_pct": 90.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 9,
@@ -45759,8 +43688,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 9,
+                "percentage": 90,
                 "status": "available"
               }
             },
@@ -45768,7 +43697,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 30.0,
+              "combined_mean_pct": 35.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 2,
@@ -45777,8 +43706,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 4,
-                "percentage": 40,
+                "count": 5,
+                "percentage": 50,
                 "status": "available"
               }
             },
@@ -45786,7 +43715,7 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
                 "count": 5,
@@ -45795,8 +43724,8 @@
               },
               "away_frequency": {
                 "matches": 10,
-                "count": 3,
-                "percentage": 30,
+                "count": 4,
+                "percentage": 40,
                 "status": "available"
               }
             }
@@ -45807,32 +43736,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 80.39,
-              "probability_no": 19.61,
+              "probability_yes": 81.75,
+              "probability_no": 18.25,
               "prediction": "OUI",
-              "prediction_probability": 80.39,
+              "prediction_probability": 81.75,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 58.14,
-              "probability_no": 41.86,
+              "probability_yes": 60.23,
+              "probability_no": 39.77,
               "prediction": "NON",
-              "prediction_probability": 41.86,
+              "prediction_probability": 39.77,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 60.52,
-              "probability_no": 39.48,
+              "probability_yes": 61.47,
+              "probability_no": 38.53,
               "prediction": "NON",
-              "prediction_probability": 39.48,
+              "prediction_probability": 38.53,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.6041,
-          "lambda_away": 1.4166,
-          "lambda_total": 3.0207,
+          "lambda_home": 1.759,
+          "lambda_away": 1.3571,
+          "lambda_total": 3.1161,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -45856,14 +43785,14 @@
         "v1": {
           "prediction": {
             "over_1_5": {
-              "status": "neutral",
+              "status": "yes",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 70.0,
+              "combined_mean_pct": 75.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 8,
-                "percentage": 80,
+                "count": 9,
+                "percentage": 90,
                 "status": "available"
               },
               "away_frequency": {
@@ -45877,11 +43806,11 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -45895,11 +43824,11 @@
               "status": "no",
               "threshold": 75,
               "no_threshold": 50,
-              "combined_mean_pct": 40.0,
+              "combined_mean_pct": 45.0,
               "home_frequency": {
                 "matches": 10,
-                "count": 5,
-                "percentage": 50,
+                "count": 6,
+                "percentage": 60,
                 "status": "available"
               },
               "away_frequency": {
@@ -46025,32 +43954,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 82.6,
-              "probability_no": 17.4,
+              "probability_yes": 82.12,
+              "probability_no": 17.88,
               "prediction": "OUI",
-              "prediction_probability": 82.6,
+              "prediction_probability": 82.12,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 61.56,
-              "probability_no": 38.44,
+              "probability_yes": 60.81,
+              "probability_no": 39.19,
               "prediction": "NON",
-              "prediction_probability": 38.44,
+              "prediction_probability": 39.19,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 63.03,
-              "probability_no": 36.97,
+              "probability_yes": 62.34,
+              "probability_no": 37.66,
               "prediction": "NON",
-              "prediction_probability": 36.97,
+              "prediction_probability": 37.66,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
           "lambda_home": 1.7143,
-          "lambda_away": 1.4643,
-          "lambda_total": 3.1786,
+          "lambda_away": 1.4286,
+          "lambda_total": 3.1429,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -46243,32 +44172,32 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 78.24,
-              "probability_no": 21.76,
+              "probability_yes": 78.99,
+              "probability_no": 21.01,
               "prediction": "OUI",
-              "prediction_probability": 78.24,
+              "prediction_probability": 78.99,
               "threshold": 65
             },
             "over_2_5": {
-              "probability_yes": 54.96,
-              "probability_no": 45.04,
+              "probability_yes": 56.06,
+              "probability_no": 43.94,
               "prediction": "NON",
-              "prediction_probability": 45.04,
+              "prediction_probability": 43.94,
               "threshold": 70
             },
             "btts": {
-              "probability_yes": 56.76,
-              "probability_no": 43.24,
+              "probability_yes": 56.69,
+              "probability_no": 43.31,
               "prediction": "NON",
-              "prediction_probability": 43.24,
+              "prediction_probability": 43.31,
               "threshold": 70
             }
           },
           "calculation_status": "available",
           "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.1905,
-          "lambda_away": 1.6905,
-          "lambda_total": 2.881,
+          "lambda_home": 1.1428,
+          "lambda_away": 1.7857,
+          "lambda_total": 2.9285,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
@@ -46487,6 +44416,878 @@
           "lambda_home": 1.2679,
           "lambda_away": 1.616,
           "lambda_total": 2.8839,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2HgsHC",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T12:30:00Z",
+      "home_team": "Anderlecht",
+      "away_team": "St.Truiden",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 80.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 86.41,
+              "probability_no": 13.59,
+              "prediction": "OUI",
+              "prediction_probability": 86.41,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 67.92,
+              "probability_no": 32.08,
+              "prediction": "NON",
+              "prediction_probability": 32.08,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 64.45,
+              "probability_no": 35.55,
+              "prediction": "NON",
+              "prediction_probability": 35.55,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 2.2143,
+          "lambda_away": 1.2857,
+          "lambda_total": 3.5,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1UNnRa",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T14:00:00Z",
+      "home_team": "Coventry City",
+      "away_team": "Chelsea",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 70.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 87.41,
+              "probability_no": 12.59,
+              "prediction": "OUI",
+              "prediction_probability": 87.41,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 69.69,
+              "probability_no": 30.31,
+              "prediction": "NON",
+              "prediction_probability": 30.31,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 69.61,
+              "probability_no": 30.39,
+              "prediction": "NON",
+              "prediction_probability": 30.39,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 1.75,
+          "lambda_away": 1.8482,
+          "lambda_total": 3.5982,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2vhUkQ",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T15:00:00Z",
+      "home_team": "Genk",
+      "away_team": "Lommel",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 70.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 40.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 82.12,
+              "probability_no": 17.88,
+              "prediction": "OUI",
+              "prediction_probability": 82.12,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 60.81,
+              "probability_no": 39.19,
+              "prediction": "NON",
+              "prediction_probability": 39.19,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 58.89,
+              "probability_no": 41.11,
+              "prediction": "NON",
+              "prediction_probability": 41.11,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 2.0,
+          "lambda_away": 1.1429,
+          "lambda_total": 3.1429,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1jQfBs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T15:30:00Z",
+      "home_team": "Santa Clara",
+      "away_team": "Estrela da Amadora",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 80.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 83.07,
+              "probability_no": 16.93,
+              "prediction": "OUI",
+              "prediction_probability": 83.07,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 62.31,
+              "probability_no": 37.69,
+              "prediction": "NON",
+              "prediction_probability": 37.69,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 63.29,
+              "probability_no": 36.71,
+              "prediction": "NON",
+              "prediction_probability": 36.71,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 1.7857,
+          "lambda_away": 1.4286,
+          "lambda_total": 3.2143,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1i4sM0",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T16:30:00Z",
+      "home_team": "Manchester United",
+      "away_team": "Nottingham Forest",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 86.5,
+              "probability_no": 13.5,
+              "prediction": "OUI",
+              "prediction_probability": 86.5,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 68.08,
+              "probability_no": 31.92,
+              "prediction": "NON",
+              "prediction_probability": 31.92,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 68.35,
+              "probability_no": 31.65,
+              "prediction": "NON",
+              "prediction_probability": 31.65,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 1.8035,
+          "lambda_away": 1.7053,
+          "lambda_total": 3.5088,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_33zHjW",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T17:30:00Z",
+      "home_team": "Gent",
+      "away_team": "Royal Antwerp",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 80.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 81.13,
+              "probability_no": 18.87,
+              "prediction": "OUI",
+              "prediction_probability": 81.13,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 59.26,
+              "probability_no": 40.74,
+              "prediction": "NON",
+              "prediction_probability": 40.74,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 55.25,
+              "probability_no": 44.75,
+              "prediction": "NON",
+              "prediction_probability": 44.75,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 2.0715,
+          "lambda_away": 1.0,
+          "lambda_total": 3.0715,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2wch8O",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T18:15:00Z",
+      "home_team": "KV Mechelen",
+      "away_team": "Zulte Waregem",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 75.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 40.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 84.82,
+              "probability_no": 15.18,
+              "prediction": "OUI",
+              "prediction_probability": 84.82,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 65.19,
+              "probability_no": 34.81,
+              "prediction": "NON",
+              "prediction_probability": 34.81,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 65.56,
+              "probability_no": 34.44,
+              "prediction": "NON",
+              "prediction_probability": 34.44,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 1.5,
+          "lambda_away": 1.8571,
+          "lambda_total": 3.3571,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0QC6gL",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T19:00:00Z",
+      "home_team": "Crystal Palace",
+      "away_team": "Arsenal",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 85.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 80.09,
+              "probability_no": 19.91,
+              "prediction": "OUI",
+              "prediction_probability": 80.09,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 57.68,
+              "probability_no": 42.32,
+              "prediction": "NON",
+              "prediction_probability": 42.32,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 58.63,
+              "probability_no": 41.37,
+              "prediction": "NON",
+              "prediction_probability": 41.37,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 1.2232,
+          "lambda_away": 1.7768,
+          "lambda_total": 3.0,
           "threshold": 70,
           "thresholds": {
             "over_1_5": 65,
