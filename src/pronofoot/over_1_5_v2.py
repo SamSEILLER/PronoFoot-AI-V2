@@ -139,7 +139,7 @@ def estimate_expected_goals(
 
     return {
         "status": "estimated",
-        "model": DEFAULT_CONFIG["model"],
+        "model": "interface_base_lambdas_plus_independent_poisson_o15_v1",
         "lambda_home": round(lambda_home, 4),
         "lambda_away": round(lambda_away, 4),
         "lambda_total": round(lambda_home + lambda_away, 4),
@@ -217,6 +217,80 @@ def _load_competition_rows(base: Path, configured: list[dict[str, Any]]) -> tupl
     return history, fixtures, quality
 
 
+def _interface_base_expected_goals(
+    history: list[dict[str, Any]], fixture: dict[str, Any], *,
+    minimum_team_venue_matches: int = 2, prior_matches: float = 5.0,
+) -> dict[str, Any]:
+    """Mirror the interface base-lambda calculation exactly for O15 V2.
+
+    Competition reference: 80 latest finished matches; team form: 5 latest
+    home appearances for the home team and 5 latest away appearances for the
+    away team. All rows must belong to the same competition and season and
+    have a kickoff strictly earlier than the target fixture.
+    """
+    kickoff = _pre_match_kickoff(fixture.get("kickoff_utc"))
+    competition = fixture.get("competition_slug")
+    season = str(fixture.get("season") or "")
+    if kickoff is None or not competition or not season:
+        return {"status": "unavailable", "reason": "invalid_fixture_context"}
+    eligible = []
+    for row in history:
+        row_kickoff = _pre_match_kickoff(row.get("kickoff_utc"))
+        if (row.get("competition_slug") != competition
+                or str(row.get("season") or "") != season
+                or row_kickoff is None or row_kickoff >= kickoff
+                or str(row.get("status", "")).strip().lower() not in FINISHED_STATUSES
+                or not _valid_rate(row.get("home_score"))
+                or not _valid_rate(row.get("away_score"))):
+            continue
+        eligible.append(row)
+    eligible.sort(key=lambda row: _pre_match_kickoff(row["kickoff_utc"]), reverse=True)
+    league = eligible[:80]
+    home_id, away_id = str(fixture.get("home_team_id") or ""), str(fixture.get("away_team_id") or "")
+    home_rows = [row for row in eligible if str(row.get("home_team_id") or "") == home_id][:5]
+    away_rows = [row for row in eligible if str(row.get("away_team_id") or "") == away_id][:5]
+    if len(league) < 30:
+        return {"status": "unavailable", "reason": "insufficient_competition_history",
+                "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
+                            "competition": len(league)}}
+    if len(home_rows) < minimum_team_venue_matches or len(away_rows) < minimum_team_venue_matches:
+        return {"status": "unavailable", "reason": "insufficient_team_venue_history",
+                "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
+                            "competition": len(league)}}
+
+    league_home_avg = sum(float(row["home_score"]) for row in league) / len(league)
+    league_away_avg = sum(float(row["away_score"]) for row in league) / len(league)
+    if league_home_avg <= 0 or league_away_avg <= 0:
+        return {"status": "unavailable", "reason": "invalid_competition_baseline"}
+
+    def strength(rows: list[dict[str, Any]], goals_field: str, baseline: float) -> float:
+        goals = sum(float(row[goals_field]) for row in rows)
+        count = len(rows)
+        return ((goals + prior_matches * baseline) / (count + prior_matches)) / baseline
+
+    home_attack = strength(home_rows, "home_score", league_home_avg)
+    away_defence = strength(away_rows, "home_score", league_home_avg)
+    away_attack = strength(away_rows, "away_score", league_away_avg)
+    home_defence = strength(home_rows, "away_score", league_away_avg)
+    lambda_home = league_home_avg * home_attack * away_defence
+    lambda_away = league_away_avg * away_attack * home_defence
+    return {
+        "status": "estimated", "model": "interface_base_lambdas_v1",
+        "lambda_home": round(lambda_home, 4), "lambda_away": round(lambda_away, 4),
+        "lambda_total": round(lambda_home + lambda_away, 4),
+        "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
+                    "competition": len(league)},
+        "sample_level": _sample_level(len(home_rows), len(away_rows), len(league)),
+        "prior_matches": float(prior_matches),
+        "competition_baselines": {
+            "home_goals_per_match": round(league_home_avg, 4),
+            "away_goals_per_match": round(league_away_avg, 4),
+        },
+        "method": "interface_base_80_competition_matches_5_team_venue_matches_smoothed_prior_5",
+        "calibration_status": "not_calibrated",
+    }
+
+
 def build_predictions(root: Path | str | None = None, now: datetime | None = None) -> dict[str, Any]:
     base = Path(root) if root is not None else ROOT
     config = _read_json(base / "config/o15-v2.json", DEFAULT_CONFIG)
@@ -255,8 +329,10 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         if feature is None:
             skipped += 1
             continue
-        expected = estimate_expected_goals(
-            feature,
+        # O15 V2 must consume the same base lambdas as the web interface.
+        # The feature builder remains the source for historical-frequency rules only.
+        expected = _interface_base_expected_goals(
+            history, fixture,
             minimum_team_venue_matches=minimum_team,
             prior_matches=float(prior),
         )
@@ -290,6 +366,10 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         "estimation": {
             "minimum_team_venue_matches": minimum_team,
             "prior_matches": float(prior),
+            "competition_reference_matches": 80,
+            "team_venue_reference_matches": 5,
+            "lambda_source": "interface_base_calculation",
+            "minimum_competition_matches": 30,
         },
         "calibration_status": "not_calibrated",
         "matches": predictions,
