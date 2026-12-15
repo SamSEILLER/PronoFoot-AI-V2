@@ -50,21 +50,6 @@ def btts_probability(lambda_home: float, lambda_away: float) -> float:
     return max(0.0, min(1.0, (1.0 - math.exp(-float(lambda_home))) * (1.0 - math.exp(-float(lambda_away)))))
 
 
-def _smoothed_rate(stats: dict[str, Any], field: str, baseline: float,
-                   prior_matches: float) -> float | None:
-    played = stats.get("played")
-    rate = stats.get(field)
-    if not isinstance(played, int) or isinstance(played, bool) or played < 0:
-        return None
-    if not _valid_rate(baseline) or not _valid_rate(prior_matches) or prior_matches <= 0:
-        return None
-    if played == 0:
-        return float(baseline)
-    if not _valid_rate(rate):
-        return None
-    return (float(rate) * played + float(baseline) * prior_matches) / (played + prior_matches)
-
-
 def _sample_level(home_n: int, away_n: int, league_n: int) -> str:
     smallest = min(home_n, away_n)
     if smallest >= 10 and league_n >= 20:
@@ -78,22 +63,14 @@ def estimate_expected_goals(
     features: dict[str, Any],
     *,
     minimum_team_venue_matches: int = 2,
-    prior_matches: float = 5.0,
 ) -> dict[str, Any]:
-    """Estimate home/away lambdas from pre-match venue rates and league baselines.
-
-    Home lambda = league home-goal baseline × home attack strength × away
-    defensive weakness. Away lambda is calculated symmetrically.
-    Every rate is smoothed toward the matching competition venue baseline.
-    """
+    """Estimate lambdas directly from observed venue rates, without smoothing."""
     if not isinstance(features, dict):
         raise TypeError("features doit être un dictionnaire.")
     if (isinstance(minimum_team_venue_matches, bool)
             or not isinstance(minimum_team_venue_matches, int)
             or minimum_team_venue_matches < 1):
         raise ValueError("minimum_team_venue_matches doit être un entier positif.")
-    if not _valid_rate(prior_matches) or prior_matches <= 0:
-        raise ValueError("prior_matches doit être strictement positif.")
 
     home = features.get("home")
     away = features.get("away")
@@ -101,10 +78,8 @@ def estimate_expected_goals(
     if not all(isinstance(item, dict) for item in (home, away, competition)):
         return {"status": "unavailable", "reason": "invalid_features"}
 
-    home_venue = home.get("venue")
-    away_venue = away.get("venue")
-    league_home = competition.get("home")
-    league_away = competition.get("away")
+    home_venue, away_venue = home.get("venue"), away.get("venue")
+    league_home, league_away = competition.get("home"), competition.get("away")
     if not all(isinstance(item, dict) for item in (home_venue, away_venue, league_home, league_away)):
         return {"status": "unavailable", "reason": "missing_venue_features"}
 
@@ -120,19 +95,16 @@ def estimate_expected_goals(
 
     baseline_home = league_home.get("goals_for_per_match")
     baseline_away = league_away.get("goals_for_per_match")
-    if not _valid_rate(baseline_home) or not _valid_rate(baseline_away) or baseline_home <= 0 or baseline_away <= 0:
-        return {"status": "unavailable", "reason": "invalid_competition_baseline"}
+    home_scored = home_venue.get("goals_for_per_match")
+    home_conceded = home_venue.get("goals_against_per_match")
+    away_scored = away_venue.get("goals_for_per_match")
+    away_conceded = away_venue.get("goals_against_per_match")
+    rates = (baseline_home, baseline_away, home_scored, home_conceded, away_scored, away_conceded)
+    if any(not _valid_rate(value) for value in rates) or baseline_home <= 0 or baseline_away <= 0:
+        return {"status": "unavailable", "reason": "invalid_team_or_competition_rates"}
 
-    home_attack = _smoothed_rate(home_venue, "goals_for_per_match", baseline_home, prior_matches)
-    away_defence = _smoothed_rate(away_venue, "goals_against_per_match", baseline_home, prior_matches)
-    away_attack = _smoothed_rate(away_venue, "goals_for_per_match", baseline_away, prior_matches)
-    home_defence = _smoothed_rate(home_venue, "goals_against_per_match", baseline_away, prior_matches)
-    rates = (home_attack, away_defence, away_attack, home_defence)
-    if any(value is None for value in rates):
-        return {"status": "unavailable", "reason": "invalid_team_rates"}
-
-    lambda_home = float(baseline_home) * (home_attack / baseline_home) * (away_defence / baseline_home)
-    lambda_away = float(baseline_away) * (away_attack / baseline_away) * (home_defence / baseline_away)
+    lambda_home = float(home_scored) * float(away_conceded) / float(baseline_home)
+    lambda_away = float(away_scored) * float(home_conceded) / float(baseline_away)
     if not all(math.isfinite(value) and value >= 0 for value in (lambda_home, lambda_away)):
         return {"status": "unavailable", "reason": "invalid_expected_goals"}
 
@@ -144,12 +116,11 @@ def estimate_expected_goals(
         "lambda_total": round(lambda_home + lambda_away, 4),
         "samples": {"home_venue": home_n, "away_venue": away_n, "competition": league_n},
         "sample_level": _sample_level(home_n, away_n, league_n),
-        "prior_matches": float(prior_matches),
         "competition_baselines": {
             "home_goals_per_match": round(float(baseline_home), 4),
             "away_goals_per_match": round(float(baseline_away), 4),
         },
-        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "method": "observed_team_venue_scoring_and_conceding_averages_divided_by_competition_venue_average",
         "calibration_status": "not_calibrated",
     }
 
@@ -218,13 +189,11 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
     threshold = selection.get("minimum_probability_pct", 65.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
-    prior = estimation.get("prior_matches", 5.0)
     # Validate settings before processing a potentially large fixture set.
     if not _valid_rate(threshold) or threshold > 100:
         raise ValueError("Configuration BTTS V2: seuil invalide.")
-    if (isinstance(minimum_team, bool) or not isinstance(minimum_team, int) or minimum_team < 1
-            or not _valid_rate(prior) or prior <= 0):
-        raise ValueError("Configuration BTTS V2: paramètres d'estimation invalides.")
+    if isinstance(minimum_team, bool) or not isinstance(minimum_team, int) or minimum_team < 1:
+        raise ValueError("Configuration BTTS V2: minimum_team_venue_matches invalide.")
 
     competitions_config = _read_json(base / "config/competitions.json", {})
     if not isinstance(competitions_config, dict) or not isinstance(competitions_config.get("competitions"), list):
