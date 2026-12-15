@@ -4,26 +4,13 @@
   "market": "btts",
   "model": "shared_base_lambdas_independent_poisson_btts_v2",
   "selection": {
-    "minimum_probability_pct": 70,
-    "minimum_no_probability_pct": 70,
+    "minimum_probability_pct": 65,
+    "minimum_no_probability_pct": 60,
     "no_probability_operator": "strictly_greater_than",
-    "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+    "no_rule": "probability_yes_strictly_lt_40_else_neutral_if_yes_not_validated"
   },
   "estimation": {
     "minimum_team_venue_matches": 2,
     "maximum_team_venue_matches": 5
-  },
-  "method": {
-    "scope": "same competition and season; only strictly earlier completed matches",
-    "home_sample": "up to the last 5 home matches of the home team, searched across the current season",
-    "away_sample": "up to the last 5 away matches of the away team, searched across the current season",
-    "competition_baselines": "up to the last 80 admissible prior matches in the same competition and season",
-    "minimum_team_sample": "2 matches per team venue sample",
-    "minimum_competition_sample": "30 completed matches",
-    "lambdas": "home team home goals-for average × away team away goals-against average ÷ competition home-goals average; symmetric formula for away",
-    "smoothing": "none",
-    "probability": "(1-exp(-lambda_home))*(1-exp(-lambda_away))",
-    "selection": "OUI when probability >= 70%; otherwise NON",
-    "calibration_status": "not_calibrated"
   }
 }
