@@ -36,8 +36,6 @@ def _team_rest_hours(history: list[dict[str, Any]], fixture: dict[str, Any],
         kickoff = _parse_kickoff(row.get("kickoff_utc"))
         if kickoff is None or kickoff >= fixture_kickoff:
             continue
-        id_key = f"{team_side}_team_id"
-        name_key = f"{team_side}_team"
         # Compare both home and away slots; team IDs take precedence when available.
         matched = False
         for side in ("home", "away"):
@@ -114,5 +112,6 @@ def apply_rest_adjustment(result: dict[str, Any], history: list[dict[str, Any]],
         "applied_adjustment_pct": round(bounded, 2),
         "limits_pct": {"minimum": MIN_TOTAL_ADJUSTMENT_PCT, "maximum": MAX_TOTAL_ADJUSTMENT_PCT},
         "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs",
     }
     return updated
