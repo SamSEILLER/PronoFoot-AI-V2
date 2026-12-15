@@ -20,6 +20,7 @@ from pronofoot.season_stats import (
 from pronofoot.lambda_reference import calculate_base_lambdas
 from pronofoot.status import ROOT
 from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection
+from pronofoot.rest_adjustment import apply_rest_adjustment
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
@@ -228,7 +229,8 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         expected = calculate_base_lambdas(history, fixture)
         frequencies = None
         market = predict_o25(expected, float(threshold))
-        # Centralize OUI/NON/NEUTRE semantics for every V2 market.
+        # Apply rest/fatigue adjustment before the common selection rule.
+        market = apply_rest_adjustment(market, history, fixture)
         market = apply_frequency_selection(market, frequencies, float(threshold), "over_2_5")
         predictions[key] = {
             "match_id": key,
