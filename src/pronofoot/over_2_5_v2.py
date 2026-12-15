@@ -148,7 +148,7 @@ def predict_o25(
         "probability_no": round(100 - percentage, 2),
         "threshold_pct": float(minimum_probability_pct),
         # Selection is finalized by apply_frequency_selection below.
-        "selection": "OUI" if percentage >= minimum_probability_pct else "NEUTRE",
+        "selection": "OUI" if percentage >= minimum_probability_pct else "NON" if percentage < 40.0 else "NEUTRE",
         "calibration_status": "not_calibrated",
     }
 
@@ -196,7 +196,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         config = DEFAULT_CONFIG
     selection = config.get("selection") if isinstance(config.get("selection"), dict) else {}
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
-    threshold = selection.get("minimum_probability_pct", 70.0)
+    threshold = selection.get("minimum_probability_pct", 65.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
     # Validate settings before processing a potentially large fixture set.
     if not _valid_rate(threshold) or threshold > 100:
