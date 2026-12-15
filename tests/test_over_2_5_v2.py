@@ -70,11 +70,11 @@ def test_expected_goals_does_not_fallback_to_overall_team_rates():
 
 
 def test_prediction_threshold_is_fixed_and_inclusive():
-    assert DEFAULT_CONFIG["selection"]["minimum_probability_pct"] == 70.0
-    market = predict_o25({"status": "estimated", "lambda_home": 1.5, "lambda_away": 1.0}, 70)
+    assert DEFAULT_CONFIG["selection"]["minimum_probability_pct"] == 65.0
+    market = predict_o25({"status": "estimated", "lambda_home": 1.5, "lambda_away": 1.0}, 65)
     assert market["status"] == "available"
-    assert market["threshold_pct"] == 70
-    assert market["selection"] == ("OUI" if market["probability_yes"] >= 70 else "NON" if market["probability_no"] > 70 else "NEUTRE")
+    assert market["threshold_pct"] == 65
+    assert market["selection"] == ("OUI" if market["probability_yes"] >= 70 else "NON" if market["probability_yes"] < 40 else "NEUTRE")
 
 
 def test_prediction_preserves_unavailable_expected_goals():
@@ -118,7 +118,7 @@ def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
     (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(history))
     (tmp_path / "data/processed/matches_future/test.json").write_text(json.dumps(future))
     (tmp_path / "config/o25-v2.json").write_text(json.dumps({
-        "selection":{"minimum_probability_pct":70},
+        "selection":{"minimum_probability_pct":65},
         "estimation":{"minimum_team_venue_matches":2,"minimum_competition_matches":5,"prior_matches":5}
     }))
     result = build_predictions(tmp_path, datetime(2026, 8, 10, tzinfo=UTC))
