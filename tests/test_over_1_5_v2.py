@@ -246,5 +246,5 @@ def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_w
     assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
     assert set(result["team_rates"]) == {"home_scored_per_match", "home_conceded_per_match", "away_scored_per_match", "away_conceded_per_match"}
     assert all(value >= 0 for value in result["team_rates"].values())
-    assert result["method"] == "last_4_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average"
+    assert result["method"] == "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average"
 
