@@ -4,15 +4,6 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-REST_BANDS = (
-    (24.0, -8.0),
-    (48.0, -5.0),
-    (72.0, -2.0),
-    (96.0, 0.0),
-    (120.0, 1.0),
-    (144.0, 2.0),
-    (float("inf"), 3.0),
-)
 MIN_TOTAL_ADJUSTMENT_PCT = -12.0
 MAX_TOTAL_ADJUSTMENT_PCT = 5.0
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
@@ -66,10 +57,19 @@ def _team_rest_hours(history: list[dict[str, Any]], fixture: dict[str, Any],
 
 
 def _adjustment_for_rest(hours: float) -> float:
-    for upper_bound, adjustment in REST_BANDS:
-        if hours < upper_bound:
-            return adjustment
-    return 0.0
+    if hours < 24.0:
+        return -8.0
+    if hours < 48.0:
+        return -5.0
+    if hours < 72.0:
+        return -2.0
+    if hours < 96.0:
+        return 0.0
+    if hours < 120.0:
+        return 1.0
+    if hours <= 144.0:
+        return 2.0
+    return 3.0
 
 
 def apply_rest_adjustment(result: dict[str, Any], history: list[dict[str, Any]],
