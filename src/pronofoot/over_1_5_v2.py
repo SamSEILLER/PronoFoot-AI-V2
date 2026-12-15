@@ -219,7 +219,8 @@ def _load_competition_rows(base: Path, configured: list[dict[str, Any]]) -> tupl
 
 def _interface_base_expected_goals(
     history: list[dict[str, Any]], fixture: dict[str, Any], *,
-    minimum_team_venue_matches: int = 2, prior_matches: float = 5.0,
+    minimum_team_venue_matches: int = 2, maximum_team_venue_matches: int = 4,
+    prior_matches: float = 5.0, 
 ) -> dict[str, Any]:
     """Mirror the interface base-lambda calculation exactly for O15 V2.
 
@@ -247,8 +248,8 @@ def _interface_base_expected_goals(
     eligible.sort(key=lambda row: _pre_match_kickoff(row["kickoff_utc"]), reverse=True)
     league = eligible[:80]
     home_id, away_id = str(fixture.get("home_team_id") or ""), str(fixture.get("away_team_id") or "")
-    home_rows = [row for row in eligible if str(row.get("home_team_id") or "") == home_id][:4]
-    away_rows = [row for row in eligible if str(row.get("away_team_id") or "") == away_id][:4]
+    home_rows = [row for row in eligible if str(row.get("home_team_id") or "") == home_id][:maximum_team_venue_matches]
+    away_rows = [row for row in eligible if str(row.get("away_team_id") or "") == away_id][:maximum_team_venue_matches]
     if len(league) < 30:
         return {"status": "unavailable", "reason": "insufficient_competition_history",
                 "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
@@ -300,11 +301,14 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
     threshold = selection.get("minimum_probability_pct", 65.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
+    maximum_team = estimation.get("maximum_team_venue_matches", 4)
     prior = estimation.get("prior_matches", 5.0)
     # Validate settings before processing a potentially large fixture set.
     if not _valid_rate(threshold) or threshold > 100:
         raise ValueError("Configuration O15 V2: seuil invalide.")
     if (isinstance(minimum_team, bool) or not isinstance(minimum_team, int) or minimum_team < 1
+            or isinstance(maximum_team, bool) or not isinstance(maximum_team, int)
+            or maximum_team < minimum_team
             or not _valid_rate(prior) or prior <= 0):
         raise ValueError("Configuration O15 V2: paramètres d'estimation invalides.")
 
@@ -334,6 +338,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         expected = _interface_base_expected_goals(
             history, fixture,
             minimum_team_venue_matches=minimum_team,
+            maximum_team_venue_matches=maximum_team,
             prior_matches=float(prior),
         )
         frequencies = build_historical_frequencies(feature, "over_1_5")
