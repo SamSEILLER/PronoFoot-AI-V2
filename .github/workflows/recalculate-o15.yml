@@ -30,7 +30,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: pronofoot-data-main-writes
+  group: pronofoot-data-${{ github.workflow }}-main-writes
   cancel-in-progress: false
 
 jobs:
