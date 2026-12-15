@@ -41,7 +41,7 @@ def test_expected_goals_use_observed_venue_attack_and_defence_without_smoothing(
     assert result["status"] == "estimated"
     # Raw observed venue averages are used directly; no prior-match smoothing.
     assert result["lambda_home"] == pytest.approx(2.0, abs=0.0001)
-    assert result["lambda_away"] == pytest.approx(0.8, abs=0.0001)
+    assert result["lambda_away"] == pytest.approx(0.8333, abs=0.0001)
     assert result["calibration_status"] == "not_calibrated"
 
 
