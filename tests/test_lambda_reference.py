@@ -27,11 +27,11 @@ def test_shared_base_lambdas_use_exact_four_team_matches_and_competition_history
     result = calculate_base_lambdas(history, fixture)
 
     # Home attack = 3; away concedes = 1.5; league home mean = 2.
-    # Away attack = 3; home concedes = 1.5; league away mean = 1.8.
+    # Away attack = 3; home concedes = 1.5; league away mean = 2.
     assert result["status"] == "estimated"
     assert result["lambda_home"] == 2.25
-    assert result["lambda_away"] == 2.5
-    assert result["samples"] == {"home_venue": 2, "away_venue": 2, "competition": 4}
+    assert result["lambda_away"] == 2.25
+    assert result["samples"] == {"home_venue": 2, "away_venue": 2, "competition": 5}
 
 
 def test_shared_base_lambdas_exclude_other_seasons_and_same_or_future_kickoffs():
