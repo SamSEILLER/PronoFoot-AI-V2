@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Any
 
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
-TEAM_REFERENCE_MATCHES = 4
+TEAM_REFERENCE_MATCHES = 5
 COMPETITION_REFERENCE_MATCHES = 80
 
 
@@ -27,7 +27,7 @@ def _score(value: Any) -> bool:
 def calculate_base_lambdas(
     history: list[dict[str, Any]], fixture: dict[str, Any]
 ) -> dict[str, Any]:
-    """Calculate shared lambdas from the last 4 team venue matches and last 80
+    """Calculate shared lambdas from the last 5 team venue matches and last 80
     finished competition matches, strictly before kickoff and in the same season.
     Smaller available samples are used as-is; previous seasons are excluded.
     """
@@ -106,7 +106,7 @@ def calculate_base_lambdas(
             "away_scored_per_match": round(away_scored, 4),
             "away_conceded_per_match": round(away_conceded, 4),
         },
-        "method": "last_4_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
         "team_reference_matches": TEAM_REFERENCE_MATCHES,
         "competition_reference_matches": COMPETITION_REFERENCE_MATCHES,
         "season_scope": season,
