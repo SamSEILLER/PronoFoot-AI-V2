@@ -10,7 +10,8 @@ def test_rest_bands_cover_penalties_neutral_and_bonus():
     assert _adjustment_for_rest(80) == 0.0
     assert _adjustment_for_rest(110) == 1.0
     assert _adjustment_for_rest(130) == 2.0
-    assert _adjustment_for_rest(160) == 3.0
+    assert _adjustment_for_rest(144) == 2.0
+    assert _adjustment_for_rest(145) == 3.0
 
 
 def _match(team_id, kickoff):
