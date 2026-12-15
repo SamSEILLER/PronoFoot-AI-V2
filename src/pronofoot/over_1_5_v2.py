@@ -197,8 +197,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
     threshold = selection.get("minimum_probability_pct", 65.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
-    maximum_team = estimation.get("maximum_team_venue_matches", 4)
-    # Validate settings before processing a potentially large fixture set.
+        # Validate settings before processing a potentially large fixture set.
     if not _valid_rate(threshold) or threshold > 100:
         raise ValueError("Configuration O15 V2: seuil invalide.")
     if isinstance(minimum_team, bool) or not isinstance(minimum_team, int) or minimum_team < 1:
