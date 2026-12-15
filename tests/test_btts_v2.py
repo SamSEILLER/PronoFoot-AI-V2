@@ -19,15 +19,15 @@ def test_btts_probability_rejects_invalid_lambda():
         btts_probability(-0.1, 1.0)
 
 
-def test_btts_selection_threshold_is_70_percent():
-    result = predict_btts({"status": "estimated", "lambda_home": 2.0, "lambda_away": 2.0}, 70)
+def test_btts_selection_threshold_is_65_percent():
+    result = predict_btts({"status": "estimated", "lambda_home": 2.0, "lambda_away": 2.0}, 65)
     assert result["market"] == "btts"
-    assert result["threshold_pct"] == 70
+    assert result["threshold_pct"] == 65
     assert result["selection"] == "OUI"
     assert result["probability_yes"] == pytest.approx((1 - exp(-2)) ** 2 * 100, abs=0.01)
 
 
-def test_btts_below_threshold_returns_non():
+def test_btts_probability_below_40_returns_non():
     result = predict_btts({"status": "estimated", "lambda_home": 0.7, "lambda_away": 0.7}, 70)
     assert result["selection"] == "NON"
 
