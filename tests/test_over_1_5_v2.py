@@ -207,7 +207,7 @@ def test_interface_base_uses_80_competition_matches_and_four_latest_venue_matche
 
 def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_window():
     from datetime import timedelta
-    from pronofoot.over_1_5_v2 import _interface_base_expected_goals
+    from pronofoot.lambda_reference import calculate_base_lambdas
 
     start = datetime(2026, 8, 1, tzinfo=UTC)
     history = []
@@ -240,11 +240,11 @@ def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_w
         "kickoff_utc": (start + timedelta(minutes=120)).isoformat(),
         "home_team_id": "H", "away_team_id": "A",
     }
-    result = _interface_base_expected_goals(history, fixture)
+    result = calculate_base_lambdas(history, fixture)
 
     assert result["status"] == "estimated"
     assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
-    assert set(result["strengths"]) == {"home_attack", "away_defence", "away_attack", "home_defence"}
-    assert all(value >= 0 for value in result["strengths"].values())
-    assert result["method"] == "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5"
+    assert set(result["team_rates"]) == {"home_scored_per_match", "home_conceded_per_match", "away_scored_per_match", "away_conceded_per_match"}
+    assert all(value >= 0 for value in result["team_rates"].values())
+    assert result["method"] == "last_4_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average"
 
