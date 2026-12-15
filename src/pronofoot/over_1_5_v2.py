@@ -223,8 +223,8 @@ def _interface_base_expected_goals(
 ) -> dict[str, Any]:
     """Mirror the interface base-lambda calculation exactly for O15 V2.
 
-    Competition reference: 80 latest finished matches; team form: 5 latest
-    home appearances for the home team and 5 latest away appearances for the
+    Competition reference: 80 latest finished matches; team form: 4 latest
+    home appearances for the home team and 4 latest away appearances for the
     away team. All rows must belong to the same competition and season and
     have a kickoff strictly earlier than the target fixture.
     """
@@ -247,8 +247,8 @@ def _interface_base_expected_goals(
     eligible.sort(key=lambda row: _pre_match_kickoff(row["kickoff_utc"]), reverse=True)
     league = eligible[:80]
     home_id, away_id = str(fixture.get("home_team_id") or ""), str(fixture.get("away_team_id") or "")
-    home_rows = [row for row in eligible if str(row.get("home_team_id") or "") == home_id][:5]
-    away_rows = [row for row in eligible if str(row.get("away_team_id") or "") == away_id][:5]
+    home_rows = [row for row in eligible if str(row.get("home_team_id") or "") == home_id][:4]
+    away_rows = [row for row in eligible if str(row.get("away_team_id") or "") == away_id][:4]
     if len(league) < 30:
         return {"status": "unavailable", "reason": "insufficient_competition_history",
                 "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
@@ -286,7 +286,7 @@ def _interface_base_expected_goals(
             "home_goals_per_match": round(league_home_avg, 4),
             "away_goals_per_match": round(league_away_avg, 4),
         },
-        "method": "interface_base_80_competition_matches_5_team_venue_matches_smoothed_prior_5",
+        "method": "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5",
         "calibration_status": "not_calibrated",
     }
 
@@ -367,7 +367,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             "minimum_team_venue_matches": minimum_team,
             "prior_matches": float(prior),
             "competition_reference_matches": 80,
-            "team_venue_reference_matches": 5,
+            "team_venue_reference_matches": 4,
             "lambda_source": "interface_base_calculation",
             "minimum_competition_matches": 30,
         },
