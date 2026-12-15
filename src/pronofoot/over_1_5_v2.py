@@ -25,7 +25,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
     "engine": "O15 V2",
     "market": "over_1_5",
-    "model": "venue_attack_defence_smoothed_independent_poisson_v1",
+    "model": "interface_base_lambdas_plus_independent_poisson_o15_v1",
     "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
@@ -139,7 +139,7 @@ def estimate_expected_goals(
 
     return {
         "status": "estimated",
-        "model": "interface_base_lambdas_plus_independent_poisson_o15_v1",
+        "model": DEFAULT_CONFIG["model"],
         "lambda_home": round(lambda_home, 4),
         "lambda_away": round(lambda_away, 4),
         "lambda_total": round(lambda_home + lambda_away, 4),
