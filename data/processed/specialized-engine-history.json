@@ -1,8 +1,2084 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T06:05:55.816584Z",
+  "generated_at_utc": "2026-12-15T12:14:21.981719Z",
   "method": "first_pre_kickoff_snapshot_per_engine_market_match; V1 decisions use both venue frequencies, preserve OUI exceptions, and apply a no-exception NON complement rule; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
   "records": [
+    {
+      "market": "o25",
+      "engine": "v2_3",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.590224Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 56.97,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 56.97,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_2",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.542039Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 58.97,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 56.97,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_1",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.693990Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 56.97,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 56.97,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "o25",
+      "engine": "v2",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.035187Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 56.97,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "o25",
+      "engine": "v1",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.153636Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 4,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 66.67
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 3,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 42.86
+        },
+        "combined_mean_pct": 54.77
+      },
+      "selection_threshold_pct": 65,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_3",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.849049Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "yes",
+      "probability_yes": 81.05,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 81.05,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_2",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.801762Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "yes",
+      "probability_yes": 83.05,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 81.05,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_1",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.648566Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "yes",
+      "probability_yes": 81.05,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 81.05,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "rest_fatigue_plus_team_dynamics_v1",
+      "selection_threshold_pct": 65,
+      "selection_status": "yes"
+    },
+    {
+      "market": "o15",
+      "engine": "v2",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.718162Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "yes",
+      "probability_yes": 81.05,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "selection_threshold_pct": 65,
+      "selection_status": "yes"
+    },
+    {
+      "market": "o15",
+      "engine": "v1",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:18.896797Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_1_5_count": 6,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_1_5_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "combined_mean_pct": 78.57
+      },
+      "selection_threshold_pct": 80,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_3",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.878559Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 49.88,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 49.88,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_2",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.830623Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 51.88,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 49.88,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_1",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.743399Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 49.88,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 49.88,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "btts",
+      "engine": "v2",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.780553Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": 49.88,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "btts",
+      "engine": "v1",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.405090Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 6,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "combined_mean_pct": 78.57
+      },
+      "selection_threshold_pct": 70,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_3",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.590224Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 34.52,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 34.52,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_2",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.542039Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 32.52,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 34.52,
+      "team_dynamics_adjustment_points": -2.0,
+      "team_dynamics": {
+        "points": -2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "défavorable",
+              "points": -2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_1",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.693990Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 34.52,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 34.52,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "o25",
+      "engine": "v2",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.035187Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 34.52,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "o25",
+      "engine": "v1",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.153636Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "no",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "both_sides_at_or_below_complement_no_exception",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 2,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 28.57
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 2,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 28.57
+        },
+        "combined_mean_pct": 28.57
+      },
+      "selection_threshold_pct": 65,
+      "minimum_matches_per_side": 2,
+      "selection_status": "below_threshold",
+      "selection_verdict": "no",
+      "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_3",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.849049Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "yes",
+      "probability_yes": 69.66,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 69.66,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_2",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.801762Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "yes",
+      "probability_yes": 67.66,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 69.66,
+      "team_dynamics_adjustment_points": -2.0,
+      "team_dynamics": {
+        "points": -2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "défavorable",
+              "points": -2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_1",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.648566Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "yes",
+      "probability_yes": 69.66,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 69.66,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "rest_fatigue_plus_team_dynamics_v1",
+      "selection_threshold_pct": 65,
+      "selection_status": "yes"
+    },
+    {
+      "market": "o15",
+      "engine": "v2",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.718162Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "yes",
+      "probability_yes": 69.66,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "selection_threshold_pct": 65,
+      "selection_status": "yes"
+    },
+    {
+      "market": "o15",
+      "engine": "v1",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:18.896797Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_1_5_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_1_5_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "combined_mean_pct": 57.14
+      },
+      "selection_threshold_pct": 80,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_3",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.878559Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 41.63,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 41.63,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_2",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.830623Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 39.63,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 41.63,
+      "team_dynamics_adjustment_points": -2.0,
+      "team_dynamics": {
+        "points": -2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "défavorable",
+              "points": -2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_1",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.743399Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 41.63,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 41.63,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "btts",
+      "engine": "v2",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.780553Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": 41.63,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 28.57,
+          "successes": 2,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "btts",
+      "engine": "v1",
+      "match_id": "m_0F69wg",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:45:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.405090Z",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 3,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 42.86
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "combined_mean_pct": 50.0
+      },
+      "selection_threshold_pct": 70,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_3",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.590224Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 45.27,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 45.27,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_2",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.542039Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 47.27,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 45.27,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "o25",
+      "engine": "v2_1",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.693990Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 45.27,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 45.27,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "o25",
+      "engine": "v2",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.035187Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 45.27,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 42.86,
+          "successes": 3,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "o25",
+      "engine": "v1",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.153636Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 5,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 83.33
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 3,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 42.86
+        },
+        "combined_mean_pct": 63.09
+      },
+      "selection_threshold_pct": 65,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_3",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.849049Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "yes",
+      "probability_yes": 71.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 71.51,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_2",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.801762Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "yes",
+      "probability_yes": 73.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 71.51,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "o15",
+      "engine": "v2_1",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.648566Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "yes",
+      "probability_yes": 71.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 71.51,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "rest_fatigue_plus_team_dynamics_v1",
+      "selection_threshold_pct": 65,
+      "selection_status": "yes"
+    },
+    {
+      "market": "o15",
+      "engine": "v2",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.718162Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "yes",
+      "probability_yes": 71.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 6,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "selection_threshold_pct": 65,
+      "selection_status": "yes"
+    },
+    {
+      "market": "o15",
+      "engine": "v1",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:18.896797Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_1_5_count": 6,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_1_5_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "combined_mean_pct": 78.57
+      },
+      "selection_threshold_pct": 80,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_3",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.878559Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 48.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 48.51,
+      "weather_adjustment_points": 0.0,
+      "weather": {
+        "status": "unevaluated",
+        "diagnostic": "prévision horaire absente",
+        "signals": {}
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_2",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.830623Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 50.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 48.51,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "adjustment_snapshot_version": "team_dynamics_only_v1"
+    },
+    {
+      "market": "btts",
+      "engine": "v2_1",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:20.743399Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 48.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "base_probability_yes": 48.51,
+      "fatigue_adjustment_points": 0.0,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "btts",
+      "engine": "v2",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:21.780553Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": 48.51,
+      "snapshot_status": "available",
+      "actual": null,
+      "correct": null,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 66.67,
+          "successes": 4,
+          "sample_size": 6
+        },
+        "away": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict"
+    },
+    {
+      "market": "btts",
+      "engine": "v1",
+      "match_id": "m_0oevgs",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T18:00:00Z",
+      "snapshot_at_utc": "2026-12-15T12:14:19.405090Z",
+      "home_team": "Marítimo",
+      "away_team": "Braga",
+      "forecast": "neutral",
+      "probability_yes": null,
+      "snapshot_status": "historical_frequency_filter",
+      "actual": null,
+      "correct": null,
+      "selection_rule": "intermediate_zone",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 4,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 66.67
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 5,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 71.43
+        },
+        "combined_mean_pct": 69.05
+      },
+      "selection_threshold_pct": 70,
+      "minimum_matches_per_side": 2,
+      "selection_status": "neutral",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "metric_type": "historical_frequency_not_prediction_probability"
+    },
     {
       "market": "o25",
       "engine": "v2_3",
@@ -64805,8 +66881,12 @@
       "forecast": "no",
       "probability_yes": 37.28,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 37.28,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -64866,8 +66946,12 @@
       "forecast": "no",
       "probability_yes": 37.28,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 37.28,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -64938,8 +67022,12 @@
       "forecast": "no",
       "probability_yes": 37.44,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -64975,8 +67063,12 @@
       "forecast": "no",
       "probability_yes": 37.44,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -65012,7 +67104,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -65054,8 +67150,12 @@
       "forecast": "no",
       "probability_yes": 64.14,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 64.14,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -65094,8 +67194,12 @@
       "forecast": "no",
       "probability_yes": 64.14,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 64.14,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -65155,8 +67259,12 @@
       "forecast": "no",
       "probability_yes": 64.14,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 64.14,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -65227,8 +67335,12 @@
       "forecast": "no",
       "probability_yes": 64.28,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "no",
       "adjustment_snapshot_version": "legacy_without_team_dynamics",
@@ -65267,8 +67379,12 @@
       "forecast": "no",
       "probability_yes": 64.28,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "no",
       "historical_frequencies": {
@@ -65306,7 +67422,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -65348,8 +67468,12 @@
       "forecast": "no",
       "probability_yes": 38.9,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 38.9,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -65409,8 +67533,12 @@
       "forecast": "no",
       "probability_yes": 38.9,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 38.9,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -65481,8 +67609,12 @@
       "forecast": "no",
       "probability_yes": 39.06,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -65518,8 +67650,12 @@
       "forecast": "no",
       "probability_yes": 39.06,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -65555,8 +67691,12 @@
       "forecast": "yes",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
@@ -65597,8 +67737,12 @@
       "forecast": "no",
       "probability_yes": 30.69,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 30.69,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -65658,8 +67802,12 @@
       "forecast": "no",
       "probability_yes": 26.66,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 26.66,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -65719,8 +67867,12 @@
       "forecast": "no",
       "probability_yes": 28.69,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 30.69,
       "team_dynamics_adjustment_points": -2.0,
       "team_dynamics": {
@@ -65791,8 +67943,12 @@
       "forecast": "no",
       "probability_yes": 26.66,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 26.66,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -65863,8 +68019,12 @@
       "forecast": "no",
       "probability_yes": 30.7,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -65900,8 +68060,12 @@
       "forecast": "no",
       "probability_yes": 26.57,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -65937,8 +68101,12 @@
       "forecast": "no",
       "probability_yes": 30.7,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -65974,8 +68142,12 @@
       "forecast": "no",
       "probability_yes": 26.57,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -66011,8 +68183,12 @@
       "forecast": "no",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
@@ -66053,7 +68229,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": false
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -66095,8 +68275,12 @@
       "forecast": "no",
       "probability_yes": 57.73,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 57.73,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -66135,8 +68319,12 @@
       "forecast": "no",
       "probability_yes": 53.41,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 53.41,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -66175,8 +68363,12 @@
       "forecast": "no",
       "probability_yes": 57.73,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 57.73,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -66236,8 +68428,12 @@
       "forecast": "no",
       "probability_yes": 53.41,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 53.41,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -66297,8 +68493,12 @@
       "forecast": "no",
       "probability_yes": 55.73,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 57.73,
       "team_dynamics_adjustment_points": -2.0,
       "team_dynamics": {
@@ -66369,8 +68569,12 @@
       "forecast": "no",
       "probability_yes": 53.41,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 53.41,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -66441,8 +68645,12 @@
       "forecast": "no",
       "probability_yes": 57.75,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "no",
       "adjustment_snapshot_version": "legacy_without_team_dynamics",
@@ -66481,8 +68689,12 @@
       "forecast": "no",
       "probability_yes": 53.31,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "no",
       "adjustment_snapshot_version": "legacy_without_team_dynamics",
@@ -66521,8 +68733,12 @@
       "forecast": "no",
       "probability_yes": 57.75,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "no",
       "historical_frequencies": {
@@ -66560,8 +68776,12 @@
       "forecast": "no",
       "probability_yes": 53.31,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "no",
       "historical_frequencies": {
@@ -66599,7 +68819,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -66641,7 +68865,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -66683,8 +68911,12 @@
       "forecast": "no",
       "probability_yes": 37.83,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 37.83,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -66744,8 +68976,12 @@
       "forecast": "no",
       "probability_yes": 33.34,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 33.34,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -66805,8 +69041,12 @@
       "forecast": "no",
       "probability_yes": 35.83,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 37.83,
       "team_dynamics_adjustment_points": -2.0,
       "team_dynamics": {
@@ -66877,8 +69117,12 @@
       "forecast": "no",
       "probability_yes": 33.34,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 33.34,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -66949,8 +69193,12 @@
       "forecast": "no",
       "probability_yes": 37.84,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -66986,8 +69234,12 @@
       "forecast": "no",
       "probability_yes": 33.24,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -67023,8 +69275,12 @@
       "forecast": "no",
       "probability_yes": 37.84,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -67060,8 +69316,12 @@
       "forecast": "no",
       "probability_yes": 33.24,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -67097,7 +69357,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0,
+        "yes": false
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -67139,7 +69403,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -67181,8 +69449,12 @@
       "forecast": "no",
       "probability_yes": 68.9,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 68.9,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -67242,8 +69514,12 @@
       "forecast": "no",
       "probability_yes": 41.83,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 41.83,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -67303,8 +69579,12 @@
       "forecast": "no",
       "probability_yes": 68.9,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 68.9,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -67375,8 +69655,12 @@
       "forecast": "no",
       "probability_yes": 41.83,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 41.83,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -67447,8 +69731,12 @@
       "forecast": "yes",
       "probability_yes": 65.67,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -67484,8 +69772,12 @@
       "forecast": "no",
       "probability_yes": 41.85,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -67521,8 +69813,12 @@
       "forecast": "yes",
       "probability_yes": 65.67,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -67558,8 +69854,12 @@
       "forecast": "no",
       "probability_yes": 41.85,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -67595,7 +69895,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -67637,7 +69941,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -67679,8 +69987,12 @@
       "forecast": "yes",
       "probability_yes": 86.97,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "base_probability_yes": 86.97,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -67719,8 +70031,12 @@
       "forecast": "yes",
       "probability_yes": 68.15,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": false,
       "base_probability_yes": 68.15,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -67759,8 +70075,12 @@
       "forecast": "yes",
       "probability_yes": 86.97,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "base_probability_yes": 86.97,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -67820,8 +70140,12 @@
       "forecast": "yes",
       "probability_yes": 68.15,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": false,
       "base_probability_yes": 68.15,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -67881,8 +70205,12 @@
       "forecast": "yes",
       "probability_yes": 86.97,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "base_probability_yes": 86.97,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -67953,8 +70281,12 @@
       "forecast": "yes",
       "probability_yes": 68.15,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": false,
       "base_probability_yes": 68.15,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -68025,8 +70357,12 @@
       "forecast": "yes",
       "probability_yes": 85.1,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
       "adjustment_snapshot_version": "legacy_without_team_dynamics",
@@ -68065,8 +70401,12 @@
       "forecast": "yes",
       "probability_yes": 68.17,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
       "adjustment_snapshot_version": "legacy_without_team_dynamics",
@@ -68105,8 +70445,12 @@
       "forecast": "yes",
       "probability_yes": 85.1,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
       "historical_frequencies": {
@@ -68144,8 +70488,12 @@
       "forecast": "yes",
       "probability_yes": 68.17,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
       "historical_frequencies": {
@@ -68183,8 +70531,12 @@
       "forecast": "yes",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
@@ -68225,7 +70577,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -68267,8 +70623,12 @@
       "forecast": "no",
       "probability_yes": 52.25,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 52.25,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -68328,8 +70688,12 @@
       "forecast": "no",
       "probability_yes": 45.96,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 45.96,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -68389,8 +70753,12 @@
       "forecast": "no",
       "probability_yes": 52.25,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 52.25,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -68461,8 +70829,12 @@
       "forecast": "no",
       "probability_yes": 45.96,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 45.96,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -68533,8 +70905,12 @@
       "forecast": "no",
       "probability_yes": 54.17,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -68570,8 +70946,12 @@
       "forecast": "no",
       "probability_yes": 45.98,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -68607,8 +70987,12 @@
       "forecast": "no",
       "probability_yes": 54.17,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": false,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -68644,8 +71028,12 @@
       "forecast": "no",
       "probability_yes": 45.98,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -68681,8 +71069,12 @@
       "forecast": "yes",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
@@ -68723,8 +71115,12 @@
       "forecast": "yes",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": false,
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
@@ -68765,8 +71161,12 @@
       "forecast": "no",
       "probability_yes": 65.38,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 65.38,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -68826,8 +71226,12 @@
       "forecast": "no",
       "probability_yes": 65.38,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": false,
       "base_probability_yes": 65.38,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -68898,8 +71302,12 @@
       "forecast": "yes",
       "probability_yes": 65.46,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -68935,8 +71343,12 @@
       "forecast": "yes",
       "probability_yes": 65.46,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "over_2_5",
@@ -68972,7 +71384,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -69014,8 +71430,12 @@
       "forecast": "yes",
       "probability_yes": 84.93,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "base_probability_yes": 84.93,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -69054,8 +71474,12 @@
       "forecast": "yes",
       "probability_yes": 84.93,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "base_probability_yes": 84.93,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -69115,8 +71539,12 @@
       "forecast": "yes",
       "probability_yes": 84.93,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "base_probability_yes": 84.93,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -69187,8 +71615,12 @@
       "forecast": "yes",
       "probability_yes": 84.98,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
       "adjustment_snapshot_version": "legacy_without_team_dynamics",
@@ -69227,8 +71659,12 @@
       "forecast": "yes",
       "probability_yes": 84.98,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
       "historical_frequencies": {
@@ -69266,8 +71702,12 @@
       "forecast": "yes",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": true
+      },
+      "correct": true,
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
@@ -69308,8 +71748,12 @@
       "forecast": "no",
       "probability_yes": 65.09,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 65.09,
       "weather_adjustment_points": 0.0,
       "weather": {
@@ -69369,8 +71813,12 @@
       "forecast": "no",
       "probability_yes": 65.09,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "base_probability_yes": 65.09,
       "team_dynamics_adjustment_points": 0.0,
       "team_dynamics": {
@@ -69441,8 +71889,12 @@
       "forecast": "no",
       "probability_yes": 65.12,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -69478,8 +71930,12 @@
       "forecast": "no",
       "probability_yes": 65.12,
       "snapshot_status": "available",
-      "actual": null,
-      "correct": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": false
+      },
+      "correct": true,
       "historical_frequencies": {
         "status": "available",
         "market": "btts",
@@ -69515,7 +71971,11 @@
       "forecast": "neutral",
       "probability_yes": null,
       "snapshot_status": "historical_frequency_filter",
-      "actual": null,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0,
+        "yes": false
+      },
       "correct": null,
       "historical_frequency": {
         "home_team_home": {
@@ -171028,143 +173488,143 @@
   "summary": {
     "o15": {
       "v1": {
-        "snapshots": 242,
-        "awaiting_result": 37,
-        "neutral": 127,
+        "snapshots": 245,
+        "awaiting_result": 35,
+        "neutral": 130,
         "unavailable": 24,
-        "evaluated": 54,
-        "correct": 50,
-        "accuracy_pct": 92.59
+        "evaluated": 56,
+        "correct": 52,
+        "accuracy_pct": 92.86
       },
       "v2": {
-        "snapshots": 242,
-        "awaiting_result": 95,
+        "snapshots": 245,
+        "awaiting_result": 92,
         "neutral": 0,
         "unavailable": 3,
-        "evaluated": 144,
-        "correct": 108,
-        "accuracy_pct": 75.0
+        "evaluated": 150,
+        "correct": 110,
+        "accuracy_pct": 73.33
       },
       "v2_1": {
-        "snapshots": 242,
-        "awaiting_result": 96,
+        "snapshots": 245,
+        "awaiting_result": 93,
         "neutral": 0,
         "unavailable": 0,
-        "evaluated": 146,
-        "correct": 110,
-        "accuracy_pct": 75.34
+        "evaluated": 152,
+        "correct": 112,
+        "accuracy_pct": 73.68
       },
       "v2_2": {
-        "snapshots": 205,
-        "awaiting_result": 96,
+        "snapshots": 208,
+        "awaiting_result": 93,
         "neutral": 0,
         "unavailable": 0,
-        "evaluated": 109,
-        "correct": 84,
-        "accuracy_pct": 77.06
+        "evaluated": 115,
+        "correct": 86,
+        "accuracy_pct": 74.78
       },
       "v2_3": {
-        "snapshots": 205,
-        "awaiting_result": 95,
+        "snapshots": 208,
+        "awaiting_result": 92,
         "neutral": 1,
         "unavailable": 0,
-        "evaluated": 109,
-        "correct": 85,
-        "accuracy_pct": 77.98
+        "evaluated": 115,
+        "correct": 87,
+        "accuracy_pct": 75.65
       }
     },
     "o25": {
       "v1": {
-        "snapshots": 242,
+        "snapshots": 245,
         "awaiting_result": 12,
-        "neutral": 176,
+        "neutral": 178,
         "unavailable": 24,
-        "evaluated": 30,
-        "correct": 22,
-        "accuracy_pct": 73.33
+        "evaluated": 31,
+        "correct": 23,
+        "accuracy_pct": 74.19
       },
       "v2": {
-        "snapshots": 242,
-        "awaiting_result": 76,
-        "neutral": 19,
+        "snapshots": 245,
+        "awaiting_result": 70,
+        "neutral": 22,
         "unavailable": 3,
-        "evaluated": 144,
-        "correct": 75,
-        "accuracy_pct": 52.08
+        "evaluated": 150,
+        "correct": 80,
+        "accuracy_pct": 53.33
       },
       "v2_1": {
-        "snapshots": 242,
-        "awaiting_result": 76,
-        "neutral": 20,
+        "snapshots": 245,
+        "awaiting_result": 70,
+        "neutral": 23,
         "unavailable": 0,
-        "evaluated": 146,
-        "correct": 75,
-        "accuracy_pct": 51.37
+        "evaluated": 152,
+        "correct": 80,
+        "accuracy_pct": 52.63
       },
       "v2_2": {
-        "snapshots": 205,
-        "awaiting_result": 76,
-        "neutral": 20,
+        "snapshots": 208,
+        "awaiting_result": 70,
+        "neutral": 23,
         "unavailable": 0,
-        "evaluated": 109,
-        "correct": 52,
-        "accuracy_pct": 47.71
+        "evaluated": 115,
+        "correct": 55,
+        "accuracy_pct": 47.83
       },
       "v2_3": {
-        "snapshots": 205,
-        "awaiting_result": 76,
-        "neutral": 20,
+        "snapshots": 208,
+        "awaiting_result": 70,
+        "neutral": 23,
         "unavailable": 0,
-        "evaluated": 109,
-        "correct": 48,
-        "accuracy_pct": 44.04
+        "evaluated": 115,
+        "correct": 51,
+        "accuracy_pct": 44.35
       }
     },
     "btts": {
       "v1": {
-        "snapshots": 242,
-        "awaiting_result": 45,
-        "neutral": 118,
+        "snapshots": 245,
+        "awaiting_result": 42,
+        "neutral": 121,
         "unavailable": 24,
-        "evaluated": 55,
-        "correct": 38,
-        "accuracy_pct": 69.09
+        "evaluated": 58,
+        "correct": 40,
+        "accuracy_pct": 68.97
       },
       "v2": {
-        "snapshots": 242,
-        "awaiting_result": 76,
-        "neutral": 19,
+        "snapshots": 245,
+        "awaiting_result": 70,
+        "neutral": 22,
         "unavailable": 3,
-        "evaluated": 144,
-        "correct": 62,
-        "accuracy_pct": 43.06
+        "evaluated": 150,
+        "correct": 65,
+        "accuracy_pct": 43.33
       },
       "v2_1": {
-        "snapshots": 242,
-        "awaiting_result": 76,
-        "neutral": 20,
+        "snapshots": 245,
+        "awaiting_result": 70,
+        "neutral": 23,
         "unavailable": 0,
-        "evaluated": 146,
-        "correct": 62,
-        "accuracy_pct": 42.47
+        "evaluated": 152,
+        "correct": 65,
+        "accuracy_pct": 42.76
       },
       "v2_2": {
-        "snapshots": 205,
-        "awaiting_result": 76,
-        "neutral": 20,
+        "snapshots": 208,
+        "awaiting_result": 70,
+        "neutral": 23,
         "unavailable": 0,
-        "evaluated": 109,
-        "correct": 47,
-        "accuracy_pct": 43.12
+        "evaluated": 115,
+        "correct": 50,
+        "accuracy_pct": 43.48
       },
       "v2_3": {
-        "snapshots": 205,
-        "awaiting_result": 76,
-        "neutral": 20,
+        "snapshots": 208,
+        "awaiting_result": 70,
+        "neutral": 23,
         "unavailable": 0,
-        "evaluated": 109,
-        "correct": 45,
-        "accuracy_pct": 41.28
+        "evaluated": 115,
+        "correct": 48,
+        "accuracy_pct": 41.74
       }
     }
   },
@@ -171188,14 +173648,14 @@
         "source"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:53.409973Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:18.896797Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 8,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o15.v2": {
@@ -171216,14 +173676,14 @@
         "selection"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:54.010668Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:19.718162Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 8,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o15.v2_1": {
@@ -171244,14 +173704,14 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:54.741926Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:20.648566Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o15.v2_2": {
@@ -171274,14 +173734,14 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:54.865509Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:20.801762Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o15.v2_3": {
@@ -171302,14 +173762,14 @@
         "weather_method"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:54.903406Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:20.849049Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o25.v1": {
@@ -171331,14 +173791,14 @@
         "source"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:53.623734Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:19.153636Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 8,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o25.v2": {
@@ -171359,14 +173819,14 @@
         "selection"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:55.050412Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:21.035187Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 8,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o25.v2_1": {
@@ -171387,14 +173847,14 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:54.779138Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:20.693990Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o25.v2_2": {
@@ -171417,14 +173877,14 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:55.463255Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:21.542039Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "o25.v2_3": {
@@ -171445,14 +173905,14 @@
         "weather_method"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:55.506491Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:21.590224Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "btts.v1": {
@@ -171474,14 +173934,14 @@
         "source"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:53.843034Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:19.405090Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 8,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "btts.v2": {
@@ -171502,14 +173962,14 @@
         "selection"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:55.655558Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:21.780553Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 8,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "btts.v2_1": {
@@ -171530,14 +173990,14 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:54.817695Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:20.743399Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "btts.v2_2": {
@@ -171560,14 +174020,14 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:55.697615Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:21.830623Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     },
     "btts.v2_3": {
@@ -171588,23 +174048,23 @@
         "weather_method"
       ],
       "matches_type": "dict",
-      "matches_read": 96,
-      "generated_at_utc": "2026-12-14T06:05:55.736061Z",
+      "matches_read": 93,
+      "generated_at_utc": "2026-12-15T12:14:21.878559Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 96,
+      "kickoff_valid": 93,
       "kickoff_missing_or_invalid": 0,
-      "snapshot_before_kickoff": 96,
+      "snapshot_before_kickoff": 93,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 9,
+      "snapshots_added": 3,
       "rejections": {}
     }
   },
   "quality": {
-    "snapshots_total": 3592,
-    "snapshots_added": 129,
-    "newly_evaluated": 416,
-    "v1_reclassified": 6,
-    "o15_reclassified": 23,
+    "snapshots_total": 3637,
+    "snapshots_added": 45,
+    "newly_evaluated": 96,
+    "v1_reclassified": 3,
+    "o15_reclassified": 9,
     "snapshots_with_missing_or_unavailable_forecast": 81
   }
 }

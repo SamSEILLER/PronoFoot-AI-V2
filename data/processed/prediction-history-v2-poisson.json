@@ -2,7 +2,7 @@
   "schema_version": 4,
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
-  "generated_at_utc": "2026-12-14T06:05:56.576900Z",
+  "generated_at_utc": "2026-12-15T12:14:22.943318Z",
   "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
   "markets": [
     "over_1_5",
@@ -17,6 +17,116 @@
   },
   "calibration_status": "not_calibrated",
   "records": [
+    {
+      "match_id": "m_3mxNA4",
+      "competition_slug": "jp-j1-league",
+      "season": "2026",
+      "kickoff_utc": "2026-12-16T10:00:00Z",
+      "home_team": "Kashima Antlers",
+      "away_team": "Machida Zelvia",
+      "snapshot_at_utc": "2026-12-15T12:14:22.943318Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.3,
+      "lambda_away": 1.7,
+      "lambda_total": 3.0,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 80.09,
+          "probability_no": 19.91,
+          "prediction": "OUI",
+          "prediction_probability": 80.09,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 57.68,
+          "probability_no": 42.32,
+          "prediction": "NEUTRE",
+          "prediction_probability": 57.68,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 59.46,
+          "probability_no": 40.54,
+          "prediction": "NEUTRE",
+          "prediction_probability": 59.46,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
+    {
+      "match_id": "m_102dLw",
+      "competition_slug": "jp-j1-league",
+      "season": "2026",
+      "kickoff_utc": "2026-12-16T10:00:00Z",
+      "home_team": "Gamba Osaka",
+      "away_team": "Kashiwa Reysol",
+      "snapshot_at_utc": "2026-12-15T12:14:22.943318Z",
+      "snapshot_stage": "J-1",
+      "model": "independent_poisson_total_goals_btts_v1",
+      "lambda_home": 1.05,
+      "lambda_away": 1.7,
+      "lambda_total": 2.75,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 76.03,
+          "probability_no": 23.97,
+          "prediction": "OUI",
+          "prediction_probability": 76.03,
+          "threshold": 65.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "over_2_5": {
+          "probability_yes": 51.85,
+          "probability_no": 48.15,
+          "prediction": "NEUTRE",
+          "prediction_probability": 51.85,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        },
+        "btts": {
+          "probability_yes": 53.13,
+          "probability_no": 46.87,
+          "prediction": "NEUTRE",
+          "prediction_probability": 53.13,
+          "threshold": 70.0,
+          "no_threshold_pct": 70.0,
+          "no_rule": "probability_no_strictly_gt_70_else_neutral_if_yes_not_validated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      },
+      "evaluation_status": "pending",
+      "thresholds": {
+        "over_1_5": 65.0,
+        "over_2_5": 70.0,
+        "btts": 70.0
+      }
+    },
     {
       "match_id": "m_3aTcYX",
       "competition_slug": "pt-primeira-liga",
@@ -62,14 +172,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -117,14 +244,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -172,14 +316,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -227,14 +388,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 2
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -282,14 +460,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -337,14 +532,31 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "thresholds": {
         "over_1_5": 65.0,
         "over_2_5": 70.0,
         "btts": 70.0
+      },
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NEUTRE",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NEUTRE",
+          "success": false
+        }
       }
     },
     {
@@ -11014,8 +11226,8 @@
       }
     }
   ],
-  "snapshots_created_this_run": 0,
-  "evaluated_this_run": 0,
+  "snapshots_created_this_run": 2,
+  "evaluated_this_run": 6,
   "o15_reclassified_this_run": 0,
   "btts_backfilled_this_run": 0,
   "legacy_invalid_removed_this_run": 0
