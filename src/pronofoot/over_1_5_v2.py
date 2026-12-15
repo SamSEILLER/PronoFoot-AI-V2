@@ -1,8 +1,7 @@
-"""O15 V2 — dedicated, leakage-safe Poisson engine.
+"""O15 V2 — dedicated Poisson market engine.
 
-The model estimates venue-specific expected goals using smoothed attack and
-opponent-defence rates relative to the same competition's pre-match venue
-baselines. It deliberately does not call the legacy shared V2 market engine.
+Expected-goal lambdas are supplied by the shared, unsmoothed venue-specific
+team averages and same-season competition venue baselines.
 """
 from __future__ import annotations
 
@@ -26,12 +25,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
     "engine": "O15 V2",
     "market": "over_1_5",
-    "model": "shared_base_lambdas_independent_poisson_o15_v1",
+    "model": "shared_base_lambdas_independent_poisson_o15_v2",
     "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
         "maximum_team_venue_matches": 5,
-        "prior_matches": 5.0,
     },
 }
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
@@ -291,7 +289,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         "scope": "same_competition_same_season_strictly_prior_matches",
         "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": 70.0, "no_rule": NO_RULE_TEXT},
         "estimation": {
-            "team_venue_reference_matches": 4,
+            "team_venue_reference_matches": 5,
             "competition_reference_matches": 80,
             "lambda_source": "shared_base_lambdas_v1",
         },
