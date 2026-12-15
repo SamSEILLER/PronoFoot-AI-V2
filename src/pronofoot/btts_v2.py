@@ -19,7 +19,7 @@ from pronofoot.season_stats import (
 )
 from pronofoot.lambda_reference import calculate_base_lambdas
 from pronofoot.status import ROOT
-from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection, build_historical_frequencies
+from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
@@ -139,7 +139,7 @@ def predict_btts(expected_goals: dict[str, Any], minimum_probability_pct: float 
         "status": "available", "market": "btts",
         "probability_yes": percentage, "probability_no": round(100 - percentage, 2),
         "threshold_pct": float(minimum_probability_pct),
-        "selection": "OUI" if percentage >= minimum_probability_pct else "NON" if round(100 - percentage, 2) > 70.0 else "NEUTRE",
+        "selection": "OUI" if percentage >= minimum_probability_pct else "NON" if percentage < 40.0 else "NEUTRE",
         "calibration_status": "not_calibrated",
     }
 
@@ -217,7 +217,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             skipped += 1
             continue
         expected = calculate_base_lambdas(history, fixture)
-        frequencies = build_historical_frequencies(feature, "btts")
+        frequencies = None
         market = predict_btts(expected, float(threshold))
         market = apply_frequency_selection(market, frequencies, float(threshold), "btts")
         predictions[key] = {
@@ -243,7 +243,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         "model": DEFAULT_CONFIG["model"],
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "scope": "same_competition_same_season_strictly_prior_matches",
-        "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": 70.0, "no_rule": NO_RULE_TEXT},
+        "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": 60.0, "no_rule": NO_RULE_TEXT},
         "estimation": {
             "team_venue_reference_matches": 5,
             "competition_reference_matches": 80,
