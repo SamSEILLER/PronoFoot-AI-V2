@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "O15 V2",
   "model": "shared_base_lambdas_independent_poisson_o15_v2",
-  "generated_at_utc": "2026-12-15T16:25:15.269058Z",
+  "generated_at_utc": "2026-12-15T16:36:46.710038Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0,
@@ -53,11 +53,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 66.14,
-      "probability_no": 33.86,
+      "probability_yes": 69.45,
+      "probability_no": 30.55,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -99,11 +122,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 77.56,
-      "probability_no": 22.44,
+      "probability_yes": 80.66,
+      "probability_no": 19.34,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 115.0,
+            "adjustment_pct": 1.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -145,11 +191,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 38.49,
-      "probability_no": 61.51,
+      "probability_yes": 40.41,
+      "probability_no": 59.59,
       "threshold_pct": 65.0,
-      "selection": "NON",
+      "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -191,11 +260,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 64.22,
-      "probability_no": 35.78,
+      "probability_yes": 67.43,
+      "probability_no": 32.57,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 145.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 142.5,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -237,11 +329,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 33.25,
-      "probability_no": 66.75,
+      "probability_yes": 34.58,
+      "probability_no": 65.42,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 170.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 117.5,
+            "adjustment_pct": 1.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -283,11 +398,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 62.04,
-      "probability_no": 37.96,
+      "probability_yes": 65.14,
+      "probability_no": 34.86,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -329,11 +467,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 89.71,
-      "probability_no": 10.29,
+      "probability_yes": 94.2,
+      "probability_no": 5.8,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 191.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -375,11 +536,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 69.16,
-      "probability_no": 30.84,
+      "probability_yes": 72.62,
+      "probability_no": 27.38,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 163.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -421,11 +605,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 87.69,
-      "probability_no": 12.31,
+      "probability_yes": 92.07,
+      "probability_no": 7.93,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 170.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -467,11 +674,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 97.21,
-      "probability_no": 2.79,
+      "probability_yes": 100.0,
+      "probability_no": 0.0,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 218.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 195.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -513,11 +743,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 55.67,
-      "probability_no": 44.33,
+      "probability_yes": 58.45,
+      "probability_no": 41.55,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 308.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 333.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -559,11 +812,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 13.08,
-      "probability_no": 86.92,
+      "probability_yes": 13.73,
+      "probability_no": 86.27,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 313.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -605,11 +881,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 86.41,
-      "probability_no": 13.59,
+      "probability_yes": 90.73,
+      "probability_no": 9.27,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -651,11 +950,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 56.82,
-      "probability_no": 43.18,
+      "probability_yes": 59.66,
+      "probability_no": 40.34,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 313.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 313.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -697,11 +1019,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 86.83,
-      "probability_no": 13.17,
+      "probability_yes": 91.17,
+      "probability_no": 8.83,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 283.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 313.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -743,11 +1088,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 64.87,
-      "probability_no": 35.13,
+      "probability_yes": 68.11,
+      "probability_no": 31.89,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 285.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 338.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -789,11 +1157,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 70.3,
-      "probability_no": 29.7,
+      "probability_yes": 73.81,
+      "probability_no": 26.19,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 341.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 338.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -835,11 +1226,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 93.72,
-      "probability_no": 6.28,
+      "probability_yes": 98.41,
+      "probability_no": 1.59,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 333.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 356.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -881,11 +1295,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 85.76,
-      "probability_no": 14.24,
+      "probability_yes": 90.05,
+      "probability_no": 9.95,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 333.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 338.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -927,11 +1364,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 77.78,
-      "probability_no": 22.22,
+      "probability_yes": 81.67,
+      "probability_no": 18.33,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 341.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -973,11 +1433,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 87.44,
-      "probability_no": 12.56,
+      "probability_yes": 90.94,
+      "probability_no": 9.06,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 123.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 121.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1019,11 +1502,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 64.49,
-      "probability_no": 35.51,
+      "probability_yes": 67.71,
+      "probability_no": 32.29,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1065,11 +1571,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 93.93,
-      "probability_no": 6.07,
+      "probability_yes": 98.63,
+      "probability_no": 1.37,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 140.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 165.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1111,11 +1640,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 94.85,
-      "probability_no": 5.15,
+      "probability_yes": 99.59,
+      "probability_no": 0.41,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 187.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1157,11 +1709,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 71.06,
-      "probability_no": 28.94,
+      "probability_yes": 74.61,
+      "probability_no": 25.39,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 144.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1203,11 +1778,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 46.7,
-      "probability_no": 53.3,
+      "probability_yes": 49.04,
+      "probability_no": 50.96,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 171.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 171.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1249,11 +1847,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 78.65,
-      "probability_no": 21.35,
+      "probability_yes": 82.58,
+      "probability_no": 17.42,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 192.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1295,11 +1916,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 46.43,
-      "probability_no": 53.57,
+      "probability_yes": 48.75,
+      "probability_no": 51.25,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 194.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1341,11 +1985,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 27.14,
-      "probability_no": 72.86,
+      "probability_yes": 28.5,
+      "probability_no": 71.5,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 215.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 193.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1387,11 +2054,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 85.26,
-      "probability_no": 14.74,
+      "probability_yes": 89.52,
+      "probability_no": 10.48,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 185.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 161.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1433,11 +2123,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 57.98,
-      "probability_no": 42.02,
+      "probability_yes": 60.3,
+      "probability_no": 39.7,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 146.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 115.25,
+            "adjustment_pct": 1.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1479,11 +2192,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 52.24,
-      "probability_no": 47.76,
+      "probability_yes": 54.85,
+      "probability_no": 45.15,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 141.5,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 170.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1525,11 +2261,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 99.4,
-      "probability_no": 0.6,
+      "probability_yes": 100.0,
+      "probability_no": 0.0,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 170.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 146.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1571,11 +2330,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 65.13,
-      "probability_no": 34.87,
+      "probability_yes": 68.39,
+      "probability_no": 31.61,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 189.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 187.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1617,11 +2399,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 48.34,
-      "probability_no": 51.66,
+      "probability_yes": 50.76,
+      "probability_no": 49.24,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 139.25,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 170.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1663,11 +2468,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 60.06,
-      "probability_no": 39.94,
+      "probability_yes": 63.06,
+      "probability_no": 36.94,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 196.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 213.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1709,11 +2537,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 56.25,
-      "probability_no": 43.75,
+      "probability_yes": 59.06,
+      "probability_no": 40.94,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 196.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1755,11 +2606,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 85.39,
-      "probability_no": 14.61,
+      "probability_yes": 89.66,
+      "probability_no": 10.34,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 172.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1801,11 +2675,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 61.21,
-      "probability_no": 38.79,
+      "probability_yes": 64.27,
+      "probability_no": 35.73,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 196.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 216.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1847,11 +2744,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 93.77,
-      "probability_no": 6.23,
+      "probability_yes": 98.46,
+      "probability_no": 1.54,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 165.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 126.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1893,11 +2813,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 93.89,
-      "probability_no": 6.11,
+      "probability_yes": 98.58,
+      "probability_no": 1.42,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 146.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 125.75,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1939,11 +2882,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 71.81,
-      "probability_no": 28.19,
+      "probability_yes": 75.4,
+      "probability_no": 24.6,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 165.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 141.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -1985,11 +2951,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 90.07,
-      "probability_no": 9.93,
+      "probability_yes": 94.57,
+      "probability_no": 5.43,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 141.25,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 165.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2031,11 +3020,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 83.57,
-      "probability_no": 16.43,
+      "probability_yes": 87.75,
+      "probability_no": 12.25,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 152.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 120.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2077,11 +3089,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 85.06,
-      "probability_no": 14.94,
+      "probability_yes": 89.31,
+      "probability_no": 10.69,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 162.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 183.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2123,11 +3158,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 88.59,
-      "probability_no": 11.41,
+      "probability_yes": 93.02,
+      "probability_no": 6.98,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 192.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2169,11 +3227,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 63.28,
-      "probability_no": 36.72,
+      "probability_yes": 66.44,
+      "probability_no": 33.56,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 192.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 138.25,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2215,11 +3296,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 60.48,
-      "probability_no": 39.52,
+      "probability_yes": 63.5,
+      "probability_no": 36.5,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 143.5,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 213.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2261,11 +3365,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 84.35,
-      "probability_no": 15.65,
+      "probability_yes": 88.57,
+      "probability_no": 11.43,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 146.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2307,11 +3434,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 62.66,
-      "probability_no": 37.34,
+      "probability_yes": 65.79,
+      "probability_no": 34.21,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 146.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2353,11 +3503,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 65.81,
-      "probability_no": 34.19,
+      "probability_yes": 69.1,
+      "probability_no": 30.9,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 163.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 141.5,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2399,11 +3572,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 67.31,
-      "probability_no": 32.69,
+      "probability_yes": 70.68,
+      "probability_no": 29.32,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2445,11 +3641,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 39.64,
-      "probability_no": 60.36,
+      "probability_yes": 41.62,
+      "probability_no": 58.38,
       "threshold_pct": 65.0,
-      "selection": "NON",
+      "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 172.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 170.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2491,11 +3710,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 77.41,
-      "probability_no": 22.59,
+      "probability_yes": 81.28,
+      "probability_no": 18.72,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 151.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 192.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2537,11 +3779,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 42.9,
-      "probability_no": 57.1,
+      "probability_yes": 45.05,
+      "probability_no": 54.95,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 184.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2583,11 +3848,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 83.41,
-      "probability_no": 16.59,
+      "probability_yes": 87.58,
+      "probability_no": 12.42,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 164.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 192.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2629,11 +3917,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 91.02,
-      "probability_no": 8.98,
+      "probability_yes": 95.57,
+      "probability_no": 4.43,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 170.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2675,11 +3986,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 88.89,
-      "probability_no": 11.11,
+      "probability_yes": 93.33,
+      "probability_no": 6.67,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 171.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2721,11 +4055,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 77.29,
-      "probability_no": 22.71,
+      "probability_yes": 81.15,
+      "probability_no": 18.85,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 309.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 312.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2767,11 +4124,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 60.28,
-      "probability_no": 39.72,
+      "probability_yes": 63.29,
+      "probability_no": 36.71,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 331.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2813,11 +4193,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 72.01,
-      "probability_no": 27.99,
+      "probability_yes": 75.61,
+      "probability_no": 24.39,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 357.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 314.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2859,11 +4262,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 47.48,
-      "probability_no": 52.52,
+      "probability_yes": 49.85,
+      "probability_no": 50.15,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 314.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2905,11 +4331,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 81.7,
-      "probability_no": 18.3,
+      "probability_yes": 85.79,
+      "probability_no": 14.21,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 338.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2951,11 +4400,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 83.71,
-      "probability_no": 16.29,
+      "probability_yes": 87.9,
+      "probability_no": 12.1,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 330.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -2997,11 +4469,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 80.76,
-      "probability_no": 19.24,
+      "probability_yes": 84.8,
+      "probability_no": 15.2,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 379.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 360.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3043,11 +4538,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 87.11,
-      "probability_no": 12.89,
+      "probability_yes": 91.47,
+      "probability_no": 8.53,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 335.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 360.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3089,11 +4607,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 77.56,
-      "probability_no": 22.44,
+      "probability_yes": 81.44,
+      "probability_no": 18.56,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 358.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3135,11 +4676,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 65.45,
-      "probability_no": 34.55,
+      "probability_yes": 68.72,
+      "probability_no": 31.28,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 144.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3181,11 +4745,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 32.9,
-      "probability_no": 67.1,
+      "probability_yes": 34.55,
+      "probability_no": 65.45,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 192.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 149.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3227,11 +4814,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 79.95,
-      "probability_no": 20.05,
+      "probability_yes": 83.95,
+      "probability_no": 16.05,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3273,11 +4883,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 82.26,
-      "probability_no": 17.74,
+      "probability_yes": 86.37,
+      "probability_no": 13.63,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 165.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 192.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3319,11 +4952,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 37.88,
-      "probability_no": 62.12,
+      "probability_yes": 39.77,
+      "probability_no": 60.23,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 197.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 170.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3365,11 +5021,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 98.56,
-      "probability_no": 1.44,
+      "probability_yes": 100.0,
+      "probability_no": 0.0,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 216.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 166.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3411,11 +5090,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 76.2,
-      "probability_no": 23.8,
+      "probability_yes": 80.01,
+      "probability_no": 19.99,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 197.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 192.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3457,11 +5159,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 71.2,
-      "probability_no": 28.8,
+      "probability_yes": 74.76,
+      "probability_no": 25.24,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 190.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 262.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3503,11 +5228,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 89.78,
-      "probability_no": 10.22,
+      "probability_yes": 94.27,
+      "probability_no": 5.73,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 240.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 245.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3549,11 +5297,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 86.37,
-      "probability_no": 13.63,
+      "probability_yes": 90.69,
+      "probability_no": 9.31,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 360.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 331.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3595,11 +5366,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 50.59,
-      "probability_no": 49.41,
+      "probability_yes": 53.12,
+      "probability_no": 46.88,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 384.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 333.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3641,11 +5435,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 64.81,
-      "probability_no": 35.19,
+      "probability_yes": 68.05,
+      "probability_no": 31.95,
       "threshold_pct": 65.0,
-      "selection": "NEUTRE",
+      "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 382.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 406.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3687,11 +5504,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 85.05,
-      "probability_no": 14.95,
+      "probability_yes": 89.3,
+      "probability_no": 10.7,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 360.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 365.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3733,11 +5573,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 86.91,
-      "probability_no": 13.09,
+      "probability_yes": 91.26,
+      "probability_no": 8.74,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 144.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 146.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3779,11 +5642,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 78.79,
-      "probability_no": 21.21,
+      "probability_yes": 79.58,
+      "probability_no": 20.42,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 77.0,
+            "adjustment_pct": 0.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 101.0,
+            "adjustment_pct": 1.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 1.0,
+        "applied_adjustment_pct": 1.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3825,11 +5711,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 79.65,
-      "probability_no": 20.35,
+      "probability_yes": 80.45,
+      "probability_no": 19.55,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 99.0,
+            "adjustment_pct": 1.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 77.0,
+            "adjustment_pct": 0.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 1.0,
+        "applied_adjustment_pct": 1.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3871,11 +5780,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 76.03,
-      "probability_no": 23.97,
+      "probability_yes": 79.07,
+      "probability_no": 20.93,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 143.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 143.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3917,11 +5849,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 90.63,
-      "probability_no": 9.37,
+      "probability_yes": 95.16,
+      "probability_no": 4.84,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 143.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 167.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -3963,11 +5918,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 60.87,
-      "probability_no": 39.13,
+      "probability_yes": 63.3,
+      "probability_no": 36.7,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 143.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 144.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4009,11 +5987,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 85.3,
-      "probability_no": 14.7,
+      "probability_yes": 88.71,
+      "probability_no": 11.29,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 143.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 143.0,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4055,11 +6056,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 82.92,
-      "probability_no": 17.08,
+      "probability_yes": 87.07,
+      "probability_no": 12.93,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 145.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 143.5,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4101,11 +6125,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 76.21,
-      "probability_no": 23.79,
+      "probability_yes": 80.02,
+      "probability_no": 19.98,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 143.5,
+            "adjustment_pct": 2.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 168.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 5.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4147,11 +6194,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 76.22,
-      "probability_no": 23.78,
+      "probability_yes": 80.03,
+      "probability_no": 19.97,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 145.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 167.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4193,11 +6263,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 60.87,
-      "probability_no": 39.13,
+      "probability_yes": 63.91,
+      "probability_no": 36.09,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 169.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 146.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4239,11 +6332,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 84.1,
-      "probability_no": 15.9,
+      "probability_yes": 88.3,
+      "probability_no": 11.7,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 145.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 146.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4285,11 +6401,34 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 74.1,
-      "probability_no": 25.9,
+      "probability_yes": 77.8,
+      "probability_no": 22.2,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 170.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
@@ -4301,9 +6440,9 @@
     "fixtures_with_records": 93,
     "fixtures_without_features": 0,
     "fixtures_with_probability": 93,
-    "selected_oui": 62,
-    "selected_non": 7,
-    "selected_neutral": 24,
+    "selected_oui": 69,
+    "selected_non": 5,
+    "selected_neutral": 19,
     "fixtures_insufficient_or_invalid_history": 0,
     "feature_builder": {
       "matches_with_features": 2305,
