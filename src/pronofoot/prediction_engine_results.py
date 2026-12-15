@@ -241,7 +241,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         "engines": {
             "v1": {"name": "Fréquences historiques", "threshold": 75, "no_threshold": 50, "minimum_sample_per_team": 2,
                    "calibration_status": "descriptive_not_probability"},
-            "v2": {"name": "Poisson indépendant", "threshold": 70, "calibration_status": "not_calibrated"},
+            "v2": {"name": "Base commune des buts attendus avec ajustement repos", "calibration_status": "not_calibrated"},
         },
         "markets": list(MARKETS),
         "archive_v1_backfilled": archived_v1_backfilled,
