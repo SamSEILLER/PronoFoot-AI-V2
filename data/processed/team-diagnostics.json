@@ -1,136 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T06:05:56.707522Z",
+  "generated_at_utc": "2026-12-15T12:04:23.846418Z",
   "source": "pronofoot.team_diagnostics",
   "diagnostics_per_match": 2,
   "description": "Source unique des diagnostics attaque/défense. Aucun recalcul dans V3 ni dans l'interface.",
   "matches": {
-    "m_32GhsV": {
-      "match_id": "m_32GhsV",
-      "home_team": "Atalanta",
-      "away_team": "Genoa",
-      "kickoff_utc": "2026-12-14T17:30:00Z",
-      "teams": [
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "défavorable",
-          "label": "Diagnostic indépendant calculé"
-        },
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "favorable",
-          "label": "Diagnostic indépendant calculé"
-        }
-      ],
-      "source": "independent_calculation"
-    },
-    "m_3cM3xk": {
-      "match_id": "m_3cM3xk",
-      "home_team": "Juventus",
-      "away_team": "Monza",
-      "kickoff_utc": "2026-12-14T19:45:00Z",
-      "teams": [
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "neutre",
-          "label": "Diagnostic indépendant calculé"
-        },
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "neutre",
-          "label": "Diagnostic indépendant calculé"
-        }
-      ],
-      "source": "independent_calculation"
-    },
-    "m_0ZTtrP": {
-      "match_id": "m_0ZTtrP",
-      "home_team": "Sochaux",
-      "away_team": "Montpellier",
-      "kickoff_utc": "2026-12-14T19:45:00Z",
-      "teams": [
-        {
-          "status": "ok",
-          "offense": "défavorable",
-          "defense": "neutre",
-          "label": "Diagnostic indépendant calculé"
-        },
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "favorable",
-          "label": "Diagnostic indépendant calculé"
-        }
-      ],
-      "source": "independent_calculation"
-    },
-    "m_1AVQBI": {
-      "match_id": "m_1AVQBI",
-      "home_team": "Hull City",
-      "away_team": "Tottenham Hotspur",
-      "kickoff_utc": "2026-12-14T20:00:00Z",
-      "teams": [
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "défavorable",
-          "label": "Diagnostic indépendant calculé"
-        },
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "neutre",
-          "label": "Diagnostic indépendant calculé"
-        }
-      ],
-      "source": "independent_calculation"
-    },
-    "m_0c0TBD": {
-      "match_id": "m_0c0TBD",
-      "home_team": "Espanyol",
-      "away_team": "Celta Vigo",
-      "kickoff_utc": "2026-12-14T20:00:00Z",
-      "teams": [
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "défavorable",
-          "label": "Diagnostic indépendant calculé"
-        },
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "favorable",
-          "label": "Diagnostic indépendant calculé"
-        }
-      ],
-      "source": "independent_calculation"
-    },
-    "m_3aTcYX": {
-      "match_id": "m_3aTcYX",
-      "home_team": "Benfica",
-      "away_team": "Braga",
-      "kickoff_utc": "2026-12-14T20:15:00Z",
-      "teams": [
-        {
-          "status": "ok",
-          "offense": "neutre",
-          "defense": "neutre",
-          "label": "Diagnostic indépendant calculé"
-        },
-        {
-          "status": "ok",
-          "offense": "favorable",
-          "defense": "défavorable",
-          "label": "Diagnostic indépendant calculé"
-        }
-      ],
-      "source": "independent_calculation"
-    },
     "m_3mxNA4": {
       "match_id": "m_3mxNA4",
       "home_team": "Kashima Antlers",
@@ -140,13 +14,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11053097345132745,
+              "shots_count": 113
+            },
+            "box_xgot": {
+              "value": 1.238,
+              "matches_count": 10,
+              "shots_count": 62
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1493965517241379,
+              "shots_count": 116
+            },
+            "box_xgot": {
+              "value": 1.5919999999999996,
+              "matches_count": 10,
+              "shots_count": 63
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -161,13 +91,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10294117647058823,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 0.9739999999999999,
+              "matches_count": 10,
+              "shots_count": 51
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11422018348623852,
+              "shots_count": 109
+            },
+            "box_xgot": {
+              "value": 1.5150000000000001,
+              "matches_count": 10,
+              "shots_count": 81
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -183,12 +169,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12281481481481481,
+              "shots_count": 135
+            },
+            "box_xgot": {
+              "value": 1.9470000000000003,
+              "matches_count": 10,
+              "shots_count": 82
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "neutre",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1463736263736264,
+              "shots_count": 91
+            },
+            "box_xgot": {
+              "value": 1.741,
+              "matches_count": 10,
+              "shots_count": 49
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -204,12 +246,68 @@
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.20144,
+              "shots_count": 125
+            },
+            "box_xgot": {
+              "value": 2.212,
+              "matches_count": 10,
+              "shots_count": 84
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12839285714285714,
+              "shots_count": 112
+            },
+            "box_xgot": {
+              "value": 1.7419999999999998,
+              "matches_count": 10,
+              "shots_count": 74
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -225,12 +323,68 @@
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11897959183673469,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.0699999999999998,
+              "matches_count": 10,
+              "shots_count": 54
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 15.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 9.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15625000000000003,
+              "shots_count": 152
+            },
+            "box_xgot": {
+              "value": 2.3750000000000004,
+              "matches_count": 10,
+              "shots_count": 94
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -245,13 +399,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15011111111111108,
+              "shots_count": 90
+            },
+            "box_xgot": {
+              "value": 0.9180000000000001,
+              "matches_count": 10,
+              "shots_count": 53
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12336363636363638,
+              "shots_count": 110
+            },
+            "box_xgot": {
+              "value": 1.016,
+              "matches_count": 10,
+              "shots_count": 70
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -266,13 +476,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14669565217391303,
+              "shots_count": 115
+            },
+            "box_xgot": {
+              "value": 2.0599999999999996,
+              "matches_count": 10,
+              "shots_count": 75
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1634722222222222,
+              "shots_count": 72
+            },
+            "box_xgot": {
+              "value": 0.966,
+              "matches_count": 10,
+              "shots_count": 53
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -287,13 +553,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12025641025641026,
+              "shots_count": 78
+            },
+            "box_xgot": {
+              "value": 1.1720000000000002,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11841269841269844,
+              "shots_count": 63
+            },
+            "box_xgot": {
+              "value": 0.49700000000000005,
+              "matches_count": 10,
+              "shots_count": 33
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -308,13 +630,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15577464788732395,
+              "shots_count": 71
+            },
+            "box_xgot": {
+              "value": 1.144,
+              "matches_count": 10,
+              "shots_count": 43
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10122222222222224,
+              "shots_count": 90
+            },
+            "box_xgot": {
+              "value": 0.9159999999999998,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -330,12 +708,68 @@
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.0976530612244898,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.1420000000000001,
+              "matches_count": 10,
+              "shots_count": 54
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13451923076923078,
+              "shots_count": 104
+            },
+            "box_xgot": {
+              "value": 1.3830000000000002,
+              "matches_count": 10,
+              "shots_count": 70
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -350,13 +784,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 5.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11555555555555556,
+              "shots_count": 54
+            },
+            "box_xgot": {
+              "value": 0.4830000000000001,
+              "matches_count": 10,
+              "shots_count": 32
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17084112149532713,
+              "shots_count": 107
+            },
+            "box_xgot": {
+              "value": 1.8959999999999997,
+              "matches_count": 10,
+              "shots_count": 69
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -372,12 +862,68 @@
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "neutre",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10779069767441864,
+              "shots_count": 86
+            },
+            "box_xgot": {
+              "value": 0.6,
+              "matches_count": 10,
+              "shots_count": 47
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "neutre",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14018691588785048,
+              "shots_count": 107
+            },
+            "box_xgot": {
+              "value": 1.249,
+              "matches_count": 10,
+              "shots_count": 58
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -393,12 +939,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.08426229508196724,
+              "shots_count": 61
+            },
+            "box_xgot": {
+              "value": 0.33999999999999997,
+              "matches_count": 10,
+              "shots_count": 35
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12344262295081966,
+              "shots_count": 61
+            },
+            "box_xgot": {
+              "value": 0.7529999999999999,
+              "matches_count": 10,
+              "shots_count": 34
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -413,13 +1015,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11053097345132745,
+              "shots_count": 113
+            },
+            "box_xgot": {
+              "value": 1.238,
+              "matches_count": 10,
+              "shots_count": 62
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 5.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11245283018867926,
+              "shots_count": 53
+            },
+            "box_xgot": {
+              "value": 0.6069999999999999,
+              "matches_count": 10,
+              "shots_count": 34
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -435,12 +1093,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1493577981651376,
+              "shots_count": 109
+            },
+            "box_xgot": {
+              "value": 1.5150000000000001,
+              "matches_count": 10,
+              "shots_count": 62
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1436666666666667,
+              "shots_count": 90
+            },
+            "box_xgot": {
+              "value": 1.437,
+              "matches_count": 10,
+              "shots_count": 60
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -456,12 +1170,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.131980198019802,
+              "shots_count": 101
+            },
+            "box_xgot": {
+              "value": 1.22,
+              "matches_count": 10,
+              "shots_count": 55
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11422018348623852,
+              "shots_count": 109
+            },
+            "box_xgot": {
+              "value": 1.5150000000000001,
+              "matches_count": 10,
+              "shots_count": 81
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -476,13 +1246,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10294117647058823,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 0.9739999999999999,
+              "matches_count": 10,
+              "shots_count": 51
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1493965517241379,
+              "shots_count": 116
+            },
+            "box_xgot": {
+              "value": 1.5919999999999996,
+              "matches_count": 10,
+              "shots_count": 63
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -498,12 +1324,68 @@
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1404081632653061,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.125,
+              "matches_count": 10,
+              "shots_count": 58
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14160493827160497,
+              "shots_count": 81
+            },
+            "box_xgot": {
+              "value": 0.952,
+              "matches_count": 10,
+              "shots_count": 46
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -518,13 +1400,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1205940594059406,
+              "shots_count": 101
+            },
+            "box_xgot": {
+              "value": 1.114,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14831460674157304,
+              "shots_count": 89
+            },
+            "box_xgot": {
+              "value": 1.231,
+              "matches_count": 10,
+              "shots_count": 67
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -540,12 +1478,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12746031746031747,
+              "shots_count": 63
+            },
+            "box_xgot": {
+              "value": 0.7609999999999999,
+              "matches_count": 10,
+              "shots_count": 35
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10025974025974028,
+              "shots_count": 77
+            },
+            "box_xgot": {
+              "value": 0.5850000000000001,
+              "matches_count": 10,
+              "shots_count": 42
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -560,13 +1554,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15341269841269842,
+              "shots_count": 126
+            },
+            "box_xgot": {
+              "value": 1.893,
+              "matches_count": 10,
+              "shots_count": 80
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15415841584158416,
+              "shots_count": 101
+            },
+            "box_xgot": {
+              "value": 1.3599999999999999,
+              "matches_count": 10,
+              "shots_count": 58
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -581,13 +1631,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16076335877862594,
+              "shots_count": 131
+            },
+            "box_xgot": {
+              "value": 2.3360000000000003,
+              "matches_count": 10,
+              "shots_count": 70
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.129344262295082,
+              "shots_count": 122
+            },
+            "box_xgot": {
+              "value": 1.8090000000000004,
+              "matches_count": 10,
+              "shots_count": 80
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -603,12 +1709,68 @@
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14784313725490197,
+              "shots_count": 102
+            },
+            "box_xgot": {
+              "value": 1.2810000000000001,
+              "matches_count": 10,
+              "shots_count": 65
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1440229885057471,
+              "shots_count": 87
+            },
+            "box_xgot": {
+              "value": 1.233,
+              "matches_count": 10,
+              "shots_count": 50
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -624,12 +1786,68 @@
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14446428571428574,
+              "shots_count": 112
+            },
+            "box_xgot": {
+              "value": 1.6300000000000001,
+              "matches_count": 10,
+              "shots_count": 65
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16269230769230772,
+              "shots_count": 104
+            },
+            "box_xgot": {
+              "value": 1.53,
+              "matches_count": 10,
+              "shots_count": 60
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -645,12 +1863,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15528925619834713,
+              "shots_count": 121
+            },
+            "box_xgot": {
+              "value": 1.571,
+              "matches_count": 10,
+              "shots_count": 87
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14479452054794523,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 1.1190000000000002,
+              "matches_count": 10,
+              "shots_count": 45
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -665,13 +1939,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1371764705882353,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 0.914,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13242105263157897,
+              "shots_count": 95
+            },
+            "box_xgot": {
+              "value": 1.016,
+              "matches_count": 10,
+              "shots_count": 65
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -686,13 +2016,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17528301886792452,
+              "shots_count": 106
+            },
+            "box_xgot": {
+              "value": 1.748,
+              "matches_count": 10,
+              "shots_count": 60
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13356164383561644,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 1.057,
+              "matches_count": 10,
+              "shots_count": 43
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -707,13 +2093,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1365625,
+              "shots_count": 96
+            },
+            "box_xgot": {
+              "value": 1.627,
+              "matches_count": 10,
+              "shots_count": 64
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.09822784810126584,
+              "shots_count": 79
+            },
+            "box_xgot": {
+              "value": 0.589,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -728,13 +2170,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16,
+              "shots_count": 64
+            },
+            "box_xgot": {
+              "value": 1.1789999999999998,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.09037974683544307,
+              "shots_count": 79
+            },
+            "box_xgot": {
+              "value": 0.66,
+              "matches_count": 10,
+              "shots_count": 49
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -749,13 +2247,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16464285714285715,
+              "shots_count": 84
+            },
+            "box_xgot": {
+              "value": 1.8,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.124,
+              "shots_count": 95
+            },
+            "box_xgot": {
+              "value": 1.23,
+              "matches_count": 10,
+              "shots_count": 55
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -771,12 +2325,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1468831168831169,
+              "shots_count": 77
+            },
+            "box_xgot": {
+              "value": 1.509,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15045977011494255,
+              "shots_count": 87
+            },
+            "box_xgot": {
+              "value": 1.2630000000000001,
+              "matches_count": 10,
+              "shots_count": 61
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -791,13 +2401,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1281451612903226,
+              "shots_count": 124
+            },
+            "box_xgot": {
+              "value": 1.1179999999999999,
+              "matches_count": 10,
+              "shots_count": 76
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13049019607843138,
+              "shots_count": 102
+            },
+            "box_xgot": {
+              "value": 1.6170000000000002,
+              "matches_count": 10,
+              "shots_count": 68
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -812,13 +2478,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17849624060150374,
+              "shots_count": 133
+            },
+            "box_xgot": {
+              "value": 2.33,
+              "matches_count": 10,
+              "shots_count": 85
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13723404255319147,
+              "shots_count": 94
+            },
+            "box_xgot": {
+              "value": 1.059,
+              "matches_count": 10,
+              "shots_count": 54
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -834,12 +2556,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14705882352941174,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 1.324,
+              "matches_count": 10,
+              "shots_count": 49
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14720000000000003,
+              "shots_count": 100
+            },
+            "box_xgot": {
+              "value": 1.426,
+              "matches_count": 10,
+              "shots_count": 63
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -855,12 +2633,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.19205882352941175,
+              "shots_count": 68
+            },
+            "box_xgot": {
+              "value": 1.382,
+              "matches_count": 10,
+              "shots_count": 41
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14430555555555558,
+              "shots_count": 72
+            },
+            "box_xgot": {
+              "value": 0.9800000000000001,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -875,13 +2709,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.164,
+              "shots_count": 135
+            },
+            "box_xgot": {
+              "value": 2.1740000000000004,
+              "matches_count": 10,
+              "shots_count": 79
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1470886075949367,
+              "shots_count": 79
+            },
+            "box_xgot": {
+              "value": 1.158,
+              "matches_count": 10,
+              "shots_count": 40
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -897,12 +2787,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.127027027027027,
+              "shots_count": 74
+            },
+            "box_xgot": {
+              "value": 0.881,
+              "matches_count": 10,
+              "shots_count": 44
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13585365853658535,
+              "shots_count": 82
+            },
+            "box_xgot": {
+              "value": 1.0789999999999997,
+              "matches_count": 10,
+              "shots_count": 49
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -918,12 +2864,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "neutre",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14796116504854367,
+              "shots_count": 103
+            },
+            "box_xgot": {
+              "value": 1.566,
+              "matches_count": 10,
+              "shots_count": 57
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1331313131313131,
+              "shots_count": 99
+            },
+            "box_xgot": {
+              "value": 1.03,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -938,13 +2940,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.18346153846153848,
+              "shots_count": 130
+            },
+            "box_xgot": {
+              "value": 2.4219999999999997,
+              "matches_count": 10,
+              "shots_count": 82
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14428571428571427,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.2890000000000001,
+              "matches_count": 10,
+              "shots_count": 59
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -959,13 +3017,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1646031746031746,
+              "shots_count": 63
+            },
+            "box_xgot": {
+              "value": 1.052,
+              "matches_count": 10,
+              "shots_count": 34
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14384615384615387,
+              "shots_count": 65
+            },
+            "box_xgot": {
+              "value": 0.6020000000000001,
+              "matches_count": 10,
+              "shots_count": 34
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -980,13 +3094,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15340206185567012,
+              "shots_count": 97
+            },
+            "box_xgot": {
+              "value": 1.339,
+              "matches_count": 10,
+              "shots_count": 59
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15717171717171718,
+              "shots_count": 99
+            },
+            "box_xgot": {
+              "value": 1.428,
+              "matches_count": 10,
+              "shots_count": 59
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1002,12 +3172,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12908333333333333,
+              "shots_count": 120
+            },
+            "box_xgot": {
+              "value": 1.5120000000000002,
+              "matches_count": 10,
+              "shots_count": 77
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1380909090909091,
+              "shots_count": 110
+            },
+            "box_xgot": {
+              "value": 1.5140000000000002,
+              "matches_count": 10,
+              "shots_count": 67
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1023,12 +3249,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14537499999999998,
+              "shots_count": 80
+            },
+            "box_xgot": {
+              "value": 0.8069999999999998,
+              "matches_count": 10,
+              "shots_count": 39
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12097222222222223,
+              "shots_count": 72
+            },
+            "box_xgot": {
+              "value": 0.8250000000000002,
+              "matches_count": 10,
+              "shots_count": 41
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1044,12 +3326,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15074468085106382,
+              "shots_count": 94
+            },
+            "box_xgot": {
+              "value": 1.073,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14843373493975906,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.093,
+              "matches_count": 10,
+              "shots_count": 54
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1064,13 +3402,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1341904761904762,
+              "shots_count": 105
+            },
+            "box_xgot": {
+              "value": 1.3499999999999999,
+              "matches_count": 10,
+              "shots_count": 64
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1136764705882353,
+              "shots_count": 68
+            },
+            "box_xgot": {
+              "value": 0.649,
+              "matches_count": 10,
+              "shots_count": 31
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1086,12 +3480,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 5.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16135593220338984,
+              "shots_count": 59
+            },
+            "box_xgot": {
+              "value": 0.589,
+              "matches_count": 10,
+              "shots_count": 32
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17958333333333334,
+              "shots_count": 72
+            },
+            "box_xgot": {
+              "value": 1.3059999999999998,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1106,13 +3556,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12686746987951805,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.087,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12463768115942031,
+              "shots_count": 69
+            },
+            "box_xgot": {
+              "value": 0.9059999999999999,
+              "matches_count": 10,
+              "shots_count": 39
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1127,13 +3633,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13876404494382022,
+              "shots_count": 89
+            },
+            "box_xgot": {
+              "value": 0.7110000000000001,
+              "matches_count": 10,
+              "shots_count": 46
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14729411764705883,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 1.5459999999999998,
+              "matches_count": 10,
+              "shots_count": 55
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1148,13 +3710,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15183673469387757,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.3990000000000002,
+              "matches_count": 10,
+              "shots_count": 59
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14695999999999998,
+              "shots_count": 125
+            },
+            "box_xgot": {
+              "value": 1.3620000000000003,
+              "matches_count": 10,
+              "shots_count": 78
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1169,13 +3787,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13007194244604317,
+              "shots_count": 139
+            },
+            "box_xgot": {
+              "value": 2.031,
+              "matches_count": 10,
+              "shots_count": 87
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14643835616438358,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 0.889,
+              "matches_count": 10,
+              "shots_count": 36
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1190,13 +3864,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16569444444444448,
+              "shots_count": 72
+            },
+            "box_xgot": {
+              "value": 0.899,
+              "matches_count": 10,
+              "shots_count": 46
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.20199999999999999,
+              "shots_count": 75
+            },
+            "box_xgot": {
+              "value": 1.3679999999999999,
+              "matches_count": 10,
+              "shots_count": 45
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1211,13 +3941,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 5.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12267857142857144,
+              "shots_count": 56
+            },
+            "box_xgot": {
+              "value": 0.561,
+              "matches_count": 10,
+              "shots_count": 31
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11868852459016392,
+              "shots_count": 61
+            },
+            "box_xgot": {
+              "value": 0.8150000000000001,
+              "matches_count": 10,
+              "shots_count": 35
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1232,13 +4018,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17265306122448978,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.6179999999999999,
+              "matches_count": 10,
+              "shots_count": 61
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1403846153846154,
+              "shots_count": 104
+            },
+            "box_xgot": {
+              "value": 1.1809999999999998,
+              "matches_count": 10,
+              "shots_count": 65
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1253,13 +4095,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11540983606557377,
+              "shots_count": 61
+            },
+            "box_xgot": {
+              "value": 0.6450000000000001,
+              "matches_count": 10,
+              "shots_count": 35
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14677966101694914,
+              "shots_count": 118
+            },
+            "box_xgot": {
+              "value": 1.4089999999999998,
+              "matches_count": 10,
+              "shots_count": 70
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1274,13 +4172,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11315068493150687,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 0.6839999999999999,
+              "matches_count": 10,
+              "shots_count": 42
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10451219512195124,
+              "shots_count": 82
+            },
+            "box_xgot": {
+              "value": 0.6811111111111112,
+              "matches_count": 9,
+              "shots_count": 46
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1295,13 +4249,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1642168674698795,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.53,
+              "matches_count": 10,
+              "shots_count": 54
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1363768115942029,
+              "shots_count": 69
+            },
+            "box_xgot": {
+              "value": 0.755,
+              "matches_count": 10,
+              "shots_count": 34
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1316,13 +4326,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 2.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.09966666666666667,
+              "shots_count": 60
+            },
+            "box_xgot": {
+              "value": 0.5910000000000001,
+              "matches_count": 10,
+              "shots_count": 28
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "neutre",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12746987951807232,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.0539999999999998,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1337,13 +4403,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12405797101449276,
+              "shots_count": 138
+            },
+            "box_xgot": {
+              "value": 1.7939999999999998,
+              "matches_count": 10,
+              "shots_count": 89
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 15.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 10.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1411184210526316,
+              "shots_count": 152
+            },
+            "box_xgot": {
+              "value": 2.294,
+              "matches_count": 10,
+              "shots_count": 101
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1359,12 +4481,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "neutre",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11987951807228917,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.05,
+              "matches_count": 10,
+              "shots_count": 45
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11375000000000002,
+              "shots_count": 64
+            },
+            "box_xgot": {
+              "value": 0.6930000000000002,
+              "matches_count": 10,
+              "shots_count": 36
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1379,13 +4557,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14062500000000003,
+              "shots_count": 96
+            },
+            "box_xgot": {
+              "value": 1.525,
+              "matches_count": 10,
+              "shots_count": 57
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1317241379310345,
+              "shots_count": 87
+            },
+            "box_xgot": {
+              "value": 1.291,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1400,13 +4634,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.120989010989011,
+              "shots_count": 91
+            },
+            "box_xgot": {
+              "value": 0.692,
+              "matches_count": 10,
+              "shots_count": 58
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15136363636363634,
+              "shots_count": 88
+            },
+            "box_xgot": {
+              "value": 1.4889999999999999,
+              "matches_count": 10,
+              "shots_count": 55
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1421,13 +4711,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17857142857142858,
+              "shots_count": 105
+            },
+            "box_xgot": {
+              "value": 1.943,
+              "matches_count": 10,
+              "shots_count": 76
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13952380952380955,
+              "shots_count": 126
+            },
+            "box_xgot": {
+              "value": 1.6560000000000001,
+              "matches_count": 10,
+              "shots_count": 81
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1442,13 +4788,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.124,
+              "shots_count": 90
+            },
+            "box_xgot": {
+              "value": 1.2555555555555558,
+              "matches_count": 9,
+              "shots_count": 53
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17418032786885246,
+              "shots_count": 122
+            },
+            "box_xgot": {
+              "value": 2.071,
+              "matches_count": 10,
+              "shots_count": 80
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1463,13 +4865,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11493150684931508,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 0.7530000000000001,
+              "matches_count": 10,
+              "shots_count": 36
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.09367346938775513,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 0.5610000000000002,
+              "matches_count": 10,
+              "shots_count": 51
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1484,13 +4942,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 4.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 2.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1472093023255814,
+              "shots_count": 43
+            },
+            "box_xgot": {
+              "value": 0.7310000000000001,
+              "matches_count": 10,
+              "shots_count": 29
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15889830508474576,
+              "shots_count": 118
+            },
+            "box_xgot": {
+              "value": 1.888,
+              "matches_count": 10,
+              "shots_count": 71
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1505,13 +5019,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14164835164835166,
+              "shots_count": 91
+            },
+            "box_xgot": {
+              "value": 1.5350000000000001,
+              "matches_count": 10,
+              "shots_count": 66
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1475221238938053,
+              "shots_count": 113
+            },
+            "box_xgot": {
+              "value": 1.473,
+              "matches_count": 10,
+              "shots_count": 73
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1527,12 +5097,68 @@
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16411764705882356,
+              "shots_count": 102
+            },
+            "box_xgot": {
+              "value": 1.538,
+              "matches_count": 10,
+              "shots_count": 57
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14126315789473687,
+              "shots_count": 95
+            },
+            "box_xgot": {
+              "value": 1.256,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1548,12 +5174,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 5.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.18452830188679248,
+              "shots_count": 53
+            },
+            "box_xgot": {
+              "value": 1.429,
+              "matches_count": 10,
+              "shots_count": 33
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14801652892561984,
+              "shots_count": 121
+            },
+            "box_xgot": {
+              "value": 2.218,
+              "matches_count": 10,
+              "shots_count": 81
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1568,13 +5250,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12716981132075472,
+              "shots_count": 106
+            },
+            "box_xgot": {
+              "value": 1.0850000000000002,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.18159420289855072,
+              "shots_count": 69
+            },
+            "box_xgot": {
+              "value": 1.3200000000000003,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1590,12 +5328,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1422608695652174,
+              "shots_count": 115
+            },
+            "box_xgot": {
+              "value": 1.347,
+              "matches_count": 10,
+              "shots_count": 71
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.10611764705882354,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 0.943,
+              "matches_count": 10,
+              "shots_count": 49
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1610,13 +5404,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1475221238938053,
+              "shots_count": 113
+            },
+            "box_xgot": {
+              "value": 1.473,
+              "matches_count": 10,
+              "shots_count": 73
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1371764705882353,
+              "shots_count": 85
+            },
+            "box_xgot": {
+              "value": 0.914,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1632,12 +5482,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 15.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 10.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1411184210526316,
+              "shots_count": 152
+            },
+            "box_xgot": {
+              "value": 2.294,
+              "matches_count": 10,
+              "shots_count": 101
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "neutre",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14796116504854367,
+              "shots_count": 103
+            },
+            "box_xgot": {
+              "value": 1.566,
+              "matches_count": 10,
+              "shots_count": 57
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1652,13 +5558,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13242105263157897,
+              "shots_count": 95
+            },
+            "box_xgot": {
+              "value": 1.016,
+              "matches_count": 10,
+              "shots_count": 65
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.5,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1341904761904762,
+              "shots_count": 105
+            },
+            "box_xgot": {
+              "value": 1.3499999999999999,
+              "matches_count": 10,
+              "shots_count": 64
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1674,12 +5636,68 @@
           "status": "ok",
           "offense": "défavorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1136764705882353,
+              "shots_count": 68
+            },
+            "box_xgot": {
+              "value": 0.649,
+              "matches_count": 10,
+              "shots_count": 31
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1404081632653061,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.125,
+              "matches_count": 10,
+              "shots_count": 58
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1694,13 +5712,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14843373493975906,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.093,
+              "matches_count": 10,
+              "shots_count": 54
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 5.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.2,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.16135593220338984,
+              "shots_count": 59
+            },
+            "box_xgot": {
+              "value": 0.589,
+              "matches_count": 10,
+              "shots_count": 32
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1716,12 +5790,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13049019607843138,
+              "shots_count": 102
+            },
+            "box_xgot": {
+              "value": 1.6170000000000002,
+              "matches_count": 10,
+              "shots_count": 68
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17528301886792452,
+              "shots_count": 106
+            },
+            "box_xgot": {
+              "value": 1.748,
+              "matches_count": 10,
+              "shots_count": 60
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1737,12 +5867,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14643835616438358,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 0.889,
+              "matches_count": 10,
+              "shots_count": 36
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1468831168831169,
+              "shots_count": 77
+            },
+            "box_xgot": {
+              "value": 1.509,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1758,12 +5944,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12336363636363638,
+              "shots_count": 110
+            },
+            "box_xgot": {
+              "value": 1.016,
+              "matches_count": 10,
+              "shots_count": 70
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14062500000000003,
+              "shots_count": 96
+            },
+            "box_xgot": {
+              "value": 1.525,
+              "matches_count": 10,
+              "shots_count": 57
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1778,13 +6020,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14479452054794523,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 1.1190000000000002,
+              "matches_count": 10,
+              "shots_count": 45
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1281451612903226,
+              "shots_count": 124
+            },
+            "box_xgot": {
+              "value": 1.1179999999999999,
+              "matches_count": 10,
+              "shots_count": 76
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1800,12 +6098,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 7.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12908333333333333,
+              "shots_count": 120
+            },
+            "box_xgot": {
+              "value": 1.5120000000000002,
+              "matches_count": 10,
+              "shots_count": 77
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.12405797101449276,
+              "shots_count": 138
+            },
+            "box_xgot": {
+              "value": 1.7939999999999998,
+              "matches_count": 10,
+              "shots_count": 89
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1821,12 +6175,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13585365853658535,
+              "shots_count": 82
+            },
+            "box_xgot": {
+              "value": 1.0789999999999997,
+              "matches_count": 10,
+              "shots_count": 49
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.6,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.4,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1365625,
+              "shots_count": 96
+            },
+            "box_xgot": {
+              "value": 1.627,
+              "matches_count": 10,
+              "shots_count": 64
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1841,13 +6251,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "neutre",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14160493827160497,
+              "shots_count": 81
+            },
+            "box_xgot": {
+              "value": 0.952,
+              "matches_count": 10,
+              "shots_count": 46
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 12.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15528925619834713,
+              "shots_count": 121
+            },
+            "box_xgot": {
+              "value": 1.571,
+              "matches_count": 10,
+              "shots_count": 87
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1862,13 +6328,69 @@
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 11.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1380909090909091,
+              "shots_count": 110
+            },
+            "box_xgot": {
+              "value": 1.5140000000000002,
+              "matches_count": 10,
+              "shots_count": 67
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 13.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 8.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13007194244604317,
+              "shots_count": 139
+            },
+            "box_xgot": {
+              "value": 2.031,
+              "matches_count": 10,
+              "shots_count": 87
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1883,13 +6405,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.13356164383561644,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 1.057,
+              "matches_count": 10,
+              "shots_count": 43
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.1,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.14164835164835166,
+              "shots_count": 91
+            },
+            "box_xgot": {
+              "value": 1.5350000000000001,
+              "matches_count": 10,
+              "shots_count": 66
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1905,12 +6483,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1331313131313131,
+              "shots_count": 99
+            },
+            "box_xgot": {
+              "value": 1.03,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.127027027027027,
+              "shots_count": 74
+            },
+            "box_xgot": {
+              "value": 0.881,
+              "matches_count": 10,
+              "shots_count": 44
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1925,13 +6559,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11493150684931508,
+              "shots_count": 73
+            },
+            "box_xgot": {
+              "value": 0.7530000000000001,
+              "matches_count": 10,
+              "shots_count": 36
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "neutre",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.3,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.6,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.11987951807228917,
+              "shots_count": 83
+            },
+            "box_xgot": {
+              "value": 1.05,
+              "matches_count": 10,
+              "shots_count": 45
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1947,12 +6637,68 @@
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "neutre"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 10.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.5,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1403846153846154,
+              "shots_count": 104
+            },
+            "box_xgot": {
+              "value": 1.1809999999999998,
+              "matches_count": 10,
+              "shots_count": 65
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "neutre",
           "defense": "neutre",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "baisse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.4,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.9,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15074468085106382,
+              "shots_count": 94
+            },
+            "box_xgot": {
+              "value": 1.073,
+              "matches_count": 10,
+              "shots_count": 48
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1967,13 +6713,69 @@
         {
           "status": "ok",
           "offense": "défavorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "baisse",
+            "goals": "baisse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.7,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.1317241379310345,
+              "shots_count": 87
+            },
+            "box_xgot": {
+              "value": 1.291,
+              "matches_count": 10,
+              "shots_count": 56
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.0,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 5.3,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15011111111111108,
+              "shots_count": 90
+            },
+            "box_xgot": {
+              "value": 0.9180000000000001,
+              "matches_count": 10,
+              "shots_count": 53
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -1988,13 +6790,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "neutre",
+            "goals": "neutre",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.9,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 3.8,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.09822784810126584,
+              "shots_count": 79
+            },
+            "box_xgot": {
+              "value": 0.589,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
           "defense": "neutre",
+          "individual_states": {
+            "points": "hausse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 8.7,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.15045977011494255,
+              "shots_count": 87
+            },
+            "box_xgot": {
+              "value": 1.2630000000000001,
+              "matches_count": 10,
+              "shots_count": 61
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -2009,13 +6867,69 @@
         {
           "status": "ok",
           "offense": "neutre",
-          "defense": "défavorable",
+          "defense": "favorable",
+          "individual_states": {
+            "points": "neutre",
+            "xg": "baisse",
+            "goals": "hausse",
+            "conceded": "baisse",
+            "xga": "baisse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 7.2,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 4.0,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17958333333333334,
+              "shots_count": 72
+            },
+            "box_xgot": {
+              "value": 1.3059999999999998,
+              "matches_count": 10,
+              "shots_count": 38
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         },
         {
           "status": "ok",
           "offense": "favorable",
-          "defense": "favorable",
+          "defense": "défavorable",
+          "individual_states": {
+            "points": "baisse",
+            "xg": "hausse",
+            "goals": "hausse",
+            "conceded": "hausse",
+            "xga": "hausse"
+          },
+          "shot_indicators": {
+            "box_shots": {
+              "value": 9.8,
+              "matches_count": 10
+            },
+            "box_shots_on_target": {
+              "value": 6.1,
+              "matches_count": 10
+            },
+            "box_xg_per_shot": {
+              "value": 0.17265306122448978,
+              "shots_count": 98
+            },
+            "box_xgot": {
+              "value": 1.6179999999999999,
+              "matches_count": 10,
+              "shots_count": 61
+            },
+            "matches_available": 10,
+            "matches_total": 10
+          },
           "label": "Diagnostic indépendant calculé"
         }
       ],
@@ -2023,7 +6937,7 @@
     }
   },
   "counts": {
-    "total_matches": 96,
-    "available_teams": 192
+    "total_matches": 90,
+    "available_teams": 180
   }
 }

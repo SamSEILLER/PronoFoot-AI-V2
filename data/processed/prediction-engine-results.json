@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-14T06:05:57.231165Z",
+  "generated_at_utc": "2026-12-15T12:04:25.279008Z",
   "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -24,8 +24,8 @@
   "archive_v1_backfilled": 0,
   "counts": {
     "total_matches": 396,
-    "future_matches": 96,
-    "historical_matches": 300
+    "future_matches": 90,
+    "historical_matches": 306
   },
   "matches": [
     {
@@ -34728,7 +34728,7 @@
       "kickoff_utc": "2026-12-14T17:30:00Z",
       "home_team": "Atalanta",
       "away_team": "Genoa",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v1": {
           "prediction": {
@@ -34856,7 +34856,7 @@
       "kickoff_utc": "2026-12-14T19:45:00Z",
       "home_team": "Juventus",
       "away_team": "Monza",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v1": {
           "prediction": {
@@ -34984,7 +34984,7 @@
       "kickoff_utc": "2026-12-14T19:45:00Z",
       "home_team": "Sochaux",
       "away_team": "Montpellier",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v1": {
           "prediction": {
@@ -35112,7 +35112,7 @@
       "kickoff_utc": "2026-12-14T20:00:00Z",
       "home_team": "Hull City",
       "away_team": "Tottenham Hotspur",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v1": {
           "prediction": {
@@ -35240,7 +35240,7 @@
       "kickoff_utc": "2026-12-14T20:00:00Z",
       "home_team": "Espanyol",
       "away_team": "Celta Vigo",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v1": {
           "prediction": {
@@ -35368,7 +35368,7 @@
       "kickoff_utc": "2026-12-14T20:15:00Z",
       "home_team": "Benfica",
       "away_team": "Braga",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v1": {
           "prediction": {
@@ -35490,115 +35490,6 @@
       }
     },
     {
-      "match_id": "m_102dLw",
-      "competition": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-16T10:00:00Z",
-      "home_team": "Gamba Osaka",
-      "away_team": "Kashiwa Reysol",
-      "historical": false,
-      "engines": {
-        "v1": {
-          "prediction": {
-            "over_1_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 60.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            },
-            "over_2_5": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 55.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 6,
-                "percentage": 60,
-                "status": "available"
-              }
-            },
-            "btts": {
-              "status": "neutral",
-              "threshold": 75,
-              "no_threshold": 50,
-              "combined_mean_pct": 50.0,
-              "home_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              },
-              "away_frequency": {
-                "matches": 10,
-                "count": 5,
-                "percentage": 50,
-                "status": "available"
-              }
-            }
-          },
-          "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
-        },
-        "v2": {
-          "prediction": {
-            "over_1_5": {
-              "probability_yes": 76.03,
-              "probability_no": 23.97,
-              "prediction": "OUI",
-              "prediction_probability": 76.03,
-              "threshold": 65
-            },
-            "over_2_5": {
-              "probability_yes": 51.85,
-              "probability_no": 48.15,
-              "prediction": "NON",
-              "prediction_probability": 48.15,
-              "threshold": 70
-            },
-            "btts": {
-              "probability_yes": 53.13,
-              "probability_no": 46.87,
-              "prediction": "NON",
-              "prediction_probability": 46.87,
-              "threshold": 70
-            }
-          },
-          "calculation_status": "available",
-          "model": "independent_poisson_total_goals_btts_v1",
-          "lambda_home": 1.05,
-          "lambda_away": 1.7,
-          "lambda_total": 2.75,
-          "threshold": 70,
-          "thresholds": {
-            "over_1_5": 65,
-            "over_2_5": 70,
-            "btts": 70
-          },
-          "calibration_status": "not_calibrated"
-        }
-      },
-      "actual": null
-    },
-    {
       "match_id": "m_3mxNA4",
       "competition": "jp-j1-league",
       "season": "2026",
@@ -35665,7 +35556,15 @@
             }
           },
           "calculation_status": "available",
-          "source": "same_competition_season_last_10_finished_matches"
+          "evaluation_status": "pending",
+          "evaluation": null,
+          "snapshot_at_utc": "2026-12-15T12:04:25.109493Z",
+          "snapshot_stage": "J-1",
+          "model": null,
+          "threshold": 75,
+          "no_threshold": 50,
+          "thresholds": {},
+          "calibration_status": "descriptive_not_probability"
         },
         "v2": {
           "prediction": {
@@ -35705,7 +35604,130 @@
           "calibration_status": "not_calibrated"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
+    },
+    {
+      "match_id": "m_102dLw",
+      "competition": "jp-j1-league",
+      "season": "2026",
+      "kickoff_utc": "2026-12-16T10:00:00Z",
+      "home_team": "Gamba Osaka",
+      "away_team": "Kashiwa Reysol",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "evaluation_status": "pending",
+          "evaluation": null,
+          "snapshot_at_utc": "2026-12-15T12:04:25.109493Z",
+          "snapshot_stage": "J-1",
+          "model": null,
+          "threshold": 75,
+          "no_threshold": 50,
+          "thresholds": {},
+          "calibration_status": "descriptive_not_probability"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 76.03,
+              "probability_no": 23.97,
+              "prediction": "OUI",
+              "prediction_probability": 76.03,
+              "threshold": 65
+            },
+            "over_2_5": {
+              "probability_yes": 51.85,
+              "probability_no": 48.15,
+              "prediction": "NON",
+              "prediction_probability": 48.15,
+              "threshold": 70
+            },
+            "btts": {
+              "probability_yes": 53.13,
+              "probability_no": 46.87,
+              "prediction": "NON",
+              "prediction_probability": 46.87,
+              "threshold": 70
+            }
+          },
+          "calculation_status": "available",
+          "model": "independent_poisson_total_goals_btts_v1",
+          "lambda_home": 1.05,
+          "lambda_away": 1.7,
+          "lambda_total": 2.75,
+          "threshold": 70,
+          "thresholds": {
+            "over_1_5": 65,
+            "over_2_5": 70,
+            "btts": 70
+          },
+          "calibration_status": "not_calibrated"
+        }
+      },
+      "actual": {
+        "home_score": null,
+        "away_score": null
+      }
     },
     {
       "match_id": "m_3g9kon",
