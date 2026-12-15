@@ -36,12 +36,12 @@ def test_over_15_probability_validates_lambdas():
         over_1_5_probability(float("nan"), 1.0)
 
 
-def test_expected_goals_use_smoothed_venue_attack_and_defence():
+def test_expected_goals_use_observed_venue_attack_and_defence_without_smoothing():
     result = estimate_expected_goals(_features())
     assert result["status"] == "estimated"
-    # Smoothed rates are pulled toward the league's venue-specific averages.
-    assert result["lambda_home"] == pytest.approx(1.8333, abs=0.0001)
-    assert result["lambda_away"] == pytest.approx(0.9481, abs=0.0001)
+    # Raw observed venue averages are used directly; no prior-match smoothing.
+    assert result["lambda_home"] == pytest.approx(2.0, abs=0.0001)
+    assert result["lambda_away"] == pytest.approx(0.8, abs=0.0001)
     assert result["calibration_status"] == "not_calibrated"
 
 
