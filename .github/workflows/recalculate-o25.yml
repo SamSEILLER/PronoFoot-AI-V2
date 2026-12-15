@@ -23,7 +23,6 @@ on:
       - 'tests/test_rest_adjustment.py'
       - 'tests/test_prediction_engine_results.py'
       - 'tests/test_prediction_history.py'
-      - 'tests/test_rest_adjustment.py tests/test_team_diagnostics.py'
       - 'tests/test_selection_rules.py'
       - 'data/processed/weather/**'
       - '.github/workflows/recalculate-o25.yml'
@@ -66,7 +65,7 @@ jobs:
           done
 
       - name: Tester les moteurs O2.5
-        run: pytest -q tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_over_2_5_v2_2.py tests/test_over_2_5_v2_3.py tests/test_prediction_engine_results.py tests/test_prediction_history.py tests/test_team_diagnostics.py
+        run: pytest -q tests/test_rest_adjustment.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_over_2_5_v2_2.py tests/test_over_2_5_v2_3.py tests/test_prediction_engine_results.py tests/test_prediction_history.py tests/test_team_diagnostics.py
 
       - name: Recalculer les diagnostics d'équipes partagés
         run: |
