@@ -50,3 +50,20 @@ def test_shared_base_lambdas_exclude_other_seasons_and_same_or_future_kickoffs()
 
     assert result["status"] == "unavailable"
     assert result["reason"] == "no_competition_history"
+
+def test_shared_base_lambdas_use_at_most_five_team_venue_matches():
+    history = []
+    for day in range(1, 7):
+        history.append(_row(f"h{day}", day, "home", f"x{day}", 2, 1))
+        history.append(_row(f"a{day}", day + 6, f"y{day}", "away", 1, 2))
+    fixture = {
+        "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": "2026-08-20T12:00:00Z",
+        "home_team_id": "home", "away_team_id": "away",
+    }
+
+    result = calculate_base_lambdas(history, fixture)
+
+    assert result["status"] == "estimated"
+    assert result["samples"]["home_venue"] == 5
+    assert result["samples"]["away_venue"] == 5
