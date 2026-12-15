@@ -201,6 +201,8 @@ def test_interface_base_uses_80_competition_matches_and_four_latest_venue_matche
 
     assert result["status"] == "estimated"
     assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
+    assert set(result["strengths"]) == {"home_attack", "away_defence", "away_attack", "home_defence"}
+    assert all(value >= 0 for value in result["strengths"].values())
     assert result["method"] == "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5"
 
 def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_window():
@@ -242,5 +244,7 @@ def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_w
 
     assert result["status"] == "estimated"
     assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
+    assert set(result["strengths"]) == {"home_attack", "away_defence", "away_attack", "home_defence"}
+    assert all(value >= 0 for value in result["strengths"].values())
     assert result["method"] == "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5"
 
