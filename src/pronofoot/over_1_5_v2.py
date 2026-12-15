@@ -29,6 +29,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
+        "maximum_team_venue_matches": 4,
         "prior_matches": 5.0,
     },
 }
