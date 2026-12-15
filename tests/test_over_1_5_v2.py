@@ -158,3 +158,46 @@ def test_expected_goals_use_maximum_ten_recent_team_venue_matches():
     feature = build_pre_match_features(matches)["matches"]["target"]
     assert feature["home"]["venue"]["played"] == 10
     assert feature["away"]["venue"]["played"] == 10
+
+
+
+def test_interface_base_uses_80_competition_matches_and_four_latest_venue_matches():
+    from datetime import timedelta
+    from pronofoot.over_1_5_v2 import _interface_base_expected_goals
+
+    start = datetime(2026, 8, 1, tzinfo=UTC)
+    history = []
+    # Five prior home appearances for H; the oldest (10 goals) must be excluded.
+    for i in range(5):
+        history.append({
+            "match_id": f"home-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": (start + timedelta(minutes=i)).isoformat(), "status": "finished",
+            "home_team_id": "H", "away_team_id": f"HA{i}",
+            "home_score": 10 if i == 0 else 1, "away_score": 0,
+        })
+    # Five prior away appearances for A; the oldest (10 goals) must be excluded.
+    for i in range(5):
+        history.append({
+            "match_id": f"away-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": (start + timedelta(minutes=10 + i)).isoformat(), "status": "finished",
+            "home_team_id": f"AA{i}", "away_team_id": "A",
+            "home_score": 0, "away_score": 10 if i == 0 else 1,
+        })
+    for i in range(70):
+        history.append({
+            "match_id": f"league-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": (start + timedelta(minutes=20 + i)).isoformat(), "status": "finished",
+            "home_team_id": f"LH{i}", "away_team_id": f"LA{i}",
+            "home_score": 1, "away_score": 1,
+        })
+
+    fixture = {
+        "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": (start + timedelta(minutes=100)).isoformat(),
+        "home_team_id": "H", "away_team_id": "A",
+    }
+    result = _interface_base_expected_goals(history, fixture)
+
+    assert result["status"] == "estimated"
+    assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
+    assert result["method"] == "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5"
