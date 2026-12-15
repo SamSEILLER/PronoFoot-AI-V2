@@ -152,6 +152,16 @@ def update(root: Path = ROOT) -> dict:
                 forecast, probability, state = verdict(engine, item)
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
+                    # Preserve the exact rest/fatigue snapshot for the V2 base engine.
+                    # Existing rows may be enriched only from a source generated before kickoff.
+                    existing = indexed[key]
+                    if (engine == "v2" and isinstance(item.get("rest_adjustment"), dict)
+                            and not isinstance(existing.get("rest_adjustment"), dict)):
+                        for field in ("probability_yes_before_rest_adjustment", "rest_adjustment"):
+                            if field in item:
+                                existing[field] = item[field]
+                        existing["rest_adjustment_snapshot_backfilled_pre_kickoff"] = True
+                        existing["rest_adjustment_snapshot_at_utc"] = snapshot.isoformat().replace("+00:00", "Z")
                     # Backfill V2 historical-frequency snapshots only from a
                     # source JSON generated before kickoff; never rewrite the
                     # original forecast or verdict.
@@ -199,7 +209,8 @@ def update(root: Path = ROOT) -> dict:
                     "snapshot_status": state, "actual": None, "correct": None,
                 }
                 # Preserve the exact base and criterion payload for every specialized variant.
-                for field in ("base_probability_yes", "fatigue_adjustment_points",
+                for field in ("base_probability_yes", "probability_yes_before_rest_adjustment",
+                              "rest_adjustment", "fatigue_adjustment_points",
                               "team_dynamics_adjustment_points", "team_dynamics",
                               "weather_adjustment_points", "weather",
                               "historical_frequencies", "no_threshold_pct", "no_rule",
