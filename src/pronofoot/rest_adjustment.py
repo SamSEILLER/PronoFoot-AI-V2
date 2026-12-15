@@ -100,9 +100,9 @@ def apply_rest_adjustment(result: dict[str, Any], history: list[dict[str, Any]],
 
     bounded = max(MIN_TOTAL_ADJUSTMENT_PCT, min(MAX_TOTAL_ADJUSTMENT_PCT, total))
     initial = float(result["probability_yes"])
-    updated["probability_yes_before_rest_adjustment"] = round(initial, 2)
     adjusted = max(0.0, min(100.0, initial * (1.0 + bounded / 100.0)))
     updated = dict(result)
+    updated["probability_yes_before_rest_adjustment"] = round(initial, 2)
     updated["probability_yes"] = round(adjusted, 2)
     updated["probability_no"] = round(100.0 - adjusted, 2)
     threshold = float(updated.get("threshold_pct", 65.0))
