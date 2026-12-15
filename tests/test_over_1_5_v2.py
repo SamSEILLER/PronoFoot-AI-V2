@@ -107,6 +107,15 @@ def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
         {"match_id":"mh2","competition_slug":"test","season":"2026/2027","kickoff_utc":"2026-08-08T12:00:00Z","status":"finished","home_team_id":"h","away_team_id":"x11","home_team":"h","away_team":"x11","home_score":1,"away_score":0},
         {"match_id":"ma2","competition_slug":"test","season":"2026/2027","kickoff_utc":"2026-08-09T12:00:00Z","status":"finished","home_team_id":"x12","away_team_id":"a","home_team":"x12","away_team":"a","home_score":0,"away_score":1},
     ])
+    # Reach the interface's minimum 30-match competition reference without
+    # adding further appearances for either target team.
+    for i in range(21):
+        history.append({
+            "match_id": f"league-extra-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": f"2026-08-{(i % 9) + 1:02d}T13:{i % 60:02d}:00Z", "status": "finished",
+            "home_team_id": f"lh{i}", "away_team_id": f"la{i}",
+            "home_team": f"lh{i}", "away_team": f"la{i}", "home_score": 1, "away_score": 1,
+        })
     future = [{
         "match_id":"future","competition_slug":"test","season":"2026/2027",
         "kickoff_utc":"2026-08-10T12:00:00Z","status":"scheduled",
