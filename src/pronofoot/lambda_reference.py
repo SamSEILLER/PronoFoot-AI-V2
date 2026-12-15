@@ -100,6 +100,12 @@ def calculate_base_lambdas(
             "home_goals_per_match": round(league_home, 4),
             "away_goals_per_match": round(league_away, 4),
         },
+        "team_rates": {
+            "home_scored_per_match": round(home_scored, 4),
+            "home_conceded_per_match": round(home_conceded, 4),
+            "away_scored_per_match": round(away_scored, 4),
+            "away_conceded_per_match": round(away_conceded, 4),
+        },
         "method": "last_4_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
         "team_reference_matches": TEAM_REFERENCE_MATCHES,
         "competition_reference_matches": COMPETITION_REFERENCE_MATCHES,
