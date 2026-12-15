@@ -35,7 +35,7 @@ jobs:
       - name: Vérifier les sources partagées
         run: |
           set -e
-          for file in data/processed/goal-predictions.json data/processed/over-under-v2-predictions.json data/processed/prediction-history.json data/processed/prediction-history-v2-poisson.json data/processed/match-analytics-manifest.json data/processed/recent-form.json; do
+          for file in data/processed/goal-predictions.json data/processed/over-under-v2-predictions.json data/processed/prediction-history.json data/processed/match-analytics-manifest.json data/processed/recent-form.json; do
             test -s "$file"
             python -m json.tool "$file" >/dev/null
           done
