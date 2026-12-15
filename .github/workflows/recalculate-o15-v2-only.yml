@@ -19,10 +19,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Générer le jeton de l'application PronoFoot-AI-Publisher
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.PRONOFOOT_APP_ID }}
+          private-key: ${{ secrets.PRONOFOOT_APP_PRIVATE_KEY }}
+          owner: SamSEILLER
+          repositories: |
+            PronoFoot-AI-V2
+            PronoFoot-AI-interface
+
       - name: Checkout moteur
         uses: actions/checkout@v4
         with:
           ref: main
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -61,7 +73,7 @@ jobs:
         with:
           repository: SamSEILLER/PronoFoot-AI-interface
           ref: main
-          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           path: interface
 
       - name: Publier uniquement O1.5 V2 dans l'interface
