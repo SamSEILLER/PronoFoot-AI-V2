@@ -1,4 +1,4 @@
-"""Archives immutable pre-match snapshots for the nine specialized engines."""
+"""Archives immutable pre-match snapshots for active specialized engines."""
 from __future__ import annotations
 
 import json
@@ -9,11 +9,11 @@ from typing import Any
 from pronofoot.status import ROOT
 
 SOURCES = {
-    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v2_1": "o15-v2-1-predictions.json",
+    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json",
             "v2_2": "o15-v2-2-predictions.json", "v2_3": "o15-v2-3-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v2_1": "o25-v2-1-predictions.json",
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json",
             "v2_2": "o25-v2-2-predictions.json", "v2_3": "o25-v2-3-predictions.json"},
-    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v2_1": "btts-v2-1-predictions.json",
+    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json",
              "v2_2": "btts-v2-2-predictions.json", "v2_3": "btts-v2-3-predictions.json"},
 }
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
@@ -217,9 +217,7 @@ def update(root: Path = ROOT) -> dict:
                               "selection_rule", "frequency_gate_status"):
                     if field in item:
                         row[field] = item[field]
-                if market == "o15" and engine == "v2_1":
-                    row["adjustment_snapshot_version"] = "rest_fatigue_plus_team_dynamics_v1"
-                elif engine == "v2_2":
+                if engine == "v2_2":
                     row["adjustment_snapshot_version"] = "team_dynamics_only_v1"
                 elif engine in {"v2_3"}:
                     row["adjustment_snapshot_version"] = "weather_diagnostic_only_v1"
@@ -310,10 +308,10 @@ def update(root: Path = ROOT) -> dict:
         if row.get("forecast") != previous_forecast:
             reclassified_v1 += 1
 
-    # Conserver le reclassement historique déjà en place pour O15 V2/V2.1.
+    # Conserver le reclassement historique déjà en place pour O15 V2.
     reclassified_o15 = reclassified_v1
     for row in indexed.values():
-        if row.get("market") != "o15" or row.get("engine") not in {"v2", "v2_1"}:
+        if row.get("market") != "o15" or row.get("engine") != "v2":
             continue
         previous_forecast = row.get("forecast")
         previous_threshold = row.get("selection_threshold_pct")
