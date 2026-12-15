@@ -2,35 +2,11 @@ name: Recalcul O1.5 - tous les moteurs # V1 uniformisé à 80 %, sans NON
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/pronofoot/over_1_5_v1.py'
-      - 'src/pronofoot/over_1_5_v2.py'
-      - 'src/pronofoot/rest_adjustment.py'
-      - 'src/pronofoot/over_1_5_v2_1.py'
-      - 'src/pronofoot/over_1_5_v2_2.py'
-      - 'src/pronofoot/over_1_5_v2_3.py'
-      - 'src/pronofoot/prediction_engine_results.py'
-      - 'src/pronofoot/prediction_history.py'
-      - 'src/pronofoot/team_diagnostics.py'
-      - 'src/pronofoot/selection_rules.py'
-      - 'src/pronofoot/season_stats.py'
-      - 'config/o15-v1.json'
-      - 'config/o15-v2*.json'
-      - 'tests/test_over_1_5_*.py'
-      - 'tests/test_rest_adjustment.py'
-      - 'tests/test_prediction_engine_results.py'
-      - 'tests/test_prediction_history.py'
-      - 'tests/test_selection_rules.py'
-      - 'data/processed/weather/**'
-      - '.github/workflows/recalculate-o15.yml'
-
 permissions:
   contents: write
 
 concurrency:
-  group: pronofoot-data-${{ github.workflow }}-main-writes
+  group: pronofoot-all-markets-main-writes
   cancel-in-progress: false
 
 jobs:
