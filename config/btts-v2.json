@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "BTTS V2",
   "market": "btts",
-  "model": "venue_attack_defence_smoothed_independent_poisson_btts_v1",
+  "model": "shared_base_lambdas_independent_poisson_btts_v2",
   "selection": {
     "minimum_probability_pct": 70,
     "minimum_no_probability_pct": 70,
@@ -11,16 +11,17 @@
   },
   "estimation": {
     "minimum_team_venue_matches": 2,
-    "maximum_team_venue_matches": 5,
-    "prior_matches": 5
+    "maximum_team_venue_matches": 5
   },
   "method": {
     "scope": "same competition and season; only strictly earlier completed matches",
-    "home_sample": "home team's home matches",
-    "away_sample": "away team's away matches",
-    "competition_baselines": "all admissible prior matches in the same competition and season; no minimum of five",
-    "smoothing": "(observed_rate*n + competition_baseline*5)/(n+5)",
-    "lambdas": "competition venue baseline × smoothed team attack strength × smoothed opponent defensive weakness",
+    "home_sample": "up to the last 5 home matches of the home team, searched across the current season",
+    "away_sample": "up to the last 5 away matches of the away team, searched across the current season",
+    "competition_baselines": "up to the last 80 admissible prior matches in the same competition and season",
+    "minimum_team_sample": "2 matches per team venue sample",
+    "minimum_competition_sample": "30 completed matches",
+    "lambdas": "home team home goals-for average × away team away goals-against average ÷ competition home-goals average; symmetric formula for away",
+    "smoothing": "none",
     "probability": "(1-exp(-lambda_home))*(1-exp(-lambda_away))",
     "selection": "OUI when probability >= 70%; otherwise NON",
     "calibration_status": "not_calibrated"
