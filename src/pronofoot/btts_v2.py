@@ -18,6 +18,7 @@ from pronofoot.season_stats import (
     _season_key,
     build_pre_match_features,
 )
+from pronofoot.lambda_reference import calculate_base_lambdas
 from pronofoot.status import ROOT
 from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection, build_historical_frequencies
 
@@ -247,11 +248,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         if feature is None:
             skipped += 1
             continue
-        expected = estimate_expected_goals(
-            feature,
-            minimum_team_venue_matches=minimum_team,
-            prior_matches=float(prior),
-        )
+        expected = calculate_base_lambdas(history, fixture)
         frequencies = build_historical_frequencies(feature, "btts")
         market = predict_btts(expected, float(threshold))
         market = apply_frequency_selection(market, frequencies, float(threshold), "btts")
@@ -280,8 +277,9 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         "scope": "same_competition_same_season_strictly_prior_matches",
         "selection": {"minimum_probability_pct": float(threshold), "no_threshold_pct": 70.0, "no_rule": NO_RULE_TEXT},
         "estimation": {
-            "minimum_team_venue_matches": minimum_team,
-            "prior_matches": float(prior),
+            "team_venue_reference_matches": 4,
+            "competition_reference_matches": 80,
+            "lambda_source": "shared_base_lambdas_v1",
         },
         "calibration_status": "not_calibrated",
         "matches": predictions,
