@@ -26,7 +26,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "schema_version": 1,
     "engine": "BTTS V2",
     "market": "btts",
-    "model": "venue_attack_defence_smoothed_independent_poisson_btts_v1",
+    "model": "shared_base_lambdas_independent_poisson_btts_v1",
     "selection": {"minimum_probability_pct": 70.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
