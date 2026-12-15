@@ -240,7 +240,7 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
     assert result["quality"]["o15_reclassified"] == 2
 
 
-def test_update_preserves_archived_retired_v21_records_without_recalculating_them(tmp_path):
+def test_update_removes_retired_v21_records_from_common_archive(tmp_path):
     processed = tmp_path / "data" / "processed"
     archive_path = processed / "specialized-engine-history.json"
     _write(archive_path, {
@@ -254,14 +254,10 @@ def test_update_preserves_archived_retired_v21_records_without_recalculating_the
     })
 
     result = update(tmp_path)
-    row = next(r for r in result["records"] if r["match_id"] == "retired-v21")
-    assert row["engine"] == "v2_1"
-    assert row["forecast"] == "yes"
-    assert row["selection_threshold_pct"] == 70
-    assert row["adjustment_snapshot_version"] == "legacy_without_team_dynamics"
+    assert not any(r["match_id"] == "retired-v21" for r in result["records"])
 
 
-def test_update_archives_all_new_market_variants_and_criterion_payloads(tmp_path):
+def test_update_excludes_retired_v22_and_v23_variants_from_common_archive(tmp_path):
     processed = tmp_path / "data" / "processed"
     fixtures = [
         ("o15", "v2_2", "o15-v2-2-predictions.json", {"team_dynamics_adjustment_points": 2.0, "team_dynamics": {"points": 2.0}}),
@@ -283,14 +279,8 @@ def test_update_archives_all_new_market_variants_and_criterion_payloads(tmp_path
             }},
         })
     result = update(tmp_path)
-    rows = {(row["market"], row["engine"]): row for row in result["records"]}
-    assert len(rows) == 6
-    for market, engine, _, criterion in fixtures:
-        row = rows[(market, engine)]
-        for field, value in criterion.items():
-            assert row[field] == value
-        assert row["forecast"] == "yes"
-        assert row["actual"] is None
+    assert not any(row["engine"] in {"v2_2", "v2_3"} for row in result["records"])
+    assert result["summary"]["o15"].keys() == {"v1", "v2"}
 
 
 def test_verdict_preserves_neutral_as_distinct_from_unavailable():
