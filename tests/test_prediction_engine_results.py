@@ -48,13 +48,15 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     ]
     (matches_dir / "league.json").write_text(json.dumps(rows), encoding="utf-8")
     for filename in ("goal-predictions.json", "over-under-v2-predictions.json",
-                     "prediction-history.json", "prediction-history-v2-poisson.json"):
+                     "prediction-history.json", "specialized-engine-history.json"):
         (processed / filename).write_text(json.dumps({"matches": {}, "records": []}), encoding="utf-8")
     # Only old-1 exists in the prediction archive; prior-* are V1 context only.
-    archived_v2 = {"match_id": "old-1", "competition": "league", "season": "2025/2026",
-                    "kickoff_utc": "2026-01-01T12:00:00Z", "home_team": "Home", "away_team": "Away",
-                    "historical": True, "actual": {"home_score": 2, "away_score": 1}, "prediction": {}}
-    (processed / "prediction-history-v2-poisson.json").write_text(
+    archived_v2 = {"market": "o15", "engine": "v2", "match_id": "old-1", "competition": "league",
+                    "season": "2025/2026", "kickoff_utc": "2026-01-01T12:00:00Z",
+                    "home_team": "Home", "away_team": "Away", "forecast": "yes",
+                    "probability_yes": 80.0, "selection_threshold_pct": 65,
+                    "actual": {"home_score": 2, "away_score": 1, "yes": True}}
+    (processed / "specialized-engine-history.json").write_text(
         json.dumps({"records": [archived_v2]}), encoding="utf-8"
     )
     result = build_results(tmp_path, now=datetime(2026, 1, 2, tzinfo=UTC))
