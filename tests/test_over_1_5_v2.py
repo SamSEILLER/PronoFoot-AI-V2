@@ -162,7 +162,7 @@ def test_historical_frequency_feature_builder_keeps_ten_recent_venue_matches():
 
 
 
-def test_interface_base_uses_80_competition_matches_and_four_latest_venue_matches():
+def test_interface_base_uses_80_competition_matches_and_five_latest_venue_matches():
     from datetime import timedelta
     from pronofoot.lambda_reference import calculate_base_lambdas
 
@@ -200,10 +200,10 @@ def test_interface_base_uses_80_competition_matches_and_four_latest_venue_matche
     result = calculate_base_lambdas(history, fixture)
 
     assert result["status"] == "estimated"
-    assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
+    assert result["samples"] == {"home_venue": 5, "away_venue": 5, "competition": 80}
     assert set(result["team_rates"]) == {"home_scored_per_match", "home_conceded_per_match", "away_scored_per_match", "away_conceded_per_match"}
     assert all(value >= 0 for value in result["team_rates"].values())
-    assert result["method"] == "last_4_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average"
+    assert result["method"] == "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average"
 
 def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_window():
     from datetime import timedelta
