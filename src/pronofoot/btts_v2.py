@@ -26,7 +26,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "engine": "BTTS V2",
     "market": "btts",
     "model": "shared_base_lambdas_independent_poisson_btts_v2",
-    "selection": {"minimum_probability_pct": 70.0},
+    "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
         "maximum_team_venue_matches": 5,
@@ -125,7 +125,7 @@ def estimate_expected_goals(
     }
 
 
-def predict_btts(expected_goals: dict[str, Any], minimum_probability_pct: float = 70.0) -> dict[str, Any]:
+def predict_btts(expected_goals: dict[str, Any], minimum_probability_pct: float = 65.0) -> dict[str, Any]:
     if not _valid_rate(minimum_probability_pct) or minimum_probability_pct > 100:
         raise ValueError("minimum_probability_pct doit être compris entre 0 et 100.")
     if not isinstance(expected_goals, dict) or expected_goals.get("status") != "estimated":
