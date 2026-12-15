@@ -135,7 +135,8 @@ def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
     assert result["quality"]["fixtures_with_probability"] == 1
 
 
-def test_expected_goals_use_maximum_ten_recent_team_venue_matches():
+def test_historical_frequency_feature_builder_keeps_ten_recent_venue_matches():
+    # This separate frequency-feature builder keeps 10 observations; it is not the O15 V2 lambda sample.
     from pronofoot.season_stats import build_pre_match_features
 
     matches = []
@@ -201,3 +202,45 @@ def test_interface_base_uses_80_competition_matches_and_four_latest_venue_matche
     assert result["status"] == "estimated"
     assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
     assert result["method"] == "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5"
+
+def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_window():
+    from datetime import timedelta
+    from pronofoot.over_1_5_v2 import _interface_base_expected_goals
+
+    start = datetime(2026, 8, 1, tzinfo=UTC)
+    history = []
+    # The target teams' venue appearances are older than the 80-match league
+    # window, but remain valid for the independent full-season venue sample.
+    for i in range(4):
+        history.append({
+            "match_id": f"old-home-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": (start + timedelta(minutes=i)).isoformat(), "status": "finished",
+            "home_team_id": "H", "away_team_id": f"OH{i}",
+            "home_score": 2, "away_score": 0,
+        })
+    for i in range(4):
+        history.append({
+            "match_id": f"old-away-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": (start + timedelta(minutes=4 + i)).isoformat(), "status": "finished",
+            "home_team_id": f"OA{i}", "away_team_id": "A",
+            "home_score": 0, "away_score": 2,
+        })
+    for i in range(80):
+        history.append({
+            "match_id": f"league-{i}", "competition_slug": "test", "season": "2026/2027",
+            "kickoff_utc": (start + timedelta(minutes=20 + i)).isoformat(), "status": "finished",
+            "home_team_id": f"LH{i}", "away_team_id": f"LA{i}",
+            "home_score": 1, "away_score": 1,
+        })
+
+    fixture = {
+        "competition_slug": "test", "season": "2026/2027",
+        "kickoff_utc": (start + timedelta(minutes=120)).isoformat(),
+        "home_team_id": "H", "away_team_id": "A",
+    }
+    result = _interface_base_expected_goals(history, fixture)
+
+    assert result["status"] == "estimated"
+    assert result["samples"] == {"home_venue": 4, "away_venue": 4, "competition": 80}
+    assert result["method"] == "interface_base_80_competition_matches_4_team_venue_matches_smoothed_prior_5"
+
