@@ -2,7 +2,7 @@
   "schema_version": 2,
   "engine": "BTTS V2.1",
   "model": "btts_v2_1_baseline_rest_time_fatigue",
-  "generated_at_utc": "2026-12-15T14:02:42.447099Z",
+  "generated_at_utc": "2026-12-15T15:04:47.933021Z",
   "threshold": 70.0,
   "base_engine": "BTTS V2",
   "adjustment_method": "additive_percentage_points_per_team",
@@ -51,26 +51,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -137,26 +120,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -223,26 +189,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -309,26 +258,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 25.0,
-          "successes": 2,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -395,26 +327,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 25.0,
-          "successes": 2,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 14.29,
-          "successes": 1,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -479,28 +394,11 @@
       "probability_yes": 31.4,
       "probability_no": 68.6,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -567,26 +465,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -653,26 +534,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 14.29,
-          "successes": 1,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -737,28 +601,11 @@
       "probability_yes": 31.66,
       "probability_no": 68.34,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -825,26 +672,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -909,28 +739,11 @@
       "probability_yes": 36.12,
       "probability_no": 63.88,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 75.0,
-          "successes": 6,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 37.5,
-          "successes": 3,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -997,26 +810,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 12.5,
-          "successes": 1,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1083,26 +879,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1167,28 +946,11 @@
       "probability_yes": 32.9,
       "probability_no": 67.1,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1255,26 +1017,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1341,26 +1086,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1427,26 +1155,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1513,26 +1224,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 37.5,
-          "successes": 3,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1599,26 +1293,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 75.0,
-          "successes": 6,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1685,26 +1362,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 37.5,
-          "successes": 3,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1771,26 +1431,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 66.67,
-          "successes": 4,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 83.33,
-          "successes": 5,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1857,26 +1500,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 16.67,
-          "successes": 1,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -1943,26 +1569,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2029,26 +1638,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 83.33,
-          "successes": 5,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2115,26 +1707,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 66.67,
-          "successes": 4,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2201,26 +1776,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 33.33,
-          "successes": 2,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 33.33,
-          "successes": 2,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2287,26 +1845,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2373,26 +1914,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 66.67,
-          "successes": 4,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2459,26 +1983,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 0.0,
-          "successes": 0,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2545,26 +2052,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2629,28 +2119,11 @@
       "probability_yes": 30.84,
       "probability_no": 69.16,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 37.5,
-          "successes": 3,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2717,26 +2190,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 25.0,
-          "successes": 2,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 75.0,
-          "successes": 6,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2803,26 +2259,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 77.78,
-          "successes": 7,
-          "sample_size": 9
-        },
-        "away": {
-          "frequency_pct": 87.5,
-          "successes": 7,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2889,26 +2328,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -2973,28 +2395,11 @@
       "probability_yes": 30.95,
       "probability_no": 69.05,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 44.44,
-          "successes": 4,
-          "sample_size": 9
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3059,28 +2464,11 @@
       "probability_yes": 37.58,
       "probability_no": 62.42,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3145,28 +2533,11 @@
       "probability_yes": 36.93,
       "probability_no": 63.07,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3233,26 +2604,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 87.5,
-          "successes": 7,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 55.56,
-          "successes": 5,
-          "sample_size": 9
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3317,28 +2671,11 @@
       "probability_yes": 39.46,
       "probability_no": 60.54,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3405,26 +2742,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3491,26 +2811,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3577,26 +2880,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3663,26 +2949,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3749,26 +3018,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3835,26 +3087,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -3921,26 +3156,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 4,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4005,28 +3223,11 @@
       "probability_yes": 38.64,
       "probability_no": 61.36,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 37.5,
-          "successes": 3,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 87.5,
-          "successes": 7,
-          "sample_size": 8
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4093,26 +3294,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4179,26 +3363,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 62.5,
-          "successes": 5,
-          "sample_size": 8
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4263,28 +3430,11 @@
       "probability_yes": 39.48,
       "probability_no": 60.52,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4351,26 +3501,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4437,26 +3570,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4523,26 +3639,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 14.29,
-          "successes": 1,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4609,26 +3708,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4695,26 +3777,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4781,26 +3846,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4867,26 +3915,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -4953,26 +3984,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5039,26 +4053,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5123,28 +4120,11 @@
       "probability_yes": 38.19,
       "probability_no": 61.81,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5211,26 +4191,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5297,26 +4260,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5383,26 +4329,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5469,26 +4398,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5555,26 +4467,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5641,26 +4536,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5727,26 +4605,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5813,26 +4674,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5899,26 +4743,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 33.33,
-          "successes": 2,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -5985,26 +4812,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6071,26 +4881,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 83.33,
-          "successes": 5,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6157,26 +4950,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 33.33,
-          "successes": 2,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6243,26 +5019,9 @@
       "threshold_pct": 70.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6329,26 +5088,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 66.67,
-          "successes": 4,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6415,26 +5157,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6499,28 +5224,11 @@
       "probability_yes": 39.05,
       "probability_no": 60.95,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 71.43,
-          "successes": 5,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6587,26 +5295,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6673,26 +5364,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 66.67,
-          "successes": 4,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 57.14,
-          "successes": 4,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6759,26 +5433,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 28.57,
-          "successes": 2,
-          "sample_size": 7
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6845,26 +5502,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 3,
-          "sample_size": 6
-        },
-        "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -6931,26 +5571,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7015,28 +5638,11 @@
       "probability_yes": 36.96,
       "probability_no": 63.04,
       "threshold_pct": 70.0,
-      "selection": "NEUTRE",
+      "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7103,26 +5709,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 40.0,
-          "successes": 4,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7189,26 +5778,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 80.0,
-          "successes": 8,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 90.0,
-          "successes": 9,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7275,26 +5847,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 80.0,
-          "successes": 8,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7361,26 +5916,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 70.0,
-          "successes": 7,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 40.0,
-          "successes": 4,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7447,26 +5985,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 40.0,
-          "successes": 4,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7533,26 +6054,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7619,26 +6123,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 70.0,
-          "successes": 7,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 40.0,
-          "successes": 4,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7705,26 +6192,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7791,26 +6261,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 70.0,
-          "successes": 7,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7877,26 +6330,9 @@
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 80.0,
-          "successes": 8,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 50.0,
-          "successes": 5,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
@@ -7963,26 +6399,9 @@
       "threshold_pct": 70.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "no_threshold_pct": 70.0,
-      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
-      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
-      "historical_frequencies": {
-        "status": "available",
-        "market": "btts",
-        "metric_type": "historical_frequency_not_prediction_probability",
-        "window_matches_per_side": 10,
-        "home": {
-          "frequency_pct": 40.0,
-          "successes": 4,
-          "sample_size": 10
-        },
-        "away": {
-          "frequency_pct": 60.0,
-          "successes": 6,
-          "sample_size": 10
-        }
-      },
-      "frequency_gate_status": "not_used_for_no_verdict",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2",
       "fatigue": {
         "home": {
