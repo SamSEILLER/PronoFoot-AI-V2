@@ -41,6 +41,7 @@ def test_adjustment_combines_both_teams_and_updates_probability():
     )
     assert result["rest_adjustment"]["raw_total_adjustment_pct"] == -6.0
     assert result["rest_adjustment"]["applied_adjustment_pct"] == -6.0
+    assert result["probability_yes_before_rest_adjustment"] == 80.0
     assert result["probability_yes"] == 75.2
     assert result["probability_no"] == 24.8
     assert result["selection"] == "OUI"
