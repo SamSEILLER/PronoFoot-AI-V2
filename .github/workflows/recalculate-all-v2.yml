@@ -1,0 +1,184 @@
+name: Recalcul global des marchés V2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/pronofoot/over_1_5_v1.py'
+      - 'src/pronofoot/over_1_5_v2.py'
+      - 'src/pronofoot/over_1_5_v2_1.py'
+      - 'src/pronofoot/over_1_5_v2_2.py'
+      - 'src/pronofoot/over_1_5_v2_3.py'
+      - 'src/pronofoot/over_2_5_v1.py'
+      - 'src/pronofoot/over_2_5_v2.py'
+      - 'src/pronofoot/over_2_5_v2_1.py'
+      - 'src/pronofoot/over_2_5_v2_2.py'
+      - 'src/pronofoot/over_2_5_v2_3.py'
+      - 'src/pronofoot/btts_v1.py'
+      - 'src/pronofoot/btts_v2.py'
+      - 'src/pronofoot/btts_v2_1.py'
+      - 'src/pronofoot/btts_v2_2.py'
+      - 'src/pronofoot/btts_v2_3.py'
+      - 'src/pronofoot/rest_adjustment.py'
+      - 'src/pronofoot/prediction_engine_results.py'
+      - 'src/pronofoot/prediction_history.py'
+      - 'src/pronofoot/team_diagnostics.py'
+      - 'src/pronofoot/selection_rules.py'
+      - 'src/pronofoot/season_stats.py'
+      - 'config/o15-v*.json'
+      - 'config/o25-v*.json'
+      - 'config/btts-v*.json'
+      - 'config/competitions.json'
+      - 'tests/**'
+      - 'data/processed/matches/**'
+      - 'data/processed/matches_future/**'
+      - 'data/processed/weather/**'
+      - 'data/processed/recent-form.json'
+      - '.github/workflows/recalculate-o15.yml'
+      - '.github/workflows/recalculate-o25.yml'
+      - '.github/workflows/recalculate-btts.yml'
+      - '.github/workflows/recalculate-all-v2.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pronofoot-all-markets-main-writes
+  cancel-in-progress: false
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout moteur
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer le projet et les tests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Vérifier les sources partagées
+        run: |
+          set -e
+          for file in data/processed/goal-predictions.json data/processed/over-under-v2-predictions.json data/processed/prediction-history.json data/processed/prediction-history-v2-poisson.json data/processed/match-analytics-manifest.json data/processed/recent-form.json; do
+            test -s "$file"
+            python -m json.tool "$file" >/dev/null
+          done
+
+      - name: Exécuter tous les tests
+        run: python -m pytest -q
+
+      - name: Recalculer les diagnostics d'équipes partagés
+        run: |
+          python -m pronofoot.team_diagnostics
+          python -m json.tool data/processed/team-diagnostics.json >/dev/null
+
+      - name: Recalculer tous les moteurs O1.5
+        run: |
+          python -m pronofoot.over_1_5_v1
+          python -m pronofoot.over_1_5_v2
+          python -m pronofoot.over_1_5_v2_1
+          python -m pronofoot.over_1_5_v2_2
+          python -m pronofoot.over_1_5_v2_3
+
+      - name: Recalculer tous les moteurs O2.5
+        run: |
+          python -m pronofoot.over_2_5_v1
+          python -m pronofoot.over_2_5_v2
+          python -m pronofoot.over_2_5_v2_1
+          python -m pronofoot.over_2_5_v2_2
+          python -m pronofoot.over_2_5_v2_3
+
+      - name: Recalculer tous les moteurs BTTS
+        run: |
+          python -m pronofoot.btts_v1
+          python -m pronofoot.btts_v2
+          python -m pronofoot.btts_v2_1
+          python -m pronofoot.btts_v2_2
+          python -m pronofoot.btts_v2_3
+
+      - name: Recalculer les historiques et résultats consolidés
+        run: |
+          python -m pronofoot.prediction_history
+          python -m pronofoot.prediction_engine_results
+          python -m json.tool data/processed/prediction-engine-results.json >/dev/null
+
+      - name: Valider toutes les sorties
+        run: |
+          set -e
+          for file in data/processed/o15-v1-predictions.json data/processed/o15-v2-predictions.json data/processed/o15-v2-1-predictions.json data/processed/o15-v2-2-predictions.json data/processed/o15-v2-3-predictions.json data/processed/o25-v1-predictions.json data/processed/o25-v2-predictions.json data/processed/o25-v2-1-predictions.json data/processed/o25-v2-2-predictions.json data/processed/o25-v2-3-predictions.json data/processed/btts-v1-predictions.json data/processed/btts-v2-predictions.json data/processed/btts-v2-1-predictions.json data/processed/btts-v2-2-predictions.json data/processed/btts-v2-3-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-history.json data/processed/team-diagnostics.json; do
+            python -m json.tool "$file" >/dev/null
+          done
+          git diff --check
+
+      - name: Committer tous les résultats dans V2
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/o15-v1-predictions.json data/processed/o15-v2-predictions.json data/processed/o15-v2-1-predictions.json data/processed/o15-v2-2-predictions.json data/processed/o15-v2-3-predictions.json data/processed/o25-v1-predictions.json data/processed/o25-v2-predictions.json data/processed/o25-v2-1-predictions.json data/processed/o25-v2-2-predictions.json data/processed/o25-v2-3-predictions.json data/processed/btts-v1-predictions.json data/processed/btts-v2-predictions.json data/processed/btts-v2-1-predictions.json data/processed/btts-v2-2-predictions.json data/processed/btts-v2-3-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-history.json data/processed/team-diagnostics.json
+          if git diff --cached --quiet; then
+            echo "Tous les résultats sont déjà à jour."
+          else
+            git commit -m "data: recalculate all prediction markets"
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push concurrent détecté (tentative $attempt/5)."
+              sleep $((attempt * 2))
+            done
+            echo "::error::Impossible de publier après 5 tentatives."
+            exit 1
+          fi
+
+      - name: Checkout interface
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          ref: main
+          token: ${{ secrets.INTERFACE_REPO_TOKEN }}
+          path: interface
+
+      - name: Publier tous les résultats dans l'interface
+        run: |
+          set -e
+          mkdir -p interface/data
+          cp data/processed/o15-v1-predictions.json interface/data/o15-v1-predictions.json
+          cp data/processed/o15-v2-predictions.json interface/data/o15-v2-predictions.json
+          cp data/processed/o15-v2-1-predictions.json interface/data/o15-v2-1-predictions.json
+          cp data/processed/o15-v2-2-predictions.json interface/data/o15-v2-2-predictions.json
+          cp data/processed/o15-v2-3-predictions.json interface/data/o15-v2-3-predictions.json
+          cp data/processed/o25-v1-predictions.json interface/data/o25-v1-predictions.json
+          cp data/processed/o25-v2-predictions.json interface/data/o25-v2-predictions.json
+          cp data/processed/o25-v2-1-predictions.json interface/data/o25-v2-1-predictions.json
+          cp data/processed/o25-v2-2-predictions.json interface/data/o25-v2-2-predictions.json
+          cp data/processed/o25-v2-3-predictions.json interface/data/o25-v2-3-predictions.json
+          cp data/processed/btts-v1-predictions.json interface/data/btts-v1-predictions.json
+          cp data/processed/btts-v2-predictions.json interface/data/btts-v2-predictions.json
+          cp data/processed/btts-v2-1-predictions.json interface/data/btts-v2-1-predictions.json
+          cp data/processed/btts-v2-2-predictions.json interface/data/btts-v2-2-predictions.json
+          cp data/processed/btts-v2-3-predictions.json interface/data/btts-v2-3-predictions.json
+          cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
+          cp data/processed/prediction-history.json interface/data/prediction-history.json
+          cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
+          git -C interface config user.name "github-actions[bot]"
+          git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/o15-v1-predictions.json data/o15-v2-predictions.json data/o15-v2-1-predictions.json data/o15-v2-2-predictions.json data/o15-v2-3-predictions.json data/o25-v1-predictions.json data/o25-v2-predictions.json data/o25-v2-1-predictions.json data/o25-v2-2-predictions.json data/o25-v2-3-predictions.json data/btts-v1-predictions.json data/btts-v2-predictions.json data/btts-v2-1-predictions.json data/btts-v2-2-predictions.json data/btts-v2-3-predictions.json data/prediction-engine-results.json data/prediction-history.json data/team-diagnostics.json
+          if git -C interface diff --cached --quiet; then
+            echo "Les résultats de l'interface sont déjà à jour."
+          else
+            git -C interface commit -m "data: publish all prediction markets"
+            git -C interface push origin HEAD:main
+          fi
