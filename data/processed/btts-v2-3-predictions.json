@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "BTTS V2.3",
   "model": "btts_v2_3_baseline_weather_only",
-  "generated_at_utc": "2026-12-15T13:13:05.537798Z",
+  "generated_at_utc": "2026-12-15T13:28:36.605677Z",
   "threshold": 70.0,
   "base_engine": "BTTS V2",
   "weather_method": "open_meteo_hourly_kickoff_forecast",
@@ -6196,9 +6196,25 @@
       "base_probability_yes": 50.8,
       "weather_adjustment_points": 0.0,
       "weather": {
-        "status": "unevaluated",
-        "diagnostic": "prévision horaire absente",
-        "signals": {}
+        "status": "available",
+        "diagnostic": "aucun signal météo sévère détecté",
+        "adverse_signals": [],
+        "missing_variables": [],
+        "signals": {
+          "temperature_2m": 14.0,
+          "precipitation_probability": 61.0,
+          "precipitation": 1.1,
+          "snowfall": 0.0,
+          "wind_speed_10m": 16.8,
+          "wind_gusts_10m": 42.1,
+          "weather_code": 55.0
+        },
+        "retrieved_at_utc": "2026-12-15T13:13:38.228482+00:00",
+        "forecast_time_utc": "2026-12-22T18:00:00+00:00",
+        "forecast_horizon": "J-7",
+        "location_status": "verified",
+        "location_source": "stadium",
+        "provider": "Open-Meteo"
       },
       "probability_yes": 50.8,
       "probability_no": 49.2,
@@ -6267,9 +6283,25 @@
       "base_probability_yes": 39.05,
       "weather_adjustment_points": 0.0,
       "weather": {
-        "status": "unevaluated",
-        "diagnostic": "prévision horaire absente",
-        "signals": {}
+        "status": "available",
+        "diagnostic": "aucun signal météo sévère détecté",
+        "adverse_signals": [],
+        "missing_variables": [],
+        "signals": {
+          "temperature_2m": 15.5,
+          "precipitation_probability": 28.0,
+          "precipitation": 0.0,
+          "snowfall": 0.0,
+          "wind_speed_10m": 17.1,
+          "wind_gusts_10m": 38.9,
+          "weather_code": 3.0
+        },
+        "retrieved_at_utc": "2026-12-15T13:13:38.228355+00:00",
+        "forecast_time_utc": "2026-12-22T20:00:00+00:00",
+        "forecast_horizon": "J-7",
+        "location_status": "verified",
+        "location_source": "city",
+        "provider": "Open-Meteo"
       },
       "probability_yes": 39.05,
       "probability_no": 60.95,
@@ -6714,17 +6746,17 @@
         "adverse_signals": [],
         "missing_variables": [],
         "signals": {
-          "temperature_2m": 9.7,
-          "precipitation_probability": 6.0,
+          "temperature_2m": 9.8,
+          "precipitation_probability": 8.0,
           "precipitation": 0.0,
           "snowfall": 0.0,
-          "wind_speed_10m": 24.2,
-          "wind_gusts_10m": 47.9,
+          "wind_speed_10m": 21.1,
+          "wind_gusts_10m": 41.4,
           "weather_code": 1.0
         },
-        "retrieved_at_utc": "2026-12-14T06:08:50.253265+00:00",
+        "retrieved_at_utc": "2026-12-15T13:13:38.105646+00:00",
         "forecast_time_utc": "2026-12-16T10:00:00+00:00",
-        "forecast_horizon": "J-2",
+        "forecast_horizon": "J-1",
         "location_status": "verified",
         "location_source": "stadium",
         "provider": "Open-Meteo"
@@ -6801,17 +6833,17 @@
         "adverse_signals": [],
         "missing_variables": [],
         "signals": {
-          "temperature_2m": 8.8,
-          "precipitation_probability": 0.0,
+          "temperature_2m": 10.0,
+          "precipitation_probability": 1.0,
           "precipitation": 0.0,
           "snowfall": 0.0,
-          "wind_speed_10m": 3.5,
-          "wind_gusts_10m": 14.4,
-          "weather_code": 1.0
+          "wind_speed_10m": 3.9,
+          "wind_gusts_10m": 15.1,
+          "weather_code": 2.0
         },
-        "retrieved_at_utc": "2026-12-14T06:08:50.252952+00:00",
+        "retrieved_at_utc": "2026-12-15T13:13:38.106771+00:00",
         "forecast_time_utc": "2026-12-16T10:00:00+00:00",
-        "forecast_horizon": "J-2",
+        "forecast_horizon": "J-1",
         "location_status": "verified",
         "location_source": "stadium",
         "provider": "Open-Meteo"
@@ -7718,7 +7750,7 @@
   "quality": {
     "matches_total": 93,
     "matches_available": 93,
-    "matches_with_weather_evaluated": 68,
-    "matches_weather_unevaluated": 25
+    "matches_with_weather_evaluated": 70,
+    "matches_weather_unevaluated": 23
   }
 }
