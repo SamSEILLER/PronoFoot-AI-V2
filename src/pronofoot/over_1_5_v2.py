@@ -144,6 +144,12 @@ def estimate_expected_goals(
         "lambda_home": round(lambda_home, 4),
         "lambda_away": round(lambda_away, 4),
         "lambda_total": round(lambda_home + lambda_away, 4),
+        "strengths": {
+            "home_attack": round(home_attack, 4),
+            "away_defence": round(away_defence, 4),
+            "away_attack": round(away_attack, 4),
+            "home_defence": round(home_defence, 4),
+        },
         "samples": {"home_venue": home_n, "away_venue": away_n, "competition": league_n},
         "sample_level": _sample_level(home_n, away_n, league_n),
         "prior_matches": float(prior_matches),
