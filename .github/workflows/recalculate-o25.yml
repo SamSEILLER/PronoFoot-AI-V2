@@ -32,7 +32,7 @@ permissions:
 
 concurrency:
   group: pronofoot-data-main-writes
-  queue: max
+  cancel-in-progress: false
 
 jobs:
   recalculate:
@@ -84,7 +84,7 @@ jobs:
         run: |
           python -m pronofoot.prediction_history
           python -m pronofoot.prediction_engine_results
-                    python -m json.tool data/processed/prediction-engine-results.json >/dev/null
+          python -m json.tool data/processed/prediction-engine-results.json >/dev/null
 
       - name: Valider les sorties O2.5
         run: |
