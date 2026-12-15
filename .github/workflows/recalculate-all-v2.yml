@@ -184,5 +184,14 @@ jobs:
             echo "Les résultats de l'interface sont déjà à jour."
           else
             git -C interface commit -m "data: publish all prediction markets"
-            git -C interface push origin HEAD:main
+            for attempt in 1 2 3 4 5; do
+              git -C interface pull --rebase origin main
+              if git -C interface push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push concurrent détecté sur l'interface (tentative $attempt/5)."
+              sleep $((attempt * 2))
+            done
+            echo "::error::Impossible de publier les données dans l'interface après 5 tentatives."
+            exit 1
           fi
