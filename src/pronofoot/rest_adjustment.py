@@ -78,6 +78,7 @@ def apply_rest_adjustment(result: dict[str, Any], history: list[dict[str, Any]],
     kickoff = _parse_kickoff(fixture.get("kickoff_utc"))
     if kickoff is None:
         updated = dict(result)
+        updated["probability_yes_before_rest_adjustment"] = round(float(result["probability_yes"]), 2)
         updated["rest_adjustment"] = {
             "status": "unavailable",
             "reason": "missing_or_invalid_fixture_kickoff",
@@ -99,6 +100,7 @@ def apply_rest_adjustment(result: dict[str, Any], history: list[dict[str, Any]],
 
     bounded = max(MIN_TOTAL_ADJUSTMENT_PCT, min(MAX_TOTAL_ADJUSTMENT_PCT, total))
     initial = float(result["probability_yes"])
+    updated["probability_yes_before_rest_adjustment"] = round(initial, 2)
     adjusted = max(0.0, min(100.0, initial * (1.0 + bounded / 100.0)))
     updated = dict(result)
     updated["probability_yes"] = round(adjusted, 2)
