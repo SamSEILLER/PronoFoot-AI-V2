@@ -26,7 +26,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "engine": "O25 V2",
     "market": "over_2_5",
     "model": "shared_base_lambdas_independent_poisson_o25_v2",
-    "selection": {"minimum_probability_pct": 70.0},
+    "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
         "minimum_team_venue_matches": 2,
         "maximum_team_venue_matches": 5,
@@ -128,7 +128,7 @@ def estimate_expected_goals(
 
 def predict_o25(
     expected_goals: dict[str, Any],
-    minimum_probability_pct: float = 70.0,
+    minimum_probability_pct: float = 65.0,
 ) -> dict[str, Any]:
     if (not _valid_rate(minimum_probability_pct) or minimum_probability_pct > 100):
         raise ValueError("minimum_probability_pct doit être compris entre 0 et 100.")
