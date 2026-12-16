@@ -66,3 +66,53 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     assert archived["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
     assert result["archive_v1_backfilled"] == 1
     assert [item["match_id"] for item in result["matches"]] == ["old-1"]
+
+
+
+def test_build_results_refreshes_future_v2_from_three_source_files(tmp_path):
+    from datetime import UTC, datetime
+    from pronofoot.prediction_engine_results import build_results
+
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "goal-predictions.json").write_text(json.dumps({"matches": {}}), encoding="utf-8")
+    (processed / "prediction-history.json").write_text(json.dumps({"records": []}), encoding="utf-8")
+    stale = []
+    for market, probability in (("o15", 74.91), ("o25", 50.34), ("btts", 49.36)):
+        stale.append({
+            "market": market, "engine": "v2", "match_id": "future-1",
+            "competition": "league", "season": "2026/2027",
+            "kickoff_utc": "2026-12-20T12:00:00Z",
+            "snapshot_at_utc": "2026-12-10T12:00:00Z",
+            "home_team": "Home", "away_team": "Away",
+            "forecast": "yes", "probability_yes": probability,
+            "snapshot_status": "available",
+        })
+    (processed / "specialized-engine-history.json").write_text(
+        json.dumps({"records": stale}), encoding="utf-8"
+    )
+
+    current = {"o15": 69.45, "o25": 41.49, "btts": 48.12}
+    choices = {"o15": "OUI", "o25": "NEUTRE", "btts": "NEUTRE"}
+    filenames = {"o15": "o15-v2-predictions.json", "o25": "o25-v2-predictions.json",
+                 "btts": "btts-v2-predictions.json"}
+    for market, filename in filenames.items():
+        item = {
+            "match_id": "future-1", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-12-20T12:00:00Z",
+            "home_team": "Home", "away_team": "Away", "status": "available",
+            "selection": choices[market], "probability_yes": current[market],
+            "probability_no": round(100 - current[market], 2), "threshold_pct": 70,
+        }
+        (processed / filename).write_text(json.dumps({
+            "generated_at_utc": "2026-12-16T05:00:00Z", "matches": {"future-1": item}
+        }), encoding="utf-8")
+
+    result = build_results(tmp_path, now=datetime(2026, 12, 16, 6, tzinfo=UTC))
+    record = next(item for item in result["matches"] if item["match_id"] == "future-1")
+    prediction = record["engines"]["v2"]["prediction"]
+    assert prediction["over_1_5"]["probability_yes"] == 69.45
+    assert prediction["over_2_5"]["probability_yes"] == 41.49
+    assert prediction["btts"]["probability_yes"] == 48.12
+    assert prediction["over_2_5"]["prediction"] == "NEUTRE"
+    assert record["engines"]["v2"]["calculation_status"] == "available"
