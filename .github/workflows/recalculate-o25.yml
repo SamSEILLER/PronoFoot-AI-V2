@@ -1,5 +1,4 @@
-name: Recalcul O2.5 - tous les moteurs
-# Inclut explicitement les moteurs V2.1, V2.2 et V2.3.
+name: Recalcul O2.5 V1/V2
 
 on:
   workflow_dispatch:
@@ -40,8 +39,8 @@ jobs:
             python -m json.tool "$file" >/dev/null
           done
 
-      - name: Tester les moteurs O2.5
-        run: pytest -q tests/test_rest_adjustment.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_over_2_5_v2_1.py tests/test_over_2_5_v2_2.py tests/test_over_2_5_v2_3.py tests/test_prediction_engine_results.py tests/test_prediction_history.py tests/test_team_diagnostics.py
+      - name: Tester les moteurs V1/V2
+        run: python -m pytest -q tests/test_rest_adjustment.py tests/test_over_2_5_v1.py tests/test_over_2_5_v2.py tests/test_prediction_engine_results.py tests/test_prediction_history.py tests/test_team_diagnostics.py
 
       - name: Recalculer les diagnostics d'équipes partagés
         run: |
@@ -52,9 +51,6 @@ jobs:
         run: |
           python -m pronofoot.over_2_5_v1
           python -m pronofoot.over_2_5_v2
-          python -m pronofoot.over_2_5_v2_1
-          python -m pronofoot.over_2_5_v2_2
-          python -m pronofoot.over_2_5_v2_3
 
       - name: Recalculer les flux consolidés V1/V2
         run: |
@@ -67,16 +63,13 @@ jobs:
           set -e
           python -m json.tool data/processed/o25-v1-predictions.json >/dev/null
           python -m json.tool data/processed/o25-v2-predictions.json >/dev/null
-          python -m json.tool data/processed/o25-v2-1-predictions.json >/dev/null
-          python -m json.tool data/processed/o25-v2-2-predictions.json >/dev/null
-          python -m json.tool data/processed/o25-v2-3-predictions.json >/dev/null
           git diff --check
 
       - name: Committer les résultats dans V2
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/o25-v1-predictions.json data/processed/o25-v2-predictions.json data/processed/o25-v2-1-predictions.json data/processed/o25-v2-2-predictions.json data/processed/o25-v2-3-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-history.json data/processed/team-diagnostics.json
+          git add data/processed/o25-v1-predictions.json data/processed/o25-v2-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-history.json data/processed/team-diagnostics.json
           if git diff --cached --quiet; then
             echo "Les résultats O2.5 sont déjà à jour."
           else
@@ -107,15 +100,12 @@ jobs:
           mkdir -p interface/data
           cp data/processed/o25-v1-predictions.json interface/data/o25-v1-predictions.json
           cp data/processed/o25-v2-predictions.json interface/data/o25-v2-predictions.json
-          cp data/processed/o25-v2-1-predictions.json interface/data/o25-v2-1-predictions.json
-          cp data/processed/o25-v2-2-predictions.json interface/data/o25-v2-2-predictions.json
-          cp data/processed/o25-v2-3-predictions.json interface/data/o25-v2-3-predictions.json
           cp data/processed/prediction-engine-results.json interface/data/prediction-engine-results.json
           cp data/processed/prediction-history.json interface/data/prediction-history.json
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/o25-v1-predictions.json data/o25-v2-predictions.json data/o25-v2-1-predictions.json data/o25-v2-2-predictions.json data/o25-v2-3-predictions.json data/prediction-engine-results.json data/prediction-history.json data/team-diagnostics.json
+          git -C interface add data/o25-v1-predictions.json data/o25-v2-predictions.json data/prediction-engine-results.json data/prediction-history.json data/team-diagnostics.json
           if git -C interface diff --cached --quiet; then
             echo "Les résultats O2.5 de l'interface sont déjà à jour."
           else
