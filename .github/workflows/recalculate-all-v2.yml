@@ -99,9 +99,21 @@ jobs:
           python -m json.tool data/processed/prediction-engine-results.json >/dev/null
           python -m json.tool data/processed/specialized-engine-history.json >/dev/null
 
-      - name: Valider toutes les sorties
+      - name: Valider toutes les sorties V1/V2
         run: |
           set -e
+          for file in \
+            data/processed/o15-v1-predictions.json \
+            data/processed/o15-v2-predictions.json \
+            data/processed/o25-v1-predictions.json \
+            data/processed/o25-v2-predictions.json \
+            data/processed/btts-v1-predictions.json \
+            data/processed/btts-v2-predictions.json \
+            data/processed/prediction-engine-results.json \
+            data/processed/prediction-history.json \
+            data/processed/specialized-engine-history.json \
+            data/processed/team-diagnostics.json; do
+            test -s "$file"
             python -m json.tool "$file" >/dev/null
           done
           git diff --check
