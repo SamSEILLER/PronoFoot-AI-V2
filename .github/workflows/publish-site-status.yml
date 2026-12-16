@@ -453,6 +453,8 @@ jobs:
           # Ne publier que les fichiers réellement générés et consommés par l'interface.
           cd public-site
           git config user.name "github-actions[bot]"
+          # Le statut public doit être inclus explicitement dans le commit.
+          git add data/site-status.json
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # specialized-engine-history.json est publié par le workflow propriétaire des archives.
           # Ne pas le republier ici : il peut évoluer entre le checkout et le push.
