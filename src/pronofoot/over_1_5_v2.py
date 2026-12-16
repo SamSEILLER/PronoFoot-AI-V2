@@ -153,6 +153,117 @@ def predict_o15(
     }
 
 
+def _read_weather_payload(base: Path, match_id: str) -> dict[str, Any] | None:
+    """Charge la prévision horaire archivée pour le match."""
+    path = base / "data/processed/weather" / (str(match_id) + ".json")
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def apply_weather_adjustment(
+    result: dict[str, Any], weather_payload: dict[str, Any] | None,
+    fixture: dict[str, Any],
+) -> dict[str, Any]:
+    """Applique un barème météo initial, volontairement prudent et plafonné à -2 %."""
+    if not isinstance(result, dict) or result.get("status") != "available":
+        return result
+
+    before = float(result["probability_yes"])
+    weather = weather_payload if isinstance(weather_payload, dict) else {}
+    forecast = weather.get("forecast_hour")
+    kickoff = fixture.get("kickoff_utc")
+    try:
+        kickoff_dt = datetime.fromisoformat(str(kickoff).replace("Z", "+00:00"))
+        forecast_dt = datetime.fromisoformat(str(forecast.get("time_utc")).replace("Z", "+00:00")) if isinstance(forecast, dict) else None
+    except (TypeError, ValueError):
+        kickoff_dt, forecast_dt = None, None
+
+    stadium = weather.get("stadium") if isinstance(weather.get("stadium"), dict) else {}
+    location_status = stadium.get("status")
+    if (not isinstance(forecast, dict) or kickoff_dt is None or forecast_dt is None
+            or kickoff_dt.tzinfo is None or forecast_dt.tzinfo is None
+            or abs((forecast_dt - kickoff_dt).total_seconds()) > 5400
+            or location_status != "verified"):
+        updated = dict(result)
+        updated["probability_yes_before_weather_adjustment"] = round(before, 2)
+        updated["weather_adjustment"] = {
+            "status": "unevaluated", "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0, "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": weather.get("collection_stage"),
+        }
+        return updated
+
+    def number(key: str) -> float | None:
+        value = forecast.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        return float(value)
+
+    rain = number("precipitation")
+    rain_probability = number("precipitation_probability")
+    wind = number("wind_speed_10m")
+    gusts = number("wind_gusts_10m")
+    temperature = number("temperature_2m")
+    signals = {
+        "precipitation_mm_h": rain,
+        "precipitation_probability_pct": rain_probability,
+        "wind_speed_kmh": wind,
+        "wind_gusts_kmh": gusts,
+        "temperature_c": temperature,
+    }
+    factors: list[dict[str, Any]] = []
+
+    # Pluie : ne pénaliser que si l'intensité est notable ET le risque crédible.
+    if rain is not None and rain_probability is not None and rain >= 2.0 and rain_probability >= 60.0:
+        penalty = -1.0 if rain > 5.0 else -0.5
+        factors.append({"criterion": "precipitation", "value": rain, "probability_pct": rain_probability,
+                        "adjustment_pct": penalty, "reason": "rain_intensity_and_probability"})
+
+    # Vent moyen et rafales décrivent le même phénomène : retenir le signal le plus fort.
+    wind_penalties = []
+    if wind is not None and wind >= 30.0:
+        wind_penalties.append((-1.0 if wind >= 40.0 else -0.5, "wind_speed_10m", wind))
+    if gusts is not None and gusts >= 50.0:
+        wind_penalties.append((-1.0 if gusts >= 65.0 else -0.5, "wind_gusts_10m", gusts))
+    if wind_penalties:
+        penalty, source, value = min(wind_penalties, key=lambda item: item[0])
+        factors.append({"criterion": "wind", "source": source, "value": value,
+                        "adjustment_pct": penalty, "reason": "strongest_wind_signal_only"})
+
+    if temperature is not None and (temperature < 0.0 or temperature > 32.0):
+        factors.append({"criterion": "temperature", "value": temperature,
+                        "adjustment_pct": -0.5, "reason": "temperature_extreme"})
+
+    raw_total = sum(float(item["adjustment_pct"]) for item in factors)
+    applied = max(-2.0, min(0.0, raw_total))
+    after = round(max(0.0, min(100.0, before * (1.0 + applied / 100.0))), 2)
+    updated = dict(result)
+    updated["probability_yes_before_weather_adjustment"] = round(before, 2)
+    updated["probability_yes"] = after
+    updated["probability_no"] = round(100.0 - after, 2)
+    threshold = float(updated.get("threshold_pct", 65.0))
+    updated["selection"] = "OUI" if after >= threshold else "NON" if after < 40.0 else "NEUTRE"
+    updated["weather_adjustment"] = {
+        "status": "available" if all(value is not None for value in signals.values()) else "partial",
+        "signals": signals, "factors": factors,
+        "raw_total_adjustment_pct": round(raw_total, 2),
+        "applied_adjustment_pct": round(applied, 2),
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": weather.get("collection_stage"),
+        "retrieved_at_utc": weather.get("retrieved_at_utc") or weather.get("updated_at_utc"),
+        "forecast_time_utc": forecast.get("time_utc"),
+        "location_status": location_status,
+        "provider": weather.get("provider", "Open-Meteo"),
+        "calibration_status": "experimental_not_calibrated",
+    }
+    return updated
+
+
 def _load_competition_rows(base: Path, configured: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     history: list[dict[str, Any]] = []
     fixtures: list[dict[str, Any]] = []
@@ -231,6 +342,8 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         frequencies = None
         market = predict_o15(expected, float(threshold))
         market = apply_rest_adjustment(market, history, fixture)
+        weather_payload = _read_weather_payload(base, key)
+        market = apply_weather_adjustment(market, weather_payload, fixture)
         market = apply_frequency_selection(market, frequencies, float(threshold), "over_1_5")
         predictions[key] = {
             "match_id": key,
