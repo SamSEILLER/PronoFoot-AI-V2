@@ -187,58 +187,127 @@ jobs:
           test -s data/processed/o15-v2-validation.json
           test -s data/processed/o25-v1-predictions.json
           test -s data/processed/o25-v2-predictions.json
-          # Garde-fou : O25 V1 applique les critères communs V1 sur la moyenne des fréquences.
+          # Garde-fou sémantique des six moteurs : fréquences V1 et probabilités V2.
           python - <<'PY'
           import json
+          import math
           from pathlib import Path
 
           root = Path("data/processed")
-          v1 = json.loads((root / "o25-v1-predictions.json").read_text(encoding="utf-8"))
-          v2 = json.loads((root / "o25-v2-predictions.json").read_text(encoding="utf-8"))
 
-          params = v1.get("selection_parameters", {})
-          if (params.get("minimum_frequency_pct") != 75
-                  or params.get("no_threshold_pct") != 50
-                  or params.get("aggregation") != "simple_mean_home_venue_and_away_venue_frequencies"):
-              raise SystemExit("O25 V1 : configuration de moyenne/seuils non conforme.")
-          for match_id, item in (v1.get("matches") or {}).items():
-              frequency = item.get("historical_frequency") or {}
-              home = frequency.get("home_team_home") or {}
-              away = frequency.get("away_team_away") or {}
-              minimum = int(item.get("minimum_matches_per_side") or 2)
-              h, a = home.get("frequency_pct"), away.get("frequency_pct")
-              mean = frequency.get("combined_mean_pct")
-              enough = (int(home.get("matches_count") or 0) >= minimum
-                        and int(away.get("matches_count") or 0) >= minimum
-                        and isinstance(h, (int, float)) and isinstance(a, (int, float)))
-              expected = ("candidate" if mean >= 75 else "below_threshold") if enough else "insufficient_history"
-              verdict = ("yes" if mean >= 75 else "no" if mean < 50 else "neutral") if enough else None
-              if (item.get("selection_threshold_pct") != 75
-                      or item.get("selection_no_threshold_pct") != 50
-                      or item.get("selection_status") != expected
-                      or item.get("selection_verdict") != verdict):
-                  raise SystemExit(f"O25 V1 : moyenne/seuil/verdict incohérent pour {match_id}.")
+          def number(value):
+              return (isinstance(value, (int, float)) and not isinstance(value, bool)
+                      and math.isfinite(value))
 
-          selection = v2.get("selection") or {}
-          yes_threshold = selection.get("minimum_probability_pct")
-          no_threshold = selection.get("no_threshold_pct")
-          if (not isinstance(yes_threshold, (int, float))
-                  or not isinstance(no_threshold, (int, float))):
-              raise SystemExit("O25 V2 : seuils absents ou invalides dans la configuration.")
-          for match_id, item in (v2.get("matches") or {}).items():
-              if item.get("status") != "available":
-                  continue
-              probability = item.get("probability_yes")
-              probability_no = item.get("probability_no")
-              expected = ("OUI" if isinstance(probability, (int, float)) and probability >= yes_threshold
-                          else "NON" if isinstance(probability_no, (int, float)) and probability_no > no_threshold
-                          else "NEUTRE")
-              if (item.get("threshold_pct") != yes_threshold
-                      or item.get("no_threshold_pct") != no_threshold
-                      or item.get("selection") != expected):
-                  raise SystemExit(f"O25 V2 : seuil/verdict incohérent pour {match_id}.")
+          def percentage(value, label):
+              if not number(value) or not 0 <= value <= 100:
+                  raise SystemExit(f"{label} : pourcentage absent, non numérique ou hors [0, 100].")
 
-          print("O25 V1 et V2 : seuils et verdicts validés.")
+          v1_markets = {
+              "o15": ("o15-v1-predictions.json", "over_1_5"),
+              "o25": ("o25-v1-predictions.json", "over_2_5"),
+              "btts": ("btts-v1-predictions.json", "team_to_score"),
+          }
+          v2_markets = {
+              "o15": ("o15-v2-predictions.json", "over_1_5"),
+              "o25": ("o25-v2-predictions.json", "over_2_5"),
+              "btts": ("btts-v2-predictions.json", "btts"),
+          }
+
+          for market, (filename, expected_market) in v1_markets.items():
+              payload = json.loads((root / filename).read_text(encoding="utf-8"))
+              if not isinstance(payload, dict) or payload.get("market") != expected_market:
+                  raise SystemExit(f"{market.upper()} V1 : enveloppe ou marché invalide.")
+              params = payload.get("selection_parameters")
+              if (not isinstance(params, dict)
+                      or params.get("minimum_frequency_pct") != 75
+                      or params.get("no_threshold_pct") != 50
+                      or params.get("aggregation") != "simple_mean_home_venue_and_away_venue"):
+                  raise SystemExit(f"{market.upper()} V1 : configuration de moyenne/seuils non conforme.")
+              matches = payload.get("matches")
+              if not isinstance(matches, dict):
+                  raise SystemExit(f"{market.upper()} V1 : objet matches absent ou invalide.")
+              for match_id, item in matches.items():
+                  label = f"{market.upper()} V1/{match_id}"
+                  if not isinstance(item, dict) or item.get("metric_type") != "historical_frequency_not_prediction_probability":
+                      raise SystemExit(f"{label} : type de métrique invalide.")
+                  frequency = item.get("historical_frequency")
+                  if not isinstance(frequency, dict):
+                      raise SystemExit(f"{label} : fréquences historiques absentes.")
+                  home, away = frequency.get("home_team_home"), frequency.get("away_team_away")
+                  if not isinstance(home, dict) or not isinstance(away, dict):
+                      raise SystemExit(f"{label} : fréquences domicile/extérieur invalides.")
+                  counts = (home.get("matches_count"), away.get("matches_count"))
+                  minimum = item.get("minimum_matches_per_side")
+                  if (any(isinstance(n, bool) or not isinstance(n, int) or n < 0 for n in counts)
+                          or isinstance(minimum, bool) or not isinstance(minimum, int) or minimum < 1):
+                      raise SystemExit(f"{label} : nombres de matchs invalides.")
+                  values = (home.get("frequency_pct"), away.get("frequency_pct"))
+                  for value in values:
+                      if value is not None:
+                          percentage(value, label)
+                  mean = frequency.get("combined_mean_pct")
+                  if mean is not None:
+                      percentage(mean, label)
+                  if all(number(value) for value in values):
+                      calculated_mean = round((values[0] + values[1]) / 2, 2)
+                      if mean != calculated_mean:
+                          raise SystemExit(f"{label} : moyenne combinée différente des deux fréquences.")
+                  elif mean is not None:
+                      raise SystemExit(f"{label} : moyenne présente malgré une fréquence manquante.")
+                  enough = (counts[0] >= minimum and counts[1] >= minimum
+                            and all(number(value) for value in values))
+                  expected_status = (
+                      "insufficient_history" if not enough
+                      else "candidate" if mean >= 75 else "below_threshold"
+                  )
+                  expected_verdict = (
+                      None if not enough
+                      else "yes" if mean >= 75 else "no" if mean < 50 else "neutral"
+                  )
+                  if (item.get("selection_threshold_pct") != 75
+                          or item.get("selection_no_threshold_pct") != 50
+                          or item.get("selection_status") != expected_status
+                          or item.get("selection_verdict") != expected_verdict):
+                      raise SystemExit(f"{label} : seuil, statut ou verdict incohérent.")
+
+          for market, (filename, expected_market) in v2_markets.items():
+              payload = json.loads((root / filename).read_text(encoding="utf-8"))
+              if not isinstance(payload, dict) or payload.get("market") != expected_market:
+                  raise SystemExit(f"{market.upper()} V2 : enveloppe ou marché invalide.")
+              selection = payload.get("selection")
+              if not isinstance(selection, dict):
+                  raise SystemExit(f"{market.upper()} V2 : configuration de sélection absente.")
+              yes_threshold = selection.get("minimum_probability_pct")
+              no_threshold = selection.get("no_threshold_pct")
+              if (not number(yes_threshold) or not 0 <= yes_threshold <= 100
+                      or not number(no_threshold) or not 0 <= no_threshold <= 100):
+                  raise SystemExit(f"{market.upper()} V2 : seuils absents ou invalides.")
+              matches = payload.get("matches")
+              if not isinstance(matches, dict):
+                  raise SystemExit(f"{market.upper()} V2 : objet matches absent ou invalide.")
+              for match_id, item in matches.items():
+                  label = f"{market.upper()} V2/{match_id}"
+                  if not isinstance(item, dict):
+                      raise SystemExit(f"{label} : enregistrement invalide.")
+                  if item.get("status") != "available":
+                      continue
+                  probability = item.get("probability_yes")
+                  probability_no = item.get("probability_no")
+                  percentage(probability, label + " probability_yes")
+                  percentage(probability_no, label + " probability_no")
+                  if abs(probability + probability_no - 100) > 0.02:
+                      raise SystemExit(f"{label} : probability_yes + probability_no ne vaut pas 100 %.")
+                  expected_selection = (
+                      "OUI" if probability >= yes_threshold
+                      else "NON" if probability_no > no_threshold
+                      else "NEUTRE"
+                  )
+                  if (item.get("threshold_pct") != yes_threshold
+                          or item.get("selection") != expected_selection):
+                      raise SystemExit(f"{label} : seuil ou sélection incohérent avec les probabilités.")
+
+          print("O15, O25 et BTTS V1/V2 : structure, métriques, bornes, sommes et verdicts validés.")
           PY
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
