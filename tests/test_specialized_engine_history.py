@@ -365,3 +365,35 @@ def test_update_does_not_refresh_v2_snapshot_after_kickoff(tmp_path):
     assert row["probability_yes"] == 38.5
     assert row["forecast"] == "no"
     assert row["snapshot_at_utc"] == "2026-12-14T12:00:00Z"
+
+
+
+def test_o15_v2_archive_uses_source_neutral_zone(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    rows = {}
+    for match_id, probability, selection in (
+        ("o15-yes", 65.0, "OUI"),
+        ("o15-neutral", 50.0, "NEUTRE"),
+        ("o15-no", 39.0, "NON"),
+    ):
+        rows[match_id] = {
+            "match_id": match_id,
+            "kickoff_utc": "2026-12-20T12:00:00Z",
+            "home_team": "Home",
+            "away_team": "Away",
+            "status": "available",
+            "selection": selection,
+            "probability_yes": probability,
+            "threshold_pct": 65,
+            "no_threshold_pct": 60,
+        }
+    _write(processed / "o15-v2-predictions.json", {
+        "generated_at_utc": "2026-12-16T05:00:00Z",
+        "matches": rows,
+    })
+
+    result = update(tmp_path)
+    verdicts = {row["match_id"]: row["forecast"] for row in result["records"] if row["engine"] == "v2"}
+    assert verdicts["o15-yes"] == "yes"
+    assert verdicts["o15-neutral"] == "neutral"
+    assert verdicts["o15-no"] == "no"
