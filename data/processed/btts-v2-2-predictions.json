@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "BTTS V2.2",
   "model": "btts_v2_2_baseline_team_dynamics_only",
-  "generated_at_utc": "2026-12-16T05:53:47.910689Z",
+  "generated_at_utc": "2026-12-16T07:04:46.996986Z",
   "threshold": 70.0,
   "base_engine": "BTTS V2",
   "adjustment_method": "additive_percentage_points",
@@ -1606,6 +1606,246 @@
       },
       "probability_yes": 54.11,
       "probability_no": 45.89,
+      "threshold_pct": 70.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "base_engine": "BTTS V2"
+    },
+    "m_0lC93S": {
+      "match_id": "m_0lC93S",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T19:30:00Z",
+      "home_team": "Hull City",
+      "away_team": "Leeds United",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.0667,
+        "lambda_away": 0.5333,
+        "lambda_total": 1.6,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.5,
+          "away_goals_per_match": 1.2
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2026-12-29T19:30:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "base_probability_yes": 28.47,
+      "team_dynamics_adjustment_points": 6.0,
+      "team_dynamics": {
+        "points": 6.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "probability_yes": 34.47,
+      "probability_no": 65.53,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "base_engine": "BTTS V2"
+    },
+    "m_4ZQFCF": {
+      "match_id": "m_4ZQFCF",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T19:30:00Z",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Brighton & Hove Albion",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.96,
+        "lambda_away": 0.1,
+        "lambda_total": 1.06,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.5,
+          "away_goals_per_match": 1.2
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.8,
+          "home_conceded_per_match": 0.6,
+          "away_scored_per_match": 0.2,
+          "away_conceded_per_match": 0.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2026-12-29T19:30:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "base_probability_yes": 6.16,
+      "team_dynamics_adjustment_points": -2.0,
+      "team_dynamics": {
+        "points": -2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "défavorable",
+              "points": -2.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "probability_yes": 4.16,
+      "probability_no": 95.84,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "base_engine": "BTTS V2"
+    },
+    "m_2jTWJq": {
+      "match_id": "m_2jTWJq",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T20:15:00Z",
+      "home_team": "Everton",
+      "away_team": "Manchester City",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.4933,
+        "lambda_away": 1.6,
+        "lambda_total": 3.0933,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.5,
+          "away_goals_per_match": 1.2
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.6,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2026-12-29T20:15:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "base_probability_yes": 64.97,
+      "team_dynamics_adjustment_points": -2.0,
+      "team_dynamics": {
+        "points": -2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "défavorable",
+              "points": -2.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "probability_yes": 62.97,
+      "probability_no": 37.03,
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
@@ -6414,6 +6654,166 @@
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "base_engine": "BTTS V2"
     },
+    "m_1rktX3": {
+      "match_id": "m_1rktX3",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T18:45:00Z",
+      "home_team": "Casa Pia AC",
+      "away_team": "Famalicão",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.5143,
+        "lambda_away": 2.5946,
+        "lambda_total": 3.1089,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.4,
+          "away_goals_per_match": 1.3875
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.4,
+          "home_conceded_per_match": 1.8,
+          "away_scored_per_match": 2.0,
+          "away_conceded_per_match": 1.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2026-12-29T18:45:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "base_probability_yes": 39.07,
+      "team_dynamics_adjustment_points": 0.0,
+      "team_dynamics": {
+        "points": 0.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "probability_yes": 39.07,
+      "probability_no": 60.93,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "base_engine": "BTTS V2"
+    },
+    "m_3uE8H1": {
+      "match_id": "m_3uE8H1",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T20:45:00Z",
+      "home_team": "Benfica",
+      "away_team": "Sporting CP",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.4857,
+        "lambda_away": 0.8649,
+        "lambda_total": 2.3506,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.4,
+          "away_goals_per_match": 1.3875
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 0.6,
+          "away_scored_per_match": 2.0,
+          "away_conceded_per_match": 0.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2026-12-29T20:45:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "base_probability_yes": 47.03,
+      "team_dynamics_adjustment_points": 2.0,
+      "team_dynamics": {
+        "points": 2.0,
+        "teams": {
+          "home": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "favorable",
+              "points": 2.0,
+              "applied": true
+            }
+          },
+          "away": {
+            "status": "ok",
+            "offense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            },
+            "defense": {
+              "diagnostic": "neutre",
+              "points": 0.0,
+              "applied": true
+            }
+          }
+        },
+        "status": "available"
+      },
+      "probability_yes": 49.03,
+      "probability_no": 50.97,
+      "threshold_pct": 70.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "base_engine": "BTTS V2"
+    },
     "m_3RCAjx": {
       "match_id": "m_3RCAjx",
       "competition_slug": "us-mls",
@@ -7456,8 +7856,8 @@
     }
   },
   "quality": {
-    "matches_total": 93,
-    "matches_available": 93,
+    "matches_total": 98,
+    "matches_available": 98,
     "matches_with_missing_team_diagnostics": 0
   }
 }

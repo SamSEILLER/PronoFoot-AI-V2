@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-16T05:53:48.139344Z",
+  "generated_at_utc": "2026-12-16T07:04:47.224643Z",
   "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -22,8 +22,8 @@
   ],
   "archive_v1_backfilled": 70,
   "counts": {
-    "total_matches": 469,
-    "future_matches": 93,
+    "total_matches": 474,
+    "future_matches": 98,
     "historical_matches": 376
   },
   "matches": [
@@ -36048,30 +36048,34 @@
         },
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 52.98,
-              "probability_no": 47.02,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 76.84,
-              "probability_no": 23.16,
+              "probability_yes": 79.58,
+              "probability_no": 20.42,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 56.32,
+              "probability_no": 43.68,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.92,
-              "probability_no": 46.08,
+              "probability_yes": 38.34,
+              "probability_no": 61.66,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         }
       },
       "actual": {
@@ -36158,30 +36162,34 @@
         },
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 61.87,
-              "probability_no": 38.13,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 82.79,
-              "probability_no": 17.21,
+              "probability_yes": 80.45,
+              "probability_no": 19.55,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 57.6,
+              "probability_no": 42.4,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 61.13,
-              "probability_no": 38.87,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 49.73,
+              "probability_no": 50.27,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         }
       },
       "actual": {
@@ -36200,30 +36208,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 67.36,
-              "probability_no": 32.64,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 86.1,
-              "probability_no": 13.9,
+              "probability_yes": 98.46,
+              "probability_no": 1.54,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 86.5,
+              "probability_no": 13.5,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 67.54,
-              "probability_no": 32.46,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 79.09,
+              "probability_no": 20.91,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36299,30 +36311,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 75.38,
-              "probability_no": 24.62,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 90.44,
-              "probability_no": 9.56,
+              "probability_yes": 90.94,
+              "probability_no": 9.06,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 72.53,
+              "probability_no": 27.47,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 61.73,
-              "probability_no": 38.27,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 53.5,
+              "probability_no": 46.5,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36398,30 +36414,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 78.64,
-              "probability_no": 21.36,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 92.04,
-              "probability_no": 7.96,
+              "probability_yes": 98.58,
+              "probability_no": 1.42,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 86.76,
+              "probability_no": 13.24,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 71.61,
-              "probability_no": 28.39,
-              "prediction": "OUI",
-              "threshold": null
+              "probability_yes": 56.39,
+              "probability_no": 43.61,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36497,30 +36517,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 56.15,
-              "probability_no": 43.85,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 79.05,
-              "probability_no": 20.95,
+              "probability_yes": 65.79,
+              "probability_no": 34.21,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 37.47,
+              "probability_no": 62.53,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.11,
-              "probability_no": 41.89,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 41.45,
+              "probability_no": 58.55,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36596,30 +36620,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": null,
-              "probability_no": null,
-              "prediction": null,
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": null,
-              "probability_no": null,
-              "prediction": null,
-              "threshold": null
+              "probability_yes": 91.26,
+              "probability_no": 8.74,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 72.23,
+              "probability_no": 27.77,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": null,
-              "probability_no": null,
-              "prediction": null,
-              "threshold": null
+              "probability_yes": 47.25,
+              "probability_no": 52.75,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
-          "calculation_status": "unavailable",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
+          "calculation_status": "available",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36695,30 +36723,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 60.53,
-              "probability_no": 39.47,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 81.94,
-              "probability_no": 18.06,
+              "probability_yes": 79.07,
+              "probability_no": 20.93,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 53.92,
+              "probability_no": 46.08,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 62.42,
-              "probability_no": 37.58,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 57.7,
+              "probability_no": 42.3,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36794,30 +36826,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 64.08,
-              "probability_no": 35.92,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 84.15,
-              "probability_no": 15.85,
+              "probability_yes": 95.16,
+              "probability_no": 4.84,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 79.55,
+              "probability_no": 20.45,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 63.02,
-              "probability_no": 36.98,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 67.49,
+              "probability_no": 32.51,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36893,30 +36929,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 50.23,
-              "probability_no": 49.77,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 74.83,
-              "probability_no": 25.17,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 63.3,
+              "probability_no": 36.7,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 35.17,
+              "probability_no": 64.83,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.53,
-              "probability_no": 45.47,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 42.79,
+              "probability_no": 57.21,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -36992,30 +37032,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 46.28,
-              "probability_no": 53.72,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 71.8,
-              "probability_no": 28.2,
+              "probability_yes": 88.71,
+              "probability_no": 11.29,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 68.64,
+              "probability_no": 31.36,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 42.55,
-              "probability_no": 57.45,
+              "probability_yes": 15.0,
+              "probability_no": 85.0,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37091,30 +37135,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 62.93,
-              "probability_no": 37.07,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 83.45,
-              "probability_no": 16.55,
+              "probability_yes": 87.07,
+              "probability_no": 12.93,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 65.18,
+              "probability_no": 34.82,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 61.5,
-              "probability_no": 38.5,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 59.22,
+              "probability_no": 40.78,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37190,30 +37238,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 47.47,
-              "probability_no": 52.53,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 72.73,
-              "probability_no": 27.27,
+              "probability_yes": 80.02,
+              "probability_no": 19.98,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 54.72,
+              "probability_no": 45.28,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.22,
-              "probability_no": 50.78,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 54.34,
+              "probability_no": 45.66,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37289,30 +37341,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 43.57,
-              "probability_no": 56.43,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 69.6,
-              "probability_no": 30.4,
+              "probability_yes": 80.03,
+              "probability_no": 19.97,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 54.73,
+              "probability_no": 45.27,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 45.93,
-              "probability_no": 54.07,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 51.61,
+              "probability_no": 48.39,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37388,30 +37444,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 45.64,
-              "probability_no": 54.36,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 71.28,
-              "probability_no": 28.72,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 63.91,
+              "probability_no": 36.09,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 35.51,
+              "probability_no": 64.49,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.75,
-              "probability_no": 50.25,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 43.2,
+              "probability_no": 56.8,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37487,30 +37547,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 69.4,
-              "probability_no": 30.6,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 87.25,
-              "probability_no": 12.75,
+              "probability_yes": 88.3,
+              "probability_no": 11.7,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 67.18,
+              "probability_no": 32.82,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 68.39,
-              "probability_no": 31.61,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 63.13,
+              "probability_no": 36.87,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37586,30 +37650,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 58.08,
-              "probability_no": 41.92,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 80.35,
-              "probability_no": 19.65,
+              "probability_yes": 77.8,
+              "probability_no": 22.2,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 51.72,
+              "probability_no": 48.28,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 51.08,
-              "probability_no": 48.92,
+              "probability_yes": 22.62,
+              "probability_no": 77.38,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37685,30 +37753,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 50.34,
-              "probability_no": 49.66,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 74.91,
-              "probability_no": 25.09,
+              "probability_yes": 69.45,
+              "probability_no": 30.55,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 41.49,
+              "probability_no": 58.51,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.36,
-              "probability_no": 50.64,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 48.12,
+              "probability_no": 51.88,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37784,30 +37856,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 60.73,
-              "probability_no": 39.27,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 82.07,
-              "probability_no": 17.93,
+              "probability_yes": 89.52,
+              "probability_no": 10.48,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 69.23,
+              "probability_no": 30.77,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 59.7,
-              "probability_no": 40.3,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 53.25,
+              "probability_no": 46.75,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37883,30 +37959,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 61.72,
-              "probability_no": 38.28,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 82.7,
-              "probability_no": 17.3,
+              "probability_yes": 75.4,
+              "probability_no": 24.6,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 48.62,
+              "probability_no": 51.38,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 63.27,
-              "probability_no": 36.73,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 51.95,
+              "probability_no": 48.05,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -37982,30 +38062,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 46.54,
-              "probability_no": 53.46,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 72.01,
-              "probability_no": 27.99,
+              "probability_yes": 67.71,
+              "probability_no": 32.29,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 39.55,
+              "probability_no": 60.45,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 43.07,
-              "probability_no": 56.93,
+              "probability_yes": 25.54,
+              "probability_no": 74.46,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38081,30 +38165,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 77.26,
-              "probability_no": 22.74,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 91.37,
-              "probability_no": 8.63,
+              "probability_yes": 98.63,
+              "probability_no": 1.37,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 86.88,
+              "probability_no": 13.12,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 68.38,
-              "probability_no": 31.62,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 65.07,
+              "probability_no": 34.93,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38180,30 +38268,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 72.94,
-              "probability_no": 27.06,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 89.17,
-              "probability_no": 10.83,
+              "probability_yes": 99.59,
+              "probability_no": 0.41,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 89.1,
+              "probability_no": 10.9,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 65.51,
-              "probability_no": 34.49,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 78.82,
+              "probability_no": 21.18,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38279,30 +38371,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 56.54,
-              "probability_no": 43.46,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 79.32,
-              "probability_no": 20.68,
+              "probability_yes": 74.61,
+              "probability_no": 25.39,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 47.63,
+              "probability_no": 52.37,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.77,
-              "probability_no": 41.23,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 53.14,
+              "probability_no": 46.86,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38378,30 +38474,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 51.83,
-              "probability_no": 48.17,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 76.01,
-              "probability_no": 23.99,
+              "probability_yes": 80.66,
+              "probability_no": 19.34,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 56.16,
+              "probability_no": 43.84,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 55.18,
-              "probability_no": 44.82,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 59.79,
+              "probability_no": 40.21,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38477,30 +38577,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 28.33,
-              "probability_no": 71.67,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 55.24,
-              "probability_no": 44.76,
+              "probability_yes": 40.41,
+              "probability_no": 59.59,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 15.81,
+              "probability_no": 84.19,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 33.1,
-              "probability_no": 66.9,
+              "probability_yes": 21.0,
+              "probability_no": 79.0,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38576,30 +38680,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 39.9,
-              "probability_no": 60.1,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 66.49,
-              "probability_no": 33.51,
+              "probability_yes": 67.43,
+              "probability_no": 32.57,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 39.24,
+              "probability_no": 60.76,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 38.13,
-              "probability_no": 61.87,
+              "probability_yes": 20.98,
+              "probability_no": 79.02,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38675,30 +38783,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 43.83,
-              "probability_no": 56.17,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 69.82,
-              "probability_no": 30.18,
+              "probability_yes": 69.1,
+              "probability_no": 30.9,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 41.1,
+              "probability_no": 58.9,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 45.24,
-              "probability_no": 54.76,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 46.42,
+              "probability_no": 53.58,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38774,30 +38886,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 41.44,
-              "probability_no": 58.56,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 67.82,
-              "probability_no": 32.18,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 60.3,
+              "probability_no": 39.7,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 32.18,
+              "probability_no": 67.82,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 42.1,
-              "probability_no": 57.9,
+              "probability_yes": 32.07,
+              "probability_no": 67.93,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38873,30 +38989,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 70.27,
-              "probability_no": 29.73,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 87.73,
-              "probability_no": 12.27,
+              "probability_yes": 94.57,
+              "probability_no": 5.43,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 78.39,
+              "probability_no": 21.61,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 68.43,
-              "probability_no": 31.57,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 72.75,
+              "probability_no": 27.25,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -38972,30 +39092,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 50.77,
-              "probability_no": 49.23,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 75.23,
-              "probability_no": 24.77,
+              "probability_yes": 70.68,
+              "probability_no": 29.32,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 42.9,
+              "probability_no": 57.1,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.07,
-              "probability_no": 45.93,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 46.33,
+              "probability_no": 53.67,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39071,30 +39195,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 32.59,
-              "probability_no": 67.41,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 59.66,
-              "probability_no": 40.34,
+              "probability_yes": 34.58,
+              "probability_no": 65.42,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 12.23,
+              "probability_no": 87.77,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 39.8,
-              "probability_no": 60.2,
+              "probability_yes": 16.92,
+              "probability_no": 83.08,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39170,30 +39298,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 63.09,
-              "probability_no": 36.91,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 83.55,
-              "probability_no": 16.45,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 49.04,
+              "probability_no": 50.96,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 22.07,
+              "probability_no": 77.93,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.68,
-              "probability_no": 41.32,
+              "probability_yes": 30.89,
+              "probability_no": 69.11,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39269,30 +39401,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 35.83,
-              "probability_no": 64.17,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 62.79,
-              "probability_no": 37.21,
+              "probability_yes": 54.85,
+              "probability_no": 45.15,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 26.9,
+              "probability_no": 73.1,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 42.81,
-              "probability_no": 57.19,
+              "probability_yes": 28.65,
+              "probability_no": 71.35,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39368,30 +39504,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 37.41,
-              "probability_no": 62.59,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 64.25,
-              "probability_no": 35.75,
-              "prediction": "NON",
-              "threshold": 65
+              "probability_yes": 68.72,
+              "probability_no": 31.28,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 40.68,
+              "probability_no": 59.32,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 43.98,
-              "probability_no": 56.02,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 47.39,
+              "probability_no": 52.61,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39467,30 +39607,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 63.13,
-              "probability_no": 36.87,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 83.57,
-              "probability_no": 16.43,
+              "probability_yes": 87.75,
+              "probability_no": 12.25,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 66.28,
+              "probability_no": 33.72,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.49,
-              "probability_no": 46.51,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 43.4,
+              "probability_no": 56.6,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39566,30 +39710,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 42.4,
-              "probability_no": 57.6,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 68.63,
-              "probability_no": 31.37,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 41.62,
+              "probability_no": 58.38,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 16.62,
+              "probability_no": 83.38,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 41.2,
-              "probability_no": 58.8,
+              "probability_yes": 23.69,
+              "probability_no": 76.31,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39665,30 +39813,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 69.41,
-              "probability_no": 30.59,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 87.25,
-              "probability_no": 12.75,
+              "probability_yes": 81.28,
+              "probability_no": 18.72,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 56.47,
+              "probability_no": 43.53,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 64.85,
-              "probability_no": 35.15,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 50.98,
+              "probability_no": 49.02,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39764,30 +39916,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 90.82,
-              "probability_no": 9.18,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 97.22,
-              "probability_no": 2.78,
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 78.65,
-              "probability_no": 21.35,
+              "probability_yes": 92.98,
+              "probability_no": 7.02,
               "prediction": "OUI",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39863,30 +40019,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 30.14,
-              "probability_no": 69.86,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 57.16,
-              "probability_no": 42.84,
+              "probability_yes": 34.55,
+              "probability_no": 65.45,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 12.13,
+              "probability_no": 87.87,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 36.83,
-              "probability_no": 63.17,
+              "probability_yes": 20.76,
+              "probability_no": 79.24,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-06T07:07:13.199063Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -39962,30 +40122,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 54.02,
-              "probability_no": 45.98,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 77.58,
-              "probability_no": 22.42,
+              "probability_yes": 89.31,
+              "probability_no": 10.69,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 68.88,
+              "probability_no": 31.12,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.19,
-              "probability_no": 46.81,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 60.22,
+              "probability_no": 39.78,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40061,30 +40225,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 39.03,
-              "probability_no": 60.97,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 65.71,
-              "probability_no": 34.29,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 45.05,
+              "probability_no": 54.95,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 19.05,
+              "probability_no": 80.95,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 39.89,
-              "probability_no": 60.11,
+              "probability_yes": 24.4,
+              "probability_no": 75.6,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40160,30 +40328,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 44.17,
-              "probability_no": 55.83,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 70.1,
-              "probability_no": 29.9,
+              "probability_yes": 68.39,
+              "probability_no": 31.61,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 40.3,
+              "probability_no": 59.7,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 44.29,
-              "probability_no": 55.71,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 43.75,
+              "probability_no": 56.25,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40259,30 +40431,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 30.13,
-              "probability_no": 69.87,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 57.15,
-              "probability_no": 42.85,
+              "probability_yes": 65.14,
+              "probability_no": 34.86,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 36.79,
+              "probability_no": 63.21,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 36.58,
-              "probability_no": 63.42,
+              "probability_yes": 32.97,
+              "probability_no": 67.03,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40358,30 +40534,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 67.66,
-              "probability_no": 32.34,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 86.27,
-              "probability_no": 13.73,
+              "probability_yes": 94.2,
+              "probability_no": 5.8,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 77.66,
+              "probability_no": 22.34,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.16,
-              "probability_no": 50.84,
+              "probability_yes": 28.89,
+              "probability_no": 71.11,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40457,30 +40637,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 38.44,
-              "probability_no": 61.56,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 65.19,
-              "probability_no": 34.81,
+              "probability_yes": 72.62,
+              "probability_no": 27.38,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 45.18,
+              "probability_no": 54.82,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 44.96,
-              "probability_no": 55.04,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 51.27,
+              "probability_no": 48.73,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40556,30 +40740,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 56.03,
-              "probability_no": 43.97,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 78.97,
-              "probability_no": 21.03,
+              "probability_yes": 93.02,
+              "probability_no": 6.98,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 75.44,
+              "probability_no": 24.56,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.95,
-              "probability_no": 41.05,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 63.75,
+              "probability_no": 36.25,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40655,30 +40843,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 55.68,
-              "probability_no": 44.32,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 78.73,
-              "probability_no": 21.27,
+              "probability_yes": 66.44,
+              "probability_no": 33.56,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 38.18,
+              "probability_no": 61.82,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.49,
-              "probability_no": 41.51,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 40.57,
+              "probability_no": 59.43,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40754,30 +40946,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 69.63,
-              "probability_no": 30.37,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 87.38,
-              "probability_no": 12.62,
+              "probability_yes": 82.58,
+              "probability_no": 17.42,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 58.35,
+              "probability_no": 41.65,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 64.92,
-              "probability_no": 35.08,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 61.23,
+              "probability_no": 38.77,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40853,30 +41049,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 55.24,
-              "probability_no": 44.76,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 78.43,
-              "probability_no": 21.57,
+              "probability_yes": 87.58,
+              "probability_no": 12.42,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 66.0,
+              "probability_no": 34.0,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 52.29,
-              "probability_no": 47.71,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 50.04,
+              "probability_no": 49.96,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -40952,30 +41152,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 46.11,
-              "probability_no": 53.89,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 71.66,
-              "probability_no": 28.34,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 50.76,
+              "probability_no": 49.24,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 23.46,
+              "probability_no": 76.54,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 50.06,
-              "probability_no": 49.94,
+              "probability_yes": 32.5,
+              "probability_no": 67.5,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41051,30 +41255,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 50.57,
-              "probability_no": 49.43,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 75.09,
-              "probability_no": 24.91,
+              "probability_yes": 83.95,
+              "probability_no": 16.05,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 60.35,
+              "probability_no": 39.65,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.38,
-              "probability_no": 45.62,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 50.32,
+              "probability_no": 49.68,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41150,30 +41358,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 52.84,
-              "probability_no": 47.16,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 76.74,
-              "probability_no": 23.26,
+              "probability_yes": 92.07,
+              "probability_no": 7.93,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 73.71,
+              "probability_no": 26.29,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 43.89,
-              "probability_no": 56.11,
+              "probability_yes": 33.24,
+              "probability_no": 66.76,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41249,30 +41461,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 55.87,
-              "probability_no": 44.13,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 78.86,
-              "probability_no": 21.14,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 48.75,
+              "probability_no": 51.25,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 21.85,
+              "probability_no": 78.15,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.93,
-              "probability_no": 41.07,
+              "probability_yes": 30.25,
+              "probability_no": 69.75,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41348,30 +41564,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 59.96,
-              "probability_no": 40.04,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 81.58,
-              "probability_no": 18.42,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 63.5,
+              "probability_no": 36.5,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 35.1,
+              "probability_no": 64.9,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 61.57,
-              "probability_no": 38.43,
+              "probability_yes": 29.85,
+              "probability_no": 70.15,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41447,30 +41667,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 51.23,
-              "probability_no": 48.77,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 75.57,
-              "probability_no": 24.43,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 63.06,
+              "probability_no": 36.94,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 34.64,
+              "probability_no": 65.36,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.78,
-              "probability_no": 45.22,
+              "probability_yes": 39.46,
+              "probability_no": 60.54,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41546,30 +41770,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 30.03,
-              "probability_no": 69.97,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 57.05,
-              "probability_no": 42.95,
+              "probability_yes": 59.06,
+              "probability_no": 40.94,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 30.74,
+              "probability_no": 69.26,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 36.89,
-              "probability_no": 63.11,
+              "probability_yes": 38.78,
+              "probability_no": 61.22,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41645,30 +41873,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 64.09,
-              "probability_no": 35.91,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 84.16,
-              "probability_no": 15.84,
+              "probability_yes": 95.57,
+              "probability_no": 4.43,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 80.38,
+              "probability_no": 19.62,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 64.33,
-              "probability_no": 35.67,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 78.33,
+              "probability_no": 21.67,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41744,30 +41976,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 62.97,
-              "probability_no": 37.03,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 83.48,
-              "probability_no": 16.52,
+              "probability_yes": 86.37,
+              "probability_no": 13.63,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 64.07,
+              "probability_no": 35.93,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 63.51,
-              "probability_no": 36.49,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 62.14,
+              "probability_no": 37.86,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41843,30 +42079,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 75.65,
-              "probability_no": 24.35,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 90.57,
-              "probability_no": 9.43,
+              "probability_yes": 93.33,
+              "probability_no": 6.67,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 76.02,
+              "probability_no": 23.98,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 73.28,
-              "probability_no": 26.72,
+              "probability_yes": 74.88,
+              "probability_no": 25.12,
               "prediction": "OUI",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -41942,30 +42182,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 36.11,
-              "probability_no": 63.89,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 63.05,
-              "probability_no": 36.95,
+              "probability_yes": 28.5,
+              "probability_no": 71.5,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 8.81,
+              "probability_no": 91.19,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 42.66,
-              "probability_no": 57.34,
+              "probability_yes": 0.0,
+              "probability_no": 100.0,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42041,30 +42285,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 64.69,
-              "probability_no": 35.31,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 84.52,
-              "probability_no": 15.48,
+              "probability_yes": 88.57,
+              "probability_no": 11.43,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 67.62,
+              "probability_no": 32.38,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 65.65,
-              "probability_no": 34.35,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 68.61,
+              "probability_no": 31.39,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42140,30 +42388,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 57.58,
-              "probability_no": 42.42,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 80.01,
-              "probability_no": 19.99,
+              "probability_yes": 89.66,
+              "probability_no": 10.34,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 69.46,
+              "probability_no": 30.54,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.89,
-              "probability_no": 45.11,
+              "probability_yes": 26.88,
+              "probability_no": 73.12,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42239,30 +42491,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 40.0,
-              "probability_no": 60.0,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 66.57,
-              "probability_no": 33.43,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 39.77,
+              "probability_no": 60.23,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 15.39,
+              "probability_no": 84.61,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 42.82,
-              "probability_no": 57.18,
+              "probability_yes": 11.36,
+              "probability_no": 88.64,
               "prediction": "NON",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-07T07:47:35.988640Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42338,30 +42594,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 86.0,
-              "probability_no": 14.0,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 95.33,
-              "probability_no": 4.67,
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 99.42,
+              "probability_no": 0.58,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 60.69,
-              "probability_no": 39.31,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 77.74,
+              "probability_no": 22.26,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-08T06:16:35.779617Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42437,30 +42697,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 78.37,
-              "probability_no": 21.63,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 91.91,
-              "probability_no": 8.09,
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 95.32,
+              "probability_no": 4.68,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 75.36,
-              "probability_no": 24.64,
+              "probability_yes": 83.9,
+              "probability_no": 16.1,
               "prediction": "OUI",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-08T06:16:35.779617Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42536,30 +42800,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 54.17,
-              "probability_no": 45.83,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 77.69,
-              "probability_no": 22.31,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 64.27,
+              "probability_no": 35.73,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 35.89,
+              "probability_no": 64.11,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.26,
-              "probability_no": 42.74,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 41.43,
+              "probability_no": 58.57,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-08T06:16:35.779617Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42635,30 +42903,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 52.49,
-              "probability_no": 47.51,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 76.49,
-              "probability_no": 23.51,
+              "probability_yes": 80.01,
+              "probability_no": 19.99,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 54.69,
+              "probability_no": 45.31,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 50.42,
-              "probability_no": 49.58,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 51.42,
+              "probability_no": 48.58,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-08T06:16:35.779617Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42734,30 +43006,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 49.42,
-              "probability_no": 50.58,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 74.23,
-              "probability_no": 25.77,
+              "probability_yes": 74.76,
+              "probability_no": 25.24,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 47.81,
+              "probability_no": 52.19,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.73,
-              "probability_no": 46.27,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 53.34,
+              "probability_no": 46.66,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-09T04:56:12.474422Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42833,30 +43109,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 68.38,
-              "probability_no": 31.62,
-              "prediction": "NON",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 86.68,
-              "probability_no": 13.32,
+              "probability_yes": 94.27,
+              "probability_no": 5.73,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 77.79,
+              "probability_no": 22.21,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.84,
-              "probability_no": 46.16,
-              "prediction": "NON",
-              "threshold": null
+              "probability_yes": 41.0,
+              "probability_no": 59.0,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-09T04:56:12.474422Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -42932,30 +43212,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 38.15,
-              "probability_no": 61.85,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 64.92,
-              "probability_no": 35.08,
+              "probability_yes": 58.45,
+              "probability_no": 41.55,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 30.17,
+              "probability_no": 69.83,
               "prediction": "NON",
-              "threshold": 65
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 44.84,
-              "probability_no": 55.16,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 37.93,
+              "probability_no": 62.07,
+              "prediction": "NON",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43031,30 +43315,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 49.32,
-              "probability_no": 50.68,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 74.15,
-              "probability_no": 25.85,
+              "probability_yes": 81.15,
+              "probability_no": 18.85,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 56.3,
+              "probability_no": 43.7,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.2,
-              "probability_no": 46.8,
+              "probability_yes": 56.98,
+              "probability_no": 43.02,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43130,30 +43418,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 49.51,
-              "probability_no": 50.49,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 74.29,
-              "probability_no": 25.71,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 13.73,
+              "probability_no": 86.27,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 2.71,
+              "probability_no": 97.29,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 51.57,
-              "probability_no": 48.43,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 6.62,
+              "probability_no": 93.39,
+              "prediction": "NON",
+              "threshold": 65.0
             }
           },
-          "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
+          "calculation_status": "partial",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43229,30 +43521,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 57.2,
-              "probability_no": 42.8,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 79.77,
-              "probability_no": 20.23,
+              "probability_yes": 90.73,
+              "probability_no": 9.27,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 71.32,
+              "probability_no": 28.68,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 56.73,
-              "probability_no": 43.27,
+              "probability_yes": 53.94,
+              "probability_no": 46.06,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43328,30 +43624,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 53.38,
-              "probability_no": 46.62,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 77.12,
-              "probability_no": 22.88,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 59.66,
+              "probability_no": 40.34,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 31.3,
+              "probability_no": 68.7,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.78,
-              "probability_no": 46.22,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 34.55,
+              "probability_no": 65.45,
+              "prediction": "NON",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43427,30 +43727,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 57.05,
-              "probability_no": 42.95,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 79.66,
-              "probability_no": 20.34,
+              "probability_yes": 91.17,
+              "probability_no": 8.83,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 72.08,
+              "probability_no": 27.92,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 59.63,
-              "probability_no": 40.37,
+              "probability_yes": 57.87,
+              "probability_no": 42.13,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43526,30 +43830,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 50.77,
-              "probability_no": 49.23,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 75.23,
-              "probability_no": 24.77,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 63.29,
+              "probability_no": 36.71,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 34.88,
+              "probability_no": 65.12,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.4,
-              "probability_no": 45.6,
+              "probability_yes": 40.1,
+              "probability_no": 59.9,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43625,30 +43933,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 61.21,
-              "probability_no": 38.79,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 82.38,
-              "probability_no": 17.62,
+              "probability_yes": 75.61,
+              "probability_no": 24.39,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 48.88,
+              "probability_no": 51.12,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 62.88,
-              "probability_no": 37.12,
+              "probability_yes": 54.16,
+              "probability_no": 45.84,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43724,30 +44036,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 43.86,
-              "probability_no": 56.14,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 69.84,
-              "probability_no": 30.16,
+              "probability_yes": 68.11,
+              "probability_no": 31.89,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 39.99,
+              "probability_no": 60.01,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.46,
-              "probability_no": 50.54,
+              "probability_yes": 45.99,
+              "probability_no": 54.01,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43823,30 +44139,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 49.44,
-              "probability_no": 50.56,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 74.24,
-              "probability_no": 25.76,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 49.85,
+              "probability_no": 50.15,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 22.72,
+              "probability_no": 77.28,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.1,
-              "probability_no": 46.9,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 27.6,
+              "probability_no": 72.4,
+              "prediction": "NON",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -43922,30 +44242,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 63.25,
-              "probability_no": 36.75,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 83.65,
-              "probability_no": 16.35,
+              "probability_yes": 85.79,
+              "probability_no": 14.21,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 63.16,
+              "probability_no": 36.84,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.42,
-              "probability_no": 41.58,
+              "probability_yes": 53.97,
+              "probability_no": 46.03,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44021,30 +44345,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 56.53,
-              "probability_no": 43.47,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 79.31,
-              "probability_no": 20.69,
+              "probability_yes": 73.81,
+              "probability_no": 26.19,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 46.64,
+              "probability_no": 53.36,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 58.09,
-              "probability_no": 41.91,
+              "probability_yes": 48.1,
+              "probability_no": 51.9,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-13T09:41:23.301825Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44120,30 +44448,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 64.67,
-              "probability_no": 35.33,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 84.51,
-              "probability_no": 15.49,
+              "probability_yes": 87.9,
+              "probability_no": 12.1,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 66.52,
+              "probability_no": 33.48,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.7,
-              "probability_no": 42.3,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 23.92,
+              "probability_no": 76.08,
+              "prediction": "NON",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44219,30 +44551,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 73.66,
-              "probability_no": 26.34,
-              "prediction": "OUI",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 89.55,
-              "probability_no": 10.45,
+              "probability_yes": 98.41,
+              "probability_no": 1.59,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 86.37,
+              "probability_no": 13.63,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 72.46,
-              "probability_no": 27.54,
+              "probability_yes": 83.59,
+              "probability_no": 16.41,
               "prediction": "OUI",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44318,30 +44654,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 60.39,
-              "probability_no": 39.61,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 81.86,
-              "probability_no": 18.14,
+              "probability_yes": 84.8,
+              "probability_no": 15.2,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 61.64,
+              "probability_no": 38.36,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.87,
-              "probability_no": 42.13,
+              "probability_yes": 57.15,
+              "probability_no": 42.85,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44417,30 +44757,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 64.25,
-              "probability_no": 35.75,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 84.26,
-              "probability_no": 15.74,
+              "probability_yes": 90.69,
+              "probability_no": 9.31,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 71.24,
+              "probability_no": 28.76,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 64.3,
-              "probability_no": 35.7,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 66.21,
+              "probability_no": 33.79,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44516,30 +44860,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 69.85,
-              "probability_no": 30.15,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 87.5,
-              "probability_no": 12.5,
+              "probability_yes": 90.05,
+              "probability_no": 9.95,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 70.13,
+              "probability_no": 29.87,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 69.71,
-              "probability_no": 30.29,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 70.76,
+              "probability_no": 29.24,
+              "prediction": "OUI",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44615,30 +44963,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 58.91,
-              "probability_no": 41.09,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 80.9,
-              "probability_no": 19.1,
+              "probability_yes": 91.47,
+              "probability_no": 8.53,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 72.62,
+              "probability_no": 27.38,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.21,
-              "probability_no": 46.79,
+              "probability_yes": 46.98,
+              "probability_no": 53.02,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44714,30 +45066,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 62.28,
-              "probability_no": 37.72,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 83.05,
-              "probability_no": 16.95,
+              "probability_yes": 81.44,
+              "probability_no": 18.56,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 56.7,
+              "probability_no": 43.3,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 63.46,
-              "probability_no": 36.54,
+              "probability_yes": 59.68,
+              "probability_no": 40.32,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44813,30 +45169,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 56.84,
-              "probability_no": 43.16,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 79.52,
-              "probability_no": 20.48,
+              "probability_yes": 81.67,
+              "probability_no": 18.33,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 57.04,
+              "probability_no": 42.96,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.09,
-              "probability_no": 42.91,
+              "probability_yes": 52.11,
+              "probability_no": 47.89,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-14T06:05:55.655558Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -44912,30 +45272,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 45.27,
-              "probability_no": 54.73,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 71.51,
-              "probability_no": 28.49,
-              "prediction": "OUI",
-              "threshold": 65
+              "probability_yes": 53.12,
+              "probability_no": 46.88,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 25.41,
+              "probability_no": 74.59,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 48.51,
-              "probability_no": 51.49,
-              "prediction": "NEUTRE",
-              "threshold": null
+              "probability_yes": 26.3,
+              "probability_no": 73.7,
+              "prediction": "NON",
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-15T12:14:21.780553Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -45011,30 +45375,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 34.52,
-              "probability_no": 65.48,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 69.66,
-              "probability_no": 30.34,
+              "probability_yes": 68.05,
+              "probability_no": 31.95,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 39.92,
+              "probability_no": 60.08,
+              "prediction": "NON",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 41.63,
-              "probability_no": 58.37,
+              "probability_yes": 46.6,
+              "probability_no": 53.4,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-15T12:14:21.780553Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -45110,30 +45478,34 @@
       "engines": {
         "v2": {
           "prediction": {
-            "over_2_5": {
-              "probability_yes": 56.97,
-              "probability_no": 43.03,
-              "prediction": "NEUTRE",
-              "threshold": null
-            },
             "over_1_5": {
-              "probability_yes": 81.05,
-              "probability_no": 18.95,
+              "probability_yes": 89.3,
+              "probability_no": 10.7,
               "prediction": "OUI",
-              "threshold": 65
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 68.85,
+              "probability_no": 31.15,
+              "prediction": "OUI",
+              "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.88,
-              "probability_no": 50.12,
+              "probability_yes": 43.21,
+              "probability_no": 56.79,
               "prediction": "NEUTRE",
-              "threshold": null
+              "threshold": 65.0
             }
           },
           "calculation_status": "available",
-          "snapshot_at_utc": "2026-12-15T12:14:21.780553Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {},
-          "calibration_status": "not_calibrated"
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         },
         "v1": {
           "prediction": {
@@ -45194,6 +45566,521 @@
           },
           "calculation_status": "available",
           "source": "same_competition_season_last_10_finished_matches"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1rktX3",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T18:45:00Z",
+      "home_team": "Casa Pia AC",
+      "away_team": "Famalicão",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 80.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 85.73,
+              "probability_no": 14.27,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 63.08,
+              "probability_no": 36.92,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 39.07,
+              "probability_no": 60.93,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0lC93S",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T19:30:00Z",
+      "home_team": "Hull City",
+      "away_team": "Leeds United",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 75.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 35.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 45.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 49.89,
+              "probability_no": 50.11,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 22.74,
+              "probability_no": 77.26,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 28.47,
+              "probability_no": 71.53,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_4ZQFCF",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T19:30:00Z",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Brighton & Hove Albion",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 75.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 15.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 1,
+                "percentage": 10,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 2,
+                "percentage": 20,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 25.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 1,
+                "percentage": 10,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 30.06,
+              "probability_no": 69.94,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 9.63,
+              "probability_no": 90.37,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 6.16,
+              "probability_no": 93.84,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2jTWJq",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T20:15:00Z",
+      "home_team": "Everton",
+      "away_team": "Manchester City",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 85.51,
+              "probability_no": 14.49,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 62.73,
+              "probability_no": 37.27,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 64.97,
+              "probability_no": 35.03,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3uE8H1",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-29T20:45:00Z",
+      "home_team": "Benfica",
+      "away_team": "Sporting CP",
+      "historical": false,
+      "engines": {
+        "v1": {
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 50.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches"
+        },
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 71.46,
+              "probability_no": 28.54,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 43.82,
+              "probability_no": 56.18,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 47.03,
+              "probability_no": 52.97,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-16T07:04:46.949896Z"
         }
       },
       "actual": null
