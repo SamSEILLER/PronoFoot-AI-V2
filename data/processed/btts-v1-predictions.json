@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-16T10:34:16.131578Z",
+  "generated_at_utc": "2026-12-16T12:59:11.277724Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 75.0,
@@ -3285,82 +3285,6 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
-    "m_3mxNA4": {
-      "match_id": "m_3mxNA4",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-16T10:00:00Z",
-      "home_team": "Kashima Antlers",
-      "away_team": "Machida Zelvia",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 9,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 90.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 9,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 90.0
-        },
-        "combined_mean_pct": 90.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-16T10:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_102dLw": {
-      "match_id": "m_102dLw",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-16T10:00:00Z",
-      "home_team": "Gamba Osaka",
-      "away_team": "Kashiwa Reysol",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 5,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 7,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 70.0
-        },
-        "combined_mean_pct": 60.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-16T10:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
     "m_1x41BM": {
       "match_id": "m_1x41BM",
       "competition_slug": "jp-j1-league",
@@ -3683,12 +3607,12 @@
         },
         "away_team_away": {
           "venue": "away",
-          "team_scored_count": 7,
+          "team_scored_count": 6,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 70.0
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 80.0
+        "combined_mean_pct": 75.0
       },
       "selection_threshold_pct": 75.0,
       "selection_no_threshold_pct": 50.0,
@@ -3721,12 +3645,12 @@
         },
         "away_team_away": {
           "venue": "away",
-          "team_scored_count": 9,
+          "team_scored_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90.0
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 70.0
+        "combined_mean_pct": 65.0
       },
       "selection_threshold_pct": 75.0,
       "selection_no_threshold_pct": 50.0,
@@ -3743,19 +3667,19 @@
     }
   },
   "quality": {
-    "fixtures_received": 98,
-    "fixtures_evaluated": 98,
-    "selection_candidates": 58,
-    "below_threshold": 40,
+    "fixtures_received": 96,
+    "fixtures_evaluated": 96,
+    "selection_candidates": 57,
+    "below_threshold": 39,
     "selection_no_verdicts": 6,
-    "selection_neutral_verdicts": 34,
+    "selection_neutral_verdicts": 33,
     "insufficient_history": 0,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9838,
-    "finished_valid_matches": 9834,
+    "records_scanned": 9840,
+    "finished_valid_matches": 9836,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0

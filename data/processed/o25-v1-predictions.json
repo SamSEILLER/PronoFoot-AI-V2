@@ -3,7 +3,7 @@
   "engine": "O25 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_2_5",
-  "generated_at_utc": "2026-12-16T10:34:15.411077Z",
+  "generated_at_utc": "2026-12-16T12:59:10.562356Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 75.0,
@@ -3199,80 +3199,6 @@
       "history_cutoff_exclusive_utc": "2026-12-19T02:00:00Z",
       "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
-    "m_3mxNA4": {
-      "match_id": "m_3mxNA4",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-16T10:00:00Z",
-      "home_team": "Kashima Antlers",
-      "away_team": "Machida Zelvia",
-      "market": "over_2_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_2_5_count": 4,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 40.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_2_5_count": 6,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 60.0
-        },
-        "combined_mean_pct": 50.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-16T10:00:00Z",
-      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-    },
-    "m_102dLw": {
-      "match_id": "m_102dLw",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-16T10:00:00Z",
-      "home_team": "Gamba Osaka",
-      "away_team": "Kashiwa Reysol",
-      "market": "over_2_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_2_5_count": 3,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 30.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_2_5_count": 5,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "combined_mean_pct": 40.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "no",
-      "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
-      "selection_rule": "combined_mean_lt_no_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-16T10:00:00Z",
-      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-    },
     "m_1x41BM": {
       "match_id": "m_1x41BM",
       "competition_slug": "jp-j1-league",
@@ -3645,19 +3571,19 @@
     }
   },
   "quality": {
-    "fixtures_received": 98,
-    "fixtures_evaluated": 98,
+    "fixtures_received": 96,
+    "fixtures_evaluated": 96,
     "selection_candidates": 6,
-    "below_threshold": 92,
-    "selection_no_verdicts": 24,
-    "selection_neutral_verdicts": 68,
+    "below_threshold": 90,
+    "selection_no_verdicts": 23,
+    "selection_neutral_verdicts": 67,
     "insufficient_history": 0,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9838,
-    "finished_valid_matches": 9834,
+    "records_scanned": 9840,
+    "finished_valid_matches": 9836,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
