@@ -8,13 +8,12 @@ from typing import Any
 
 from pronofoot.status import ROOT
 
+# L'archive publique ne conserve que V1 et V2. Les variantes V2.1/V2.2/V2.3
+# sont retirées de cette archive ; les moteurs/fichiers de calcul restent intacts.
 SOURCES = {
-    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json",
-            "v2_2": "o15-v2-2-predictions.json", "v2_3": "o15-v2-3-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json",
-            "v2_2": "o25-v2-2-predictions.json", "v2_3": "o25-v2-3-predictions.json"},
-    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json",
-             "v2_2": "btts-v2-2-predictions.json", "v2_3": "btts-v2-3-predictions.json"},
+    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json"},
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json"},
+    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json"},
 }
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
 PUBLIC_ARCHIVE = ROOT / "public-site/data/specialized-engine-history.json"
@@ -100,7 +99,10 @@ def update(root: Path = ROOT) -> dict:
         records = []
     indexed = {}
     for row in records:
-        if isinstance(row, dict) and row.get("engine") and row.get("market") and row.get("match_id"):
+        # Migration contrôlée : conserver intégralement V1 et V2, exclure les
+        # archives des variantes V2.1/V2.2/V2.3 de la nouvelle archive commune.
+        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2"}
+                and row.get("market") in SOURCES and row.get("match_id")):
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
     # Flag legacy O15 V2.1 snapshots without changing their original forecast.

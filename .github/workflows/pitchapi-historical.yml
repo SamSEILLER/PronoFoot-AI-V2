@@ -24,7 +24,6 @@ on:
       - "src/pronofoot/btts_v2_3.py"
       - "src/pronofoot/team_diagnostics.py"
       - "src/pronofoot/over_under_model_v2.py"
-      - "src/pronofoot/prediction_history_v2_poisson.py"
       - "src/pronofoot/prediction_engine_results.py"
       - "config/o15-v1.json"
       - "config/o25-v1.json"
@@ -61,7 +60,6 @@ on:
       - "tests/test_over_under_model_v2.py"
       - "tests/test_prediction_engine_results.py"
       - "tests/test_prediction_history.py"
-      - "tests/test_prediction_history_v2_poisson.py"
       - "tests/test_specialized_engine_history.py"
   schedule:
     # Une seule exécution quotidienne : 01:00 UTC (02:00 Paris en hiver, 03:00 en été).
@@ -209,8 +207,6 @@ jobs:
       - name: Calculer les marchés V2 Poisson Over 1.5, Over 2.5 et BTTS
         run: python -m pronofoot.over_under_model_v2
 
-      - name: Maintenir l'archive permanente V2 Poisson (snapshots et évaluations)
-        run: python -m pronofoot.prediction_history_v2_poisson
       - name: Calculer les diagnostics équipes dans leur module indépendant
         run: python -m pronofoot.team_diagnostics
 
@@ -237,7 +233,7 @@ jobs:
           python -m json.tool data/processed/prediction-history.json > /dev/null
           python -m json.tool data/processed/goal-predictions.json > /dev/null
           python -m json.tool data/processed/over-under-v2-predictions.json > /dev/null
-          python -m json.tool data/processed/prediction-history-v2-poisson.json > /dev/null
+          python -m json.tool data/processed/specialized-engine-history.json > /dev/null
           python -m json.tool data/processed/team-diagnostics.json > /dev/null
           python -m json.tool data/processed/prediction-engine-results.json > /dev/null
           python -m json.tool data/processed/o15-v1-predictions.json > /dev/null
@@ -254,31 +250,24 @@ jobs:
               raise SystemExit("Fichier de diagnostics indépendant invalide.")
           if any(len(item.get("teams", [])) != 2 for item in diagnostics_by_match.values()):
               raise SystemExit("Fichier de diagnostics indépendant : nombre d'équipes invalide.")
-          archive = json.loads(Path("data/processed/prediction-history-v2-poisson.json").read_text(encoding="utf-8"))
+          archive = json.loads(Path("data/processed/specialized-engine-history.json").read_text(encoding="utf-8"))
           records = archive.get("records", [])
-          source = json.loads(Path("data/processed/over-under-v2-predictions.json").read_text(encoding="utf-8"))
-          predictions = source.get("matches", {})
-          future_match_ids = {
-              str(mid) for mid, item in predictions.items()
-              if isinstance(item, dict) and isinstance(item.get("kickoff_utc"), str)
-              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now
-          }
-          j_minus_one_ids = {
-              str(mid) for mid, item in predictions.items()
-              if isinstance(item, dict) and item.get("status") == "available"
-              and isinstance(item.get("kickoff_utc"), str)
-              and (datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")).date() - now.date()).days == 1
-          }
-          archive_ids = {str(r.get("match_id")) for r in records}
-          if len(records) != len(archive_ids):
-              raise SystemExit("Archive V2: match_id dupliqués.")
-          if j_minus_one_ids - archive_ids:
-              raise SystemExit(f"Archive V2 J-1 incomplète: {len(j_minus_one_ids-archive_ids)} snapshots futurs disponibles manquants.")
-          if any(r.get("evaluation_status") not in {"pending", "evaluated"} for r in records):
-              raise SystemExit("Archive V2: statut d'évaluation invalide.")
-          pending = sum(r.get("evaluation_status") == "pending" for r in records)
-          evaluated = sum(r.get("evaluation_status") == "evaluated" for r in records)
-          print(f"Archive V2 permanente validée: {len(records)} snapshots, {evaluated} évalués, {pending} pending; aucun snapshot rétroactif créé.")
+          market_files = {"o15": "o15-v2-predictions.json", "o25": "o25-v2-predictions.json", "btts": "btts-v2-predictions.json"}
+          archived_keys = {(str(r.get("market")), str(r.get("match_id"))) for r in records if r.get("engine") == "v2"}
+          if len(archived_keys) != sum(1 for r in records if r.get("engine") == "v2"):
+              raise SystemExit("Archive spécialisée V2: doublons marché/match_id.")
+          expected = set()
+          for market, filename in market_files.items():
+              source = json.loads(Path("data/processed/" + filename).read_text(encoding="utf-8"))
+              for mid, item in source.get("matches", {}).items():
+                  if not isinstance(item, dict) or item.get("status") != "available" or not isinstance(item.get("kickoff_utc"), str):
+                      continue
+                  kickoff = datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00"))
+                  if (kickoff.date() - now.date()).days == 1:
+                      expected.add((market, str(mid)))
+          if expected - archived_keys:
+              raise SystemExit(f"Archive spécialisée V2 J-1 incomplète: {len(expected-archived_keys)} snapshots manquants.")
+          print(f"Archive spécialisée V2 validée: {len(archived_keys)} snapshots V2; couverture J-1 vérifiée sur les trois marchés.")
           unified = json.loads(Path("data/processed/prediction-engine-results.json").read_text(encoding="utf-8"))
           matches = unified.get("matches", [])
           ids = [str(item.get("match_id")) for item in matches]
@@ -338,7 +327,6 @@ jobs:
           [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
           [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
-          [ ! -e data/processed/prediction-history-v2-poisson.json ] || git add -A -- data/processed/prediction-history-v2-poisson.json
           [ ! -e data/processed/backtest/backtest-report.json ] || git add -A -- data/processed/backtest/backtest-report.json
           [ ! -e data/processed/backtest/backtest-matches.json ] || git add -A -- data/processed/backtest/backtest-matches.json
           [ ! -e data/processed/backtest/backtest-predictions-by-market.json ] || git add -A -- data/processed/backtest/backtest-predictions-by-market.json
