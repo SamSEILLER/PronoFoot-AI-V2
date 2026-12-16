@@ -245,6 +245,50 @@ jobs:
           fi
           python -m pronofoot.specialized_engine_history
           test -s data/processed/specialized-engine-history.json
+          python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path("data/processed")
+          now = datetime.now(timezone.utc)
+          archive = json.loads((root / "specialized-engine-history.json").read_text(encoding="utf-8"))
+          index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
+          archived = {
+              (row.get("market"), str(row.get("match_id"))): row
+              for row in archive.get("records", [])
+              if row.get("engine") == "v2"
+          }
+          indexed = {str(row.get("match_id")): row for row in index.get("matches", [])}
+          sources = {
+              "o15": ("o15-v2-predictions.json", "over_1_5"),
+              "o25": ("o25-v2-predictions.json", "over_2_5"),
+              "btts": ("btts-v2-predictions.json", "btts"),
+          }
+          forecast_map = {"OUI": "yes", "NON": "no", "NEUTRE": "neutral"}
+          checked = 0
+          for market, (filename, index_market) in sources.items():
+              payload = json.loads((root / filename).read_text(encoding="utf-8"))
+              for match_id, source in (payload.get("matches") or {}).items():
+                  if source.get("status") != "available":
+                      continue
+                  kickoff = datetime.fromisoformat(source["kickoff_utc"].replace("Z", "+00:00")).astimezone(timezone.utc)
+                  if kickoff <= now:
+                      continue
+                  key = (market, str(match_id))
+                  row = archived.get(key)
+                  if row is None:
+                      raise SystemExit(f"Archive V2 manquante : {market}/{match_id}.")
+                  if (row.get("probability_yes") != source.get("probability_yes")
+                          or row.get("forecast") != forecast_map.get(source.get("selection"))):
+                      raise SystemExit(f"Archive V2 différente de la source : {market}/{match_id}.")
+                  engine = indexed.get(str(match_id), {}).get("engines", {}).get("v2", {})
+                  indexed_market = (engine.get("prediction") or {}).get(index_market) or {}
+                  if indexed_market.get("probability_yes") != source.get("probability_yes"):
+                      raise SystemExit(f"Index différent de la source : {market}/{match_id}.")
+                  checked += 1
+          print(f"Concordance History / Index / sources V2 validée : {checked} marchés futurs.")
+          PY
           cp data/processed/specialized-engine-history.json public-site/data/specialized-engine-history.json
           test -s data/processed/over-under-v2-predictions.json
           test -s data/processed/odds_latest.json
