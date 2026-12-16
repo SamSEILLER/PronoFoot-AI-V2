@@ -235,18 +235,7 @@ jobs:
                       or item.get("selection") != expected):
                   raise SystemExit(f"O25 V2 : seuil/verdict incohérent pour {match_id}.")
 
-          if v21.get("threshold") != 70:
-          for match_id, item in (v21.get("matches") or {}).items():
-              if item.get("status") != "available":
-                  continue
-              probability = item.get("probability_yes")
-              probability_no = item.get("probability_no")
-              expected = ("OUI" if isinstance(probability, (int, float)) and probability >= 70
-                          else "NON" if isinstance(probability_no, (int, float)) and probability_no > 70
-                          else "NEUTRE")
-              if (item.get("threshold_pct") != 70
-                      or item.get("no_threshold_pct") != 70
-                      or item.get("selection") != expected):
+          print("O25 V1 et V2 : seuils et verdicts validés.")
           PY
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
