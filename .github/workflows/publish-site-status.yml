@@ -296,6 +296,7 @@ jobs:
           import json
           from datetime import datetime, timezone
           from pathlib import Path
+          now = datetime.now(timezone.utc)
           archive=json.loads(Path("data/processed/specialized-engine-history.json").read_text(encoding="utf-8"))
           predictions_by_market={"o15":"o15-v2-predictions.json","o25":"o25-v2-predictions.json","btts":"btts-v2-predictions.json"}
           records=archive.get("records",[])
