@@ -154,32 +154,38 @@ def update(root: Path = ROOT) -> dict:
                 forecast, probability, state = verdict(engine, item)
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
-                    # Preserve the exact rest/fatigue snapshot for the V2 base engine.
-                    # Existing rows may be enriched only from a source generated before kickoff.
                     existing = indexed[key]
-                    if (engine == "v2" and isinstance(item.get("rest_adjustment"), dict)
-                            and not isinstance(existing.get("rest_adjustment"), dict)):
-                        for field in ("probability_yes_before_rest_adjustment", "rest_adjustment"):
+                    # Pour un match encore à jouer, la source V2 courante fait foi :
+                    # remplacer un ancien snapshot pré-match afin que History et Index
+                    # affichent exactement la même probabilité. Les matchs commencés
+                    # ou terminés restent immuables.
+                    if engine == "v2" and kickoff > now:
+                        existing.update({
+                            "competition": item.get("competition_slug"),
+                            "season": item.get("season"),
+                            "kickoff_utc": item.get("kickoff_utc"),
+                            "home_team": item.get("home_team"),
+                            "away_team": item.get("away_team"),
+                            "snapshot_at_utc": snapshot.isoformat().replace("+00:00", "Z"),
+                            "forecast": forecast,
+                            "probability_yes": probability,
+                            "snapshot_status": state,
+                            "selection_threshold_pct": item.get("threshold_pct", item.get("selection_threshold_pct")),
+                            "selection_status": forecast,
+                        })
+                        for field in (
+                            "probability_yes_before_rest_adjustment", "rest_adjustment",
+                            "no_threshold_pct", "no_rule", "selection_rule",
+                            "expected_goals", "history_cutoff_exclusive_utc",
+                            "calibration_status",
+                        ):
                             if field in item:
                                 existing[field] = item[field]
-                        existing["rest_adjustment_snapshot_backfilled_pre_kickoff"] = True
-                        existing["rest_adjustment_snapshot_at_utc"] = snapshot.isoformat().replace("+00:00", "Z")
-                    # Backfill V2 historical-frequency snapshots only from a
-                    # source JSON generated before kickoff; never rewrite the
-                    # original forecast or verdict.
-                    existing = indexed[key]
-                    if (engine.startswith("v2") and not isinstance(existing.get("historical_frequencies"), dict)
-                            and isinstance(item.get("historical_frequencies"), dict)):
-                        for field in ("historical_frequencies", "no_threshold_pct", "no_rule",
-                                      "selection_rule", "frequency_gate_status"):
-                            if field in item:
-                                existing[field] = item[field]
-                        existing["frequency_snapshot_backfilled_pre_kickoff"] = True
+                        existing["snapshot_refreshed_pre_kickoff"] = True
                     # Backfill V1 details on legacy rows only when the current
                     # source file itself was generated before kickoff. The
                     # original snapshot timestamp/verdict remain untouched.
                     if engine == "v1":
-                        existing = indexed[key]
                         frequency = item.get("historical_frequency")
                         if (not isinstance(existing.get("historical_frequency"), dict)
                                 and isinstance(frequency, dict)):
@@ -322,7 +328,10 @@ def update(root: Path = ROOT) -> dict:
                 and isinstance(probability, (int, float))
                 and not isinstance(probability, bool)):
             row["selection_threshold_pct"] = 65
-            row["forecast"] = "yes" if probability >= 65 else "no"
+            # Reproduire exactement la règle O15 V2 source :
+            # OUI >= 65 %, NON si P(NON) > 60 % (donc P(OUI) < 40 %),
+            # NEUTRE dans la zone intermédiaire.
+            row["forecast"] = "yes" if probability >= 65 else "no" if probability < 40 else "neutral"
             row["selection_status"] = row["forecast"]
         if row.get("forecast") != previous_forecast or row.get("selection_threshold_pct") != previous_threshold:
             reclassified_o15 += 1

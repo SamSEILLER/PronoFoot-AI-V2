@@ -211,18 +211,31 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
                 record["engines"]["v1"] = {"prediction": _enrich_v1(markets), "calculation_status": "available" if all(item["status"] != "unavailable" for item in markets.values()) else "partial", "source": "same_competition_season_last_10_finished_matches"}
             else:
                 record["engines"]["v1"] = {"prediction": None, "calculation_status": "unavailable", "reason": "missing_team_ids_or_season"}
-        if "v2" not in record["engines"]:
-            prediction = {}
-            for market, item in market_items.items():
-                if not isinstance(item, dict) or item.get("status") != "available": continue
-                yes = item.get("probability_yes")
-                no = item.get("probability_no")
-                if no is None and isinstance(yes, (int, float)): no = round(100.0 - float(yes), 2)
-                choice = item.get("selection")
-                decision = "OUI" if str(choice).lower() in {"oui", "yes"} else "NON" if str(choice).lower() in {"non", "no"} else "NEUTRE" if str(choice).lower() in {"neutre", "neutral"} else None
-                prediction[market] = {"probability_yes": yes, "probability_no": no, "prediction": decision, "threshold": item.get("threshold_pct")}
-            status = _prediction_status(prediction, "v2")
-            record["engines"]["v2"] = {"prediction": prediction or None, "calculation_status": status, "model": "shared_base_lambdas_v1", "thresholds": {market: item.get("threshold_pct") for market, item in market_items.items() if isinstance(item, dict)}, "calibration_status": "not_calibrated"}
+        # Les fichiers spécialisés courants font foi pour tout match futur.
+        # Ne jamais conserver une probabilité V2 historique périmée dans le flux Index.
+        prediction = {}
+        for market, item in market_items.items():
+            if not isinstance(item, dict) or item.get("status") != "available":
+                continue
+            yes = item.get("probability_yes")
+            no = item.get("probability_no")
+            if no is None and isinstance(yes, (int, float)):
+                no = round(100.0 - float(yes), 2)
+            choice = item.get("selection")
+            decision = "OUI" if str(choice).lower() in {"oui", "yes"} else "NON" if str(choice).lower() in {"non", "no"} else "NEUTRE" if str(choice).lower() in {"neutre", "neutral"} else None
+            prediction[market] = {"probability_yes": yes, "probability_no": no, "prediction": decision, "threshold": item.get("threshold_pct")}
+        status = _prediction_status(prediction, "v2")
+        record["engines"]["v2"] = {
+            "prediction": prediction or None,
+            "calculation_status": status,
+            "model": "shared_base_lambdas_v1",
+            "thresholds": {market: item.get("threshold_pct") for market, item in market_items.items() if isinstance(item, dict)},
+            "calibration_status": "not_calibrated",
+            "snapshot_at_utc": max(
+                (str(v2_payloads[m].get("generated_at_utc") or "") for m in v2_payloads if isinstance(v2_payloads[m], dict)),
+                default=None,
+            ),
+        }
         created_future += 1
 
     for record in records.values():
