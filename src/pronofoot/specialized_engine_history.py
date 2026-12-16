@@ -328,7 +328,10 @@ def update(root: Path = ROOT) -> dict:
                 and isinstance(probability, (int, float))
                 and not isinstance(probability, bool)):
             row["selection_threshold_pct"] = 65
-            row["forecast"] = "yes" if probability >= 65 else "no"
+            # Reproduire exactement la règle O15 V2 source :
+            # OUI >= 65 %, NON si P(NON) > 60 % (donc P(OUI) < 40 %),
+            # NEUTRE dans la zone intermédiaire.
+            row["forecast"] = "yes" if probability >= 65 else "no" if probability < 40 else "neutral"
             row["selection_status"] = row["forecast"]
         if row.get("forecast") != previous_forecast or row.get("selection_threshold_pct") != previous_threshold:
             reclassified_o15 += 1
