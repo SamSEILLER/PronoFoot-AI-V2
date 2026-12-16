@@ -39,7 +39,8 @@ jobs:
             python -m json.tool "$file" >/dev/null
           done
 
-      - name: Tester les moteurs O1.5
+      - name: Tester les moteurs V1/V2
+        run: python -m pytest -q tests/test_over_1_5_v1.py tests/test_over_1_5_v2.py
 
       - name: Recalculer les diagnostics d'équipes partagés
         run: |
