@@ -432,7 +432,8 @@ jobs:
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/specialized-engine-history.json
+          # specialized-engine-history.json est publié par le workflow propriétaire des archives.
+          # Ne pas le republier ici : il peut évoluer entre le checkout et le push.
           git add data/backtest/archive-quality-audit.json data/backtest/backtest-report.json data/backtest/backtest-matches.json data/backtest/backtest-predictions-by-market.json data/backtest/backtest-version-history.json
           [ ! -f data/compositions.json ] || git add data/compositions.json
           [ ! -f data/player-availability.json ] || git add data/player-availability.json
