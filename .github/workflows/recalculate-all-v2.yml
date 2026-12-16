@@ -163,6 +163,7 @@ jobs:
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C interface add data/o15-v1-predictions.json data/o15-v2-predictions.json data/o25-v1-predictions.json data/o25-v2-predictions.json data/btts-v1-predictions.json data/btts-v2-predictions.json data/prediction-engine-results.json data/prediction-history.json data/specialized-engine-history.json data/team-diagnostics.json
           if git -C interface diff --cached --quiet; then
             echo "Les résultats de l'interface sont déjà à jour."
           else
