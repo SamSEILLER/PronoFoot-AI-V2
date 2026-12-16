@@ -1,11 +1,13 @@
 name: Reconstruction PitchAPI - saison en cours
 
 on:
+  # Maintenance exceptionnelle uniquement : aucune exécution planifiée ni sur push.
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Même groupe que la synchronisation quotidienne : aucune reconstruction simultanée.
 concurrency:
   group: pronofoot-data-main-writes
   queue: max
@@ -19,6 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          token: ${{ github.token }}
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -71,7 +74,7 @@ jobs:
           PY
           git diff --check
 
-      - name: Préparer le commit de reconstruction
+      - name: Préparer les données reconstruites
         id: prepare
         run: |
           git config user.name "github-actions[bot]"
@@ -81,46 +84,42 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Aucune donnée modifiée."
           else
-            git commit -m "data: rebuild PitchAPI current season history"
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Créer ou actualiser la branche de publication
+      - name: Publier directement sur main
         if: steps.prepare.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          branch="data/rebuild-current-season"
-          sha="${{ steps.prepare.outputs.sha }}"
-          git push --force-with-lease origin "HEAD:refs/heads/$branch" || git push origin "HEAD:refs/heads/$branch"
-          echo "Branche publiée : $branch"
+          git commit -m "data: rebuild PitchAPI current season history"
+          # Rebaser sur le main le plus récent puis pousser en fast-forward.
+          # La concurrence du workflow quotidien est sérialisée par le même groupe.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Reconstruction publiée directement sur main."
+              exit 0
+            fi
+            echo "Push concurrent détecté (tentative $attempt/5)."
+            sleep $((attempt * 2))
+          done
+          echo "::error::Impossible de publier la reconstruction sur main après 5 tentatives."
+          exit 1
 
-      - name: Créer la Pull Request via l’API GitHub
-        if: steps.prepare.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
+      - name: Résumé
+        if: always()
         run: |
-          set -euo pipefail
-          title="data: reconstruction PitchAPI de la saison en cours"
-          body=$(cat <<'EOF'
-          Cette Pull Request contient la reconstruction PitchAPI limitée aux saisons actives.
-
-          Contrôles effectués par le workflow :
-          - Tests du reconstructeur et du collecteur
-          - Validation des JSON générés
-          - Vérification des identifiants de matchs sans doublons
-          - Vérification des statistiques recalculées pour chaque compétition
-
-          Fusionner uniquement après vérification des contrôles GitHub.
-          EOF
-          )
-          existing=$(gh pr list --repo "$REPOSITORY" --base main --head data/rebuild-current-season --state open --json number --jq '.[0].number // empty')
-          if [ -n "$existing" ]; then
-            gh pr edit "$existing" --repo "$REPOSITORY" --title "$title" --body "$body"
-            echo "Pull Request actualisée : $existing"
-          else
-            gh pr create --repo "$REPOSITORY" --base main --head data/rebuild-current-season --title "$title" --body "$body"
+          if [ -s data/processed/current-season-rebuild-report.json ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/processed/current-season-rebuild-report.json").read_text(encoding="utf-8"))
+          print("## Reconstruction PitchAPI", flush=True)
+          print(f"- Statut : {report.get('status')}", flush=True)
+          print(f"- Compétitions : {report.get('competitions_total')}", flush=True)
+          print(f"- Matchs reconstruits : {report.get('matches_downloaded')}", flush=True)
+          PY
           fi
