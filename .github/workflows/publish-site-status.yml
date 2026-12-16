@@ -279,8 +279,12 @@ jobs:
 
           for market, (filename, expected_market) in v2_markets.items():
               payload = json.loads((root / filename).read_text(encoding="utf-8"))
-              if not isinstance(payload, dict) or payload.get("market") != expected_market:
-                  raise SystemExit(f"{market.upper()} V2 : enveloppe ou marché invalide.")
+              if not isinstance(payload, dict):
+                  raise SystemExit(f"{market.upper()} V2 : enveloppe invalide.")
+              # O15 V2 conserve son schéma historique sans champ top-level "market".
+              # Le marché reste contrôlé au niveau des enregistrements disponibles.
+              if market != "o15" and payload.get("market") != expected_market:
+                  raise SystemExit(f"{market.upper()} V2 : marché d'enveloppe invalide.")
               selection = payload.get("selection")
               if not isinstance(selection, dict):
                   raise SystemExit(f"{market.upper()} V2 : configuration de sélection absente.")
