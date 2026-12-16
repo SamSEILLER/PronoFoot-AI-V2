@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-15T20:02:52.349531Z",
+      "generated_at_utc": "2026-12-16T07:38:57.108273Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si la moyenne atteint 75 %, NON si elle est strictement inférieure à 50 %, sinon NEUTRE ; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -61,62 +61,12 @@
     "v2": {
       "engine": "v2",
       "path": "/home/runner/work/PronoFoot-AI-V2/PronoFoot-AI-V2/data/processed/prediction-history-v2-poisson.json",
-      "exists": true,
-      "readable": true,
-      "schema_version": 4,
-      "generated_at_utc": "2026-12-15T20:02:52.573968Z",
-      "engine_metadata": {
-        "engine": "V2",
-        "model": "independent_poisson_total_goals_btts_v1",
-        "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
-        "threshold": 70,
-        "thresholds": {
-          "over_1_5": 65,
-          "over_2_5": 70,
-          "btts": 70
-        },
-        "calibration_status": "not_calibrated"
-      },
-      "records": 156,
-      "unique_match_ids": 156,
-      "missing_match_ids": 0,
-      "duplicate_match_ids": [],
-      "duplicate_record_count": 0,
-      "counters": {
-        "non_historical_or_future_record": 2,
-        "missing_or_invalid_final_score": 2,
-        "evaluation_status_pending": 2,
-        "valid_final_score": 154,
-        "evaluation_status_finished": 154
-      },
-      "historical_records": 154,
-      "eligible_match_records": 154,
-      "markets": {
-        "over_1_5": {
-          "present": 156,
-          "valid_probability": 156,
-          "verdict_available": 136
-        },
-        "over_2_5": {
-          "present": 156,
-          "valid_probability": 156,
-          "verdict_available": 28
-        },
-        "btts": {
-          "present": 156,
-          "valid_probability": 156,
-          "verdict_available": 19
-        }
-      },
-      "snapshot_lag_hours": {
-        "count": 156,
-        "mean": 34.41,
-        "min": 15.49,
-        "max": 42.51
-      },
-      "source_provenance": {}
+      "exists": false,
+      "readable": false,
+      "error": "missing_or_invalid_json",
+      "records": 0
     }
   },
-  "generated_at_utc": "2026-12-15T20:02:53.841736+00:00",
+  "generated_at_utc": "2026-12-16T07:38:58.677533+00:00",
   "read_only": true
 }
