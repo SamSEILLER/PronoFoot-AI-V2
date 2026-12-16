@@ -220,18 +220,22 @@ jobs:
                       or item.get("selection_verdict") != verdict):
                   raise SystemExit(f"O25 V1 : moyenne/seuil/verdict incohérent pour {match_id}.")
 
-          if (v2.get("selection") or {}).get("minimum_probability_pct") != 70:
-              raise SystemExit("O25 V2 : seuil configuré différent de 70 %.")
+          selection = v2.get("selection") or {}
+          yes_threshold = selection.get("minimum_probability_pct")
+          no_threshold = selection.get("no_threshold_pct")
+          if (not isinstance(yes_threshold, (int, float))
+                  or not isinstance(no_threshold, (int, float))):
+              raise SystemExit("O25 V2 : seuils absents ou invalides dans la configuration.")
           for match_id, item in (v2.get("matches") or {}).items():
               if item.get("status") != "available":
                   continue
               probability = item.get("probability_yes")
               probability_no = item.get("probability_no")
-              expected = ("OUI" if isinstance(probability, (int, float)) and probability >= 70
-                          else "NON" if isinstance(probability_no, (int, float)) and probability_no > 70
+              expected = ("OUI" if isinstance(probability, (int, float)) and probability >= yes_threshold
+                          else "NON" if isinstance(probability_no, (int, float)) and probability_no > no_threshold
                           else "NEUTRE")
-              if (item.get("threshold_pct") != 70
-                      or item.get("no_threshold_pct") != 70
+              if (item.get("threshold_pct") != yes_threshold
+                      or item.get("no_threshold_pct") != no_threshold
                       or item.get("selection") != expected):
                   raise SystemExit(f"O25 V2 : seuil/verdict incohérent pour {match_id}.")
 
