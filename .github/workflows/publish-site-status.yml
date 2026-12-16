@@ -14,7 +14,6 @@ on:
     workflows:
       - Synchronisation quotidienne PitchAPI et archives historiques
       - Collecte météo Open-Meteo - J-7, J-2 et J-1
-      - Backtest historique sans API
     types:
       - completed
     branches:
@@ -317,13 +316,6 @@ jobs:
           print(f"Archive spécialisée V2 publication validée: {len(v2_records)} snapshots; couverture J-1 vérifiée sur O1.5, O2.5 et BTTS.")
           PY
 
-      - name: Générer le rapport de backtest comparatif sans API
-        run: |
-          python -m pytest -q tests/test_backtest_lab.py
-          python -m pronofoot.backtest_lab
-          test -s data/processed/backtest/backtest-report.json
-          test -s data/processed/backtest/backtest-matches.json
-          test -s data/processed/backtest/backtest-predictions-by-market.json
 
       - name: Publier les données sur le site
         run: |
@@ -365,57 +357,6 @@ jobs:
           cp data/processed/over-under-v2-predictions.json public-site/data/over-under-v2-predictions.json
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
           cp data/processed/prediction-engine-results.json public-site/data/prediction-engine-results.json
-          mkdir -p public-site/data/backtest
-          cp data/processed/backtest/archive-quality-audit.json public-site/data/backtest/archive-quality-audit.json
-          cp data/processed/backtest/backtest-report.json public-site/data/backtest/backtest-report.json
-          cp data/processed/backtest/backtest-matches.json public-site/data/backtest/backtest-matches.json
-          cp data/processed/backtest/backtest-predictions-by-market.json public-site/data/backtest/backtest-predictions-by-market.json
-          # Conserver un historique des changements réels d'archives/modèles/évaluations.
-          # Un nouvel instantané n'est ajouté que si les métriques, métadonnées ou le commit moteur changent.
-          python - <<'PY'
-          import hashlib
-          import json
-          import subprocess
-          from pathlib import Path
-
-          report = json.loads(Path("public-site/data/backtest/backtest-report.json").read_text(encoding="utf-8"))
-          history_path = Path("public-site/data/backtest/backtest-version-history.json")
-          history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {
-              "schema_version": 1, "description": "Historique des versions du code moteur et des instantanés d'archives évaluées.", "entries": []
-          }
-          engine_commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-          versions = report.get("engine_versions", {})
-          signature_payload = {
-              "engine_repository_commit": engine_commit,
-              "engines": {
-                  key: {
-                      "archive_schema_version": value.get("archive_schema_version"),
-                      "engine_metadata": value.get("engine_metadata", {}),
-                  }
-                  for key, value in versions.items()
-              },
-              "metrics_by_engine_market": report.get("metrics_by_engine_market", {}),
-              "matched_metrics_by_market": report.get("matched_metrics_by_market", {}),
-          }
-          signature = hashlib.sha256(json.dumps(signature_payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-          entries = history.get("entries", [])
-          if not entries or entries[-1].get("signature") != signature:
-              entries.append({
-                  "signature": signature,
-                  "recorded_at_utc": report.get("generated_at_utc"),
-                  "engine_repository_commit": engine_commit,
-                  "engine_versions": versions,
-                  "common_match_count_all_engines": report.get("common_match_count_all_engines", 0),
-                  "metrics_by_engine_market": report.get("metrics_by_engine_market", {}),
-                  "matched_metrics_by_market": report.get("matched_metrics_by_market", {}),
-              })
-              history["entries"] = entries[-100:]
-              history["updated_at_utc"] = report.get("generated_at_utc")
-              history_path.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-              print("Nouvel instantané de version enregistré :", engine_commit)
-          else:
-              print("Aucun changement de version ou de métriques : historique conservé.")
-          PY
           cp data/processed/odds_latest.json public-site/data/odds_latest.json
           if [ -s data/processed/match-analytics-manifest.json ]; then
             cp data/processed/match-analytics-manifest.json public-site/data/match-analytics-manifest.json
@@ -434,7 +375,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # specialized-engine-history.json est publié par le workflow propriétaire des archives.
           # Ne pas le republier ici : il peut évoluer entre le checkout et le push.
-          git add data/backtest/archive-quality-audit.json data/backtest/backtest-report.json data/backtest/backtest-matches.json data/backtest/backtest-predictions-by-market.json data/backtest/backtest-version-history.json
           [ ! -f data/compositions.json ] || git add data/compositions.json
           [ ! -f data/player-availability.json ] || git add data/player-availability.json
           if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
