@@ -303,7 +303,9 @@ jobs:
                       else "NON" if probability_no > no_threshold
                       else "NEUTRE"
                   )
-                  if (item.get("threshold_pct") != yes_threshold
+                  if (item.get("market") != expected_market
+                          or item.get("threshold_pct") != yes_threshold
+                          or item.get("no_threshold_pct") != no_threshold
                           or item.get("selection") != expected_selection):
                       raise SystemExit(f"{label} : seuil ou sélection incohérent avec les probabilités.")
 
