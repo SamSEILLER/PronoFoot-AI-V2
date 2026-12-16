@@ -68,6 +68,27 @@ def test_combined_penalty_is_capped_at_minus_twelve_percent():
     assert result["probability_yes"] == 70.4
 
 
+def test_adjusted_probability_pair_sums_to_exactly_one_hundred_after_rounding():
+    kickoff = datetime(2026, 12, 15, 20, tzinfo=UTC)
+    history = [
+        _match("home-id", kickoff - timedelta(hours=200)),
+        _match("away-id", kickoff - timedelta(hours=200)),
+    ]
+    fixture = {
+        "kickoff_utc": kickoff.isoformat().replace("+00:00", "Z"),
+        "home_team_id": "home-id",
+        "away_team_id": "away-id",
+    }
+    result = apply_rest_adjustment(
+        {"status": "available", "probability_yes": 6.3, "probability_no": 93.7,
+         "threshold_pct": 65.0, "selection": "NON"},
+        history, fixture,
+    )
+    assert result["probability_yes"] == 6.62
+    assert result["probability_no"] == 93.38
+    assert round(result["probability_yes"] + result["probability_no"], 2) == 100.0
+
+
 def test_missing_rest_data_is_reported_not_invented():
     fixture = {"kickoff_utc": "2026-12-15T20:00:00Z", "home_team": "Home", "away_team": "Away"}
     result = apply_rest_adjustment(
