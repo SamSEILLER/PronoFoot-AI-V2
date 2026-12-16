@@ -208,6 +208,8 @@ jobs:
               "o25": ("o25-v1-predictions.json", "over_2_5"),
               "btts": ("btts-v1-predictions.json", "team_to_score"),
           }
+          # O15 V1 conserve son enveloppe historique sans champ top-level "market".
+          v1_envelope_markets = {"o25": "over_2_5", "btts": "team_to_score"}
           v2_markets = {
               "o15": ("o15-v2-predictions.json", "over_1_5"),
               "o25": ("o25-v2-predictions.json", "over_2_5"),
@@ -216,7 +218,8 @@ jobs:
 
           for market, (filename, expected_market) in v1_markets.items():
               payload = json.loads((root / filename).read_text(encoding="utf-8"))
-              if not isinstance(payload, dict) or payload.get("market") != expected_market:
+              if not isinstance(payload, dict) or (
+                      market in v1_envelope_markets and payload.get("market") != v1_envelope_markets[market]):
                   raise SystemExit(f"{market.upper()} V1 : enveloppe ou marché invalide.")
               params = payload.get("selection_parameters")
               if (not isinstance(params, dict)
