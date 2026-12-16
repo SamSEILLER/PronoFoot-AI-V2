@@ -69,6 +69,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/o15-v1-predictions.json data/processed/o15-v2-predictions.json data/processed/prediction-engine-results.json data/processed/prediction-history.json data/processed/team-diagnostics.json
           if git diff --cached --quiet; then
             echo "Les résultats O1.5 sont déjà à jour."
           else
