@@ -288,3 +288,80 @@ def test_verdict_preserves_neutral_as_distinct_from_unavailable():
     assert forecast == "neutral"
     assert probability == 52.0
     assert state == "available"
+
+
+
+def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    archive_path = processed / "specialized-engine-history.json"
+    _write(archive_path, {
+        "records": [{
+            "market": "o15", "engine": "v2", "match_id": "upcoming",
+            "competition": "league", "season": "2026/2027",
+            "kickoff_utc": "2026-12-20T12:00:00Z",
+            "snapshot_at_utc": "2026-12-10T12:00:00Z",
+            "home_team": "Home", "away_team": "Away",
+            "forecast": "yes", "probability_yes": 74.91,
+            "snapshot_status": "available", "selection_threshold_pct": 65,
+        }]
+    })
+    _write(processed / "o15-v2-predictions.json", {
+        "generated_at_utc": "2026-12-16T05:00:00Z",
+        "matches": {
+            "upcoming": {
+                "match_id": "upcoming",
+                "competition_slug": "league",
+                "season": "2026/2027",
+                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "home_team": "Home",
+                "away_team": "Away",
+                "status": "available",
+                "selection": "OUI",
+                "probability_yes": 69.45,
+                "threshold_pct": 65,
+                "no_threshold_pct": 60,
+                "probability_yes_before_rest_adjustment": 66.14,
+                "rest_adjustment": {"applied_adjustment_pct": 5},
+            }
+        },
+    })
+
+    result = update(tmp_path)
+    row = next(r for r in result["records"] if r["match_id"] == "upcoming")
+    assert row["probability_yes"] == 69.45
+    assert row["forecast"] == "yes"
+    assert row["snapshot_at_utc"] == "2026-12-16T05:00:00Z"
+    assert row["probability_yes_before_rest_adjustment"] == 66.14
+    assert row["rest_adjustment"] == {"applied_adjustment_pct": 5}
+    assert row["snapshot_refreshed_pre_kickoff"] is True
+
+
+def test_update_does_not_refresh_v2_snapshot_after_kickoff(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    _write(processed / "specialized-engine-history.json", {
+        "records": [{
+            "market": "o15", "engine": "v2", "match_id": "already-played",
+            "kickoff_utc": "2026-12-15T12:00:00Z",
+            "snapshot_at_utc": "2026-12-14T12:00:00Z",
+            "forecast": "no", "probability_yes": 38.5,
+            "snapshot_status": "available",
+        }]
+    })
+    _write(processed / "o15-v2-predictions.json", {
+        "generated_at_utc": "2026-12-16T05:00:00Z",
+        "matches": {
+            "already-played": {
+                "match_id": "already-played",
+                "kickoff_utc": "2026-12-15T12:00:00Z",
+                "status": "available",
+                "selection": "OUI",
+                "probability_yes": 80.0,
+            }
+        },
+    })
+
+    result = update(tmp_path)
+    row = next(r for r in result["records"] if r["match_id"] == "already-played")
+    assert row["probability_yes"] == 38.5
+    assert row["forecast"] == "no"
+    assert row["snapshot_at_utc"] == "2026-12-14T12:00:00Z"
