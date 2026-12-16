@@ -248,3 +248,77 @@ def test_interface_base_venue_samples_are_searched_outside_the_80_match_league_w
     assert all(value >= 0 for value in result["team_rates"].values())
     assert result["method"] == "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average"
 
+
+
+def _verified_weather_payload(**hourly):
+    forecast = {
+        "time_utc": "2026-12-20T14:00:00+00:00",
+        "temperature_2m": 10.0,
+        "precipitation_probability": 80,
+        "precipitation": 0.0,
+        "wind_speed_10m": 10.0,
+        "wind_gusts_10m": 20.0,
+    }
+    forecast.update(hourly)
+    return {
+        "provider": "Open-Meteo",
+        "collection_stage": "J-1",
+        "retrieved_at_utc": "2026-12-19T08:00:00Z",
+        "stadium": {"status": "verified"},
+        "forecast_hour": forecast,
+    }
+
+
+def test_weather_adjustment_combines_factors_and_caps_penalty_at_two_percent():
+    from pronofoot.over_1_5_v2 import apply_weather_adjustment
+
+    result = {"status": "available", "probability_yes": 80.0, "probability_no": 20.0,
+              "threshold_pct": 65.0, "selection": "OUI"}
+    weather = _verified_weather_payload(
+        precipitation=6.0, precipitation_probability=90,
+        wind_speed_10m=42.0, wind_gusts_10m=70.0, temperature_2m=33.0,
+    )
+    adjusted = apply_weather_adjustment(
+        result, weather, {"kickoff_utc": "2026-12-20T14:00:00Z"}
+    )
+    assert adjusted["probability_yes_before_weather_adjustment"] == 80.0
+    assert adjusted["weather_adjustment"]["raw_total_adjustment_pct"] == -2.5
+    assert adjusted["weather_adjustment"]["applied_adjustment_pct"] == -2.0
+    assert adjusted["probability_yes"] == 78.4
+    assert adjusted["probability_no"] == 21.6
+    assert len([f for f in adjusted["weather_adjustment"]["factors"] if f["criterion"] == "wind"]) == 1
+
+
+def test_weather_adjustment_does_not_double_count_wind_or_penalize_uncertain_rain():
+    from pronofoot.over_1_5_v2 import apply_weather_adjustment
+
+    result = {"status": "available", "probability_yes": 70.0, "probability_no": 30.0,
+              "threshold_pct": 65.0, "selection": "OUI"}
+    weather = _verified_weather_payload(
+        precipitation=4.0, precipitation_probability=40,
+        wind_speed_10m=35.0, wind_gusts_10m=52.0, temperature_2m=10.0,
+    )
+    adjusted = apply_weather_adjustment(
+        result, weather, {"kickoff_utc": "2026-12-20T14:00:00Z"}
+    )
+    assert adjusted["weather_adjustment"]["applied_adjustment_pct"] == -0.5
+    assert [f["criterion"] for f in adjusted["weather_adjustment"]["factors"]] == ["wind"]
+    assert adjusted["probability_yes"] == 69.65
+
+
+def test_weather_adjustment_is_zero_when_forecast_or_stadium_location_is_unverified():
+    from pronofoot.over_1_5_v2 import apply_weather_adjustment
+
+    result = {"status": "available", "probability_yes": 70.0, "probability_no": 30.0,
+              "threshold_pct": 65.0, "selection": "OUI"}
+    weather = _verified_weather_payload(
+        precipitation=8.0, precipitation_probability=95,
+        wind_speed_10m=50.0, wind_gusts_10m=75.0, temperature_2m=35.0,
+    )
+    weather["stadium"]["status"] = "unverified"
+    adjusted = apply_weather_adjustment(
+        result, weather, {"kickoff_utc": "2026-12-20T14:00:00Z"}
+    )
+    assert adjusted["probability_yes"] == 70.0
+    assert adjusted["weather_adjustment"]["status"] == "unevaluated"
+    assert adjusted["weather_adjustment"]["applied_adjustment_pct"] == 0.0
