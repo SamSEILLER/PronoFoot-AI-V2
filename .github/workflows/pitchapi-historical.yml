@@ -9,17 +9,14 @@ on:
       - "src/pronofoot/specialized_engine_history.py"
       - "src/pronofoot/over_1_5_v1.py"
       - "src/pronofoot/over_1_5_v2.py"
-      - "src/pronofoot/over_1_5_v2_1.py"
       - "src/pronofoot/over_1_5_v2_2.py"
       - "src/pronofoot/over_1_5_v2_3.py"
       - "src/pronofoot/over_2_5_v1.py"
       - "src/pronofoot/over_2_5_v2.py"
-      - "src/pronofoot/over_2_5_v2_1.py"
       - "src/pronofoot/over_2_5_v2_2.py"
       - "src/pronofoot/over_2_5_v2_3.py"
       - "src/pronofoot/btts_v1.py"
       - "src/pronofoot/btts_v2.py"
-      - "src/pronofoot/btts_v2_1.py"
       - "src/pronofoot/btts_v2_2.py"
       - "src/pronofoot/btts_v2_3.py"
       - "src/pronofoot/team_diagnostics.py"
@@ -31,9 +28,6 @@ on:
       - "config/o15-v2.json"
       - "config/o25-v2.json"
       - "config/btts-v2.json"
-      - "config/o15-v2-1.json"
-      - "config/o25-v2-1.json"
-      - "config/btts-v2-1.json"
       - "config/o15-v2-2.json"
       - "config/o25-v2-2.json"
       - "config/btts-v2-2.json"
@@ -42,17 +36,14 @@ on:
       - "config/btts-v2-3.json"
       - "tests/test_over_1_5_v1.py"
       - "tests/test_over_1_5_v2.py"
-      - "tests/test_over_1_5_v2_1.py"
       - "tests/test_over_1_5_v2_2.py"
       - "tests/test_over_1_5_v2_3.py"
       - "tests/test_over_2_5_v1.py"
       - "tests/test_over_2_5_v2.py"
-      - "tests/test_over_2_5_v2_1.py"
       - "tests/test_over_2_5_v2_2.py"
       - "tests/test_over_2_5_v2_3.py"
       - "tests/test_btts_v1.py"
       - "tests/test_btts_v2.py"
-      - "tests/test_btts_v2_1.py"
       - "tests/test_btts_v2_2.py"
       - "tests/test_btts_v2_3.py"
       - "tests/test_team_diagnostics.py"
@@ -155,12 +146,6 @@ jobs:
 
       - name: Calculer les diagnostics partagés des équipes
         run: python -m pronofoot.team_diagnostics
-
-      - name: Calculer les moteurs O15, O25 et BTTS V2.1 avec repos et dynamique O15
-        run: |
-          python -m pronofoot.over_1_5_v2_1
-          python -m pronofoot.over_2_5_v2_1
-          python -m pronofoot.btts_v2_1
 
       - name: Calculer les variantes spécialisées V2.2 et météo
         run: |

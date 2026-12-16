@@ -442,6 +442,11 @@ jobs:
             echo "Les données publiques sont déjà à jour."
           else
             git commit -m "data: publish future matches for homepage"
+            # Des générateurs peuvent encore modifier des fichiers non publiés
+            # après la préparation du commit. Les isoler pour ne pas bloquer le rebase.
+            git stash push --include-untracked -m "publish-site-status pre-rebase generated state"
             git pull --rebase origin main
             git push origin HEAD:main
+            # Restaurer les fichiers générés locaux sans les inclure dans la publication.
+            git stash pop || true
           fi
