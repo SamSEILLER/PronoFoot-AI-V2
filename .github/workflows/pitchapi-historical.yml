@@ -24,7 +24,6 @@ on:
       - "src/pronofoot/btts_v2_3.py"
       - "src/pronofoot/team_diagnostics.py"
       - "src/pronofoot/over_under_model_v2.py"
-      - "src/pronofoot/prediction_history_v2_poisson.py"
       - "src/pronofoot/prediction_engine_results.py"
       - "config/o15-v1.json"
       - "config/o25-v1.json"
@@ -61,7 +60,6 @@ on:
       - "tests/test_over_under_model_v2.py"
       - "tests/test_prediction_engine_results.py"
       - "tests/test_prediction_history.py"
-      - "tests/test_prediction_history_v2_poisson.py"
       - "tests/test_specialized_engine_history.py"
   schedule:
     # Une seule exécution quotidienne : 01:00 UTC (02:00 Paris en hiver, 03:00 en été).
@@ -209,8 +207,6 @@ jobs:
       - name: Calculer les marchés V2 Poisson Over 1.5, Over 2.5 et BTTS
         run: python -m pronofoot.over_under_model_v2
 
-      - name: Maintenir l'archive permanente V2 Poisson (snapshots et évaluations)
-        run: python -m pronofoot.prediction_history_v2_poisson
       - name: Calculer les diagnostics équipes dans leur module indépendant
         run: python -m pronofoot.team_diagnostics
 
