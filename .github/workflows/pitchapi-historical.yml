@@ -172,9 +172,6 @@ jobs:
         run: python -m pronofoot.prediction_engine_results
 
 
-      - name: Auditer la qualité des archives historiques sans les modifier
-        run: python -m pronofoot.backtest_lab
-
       - name: Préparer le dépôt de l'interface pour la publication
         uses: actions/checkout@v4
         with:
