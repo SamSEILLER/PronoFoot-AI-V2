@@ -75,3 +75,21 @@ def test_under_three_matches_creates_warning_without_changing_formula():
     assert result["low_sample_warning"] is True
     assert result["sample_warning_threshold_matches"] == 3
     assert result["home"]["goals_scored_corrected_per_match"] == 1.0
+
+def test_zero_match_opponent_still_shows_low_sample_warning():
+    fixture = {
+        "match_id": "future",
+        "competition_slug": "test",
+        "season": "2026/2027",
+        "kickoff_utc": "2026-08-02T12:00:00Z",
+        "home_team_id": "A",
+        "away_team_id": "B",
+        "home_team": "A",
+        "away_team": "B",
+    }
+
+    result = calculate_opponent_strength([], fixture)
+
+    assert result["status"] == "unavailable"
+    assert result["low_sample_warning"] is True
+    assert len(result["warnings"]) == 2
