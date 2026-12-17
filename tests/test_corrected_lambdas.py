@@ -30,8 +30,8 @@ def test_corrected_lambdas_replace_only_team_rates_and_keep_competition_baseline
 
     assert result["status"] == "estimated"
     assert result["lambda_home"] == 1.44  # 1.8 * 1.6 / 2.0
-    assert result["lambda_away"] == 0.36  # 1.2 * 0.6 / 1.5
-    assert result["lambda_total"] == 1.8
+    assert result["lambda_away"] == 0.48  # 1.2 * 0.6 / 1.5
+    assert result["lambda_total"] == 1.92
     assert result["competition_baselines"] == base["competition_baselines"]
     assert result["samples"] == base["samples"]
 
