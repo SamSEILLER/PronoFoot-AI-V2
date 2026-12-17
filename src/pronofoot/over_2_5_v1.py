@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from pronofoot.over_1_5_v1 import _load_historical_matches, _parse_utc, _read_json
+from pronofoot.over_1_5_v1 import _load_future_fixtures, _load_historical_matches, _parse_utc, _read_json
 from pronofoot.status import ROOT
 
 DEFAULT_CONFIG = {
@@ -150,7 +150,7 @@ def build_o25_predictions(
         "model": "historical_same_competition_season_venue_frequency_v1",
         "market": "over_2_5",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
+        "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
         "selection_parameters": {
             "minimum_frequency_pct": threshold,
             "no_threshold_pct": no_threshold,
@@ -168,11 +168,12 @@ def build_o25_predictions(
 
 def write_o25_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     base = Path(root)
-    fixtures = _read_json(base / "data/processed/goal-predictions.json", {})
+    fixtures, fixture_quality = _load_future_fixtures(base / "data/processed/matches_future", now)
     config = _read_json(base / "config/o25-v1.json", DEFAULT_CONFIG)
     history, history_quality = _load_historical_matches(base / "data/processed/matches")
     payload = build_o25_predictions(fixtures, history, config, now)
     payload["history_quality"] = history_quality
+    payload["fixture_quality"] = fixture_quality
     output = base / "data/processed/o25-v1-predictions.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

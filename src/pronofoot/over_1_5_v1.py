@@ -106,6 +106,54 @@ def _load_historical_matches(matches_root: Path) -> tuple[list[dict[str, Any]], 
     return rows, quality
 
 
+
+def _load_future_fixtures(future_root: Path, now: datetime | None = None) -> tuple[dict[str, Any], dict[str, int]]:
+    """Load upcoming fixtures from the independent PitchAPI matches_future partitions."""
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    matches: dict[str, Any] = {}
+    quality = {"files_read": 0, "records_scanned": 0, "fixtures_loaded": 0,
+               "invalid_fixtures": 0, "finished_or_past": 0, "duplicates": 0,
+               "files_missing": 0}
+    if not future_root.exists():
+        quality["files_missing"] = 1
+        return {"matches": matches}, quality
+    for path in sorted(future_root.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, ValueError):
+            quality["files_missing"] += 1
+            continue
+        quality["files_read"] += 1
+        if not isinstance(payload, list):
+            quality["invalid_fixtures"] += 1
+            continue
+        for fixture in payload:
+            quality["records_scanned"] += 1
+            if not isinstance(fixture, dict):
+                quality["invalid_fixtures"] += 1
+                continue
+            kickoff = _parse_utc(fixture.get("kickoff_utc"))
+            match_id = str(fixture.get("match_id") or fixture.get("provider_match_id") or "").strip()
+            valid = (
+                bool(match_id) and kickoff is not None and kickoff > current
+                and isinstance(fixture.get("competition_slug"), str)
+                and isinstance(fixture.get("season"), str)
+                and bool(fixture.get("home_team_id")) and bool(fixture.get("away_team_id"))
+                and bool(fixture.get("home_team")) and bool(fixture.get("away_team"))
+            )
+            if not valid:
+                if kickoff is not None and kickoff <= current:
+                    quality["finished_or_past"] += 1
+                else:
+                    quality["invalid_fixtures"] += 1
+                continue
+            if match_id in matches:
+                quality["duplicates"] += 1
+                continue
+            matches[match_id] = fixture
+            quality["fixtures_loaded"] += 1
+    return {"matches": matches}, quality
+
 def _side_frequency(
     history: list[dict[str, Any]], competition: str, season: str, team_id: str,
     venue: str, cutoff: datetime,
@@ -220,7 +268,7 @@ def build_o15_predictions(
         "model": "historical_same_competition_season_venue_frequency_v1",
         "market": "over_1_5",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
+        "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
         "selection_parameters": {
             "minimum_frequency_pct": threshold,
             "no_threshold_pct": no_threshold,
@@ -238,11 +286,12 @@ def build_o15_predictions(
 
 def write_o15_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     base = Path(root)
-    fixtures = _read_json(base / "data/processed/goal-predictions.json", {})
+    fixtures, fixture_quality = _load_future_fixtures(base / "data/processed/matches_future", now)
     config = _read_json(base / "config/o15-v1.json", DEFAULT_CONFIG)
     history, history_quality = _load_historical_matches(base / "data/processed/matches")
     payload = build_o15_predictions(fixtures, history, config, now)
     payload["history_quality"] = history_quality
+    payload["fixture_quality"] = fixture_quality
     output = base / "data/processed/o15-v1-predictions.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

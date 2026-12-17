@@ -185,6 +185,29 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
           now = datetime.now(timezone.utc)
+          future_ids = set()
+          for fixture_file in Path("data/processed/matches_future").glob("*.json"):
+              rows = json.loads(fixture_file.read_text(encoding="utf-8"))
+              if not isinstance(rows, list):
+                  raise SystemExit(f"Source fixtures invalide: {fixture_file}")
+              for fixture in rows:
+                  if isinstance(fixture, dict) and fixture.get("match_id"):
+                      kickoff = datetime.fromisoformat(str(fixture["kickoff_utc"]).replace("Z", "+00:00"))
+                      if kickoff > now:
+                          future_ids.add(str(fixture["match_id"]))
+          if not future_ids:
+              raise SystemExit("Aucun fixture futur disponible dans matches_future.")
+          for market, filename in (("O15", "o15-v1-predictions.json"),
+                                    ("O25", "o25-v1-predictions.json"),
+                                    ("BTTS", "btts-v1-predictions.json")):
+              v1_payload = json.loads(Path("data/processed/" + filename).read_text(encoding="utf-8"))
+              actual_ids = set((v1_payload.get("matches") or {}).keys())
+              if actual_ids != future_ids:
+                  raise SystemExit(f"{market} V1: couverture fixtures incorrecte ({len(actual_ids)}/{len(future_ids)}).")
+              fixture_quality = v1_payload.get("fixture_quality", {})
+              if fixture_quality.get("fixtures_loaded") != len(future_ids):
+                  raise SystemExit(f"{market} V1: compteur de fixtures incohérent.")
+          print(f"Fixtures futures V1 validées: {len(future_ids)} matchs couverts par O15, O25 et BTTS.")
           diagnostics_payload = json.loads(Path("data/processed/team-diagnostics.json").read_text(encoding="utf-8"))
           diagnostics_by_match = diagnostics_payload.get("matches", {})
           if not isinstance(diagnostics_by_match, dict):

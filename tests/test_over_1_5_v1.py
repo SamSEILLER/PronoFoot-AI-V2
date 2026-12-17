@@ -160,3 +160,31 @@ def test_o15_mean_below_50_is_non():
     result = build_o15_predictions(_fixture(), rows,
         {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
     assert result["matches"]["future"]["selection_verdict"] == "no"
+
+
+
+def test_load_future_fixtures_uses_partitioned_matches_future_and_deduplicates(tmp_path):
+    import json
+    from pronofoot.over_1_5_v1 import _load_future_fixtures
+
+    future_root = tmp_path / "matches_future"
+    future_root.mkdir()
+    fixture = {
+        "match_id": "future-1", "competition_slug": "league", "season": "2026/2027",
+        "kickoff_utc": "2026-12-20T12:00:00Z", "status": "not_started",
+        "home_team": "Home", "home_team_id": "H",
+        "away_team": "Away", "away_team_id": "A",
+    }
+    (future_root / "league-a.json").write_text(json.dumps([fixture]), encoding="utf-8")
+    (future_root / "league-b.json").write_text(json.dumps([
+        fixture,
+        {**fixture, "match_id": "past-1", "kickoff_utc": "2026-12-10T12:00:00Z"},
+        {"match_id": "invalid"},
+    ]), encoding="utf-8")
+
+    payload, quality = _load_future_fixtures(future_root, datetime(2026, 12, 17, tzinfo=UTC))
+    assert list(payload["matches"]) == ["future-1"]
+    assert quality["fixtures_loaded"] == 1
+    assert quality["duplicates"] == 1
+    assert quality["finished_or_past"] == 1
+    assert quality["invalid_fixtures"] == 1
