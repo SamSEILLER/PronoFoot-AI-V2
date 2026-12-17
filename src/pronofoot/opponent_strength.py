@@ -67,9 +67,10 @@ def _valid_history_row(row: dict[str, Any], competition: str, season: str) -> bo
     )
 
 
-def _team_average(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Correct each match using both teams' PPM strictly before its kickoff."""
+def _team_average(team_id: str, rows: list[dict[str, Any]], selected_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Correct selected venue matches using both teams' pre-match PPM."""
     stats: dict[str, dict[str, float]] = {}
+    selected_ids = {str(row.get("match_id") or row.get("provider_match_id") or "") for row in selected_rows}
     scored_total = 0.0
     conceded_total = 0.0
     played = 0
@@ -78,9 +79,10 @@ def _team_average(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
     ordered = sorted(rows, key=lambda row: _kickoff(row.get("kickoff_utc")) or datetime.min.replace(tzinfo=UTC))
     for _, same_kickoff_rows in groupby(ordered, key=lambda row: _kickoff(row.get("kickoff_utc"))):
         kickoff_group = list(same_kickoff_rows)
-
-        # All matches at the same kickoff use the same pre-match table.
         for row in kickoff_group:
+            match_key = str(row.get("match_id") or row.get("provider_match_id") or "")
+            if match_key not in selected_ids:
+                continue
             home_id = str(row.get("home_team_id") or "")
             away_id = str(row.get("away_team_id") or "")
             if team_id not in (home_id, away_id):
@@ -93,9 +95,9 @@ def _team_average(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
             if own_before["played"] > 0 and opponent_before["played"] > 0:
                 own_ppm = own_before["points"] / own_before["played"]
                 opponent_ppm = opponent_before["points"] / opponent_before["played"]
-                level, scored_coefficient, conceded_coefficient = _level(opponent_ppm - own_ppm)
+                _, scored_coefficient, conceded_coefficient = _level(opponent_ppm - own_ppm)
             else:
-                level, scored_coefficient, conceded_coefficient = "average", 1.0, 1.0
+                scored_coefficient, conceded_coefficient = 1.0, 1.0
 
             hs, aws = int(row["home_score"]), int(row["away_score"])
             goals_scored = hs if is_home else aws
@@ -105,13 +107,13 @@ def _team_average(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
             played += 1
             if opponent_before["played"] < LOW_SAMPLE_MATCHES:
                 low_sample_opponents.append({
-                    "match_id": str(row.get("match_id") or row.get("provider_match_id") or ""),
+                    "match_id": match_key,
                     "opponent_id": opponent_id,
                     "opponent": opponent_name,
                     "opponent_matches_before_match": int(opponent_before["played"]),
                 })
 
-        # Apply all results only after every fixture in this kickoff group is evaluated.
+        # Update the full season table only after every same-kickoff match is evaluated.
         for row in kickoff_group:
             home_id = str(row.get("home_team_id") or "")
             away_id = str(row.get("away_team_id") or "")
@@ -129,8 +131,7 @@ def _team_average(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
             away["played"] += 1
 
     if played == 0:
-        return {"status": "unavailable", "reason": "no_prior_team_matches", "played": 0}
-
+        return {"status": "unavailable", "reason": "no_prior_team_venue_matches", "played": 0}
     final = stats.get(team_id, {"points": 0.0, "played": 0.0})
     return {
         "status": "estimated",
@@ -176,8 +177,18 @@ def calculate_opponent_strength(
             "played": home_current["played"], "message": "Moins de 3 matchs joués : PPM de l'adversaire peu fiable."
         })
 
-    home = _team_average(home_id, eligible)
-    away = _team_average(away_id, eligible)
+    # Match the base calculation's venue-specific sample: last 5 home matches
+    # for the home team and last 5 away matches for the away team.
+    latest_first = sorted(
+        eligible,
+        key=lambda row: _kickoff(row.get("kickoff_utc")) or kickoff,
+        reverse=True,
+    )
+    home_rows = [row for row in latest_first if str(row.get("home_team_id") or "") == home_id][:5]
+    away_rows = [row for row in latest_first if str(row.get("away_team_id") or "") == away_id][:5]
+
+    home = _team_average(home_id, eligible, home_rows)
+    away = _team_average(away_id, eligible, away_rows)
     if home.get("status") != "estimated" or away.get("status") != "estimated":
         return {
             "status": "unavailable",
@@ -198,7 +209,7 @@ def calculate_opponent_strength(
         "current_ppm": {"home": home_current, "away": away_current},
         "low_sample_warning": bool(warnings),
         "warnings": warnings,
-        "method": "match_by_match_ppm_difference_then_season_average",
+        "method": "last_5_home_and_away_venue_matches_corrected_match_by_match_using_full_pre_match_season_ppm",
         "coefficients": {
             "very_weak": {"goals_scored": 0.80, "goals_conceded": 1.20},
             "weak": {"goals_scored": 0.90, "goals_conceded": 1.10},
@@ -207,6 +218,9 @@ def calculate_opponent_strength(
             "very_strong": {"goals_scored": 1.20, "goals_conceded": 0.80},
         },
         "sample_warning_threshold_matches": LOW_SAMPLE_MATCHES,
+        "team_reference_matches": 5,
+        "minimum_team_reference_matches": 3,
+        "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
         "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
     }
 
