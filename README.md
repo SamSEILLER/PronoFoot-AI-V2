@@ -34,7 +34,6 @@ Pour limiter le quota, il effectue une découverte d'événements, puis regroupe
 - data/processed/pitchapi-incremental-state.json : curseur de la dernière date synchronisée avec succès.
 - data/processed/matches_future/{slug}.json : matchs futurs normalisés.
 - data/processed/collection_report.json : rapport de synchronisation PitchAPI.
-- data/processed/goal-predictions.json : estimations pré-match des buts attendus (λ domicile/extérieur), calculées uniquement à partir des matchs antérieurs de la même compétition et saison.
 - data/processed/site-status.json : statut de fraîcheur et de qualité PitchAPI / Odds-API.
 - data/raw/odds-api/{date}/ : réponses brutes Odds-API.io.
 - data/processed/odds/unibet/{date}/ : snapshots et rapports de cotes Unibet.
@@ -84,7 +83,6 @@ Les probabilités O15 V1 sont explicitement non calibrées. Le seuil initial est
 - src/pronofoot/cli.py : orchestration du bootstrap contrôlé, de la synchronisation incrémentale et des fixtures.
 - src/pronofoot/incremental.py : collecte des résultats par date, fusion idempotente et gestion du curseur.
 - src/pronofoot/season_stats.py : statistiques de saison et caractéristiques pré-match sans fuite temporelle.
-- src/pronofoot/goal_model.py : modèle de buts attendus et export JSON des matchs futurs.
 - src/pronofoot/odds_api.py : client REST Odds-API.io.
 - src/pronofoot/odds_collector.py : collecte Unibet, rapprochement, budget et persistance des snapshots.
 - src/pronofoot/weather_collector.py : résolution des lieux météo depuis le stade habituel du club et le référentiel séparé des lieux spécifiques de match vérifiés, puis collecte Open-Meteo à J-7/J-2.

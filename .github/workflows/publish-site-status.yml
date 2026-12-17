@@ -66,7 +66,6 @@ jobs:
           python -m pronofoot.standings
           python -m pronofoot.match_history
           python -m pronofoot.season_stats
-          python -m pronofoot.goal_model
           # O15 V2 Poisson spécialisé : indépendant des moteurs O25 et BTTS.
           python -m pytest -q tests/test_over_1_5_v2.py
           python -m pronofoot.over_1_5_v2
@@ -87,8 +86,6 @@ jobs:
           # BTTS V2 : marché classique les deux équipes marquent, Poisson indépendant, seuil 70 %.
           python -m pytest -q tests/test_btts_v2.py
           python -m pronofoot.btts_v2
-          python -m pytest -q tests/test_over_under_model_v2.py
-          python -m pronofoot.over_under_model_v2
           # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
           # Restaurer l'archive V1 dédiée avant génération pour conserver ses snapshots et compléter les scores.
           mkdir -p data/processed public-site/data
@@ -181,7 +178,6 @@ jobs:
           test -s data/processed/recent-form.json
           test -s data/processed/head-to-head.json
           test -s data/processed/season-goals.json
-          test -s data/processed/goal-predictions.json
           test -s data/processed/o15-v1-predictions.json
           test -s data/processed/o15-v2-predictions.json
           test -s data/processed/o15-v2-validation.json
@@ -374,7 +370,6 @@ jobs:
           print(f"Concordance History / Index / sources V2 validée : {checked} marchés futurs.")
           PY
           cp data/processed/specialized-engine-history.json public-site/data/specialized-engine-history.json
-          test -s data/processed/over-under-v2-predictions.json
           test -s data/processed/odds_latest.json
           python - <<'PY'
           import json
@@ -427,7 +422,6 @@ jobs:
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cp data/processed/weather.json public-site/data/weather.json
           cp data/processed/season-goals.json public-site/data/season-goals.json
-          cp data/processed/goal-predictions.json public-site/data/goal-predictions.json
           cp data/processed/o15-v1-predictions.json public-site/data/o15-v1-predictions.json
           cp data/processed/o15-v2-predictions.json public-site/data/o15-v2-predictions.json
           cp data/processed/o15-v2-validation.json public-site/data/o15-v2-validation.json
@@ -435,7 +429,6 @@ jobs:
           cp data/processed/o25-v2-predictions.json public-site/data/o25-v2-predictions.json
           cp data/processed/btts-v1-predictions.json public-site/data/btts-v1-predictions.json
           cp data/processed/btts-v2-predictions.json public-site/data/btts-v2-predictions.json
-          cp data/processed/over-under-v2-predictions.json public-site/data/over-under-v2-predictions.json
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
           cp data/processed/prediction-engine-results.json public-site/data/prediction-engine-results.json
           cp data/processed/odds_latest.json public-site/data/odds_latest.json

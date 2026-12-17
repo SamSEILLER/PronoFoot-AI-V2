@@ -14,7 +14,6 @@ on:
       - "src/pronofoot/btts_v1.py"
       - "src/pronofoot/btts_v2.py"
       - "src/pronofoot/team_diagnostics.py"
-      - "src/pronofoot/over_under_model_v2.py"
       - "src/pronofoot/prediction_engine_results.py"
       - "config/o15-v1.json"
       - "config/o25-v1.json"
@@ -30,7 +29,6 @@ on:
       - "tests/test_btts_v2.py"
       - "tests/test_team_diagnostics.py"
       - "tests/test_selection_rules.py"
-      - "tests/test_over_under_model_v2.py"
       - "tests/test_prediction_engine_results.py"
       - "tests/test_prediction_history.py"
       - "tests/test_specialized_engine_history.py"
@@ -73,7 +71,6 @@ jobs:
           tests/test_team_diagnostics.py
           tests/test_prediction_engine_results.py
           tests/test_prediction_history.py
-          tests/test_over_under_model_v2.py
           tests/test_specialized_engine_history.py
 
       - name: Récupérer les matchs passés et futurs
@@ -109,9 +106,6 @@ jobs:
 
       - name: Générer les statistiques de buts par compétition et saison
         run: python -m pronofoot.season_stats
-
-      - name: Générer les buts attendus des matchs à venir
-        run: python -m pronofoot.goal_model
 
       # Calculs spécialisés exécutés à chaque synchronisation avant archivage.
       - name: Calculer les moteurs O15, O25 et BTTS V1
@@ -159,9 +153,6 @@ jobs:
       - name: Créer et mettre à jour les snapshots pré-match des trois marchés
         run: python -m pronofoot.prediction_history
 
-      - name: Calculer les marchés V2 Poisson Over 1.5, Over 2.5 et BTTS
-        run: python -m pronofoot.over_under_model_v2
-
       - name: Calculer les diagnostics équipes dans leur module indépendant
         run: python -m pronofoot.team_diagnostics
 
@@ -183,8 +174,6 @@ jobs:
       - name: Valider les données et les snapshots V1/V2
         run: |
           python -m json.tool data/processed/prediction-history.json > /dev/null
-          python -m json.tool data/processed/goal-predictions.json > /dev/null
-          python -m json.tool data/processed/over-under-v2-predictions.json > /dev/null
           python -m json.tool data/processed/specialized-engine-history.json > /dev/null
           python -m json.tool data/processed/team-diagnostics.json > /dev/null
           python -m json.tool data/processed/prediction-engine-results.json > /dev/null
@@ -277,9 +266,7 @@ jobs:
           [ ! -e data/processed/recent-form.json ] || git add -A -- data/processed/recent-form.json
           [ ! -e data/processed/head-to-head.json ] || git add -A -- data/processed/head-to-head.json
           [ ! -e data/processed/season-goals.json ] || git add -A -- data/processed/season-goals.json
-          [ ! -e data/processed/goal-predictions.json ] || git add -A -- data/processed/goal-predictions.json
           [ ! -e data/processed/prediction-history.json ] || git add -A -- data/processed/prediction-history.json
-          [ ! -e data/processed/over-under-v2-predictions.json ] || git add -A -- data/processed/over-under-v2-predictions.json
           [ ! -e data/processed/backtest/backtest-report.json ] || git add -A -- data/processed/backtest/backtest-report.json
           [ ! -e data/processed/backtest/backtest-matches.json ] || git add -A -- data/processed/backtest/backtest-matches.json
           [ ! -e data/processed/backtest/backtest-predictions-by-market.json ] || git add -A -- data/processed/backtest/backtest-predictions-by-market.json
