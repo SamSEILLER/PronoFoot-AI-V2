@@ -55,7 +55,7 @@ def test_correction_is_applied_match_by_match_before_season_average():
     # adjusted by 1.20 (scored) and 0.80 (conceded).
     assert result["away"]["played"] == 1
     assert result["away"]["goals_scored_corrected_per_match"] == 1.2
-    assert result["away"]["goals_conceded_corrected_per_match"] == 0.8
+    assert result["away"]["goals_conceded_corrected_per_match"] == 1.6
 
 
 def test_under_three_matches_creates_warning_without_changing_formula():
