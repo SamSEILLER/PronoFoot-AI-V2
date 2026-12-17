@@ -107,6 +107,9 @@ def _team_average(team_id: str, rows: list[dict[str, Any]], selected_rows: list[
             if opponent_before["played"] < LOW_SAMPLE_MATCHES:
                 low_sample_opponents.append({
                     "match_id": match_key,
+                    "team_id": team_id,
+                    "team": str((row.get("home_team") if is_home else row.get("away_team")) or team_id),
+                    "team_matches_before_match": int(own_before["played"]),
                     "opponent_id": opponent_id,
                     "opponent": opponent_name,
                     "opponent_matches_before_match": int(opponent_before["played"]),
