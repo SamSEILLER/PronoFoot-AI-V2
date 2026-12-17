@@ -65,6 +65,12 @@ def calculate_base_lambdas(
         row for row in eligible if str(row.get("away_team_id") or "") == away_id
     ][:TEAM_REFERENCE_MATCHES]
 
+    if len(competition_rows) == 0:
+        return {"status": "unavailable", "reason": "no_competition_history",
+                "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
+                            "competition": len(competition_rows)},
+                "minimums": {"team_venue": MIN_TEAM_REFERENCE_MATCHES,
+                             "competition": MIN_COMPETITION_REFERENCE_MATCHES}}
     if len(competition_rows) < MIN_COMPETITION_REFERENCE_MATCHES:
         return {"status": "unavailable", "reason": "insufficient_competition_history",
                 "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
