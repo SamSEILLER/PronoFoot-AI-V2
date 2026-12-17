@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 from datetime import UTC, datetime
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 
@@ -66,41 +67,37 @@ def _valid_history_row(row: dict[str, Any], competition: str, season: str) -> bo
     )
 
 
-def _team_average(
-    team_id: str,
-    rows: list[dict[str, Any]],
-) -> dict[str, Any]:
-    """Correct each match using both teams' PPM immediately before that match."""
+def _team_average(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Correct each match using both teams' PPM strictly before its kickoff."""
     stats: dict[str, dict[str, float]] = {}
     scored_total = 0.0
     conceded_total = 0.0
     played = 0
     low_sample_opponents: list[dict[str, Any]] = []
 
-    for row in rows:
-        home_id = str(row.get("home_team_id") or "")
-        away_id = str(row.get("away_team_id") or "")
-        home = stats.get(home_id, {"points": 0.0, "played": 0.0})
-        away = stats.get(away_id, {"points": 0.0, "played": 0.0})
-        hs, aws = int(row["home_score"]), int(row["away_score"])
+    ordered = sorted(rows, key=lambda row: _kickoff(row.get("kickoff_utc")) or datetime.min.replace(tzinfo=UTC))
+    for _, same_kickoff_rows in groupby(ordered, key=lambda row: _kickoff(row.get("kickoff_utc"))):
+        kickoff_group = list(same_kickoff_rows)
 
-        if team_id in (home_id, away_id):
+        # All matches at the same kickoff use the same pre-match table.
+        for row in kickoff_group:
+            home_id = str(row.get("home_team_id") or "")
+            away_id = str(row.get("away_team_id") or "")
+            if team_id not in (home_id, away_id):
+                continue
             is_home = team_id == home_id
             opponent_id = away_id if is_home else home_id
             opponent_name = str((row.get("away_team") if is_home else row.get("home_team")) or opponent_id)
-            own_before = home if is_home else away
-            opponent_before = away if is_home else home
+            own_before = stats.get(team_id, {"points": 0.0, "played": 0.0})
+            opponent_before = stats.get(opponent_id, {"points": 0.0, "played": 0.0})
             if own_before["played"] > 0 and opponent_before["played"] > 0:
                 own_ppm = own_before["points"] / own_before["played"]
                 opponent_ppm = opponent_before["points"] / opponent_before["played"]
-                delta = opponent_ppm - own_ppm
-                level, scored_coefficient, conceded_coefficient = _level(delta)
+                level, scored_coefficient, conceded_coefficient = _level(opponent_ppm - own_ppm)
             else:
-                own_ppm = own_before["points"] / own_before["played"] if own_before["played"] else None
-                opponent_ppm = opponent_before["points"] / opponent_before["played"] if opponent_before["played"] else None
-                delta = None
                 level, scored_coefficient, conceded_coefficient = "average", 1.0, 1.0
 
+            hs, aws = int(row["home_score"]), int(row["away_score"])
             goals_scored = hs if is_home else aws
             goals_conceded = aws if is_home else hs
             scored_total += goals_scored * scored_coefficient
@@ -114,25 +111,31 @@ def _team_average(
                     "opponent_matches_before_match": int(opponent_before["played"]),
                 })
 
-        if hs > aws:
-            home["points"] += 3
-        elif hs < aws:
-            away["points"] += 3
-        else:
-            home["points"] += 1
-            away["points"] += 1
-        home["played"] += 1
-        away["played"] += 1
-        stats[home_id] = home
-        stats[away_id] = away
+        # Apply all results only after every fixture in this kickoff group is evaluated.
+        for row in kickoff_group:
+            home_id = str(row.get("home_team_id") or "")
+            away_id = str(row.get("away_team_id") or "")
+            home = stats.setdefault(home_id, {"points": 0.0, "played": 0.0})
+            away = stats.setdefault(away_id, {"points": 0.0, "played": 0.0})
+            hs, aws = int(row["home_score"]), int(row["away_score"])
+            if hs > aws:
+                home["points"] += 3
+            elif hs < aws:
+                away["points"] += 3
+            else:
+                home["points"] += 1
+                away["points"] += 1
+            home["played"] += 1
+            away["played"] += 1
 
     if played == 0:
         return {"status": "unavailable", "reason": "no_prior_team_matches", "played": 0}
 
+    final = stats.get(team_id, {"points": 0.0, "played": 0.0})
     return {
         "status": "estimated",
         "played": played,
-        "points_per_match": round(stats.get(team_id, {}).get("points", 0.0) / stats.get(team_id, {}).get("played", 1.0), 4),
+        "points_per_match": round(final["points"] / final["played"], 4) if final["played"] else None,
         "goals_scored_corrected_per_match": round(scored_total / played, 4),
         "goals_conceded_corrected_per_match": round(conceded_total / played, 4),
         "low_sample_opponents_count": len(low_sample_opponents),
