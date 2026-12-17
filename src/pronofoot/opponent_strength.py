@@ -12,9 +12,8 @@ from itertools import groupby
 from pathlib import Path
 from typing import Any
 
+from pronofoot.lambda_reference import FINISHED_STATUSES
 from pronofoot.status import ROOT
-
-FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 FIXTURE_STATUSES = {"scheduled", "upcoming", "not_started", "not started", "not-started", "timed", "ns"}
 LOW_SAMPLE_MATCHES = 3
 
