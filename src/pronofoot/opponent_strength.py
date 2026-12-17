@@ -13,17 +13,10 @@ from typing import Any
 
 from pronofoot.status import ROOT
 
-FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
+FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 FIXTURE_STATUSES = {"scheduled", "upcoming", "not_started", "not started", "not-started", "timed", "ns"}
 LOW_SAMPLE_MATCHES = 3
 
-LEVELS = (
-    (-0.50, "very_weak", 0.80, 1.20),
-    (-0.20, "weak", 0.90, 1.10),
-    (0.20, "average", 1.00, 1.00),
-    (0.50, "strong", 1.10, 0.90),
-    (math.inf, "very_strong", 1.20, 0.80),
-)
 
 
 def _kickoff(value: Any) -> datetime | None:
@@ -76,7 +69,6 @@ def _valid_history_row(row: dict[str, Any], competition: str, season: str) -> bo
 def _team_average(
     team_id: str,
     rows: list[dict[str, Any]],
-    fixture_kickoff: datetime,
 ) -> dict[str, Any]:
     """Correct each match using both teams' PPM immediately before that match."""
     stats: dict[str, dict[str, float]] = {}
@@ -95,7 +87,7 @@ def _team_average(
         if team_id in (home_id, away_id):
             is_home = team_id == home_id
             opponent_id = away_id if is_home else home_id
-            opponent_name = str(row.get("away_team") if is_home else row.get("home_team") or opponent_id)
+            opponent_name = str((row.get("away_team") if is_home else row.get("home_team")) or opponent_id)
             own_before = home if is_home else away
             opponent_before = away if is_home else home
             if own_before["played"] > 0 and opponent_before["played"] > 0:
@@ -167,8 +159,8 @@ def calculate_opponent_strength(
     ]
     eligible.sort(key=lambda row: _kickoff(row.get("kickoff_utc")) or kickoff)
 
-    home = _team_average(home_id, eligible, kickoff)
-    away = _team_average(away_id, eligible, kickoff)
+    home = _team_average(home_id, eligible)
+    away = _team_average(away_id, eligible)
     if home.get("status") != "estimated" or away.get("status") != "estimated":
         return {
             "status": "unavailable",
