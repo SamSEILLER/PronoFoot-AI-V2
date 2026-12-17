@@ -219,7 +219,6 @@ def calculate_opponent_strength(
         },
         "sample_warning_threshold_matches": LOW_SAMPLE_MATCHES,
         "team_reference_matches": 5,
-        "minimum_team_reference_matches": 3,
         "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
         "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
     }
