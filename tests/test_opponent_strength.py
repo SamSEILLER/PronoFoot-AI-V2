@@ -99,3 +99,31 @@ def test_zero_match_opponent_still_shows_low_sample_warning():
     assert result["status"] == "unavailable"
     assert result["low_sample_warning"] is True
     assert len(result["warnings"]) == 2
+
+
+
+def test_extra_time_and_penalty_results_are_excluded_from_finished_history():
+    history = [
+        _row("home-normal", 1, "A", "X", 2, 0),
+        _row("away-normal", 2, "Y", "B", 0, 1),
+        _row("home-extra-time", 3, "A", "Z", 5, 0) | {"status": "after_extra_time"},
+        _row("away-penalties", 4, "W", "B", 0, 4) | {"status": "after_penalties"},
+    ]
+    fixture = {
+        "match_id": "future",
+        "competition_slug": "test",
+        "season": "2026/2027",
+        "kickoff_utc": "2026-08-05T12:00:00Z",
+        "home_team_id": "A",
+        "away_team_id": "B",
+        "home_team": "A",
+        "away_team": "B",
+    }
+
+    result = calculate_opponent_strength(history, fixture)
+
+    assert result["status"] == "estimated"
+    assert result["home"]["played"] == 1
+    assert result["away"]["played"] == 1
+    assert result["home"]["goals_scored_corrected_per_match"] == 2.0
+    assert result["away"]["goals_scored_corrected_per_match"] == 1.0
