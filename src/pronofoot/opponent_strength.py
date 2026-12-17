@@ -162,16 +162,6 @@ def calculate_opponent_strength(
     ]
     eligible.sort(key=lambda row: _kickoff(row.get("kickoff_utc")) or kickoff)
 
-    home = _team_average(home_id, eligible)
-    away = _team_average(away_id, eligible)
-    if home.get("status") != "estimated" or away.get("status") != "estimated":
-        return {
-            "status": "unavailable",
-            "reason": "insufficient_team_history",
-            "home": home,
-            "away": away,
-        }
-
     home_current = _current_ppm(home_id, eligible)
     away_current = _current_ppm(away_id, eligible)
     warnings = []
@@ -185,6 +175,20 @@ def calculate_opponent_strength(
             "team_id": home_id, "team": str(fixture.get("home_team") or home_id),
             "played": home_current["played"], "message": "Moins de 3 matchs joués : PPM de l'adversaire peu fiable."
         })
+
+    home = _team_average(home_id, eligible)
+    away = _team_average(away_id, eligible)
+    if home.get("status") != "estimated" or away.get("status") != "estimated":
+        return {
+            "status": "unavailable",
+            "reason": "insufficient_team_history",
+            "home": home,
+            "away": away,
+            "current_ppm": {"home": home_current, "away": away_current},
+            "low_sample_warning": bool(warnings),
+            "warnings": warnings,
+            "sample_warning_threshold_matches": LOW_SAMPLE_MATCHES,
+        }
 
     return {
         "status": "estimated",
