@@ -36,8 +36,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: pronofoot-all-markets-main-writes
-  cancel-in-progress: false
+  group: pronofoot-data-main-writes
+  queue: max
 
 jobs:
   recalculate:
