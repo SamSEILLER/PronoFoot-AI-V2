@@ -28,7 +28,8 @@ def test_ppm_strength_bands_and_inverse_coefficients():
 def test_correction_is_applied_match_by_match_before_season_average():
     history = [
         _row("a1", 1, "A", "X", 2, 0),
-        _row("b1", 1, "Y", "B", 0, 1),
+        # B loses its first match, so its pre-a2 PPM is 0 while A's is 3.
+        _row("b1", 1, "B", "Y", 0, 1),
         _row("a2", 2, "A", "B", 2, 1),
     ]
     fixture = {
@@ -45,18 +46,16 @@ def test_correction_is_applied_match_by_match_before_season_average():
     result = calculate_opponent_strength(history, fixture)
 
     assert result["status"] == "estimated"
-    # A's home sample contains only a1; a2 is an away match for B and
-    # therefore is not part of A's home sample. With no prior PPM at a1,
-    # its coefficient remains neutral.
-    assert result["home"]["played"] == 1
-    assert result["home"]["goals_scored_corrected_per_match"] == 2.0
-    assert result["home"]["goals_conceded_corrected_per_match"] == 0.0
-    # B's away sample contains b1 and a2. At b1 there is no prior PPM;
-    # at a2, A has 3 PPM and B 0 PPM, so B's goals are adjusted by 1.20
-    # (scored) and 0.80 (conceded).
-    assert result["away"]["played"] == 2
+    # A's home sample contains a1 and a2. At a2, B is weaker (0 PPM
+    # against A's 3 PPM), so A's goals in that match are corrected by 0.80/1.20.
+    assert result["home"]["played"] == 2
+    assert result["home"]["goals_scored_corrected_per_match"] == 1.8
+    assert result["home"]["goals_conceded_corrected_per_match"] == 0.6
+    # B's away sample contains a2 only. Against stronger A, B's goals are
+    # adjusted by 1.20 (scored) and 0.80 (conceded).
+    assert result["away"]["played"] == 1
     assert result["away"]["goals_scored_corrected_per_match"] == 1.2
-    assert result["away"]["goals_conceded_corrected_per_match"] == 0.9
+    assert result["away"]["goals_conceded_corrected_per_match"] == 0.8
 
 
 def test_under_three_matches_creates_warning_without_changing_formula():
@@ -81,6 +80,7 @@ def test_under_three_matches_creates_warning_without_changing_formula():
     assert result["low_sample_warning"] is True
     assert result["sample_warning_threshold_matches"] == 3
     assert result["home"]["goals_scored_corrected_per_match"] == 1.0
+
 
 def test_zero_match_opponent_still_shows_low_sample_warning():
     fixture = {
