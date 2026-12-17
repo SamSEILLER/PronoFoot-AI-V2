@@ -6,7 +6,9 @@ from datetime import datetime
 from typing import Any
 
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
+MIN_TEAM_REFERENCE_MATCHES = 1
 TEAM_REFERENCE_MATCHES = 5
+MIN_COMPETITION_REFERENCE_MATCHES = 1
 COMPETITION_REFERENCE_MATCHES = 80
 
 
@@ -29,7 +31,8 @@ def calculate_base_lambdas(
 ) -> dict[str, Any]:
     """Calculate shared lambdas from the last 5 team venue matches and last 80
     finished competition matches, strictly before kickoff and in the same season.
-    Smaller available samples are used as-is; previous seasons are excluded.
+    At least one match per team and one competition match are required.
+    Smaller samples than the 5/80 targets are used as-is; previous seasons are excluded.
     """
     kickoff = _kickoff(fixture.get("kickoff_utc"))
     competition = fixture.get("competition_slug")
@@ -62,13 +65,19 @@ def calculate_base_lambdas(
         row for row in eligible if str(row.get("away_team_id") or "") == away_id
     ][:TEAM_REFERENCE_MATCHES]
 
-    if not competition_rows:
-        return {"status": "unavailable", "reason": "no_competition_history",
-                "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows), "competition": 0}}
-    if not home_rows or not away_rows:
-        return {"status": "unavailable", "reason": "no_team_venue_history",
+    if len(competition_rows) < MIN_COMPETITION_REFERENCE_MATCHES:
+        return {"status": "unavailable", "reason": "insufficient_competition_history",
                 "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
-                            "competition": len(competition_rows)}}
+                            "competition": len(competition_rows)},
+                "minimums": {"team_venue": MIN_TEAM_REFERENCE_MATCHES,
+                             "competition": MIN_COMPETITION_REFERENCE_MATCHES}}
+    if (len(home_rows) < MIN_TEAM_REFERENCE_MATCHES
+            or len(away_rows) < MIN_TEAM_REFERENCE_MATCHES):
+        return {"status": "unavailable", "reason": "insufficient_team_venue_history",
+                "samples": {"home_venue": len(home_rows), "away_venue": len(away_rows),
+                            "competition": len(competition_rows)},
+                "minimums": {"team_venue": MIN_TEAM_REFERENCE_MATCHES,
+                             "competition": MIN_COMPETITION_REFERENCE_MATCHES}}
 
     league_home = sum(row["home_score"] for row in competition_rows) / len(competition_rows)
     league_away = sum(row["away_score"] for row in competition_rows) / len(competition_rows)
