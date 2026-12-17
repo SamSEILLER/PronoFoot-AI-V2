@@ -104,7 +104,8 @@ def _team_average(team_id: str, rows: list[dict[str, Any]], selected_rows: list[
             scored_total += goals_scored * scored_coefficient
             conceded_total += goals_conceded * conceded_coefficient
             played += 1
-            if opponent_before["played"] < LOW_SAMPLE_MATCHES:
+            if (own_before["played"] < LOW_SAMPLE_MATCHES
+                    or opponent_before["played"] < LOW_SAMPLE_MATCHES):
                 low_sample_opponents.append({
                     "match_id": match_key,
                     "team_id": team_id,
