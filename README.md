@@ -57,6 +57,8 @@ La publication centrale régénère les vues publiques à partir des données ve
 
 ## Moteurs de pronostic
 
+Le calcul expérimental des **λ corrigés selon la force des adversaires** est documenté dans [la spécification dédiée](docs/lambda-correction-force-adversaires.md). Il reste indépendant des moteurs O15, O25 et BTTS et n'est pas calibré.
+
 La reconstruction se fait par marché, avec des moteurs indépendants pour Over 1.5 (O15), Over 2.5 (O25) et BTTS.
 
 - [Spécification O15 V1](docs/o15-v1.md).
