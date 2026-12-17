@@ -118,7 +118,7 @@ jobs:
             data/processed/prediction-engine-results.json \
             data/processed/prediction-history.json \
             data/processed/specialized-engine-history.json \
-            data/processed/team-diagnostics.json \\
+            data/processed/team-diagnostics.json \
             data/processed/opponent-strength-predictions.json; do
             test -s "$file"
             python -m json.tool "$file" >/dev/null
