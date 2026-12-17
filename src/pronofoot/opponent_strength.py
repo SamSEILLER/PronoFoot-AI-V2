@@ -229,8 +229,25 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
         if not isinstance(item, dict) or not item.get("slug"):
             continue
         slug = str(item["slug"])
-        matches_by_competition[slug] = _read_rows(root / "data/processed/matches" / f"{slug}.json")
-        fixtures.extend(_read_rows(root / "data/processed/matches_future" / f"{slug}.json"))
+        historical_rows = _read_rows(root / "data/processed/matches" / f"{slug}.json")
+        future_rows = _read_rows(root / "data/processed/matches_future" / f"{slug}.json")
+        seasons = {
+            str(row.get("season") or "").strip()
+            for row in historical_rows + future_rows
+            if str(row.get("season") or "").strip()
+        }
+        if not seasons:
+            continue
+        def season_order(value: str) -> tuple[int, str]:
+            digits = "".join(char for char in value if char.isdigit())
+            return (int(digits[:4]) if len(digits) >= 4 else 0, value)
+        selected_season = max(seasons, key=season_order)
+        matches_by_competition[slug] = [
+            row for row in historical_rows if str(row.get("season") or "").strip() == selected_season
+        ]
+        fixtures.extend(
+            row for row in future_rows if str(row.get("season") or "").strip() == selected_season
+        )
 
     results: dict[str, Any] = {}
     skipped = 0
