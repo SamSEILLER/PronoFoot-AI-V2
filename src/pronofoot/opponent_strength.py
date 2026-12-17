@@ -1,0 +1,286 @@
+"""Independent opponent-strength correction for team goal averages.
+
+This module is deliberately separate from every prediction market engine.
+It reads processed match history and writes its own public JSON artifact.
+"""
+from __future__ import annotations
+
+import json
+import math
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from pronofoot.status import ROOT
+
+FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
+FIXTURE_STATUSES = {"scheduled", "upcoming", "not_started", "not started", "not-started", "timed", "ns"}
+LOW_SAMPLE_MATCHES = 3
+
+LEVELS = (
+    (-0.50, "very_weak", 0.80, 1.20),
+    (-0.20, "weak", 0.90, 1.10),
+    (0.20, "average", 1.00, 1.00),
+    (0.50, "strong", 1.10, 0.90),
+    (math.inf, "very_strong", 1.20, 0.80),
+)
+
+
+def _kickoff(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
+def _valid_score(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _read_rows(path: Path) -> list[dict[str, Any]]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [row for row in payload if isinstance(row, dict)] if isinstance(payload, list) else []
+
+
+def _level(delta_ppm: float) -> tuple[str, float, float]:
+    if delta_ppm <= -0.50:
+        return "very_weak", 0.80, 1.20
+    if delta_ppm <= -0.20:
+        return "weak", 0.90, 1.10
+    if delta_ppm < 0.20:
+        return "average", 1.00, 1.00
+    if delta_ppm < 0.50:
+        return "strong", 1.10, 0.90
+    return "very_strong", 1.20, 0.80
+
+
+def _valid_history_row(row: dict[str, Any], competition: str, season: str) -> bool:
+    return (
+        row.get("competition_slug") == competition
+        and str(row.get("season") or "").strip() == season
+        and str(row.get("status") or "").strip().lower() in FINISHED_STATUSES
+        and bool(str(row.get("home_team_id") or "").strip())
+        and bool(str(row.get("away_team_id") or "").strip())
+        and _kickoff(row.get("kickoff_utc")) is not None
+        and _valid_score(row.get("home_score"))
+        and _valid_score(row.get("away_score"))
+    )
+
+
+def _team_average(
+    team_id: str,
+    rows: list[dict[str, Any]],
+    fixture_kickoff: datetime,
+) -> dict[str, Any]:
+    """Correct each match using both teams' PPM immediately before that match."""
+    stats: dict[str, dict[str, float]] = {}
+    scored_total = 0.0
+    conceded_total = 0.0
+    played = 0
+    low_sample_opponents: list[dict[str, Any]] = []
+
+    for row in rows:
+        home_id = str(row.get("home_team_id") or "")
+        away_id = str(row.get("away_team_id") or "")
+        home = stats.get(home_id, {"points": 0.0, "played": 0.0})
+        away = stats.get(away_id, {"points": 0.0, "played": 0.0})
+        hs, aws = int(row["home_score"]), int(row["away_score"])
+
+        if team_id in (home_id, away_id):
+            is_home = team_id == home_id
+            opponent_id = away_id if is_home else home_id
+            opponent_name = str(row.get("away_team") if is_home else row.get("home_team") or opponent_id)
+            own_before = home if is_home else away
+            opponent_before = away if is_home else home
+            if own_before["played"] > 0 and opponent_before["played"] > 0:
+                own_ppm = own_before["points"] / own_before["played"]
+                opponent_ppm = opponent_before["points"] / opponent_before["played"]
+                delta = opponent_ppm - own_ppm
+                level, scored_coefficient, conceded_coefficient = _level(delta)
+            else:
+                own_ppm = own_before["points"] / own_before["played"] if own_before["played"] else None
+                opponent_ppm = opponent_before["points"] / opponent_before["played"] if opponent_before["played"] else None
+                delta = None
+                level, scored_coefficient, conceded_coefficient = "average", 1.0, 1.0
+
+            goals_scored = hs if is_home else aws
+            goals_conceded = aws if is_home else hs
+            scored_total += goals_scored * scored_coefficient
+            conceded_total += goals_conceded * conceded_coefficient
+            played += 1
+            if opponent_before["played"] < LOW_SAMPLE_MATCHES:
+                low_sample_opponents.append({
+                    "match_id": str(row.get("match_id") or row.get("provider_match_id") or ""),
+                    "opponent_id": opponent_id,
+                    "opponent": opponent_name,
+                    "opponent_matches_before_match": int(opponent_before["played"]),
+                })
+
+        if hs > aws:
+            home["points"] += 3
+        elif hs < aws:
+            away["points"] += 3
+        else:
+            home["points"] += 1
+            away["points"] += 1
+        home["played"] += 1
+        away["played"] += 1
+        stats[home_id] = home
+        stats[away_id] = away
+
+    if played == 0:
+        return {"status": "unavailable", "reason": "no_prior_team_matches", "played": 0}
+
+    return {
+        "status": "estimated",
+        "played": played,
+        "points_per_match": round(stats.get(team_id, {}).get("points", 0.0) / stats.get(team_id, {}).get("played", 1.0), 4),
+        "goals_scored_corrected_per_match": round(scored_total / played, 4),
+        "goals_conceded_corrected_per_match": round(conceded_total / played, 4),
+        "low_sample_opponents_count": len(low_sample_opponents),
+        "low_sample_opponents": low_sample_opponents,
+    }
+
+
+def calculate_opponent_strength(
+    history: list[dict[str, Any]], fixture: dict[str, Any]
+) -> dict[str, Any]:
+    """Calculate corrected season goal averages independently for both fixture teams."""
+    kickoff = _kickoff(fixture.get("kickoff_utc"))
+    competition = str(fixture.get("competition_slug") or "")
+    season = str(fixture.get("season") or "").strip()
+    home_id = str(fixture.get("home_team_id") or "")
+    away_id = str(fixture.get("away_team_id") or "")
+    if kickoff is None or not competition or not season or not home_id or not away_id:
+        return {"status": "unavailable", "reason": "invalid_fixture_context"}
+
+    eligible = [
+        row for row in history
+        if _valid_history_row(row, competition, season)
+        and (_kickoff(row.get("kickoff_utc")) or kickoff) < kickoff
+    ]
+    eligible.sort(key=lambda row: _kickoff(row.get("kickoff_utc")) or kickoff)
+
+    home = _team_average(home_id, eligible, kickoff)
+    away = _team_average(away_id, eligible, kickoff)
+    if home.get("status") != "estimated" or away.get("status") != "estimated":
+        return {
+            "status": "unavailable",
+            "reason": "insufficient_team_history",
+            "home": home,
+            "away": away,
+        }
+
+    home_current = _current_ppm(home_id, eligible)
+    away_current = _current_ppm(away_id, eligible)
+    warnings = []
+    if away_current["played"] < LOW_SAMPLE_MATCHES:
+        warnings.append({
+            "team_id": away_id, "team": str(fixture.get("away_team") or away_id),
+            "played": away_current["played"], "message": "Moins de 3 matchs joués : PPM de l'adversaire peu fiable."
+        })
+    if home_current["played"] < LOW_SAMPLE_MATCHES:
+        warnings.append({
+            "team_id": home_id, "team": str(fixture.get("home_team") or home_id),
+            "played": home_current["played"], "message": "Moins de 3 matchs joués : PPM de l'adversaire peu fiable."
+        })
+
+    return {
+        "status": "estimated",
+        "model": "opponent_ppm_goal_correction_v1",
+        "home": home,
+        "away": away,
+        "current_ppm": {"home": home_current, "away": away_current},
+        "low_sample_warning": bool(warnings),
+        "warnings": warnings,
+        "method": "match_by_match_ppm_difference_then_season_average",
+        "coefficients": {
+            "very_weak": {"goals_scored": 0.80, "goals_conceded": 1.20},
+            "weak": {"goals_scored": 0.90, "goals_conceded": 1.10},
+            "average": {"goals_scored": 1.00, "goals_conceded": 1.00},
+            "strong": {"goals_scored": 1.10, "goals_conceded": 0.90},
+            "very_strong": {"goals_scored": 1.20, "goals_conceded": 0.80},
+        },
+        "sample_warning_threshold_matches": LOW_SAMPLE_MATCHES,
+        "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
+    }
+
+
+def _current_ppm(team_id: str, rows: list[dict[str, Any]]) -> dict[str, Any]:
+    points = 0
+    played = 0
+    for row in rows:
+        home_id, away_id = str(row.get("home_team_id") or ""), str(row.get("away_team_id") or "")
+        if team_id not in (home_id, away_id):
+            continue
+        hs, aws = int(row["home_score"]), int(row["away_score"])
+        if team_id == home_id:
+            points += 3 if hs > aws else 1 if hs == aws else 0
+        else:
+            points += 3 if aws > hs else 1 if aws == hs else 0
+        played += 1
+    return {"played": played, "points": points, "ppm": round(points / played, 4) if played else None}
+
+
+def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
+    config = json.loads((root / "config/competitions.json").read_text(encoding="utf-8"))
+    competitions = config.get("competitions", []) if isinstance(config, dict) else []
+    matches_by_competition: dict[str, list[dict[str, Any]]] = {}
+    fixtures: list[dict[str, Any]] = []
+    for item in competitions:
+        if not isinstance(item, dict) or not item.get("slug"):
+            continue
+        slug = str(item["slug"])
+        matches_by_competition[slug] = _read_rows(root / "data/processed/matches" / f"{slug}.json")
+        fixtures.extend(_read_rows(root / "data/processed/matches_future" / f"{slug}.json"))
+
+    results: dict[str, Any] = {}
+    skipped = 0
+    for fixture in fixtures:
+        if str(fixture.get("status") or "").strip().lower() not in FIXTURE_STATUSES:
+            continue
+        match_id = fixture.get("match_id") or fixture.get("provider_match_id")
+        if match_id is None or not str(match_id).strip():
+            skipped += 1
+            continue
+        key = str(match_id)
+        result = calculate_opponent_strength(
+            matches_by_competition.get(str(fixture.get("competition_slug") or ""), []),
+            fixture,
+        )
+        results[key] = {
+            "match_id": key,
+            "competition_slug": fixture.get("competition_slug"),
+            "season": fixture.get("season"),
+            "kickoff_utc": fixture.get("kickoff_utc"),
+            "home_team": fixture.get("home_team"),
+            "away_team": fixture.get("away_team"),
+            **result,
+        }
+
+    current = (now or datetime.now(UTC)).astimezone(UTC)
+    return {
+        "schema_version": 1,
+        "model": "opponent_ppm_goal_correction_v1",
+        "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
+        "matches": results,
+        "quality": {"fixtures_loaded": len(fixtures), "fixtures_with_records": len(results), "fixtures_skipped": skipped},
+    }
+
+
+def main() -> None:
+    payload = build_predictions()
+    output = ROOT / "data/processed/opponent-strength-predictions.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Force des adversaires : {payload['quality']['fixtures_with_records']} matchs publiés.")
+
+
+if __name__ == "__main__":
+    main()
