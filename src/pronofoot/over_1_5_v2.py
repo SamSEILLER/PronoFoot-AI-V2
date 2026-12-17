@@ -29,7 +29,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "model": "shared_base_lambdas_independent_poisson_o15_v2",
     "selection": {"minimum_probability_pct": 65.0},
     "estimation": {
-        "minimum_team_venue_matches": 2,
+        "minimum_team_venue_matches": 1,
         "maximum_team_venue_matches": 5,
     },
 }
