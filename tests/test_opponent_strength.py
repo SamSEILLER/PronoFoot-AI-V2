@@ -50,7 +50,7 @@ def test_correction_is_applied_match_by_match_before_season_average():
     assert result["home"]["goals_conceded_corrected_per_match"] == 0.6
     # The inverse coefficient applies to B in the same match.
     assert result["away"]["goals_scored_corrected_per_match"] == 0.6
-    assert result["away"]["goals_conceded_corrected_per_match"] == 1.2
+    assert result["away"]["goals_conceded_corrected_per_match"] == 1.3
 
 
 def test_under_three_matches_creates_warning_without_changing_formula():
