@@ -17,7 +17,7 @@ from pronofoot.season_stats import (
     _season_key,
     build_pre_match_features,
 )
-from pronofoot.lambda_reference import calculate_base_lambdas, calculate_opponent_weighted_lambdas
+from pronofoot.lambda_reference import calculate_base_lambdas
 from pronofoot.status import ROOT
 from pronofoot.selection_rules import NO_RULE_TEXT, apply_frequency_selection
 from pronofoot.rest_adjustment import apply_rest_adjustment
@@ -329,7 +329,6 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             skipped += 1
             continue
         expected = calculate_base_lambdas(history, fixture)
-        expected_opponent_weighted = calculate_opponent_weighted_lambdas(history, fixture)
         frequencies = None
         market = predict_btts(expected, float(threshold))
         market = apply_rest_adjustment(market, history, fixture)
@@ -345,7 +344,6 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             "away_team": fixture.get("away_team"),
             "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
             "expected_goals": expected,
-            "expected_goals_opponent_weighted": expected_opponent_weighted,
             **market,
         }
 
