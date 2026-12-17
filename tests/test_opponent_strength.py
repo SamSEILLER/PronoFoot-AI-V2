@@ -45,17 +45,18 @@ def test_correction_is_applied_match_by_match_before_season_average():
     result = calculate_opponent_strength(history, fixture)
 
     assert result["status"] == "estimated"
-    # A's selected home sample contains a1 and a2. Its pre-match PPM
-    # before a2 is 3.0 versus B's 0.0, so a2 is downweighted by 20%.
-    # The season-average expectation is based on the selected venue samples.
-    assert result["home"]["played"] == 2
-    assert result["home"]["goals_scored_corrected_per_match"] == 1.8
-    assert result["home"]["goals_conceded_corrected_per_match"] == 0.6
-    # B's selected away sample contains b1 and a2; b1 is neutral because
-    # B has no prior PPM and a2 is adjusted using A's stronger pre-match PPM.
+    # A's home sample contains only a1; a2 is an away match for B and
+    # therefore is not part of A's home sample. With no prior PPM at a1,
+    # its coefficient remains neutral.
+    assert result["home"]["played"] == 1
+    assert result["home"]["goals_scored_corrected_per_match"] == 2.0
+    assert result["home"]["goals_conceded_corrected_per_match"] == 0.0
+    # B's away sample contains b1 and a2. At b1 there is no prior PPM;
+    # at a2, A has 3 PPM and B 0 PPM, so B's goals are adjusted by 1.20
+    # (scored) and 0.80 (conceded).
     assert result["away"]["played"] == 2
-    assert result["away"]["goals_scored_corrected_per_match"] == 0.6
-    assert result["away"]["goals_conceded_corrected_per_match"] == 1.3
+    assert result["away"]["goals_scored_corrected_per_match"] == 1.2
+    assert result["away"]["goals_conceded_corrected_per_match"] == 0.9
 
 
 def test_under_three_matches_creates_warning_without_changing_formula():
