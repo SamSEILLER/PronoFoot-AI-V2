@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 import json
 
 from pronofoot.historical_v2 import build_historical_predictions, _probabilities
+from pronofoot.lambda_reference import calculate_base_lambdas
 
 
 def _row(mid, day, home, away, hs, aws):
@@ -38,9 +39,13 @@ def test_historical_v2_uses_base_lambdas_and_poisson_only(tmp_path):
 
     item = result["matches"]["target"]
     assert item["status"] == "available"
-    assert item["lambda_home"] == 2.25
-    assert item["lambda_away"] == 2.25
-    assert item["markets"] == _probabilities(2.25, 2.25)
+    expected_lambdas = calculate_base_lambdas(rows[:-1], rows[-1])
+    assert expected_lambdas["status"] == "estimated"
+    assert item["lambda_home"] == expected_lambdas["lambda_home"]
+    assert item["lambda_away"] == expected_lambdas["lambda_away"]
+    assert item["markets"] == _probabilities(
+        expected_lambdas["lambda_home"], expected_lambdas["lambda_away"]
+    )
     assert set(item["markets"]) == {"o15", "o25", "btts"}
     assert "selection" not in item
     assert result["selection_rules"] == "none"
