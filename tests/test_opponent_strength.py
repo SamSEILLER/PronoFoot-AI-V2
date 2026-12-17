@@ -28,7 +28,7 @@ def test_ppm_strength_bands_and_inverse_coefficients():
 def test_correction_is_applied_match_by_match_before_season_average():
     history = [
         _row("a1", 1, "A", "X", 2, 0),
-        _row("b1", 1, "B", "Y", 0, 1),
+        _row("b1", 1, "Y", "B", 0, 1),
         _row("a2", 2, "A", "B", 2, 1),
     ]
     fixture = {
@@ -48,15 +48,16 @@ def test_correction_is_applied_match_by_match_before_season_average():
     # Before A-B, A has 3 PPM and B has 0 PPM: A's goals are downweighted.
     assert result["home"]["goals_scored_corrected_per_match"] == 1.8
     assert result["home"]["goals_conceded_corrected_per_match"] == 0.6
-    # The inverse coefficient applies to B in the same match.
-    assert result["away"]["goals_scored_corrected_per_match"] == 0.6
-    assert result["away"]["goals_conceded_corrected_per_match"] == 1.3
+    # B's historical away match remains neutral; the A-B match is adjusted
+    # against A's stronger pre-match PPM.
+    assert result["away"]["goals_scored_corrected_per_match"] == 1.2
+    assert result["away"]["goals_conceded_corrected_per_match"] == 0.9
 
 
 def test_under_three_matches_creates_warning_without_changing_formula():
     history = [
         _row("a1", 1, "A", "X", 1, 0),
-        _row("b1", 1, "B", "Y", 0, 1),
+        _row("b1", 1, "Y", "B", 0, 1),
     ]
     fixture = {
         "match_id": "future",
