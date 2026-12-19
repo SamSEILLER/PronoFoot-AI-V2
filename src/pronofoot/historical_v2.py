@@ -154,7 +154,7 @@ def build_historical_predictions(
                 "status": "available",
                 "lambda_home": lambda_home,
                 "lambda_away": lambda_away,
-                "lambda_total": round(lambda_home + lambda_away, 4),
+                "lambda_total": float(lambdas["lambda_total"]),
                 "lambda_samples": lambdas.get("samples", {}),
                 "competition_baselines": lambdas.get("competition_baselines", {}),
                 "team_rates": lambdas.get("team_rates", {}),
