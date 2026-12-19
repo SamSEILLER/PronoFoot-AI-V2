@@ -132,6 +132,7 @@ jobs:
           done
           python - <<'PY'
           import json
+          from datetime import datetime, timezone
           from pathlib import Path
 
           root = Path("data/processed")
@@ -151,9 +152,13 @@ jobs:
                       f"{len(ids)} contre {len(reference_ids)} pour O15 V1."
                   )
           historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
+          now_utc = datetime.now(timezone.utc)
           historical_future_ids = {
               str(mid) for mid, item in historical.get("matches", {}).items()
-              if isinstance(item, dict) and item.get("match_category") == "future"
+              if isinstance(item, dict)
+              and item.get("match_category") == "future"
+              and isinstance(item.get("kickoff_utc"), str)
+              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now_utc
           }
           if historical_future_ids != reference_ids:
               raise SystemExit("V2 historique: couverture future différente des six moteurs.")
