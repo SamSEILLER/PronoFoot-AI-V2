@@ -43,6 +43,7 @@ def test_historical_v2_uses_base_lambdas_and_poisson_only(tmp_path):
     assert expected_lambdas["status"] == "estimated"
     assert item["lambda_home"] == expected_lambdas["lambda_home"]
     assert item["lambda_away"] == expected_lambdas["lambda_away"]
+    assert item["lambda_total"] == expected_lambdas["lambda_total"]
     assert item["markets"] == _probabilities(
         expected_lambdas["lambda_home"], expected_lambdas["lambda_away"]
     )
@@ -83,6 +84,7 @@ def test_historical_v2_includes_future_fixtures_with_shared_base_lambdas(tmp_pat
     assert item["status"] == "available"
     assert item["lambda_home"] == expected_lambdas["lambda_home"]
     assert item["lambda_away"] == expected_lambdas["lambda_away"]
+    assert item["lambda_total"] == expected_lambdas["lambda_total"]
     assert item["markets"] == _probabilities(
         expected_lambdas["lambda_home"], expected_lambdas["lambda_away"]
     )
