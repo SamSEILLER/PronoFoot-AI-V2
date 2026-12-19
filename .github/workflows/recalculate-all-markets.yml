@@ -130,6 +130,42 @@ jobs:
             test -s "$file"
             python -m json.tool "$file" >/dev/null
           done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/processed")
+          market_files = [
+              "o15-v1-predictions.json", "o25-v1-predictions.json", "btts-v1-predictions.json",
+              "o15-v2-predictions.json", "o25-v2-predictions.json", "btts-v2-predictions.json",
+          ]
+          market_ids = {
+              name: set(json.loads((root / name).read_text(encoding="utf-8")).get("matches", {}))
+              for name in market_files
+          }
+          reference_ids = market_ids["o15-v1-predictions.json"]
+          for name, ids in market_ids.items():
+              if ids != reference_ids:
+                  raise SystemExit(
+                      f"Couverture fixtures incohérente pour {name}: "
+                      f"{len(ids)} contre {len(reference_ids)} pour O15 V1."
+                  )
+          historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
+          historical_future_ids = {
+              str(mid) for mid, item in historical.get("matches", {}).items()
+              if isinstance(item, dict) and item.get("match_category") == "future"
+          }
+          if historical_future_ids != reference_ids:
+              raise SystemExit("V2 historique: couverture future différente des six moteurs.")
+          index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
+          index_future_ids = {
+              str(item.get("match_id")) for item in index.get("matches", [])
+              if isinstance(item, dict) and not item.get("historical")
+          }
+          if index_future_ids != reference_ids:
+              raise SystemExit("Index V1/V2: couverture future différente des six moteurs.")
+          print(f"Couverture harmonisée validée : {len(reference_ids)} fixtures dans les six moteurs, V2 historique et Index.")
+          PY
           git diff --check
 
       - name: Committer tous les résultats dans V2
