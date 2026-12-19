@@ -21,7 +21,7 @@ def _row(mid, day, home, away, hs, aws):
     }
 
 
-def test_historical_v2_uses_base_lambdas_and_poisson_only(tmp_path):
+def test_historical_v2_does_not_backfill_already_finished_fixtures(tmp_path):
     match_dir = tmp_path / "data/processed/matches"
     match_dir.mkdir(parents=True)
     rows = [
@@ -29,7 +29,7 @@ def test_historical_v2_uses_base_lambdas_and_poisson_only(tmp_path):
         _row("h2", 2, "home", "x2", 4, 2),
         _row("a1", 3, "x3", "away", 1, 2),
         _row("a2", 4, "x4", "away", 2, 4),
-        _row("target", 6, "home", "away", 1, 1),
+        _row("already-finished", 6, "home", "away", 1, 1),
     ]
     (match_dir / "test.json").write_text(json.dumps(rows), encoding="utf-8")
 
@@ -37,20 +37,10 @@ def test_historical_v2_uses_base_lambdas_and_poisson_only(tmp_path):
         tmp_path, datetime(2026, 12, 17, tzinfo=UTC)
     )
 
-    item = result["matches"]["target"]
-    assert item["status"] == "available"
-    expected_lambdas = calculate_base_lambdas(rows[:-1], rows[-1])
-    assert expected_lambdas["status"] == "estimated"
-    assert item["lambda_home"] == expected_lambdas["lambda_home"]
-    assert item["lambda_away"] == expected_lambdas["lambda_away"]
-    assert item["lambda_total"] == expected_lambdas["lambda_total"]
-    assert item["markets"] == _probabilities(
-        expected_lambdas["lambda_home"], expected_lambdas["lambda_away"]
-    )
-    assert set(item["markets"]) == {"o15", "o25", "btts"}
-    assert "selection" not in item
-    assert result["selection_rules"] == "none"
-    assert result["adjustments"] == "none"
+    assert result["matches"] == {}
+    assert result["quality"]["historical_fixtures_loaded"] == 0
+    assert result["quality"]["retroactive_historical_calculations"] == 0
+    assert result["quality"]["fixtures_loaded"] == 0
 
 
 def test_historical_v2_includes_future_fixtures_with_shared_base_lambdas(tmp_path):
@@ -93,19 +83,50 @@ def test_historical_v2_includes_future_fixtures_with_shared_base_lambdas(tmp_pat
     assert result["quality"]["future_fixtures_with_probabilities"] == 1
 
 
-def test_historical_v2_keeps_match_when_base_lambdas_are_unavailable(tmp_path):
+def test_historical_v2_retains_first_forecast_when_fixture_finishes(tmp_path):
     match_dir = tmp_path / "data/processed/matches"
+    output = tmp_path / "data/processed/historical-v2-predictions.json"
     match_dir.mkdir(parents=True)
-    rows = [_row("target", 6, "home", "away", 1, 1)]
-    (match_dir / "test.json").write_text(json.dumps(rows), encoding="utf-8")
+    old_snapshot = {
+        "schema_version": 2,
+        "matches": {
+            "future-1": {
+                "match_id": "future-1",
+                "match_category": "future",
+                "kickoff_utc": "2026-08-06T12:00:00Z",
+                "home_team": "home",
+                "away_team": "away",
+                "status": "available",
+                "lambda_home": 1.4,
+                "lambda_away": 1.1,
+                "markets": _probabilities(1.4, 1.1),
+            },
+            "old-retroactive": {
+                "match_id": "old-retroactive",
+                "match_category": "historical",
+                "kickoff_utc": "2025-08-01T12:00:00Z",
+                "status": "available",
+                "markets": _probabilities(1.4, 1.1),
+            },
+        },
+    }
+    output.parent.mkdir(parents=True)
+    output.write_text(json.dumps(old_snapshot), encoding="utf-8")
+    finished = _row("future-1", 6, "home", "away", 2, 1)
+    (match_dir / "test.json").write_text(json.dumps([finished]), encoding="utf-8")
 
-    result = build_historical_predictions(tmp_path)
-    item = result["matches"]["target"]
+    result = build_historical_predictions(
+        tmp_path, datetime(2026, 8, 7, tzinfo=UTC)
+    )
 
-    assert item["status"] == "unavailable"
-    assert item["markets"] == {}
-    assert result["quality"]["fixtures_loaded"] == 1
-    assert result["quality"]["fixtures_without_base_lambdas"] == 1
+    item = result["matches"]["future-1"]
+    assert item["markets"] == _probabilities(1.4, 1.1)
+    assert item["lambda_home"] == 1.4
+    assert item["lambda_away"] == 1.1
+    assert item["actual_score"] == {"home": 2, "away": 1}
+    assert "old-retroactive" not in result["matches"]
+    assert result["quality"]["previous_future_snapshots_retained"] == 1
+    assert result["quality"]["retained_snapshots_with_actual_score"] == 1
 
 
 def test_historical_v2_poisson_probabilities_are_complementary():
