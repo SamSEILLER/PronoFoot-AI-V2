@@ -324,8 +324,17 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     feature_payload = build_pre_match_features([*history, *fixtures])
     predictions: dict[str, Any] = {}
     skipped = 0
+    fixtures_past_or_started = 0
+    current = (now or datetime.now(UTC)).astimezone(UTC)
     for fixture in fixtures:
         if str(fixture.get("status", "")).strip().lower() not in FIXTURE_STATUSES:
+            continue
+        kickoff = _pre_match_kickoff(fixture.get("kickoff_utc"))
+        if kickoff is None:
+            skipped += 1
+            continue
+        if kickoff.astimezone(UTC) <= current:
+            fixtures_past_or_started += 1
             continue
         match_id = fixture.get("match_id") or fixture.get("provider_match_id")
         if match_id is None or not str(match_id).strip():
@@ -357,7 +366,6 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             **market,
         }
 
-    current = (now or datetime.now(UTC)).astimezone(UTC)
     available = sum(item.get("status") == "available" for item in predictions.values())
     selected = sum(item.get("selection") == "OUI" for item in predictions.values())
     selected_non = sum(item.get("selection") == "NON" for item in predictions.values())
@@ -381,6 +389,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             "fixtures_loaded": len(fixtures),
             "fixtures_with_records": len(predictions),
             "fixtures_without_features": skipped,
+            "fixtures_past_or_started": fixtures_past_or_started,
             "fixtures_with_probability": available,
             "selected_oui": selected,
             "selected_non": selected_non,
