@@ -92,3 +92,4 @@ def test_all_v2_markets_exclude_fixtures_whose_kickoff_has_passed(tmp_path):
         assert set(result["matches"]) == {"future"}
         assert result["quality"]["fixtures_past_or_started"] == 1
         assert result["quality"]["fixtures_with_records"] == 1
+        assert result["quality"]["feature_builder"]["matches_with_features"] == 1
