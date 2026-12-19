@@ -313,21 +313,28 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
     history, fixtures, source_quality = _load_competition_rows(
         base, competitions_config["competitions"]
     )
-    feature_payload = build_pre_match_features([*history, *fixtures])
-    predictions: dict[str, Any] = {}
-    skipped = 0
-    fixtures_past_or_started = 0
     current = (now or datetime.now(UTC)).astimezone(UTC)
+    eligible_fixtures: list[dict[str, Any]] = []
+    fixtures_past_or_started = 0
+    fixtures_invalid_kickoff = 0
+    fixtures_invalid_status = 0
     for fixture in fixtures:
         if str(fixture.get("status", "")).strip().lower() not in FIXTURE_STATUSES:
+            fixtures_invalid_status += 1
             continue
         kickoff = _pre_match_kickoff(fixture.get("kickoff_utc"))
         if kickoff is None:
-            skipped += 1
+            fixtures_invalid_kickoff += 1
             continue
         if kickoff.astimezone(UTC) <= current:
             fixtures_past_or_started += 1
             continue
+        eligible_fixtures.append(fixture)
+
+    feature_payload = build_pre_match_features([*history, *eligible_fixtures])
+    predictions: dict[str, Any] = {}
+    skipped = 0
+    for fixture in eligible_fixtures:
         match_id = fixture.get("match_id") or fixture.get("provider_match_id")
         if match_id is None or not str(match_id).strip():
             skipped += 1
@@ -380,6 +387,8 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
             "fixtures_with_records": len(predictions),
             "fixtures_without_features": skipped,
             "fixtures_past_or_started": fixtures_past_or_started,
+            "fixtures_invalid_kickoff": fixtures_invalid_kickoff,
+            "fixtures_invalid_status": fixtures_invalid_status,
             "fixtures_with_probability": available,
             "selected_oui": selected,
             "selected_non": selected_non,
