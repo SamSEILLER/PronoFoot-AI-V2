@@ -1,9 +1,8 @@
-"""Historical V2 market probabilities using base V2 lambdas and Poisson only.
+"""Prospective V2 base-lambda Poisson snapshots for upcoming fixtures.
 
-This module evaluates past fixtures with the same pre-match base-lambda
-reference used by the live V2 engines. It deliberately does not apply market
-selection thresholds, verdict rules, rest/weather adjustments, or opponent
-strength corrections.
+Only fixtures that are upcoming when first encountered receive a V2 Hist.
+prediction. Their original pre-kickoff probabilities are retained after the
+match finishes so results can be evaluated; older fixtures are never backfilled.
 """
 from __future__ import annotations
 
@@ -33,6 +32,14 @@ def _read_rows(path: Path) -> list[dict[str, Any]]:
     except (OSError, UnicodeError, ValueError):
         return []
     return [row for row in payload if isinstance(row, dict)] if isinstance(payload, list) else []
+
+
+def _read_previous(path: Path) -> dict[str, Any]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
 
 
 def _valid_score(value: Any) -> bool:
@@ -68,21 +75,24 @@ def _kickoff(value: Any) -> datetime | None:
 def build_historical_predictions(
     root: Path = ROOT, generated_at: datetime | None = None
 ) -> dict[str, Any]:
-    """Build historical snapshots and upcoming base-lambda predictions.
+    """Create first-seen snapshots for upcoming fixtures and retain them post-match.
 
-    Historical fixtures retain their pre-kickoff reconstruction. Future fixtures
-    use the exact same shared base-lambda function as O15, O25 and BTTS V2.
-    This file deliberately remains independent from those market engines'
-    selection thresholds and rest/weather adjustments.
+    Existing records are retained only when they were originally captured as
+    future fixtures. Their probabilities/lambdas are immutable; a finished
+    score is attached later from the match results feed.
     """
     current = (generated_at or datetime.now(UTC)).astimezone(UTC)
     match_dir = root / "data/processed/matches"
     future_dir = root / "data/processed/matches_future"
+    output_path = root / "data/processed/historical-v2-predictions.json"
+    previous = _read_previous(output_path)
+    previous_matches = previous.get("matches", {})
+    previous_matches = previous_matches if isinstance(previous_matches, dict) else {}
+
     history_files = sorted(match_dir.glob("*.json")) if match_dir.exists() else []
     future_files = sorted(future_dir.glob("*.json")) if future_dir.exists() else []
     rows_by_competition: dict[str, list[dict[str, Any]]] = {}
-    historical_fixtures: list[dict[str, Any]] = []
-    future_fixtures: list[dict[str, Any]] = []
+    finished_by_id: dict[str, dict[str, Any]] = {}
 
     for path in history_files:
         for row in _read_rows(path):
@@ -98,10 +108,30 @@ def build_historical_predictions(
                 and _valid_score(row.get("home_score"))
                 and _valid_score(row.get("away_score"))
             ):
-                fixture = dict(normalized)
-                fixture["match_id"] = str(match_id)
-                historical_fixtures.append(fixture)
+                finished_by_id[str(match_id)] = row
 
+    results: dict[str, Any] = {}
+    retained_snapshots = 0
+    retained_with_score = 0
+
+    # Keep only prospective snapshots from previous runs; discard all legacy
+    # retroactive records marked "historical".
+    for match_id, old in previous_matches.items():
+        if not isinstance(old, dict) or old.get("match_category") != "future":
+            continue
+        snapshot = dict(old)
+        snapshot["match_id"] = str(snapshot.get("match_id") or match_id)
+        finished = finished_by_id.get(snapshot["match_id"])
+        if finished:
+            snapshot["actual_score"] = {
+                "home": finished["home_score"],
+                "away": finished["away_score"],
+            }
+            retained_with_score += 1
+        results[snapshot["match_id"]] = snapshot
+        retained_snapshots += 1
+
+    future_fixtures: list[dict[str, Any]] = []
     for path in future_files:
         for row in _read_rows(path):
             competition = str(row.get("competition_slug") or path.stem)
@@ -119,17 +149,21 @@ def build_historical_predictions(
             fixture["match_id"] = str(match_id)
             future_fixtures.append(fixture)
 
-    results: dict[str, Any] = {}
+    new_fixtures = 0
+    new_available = 0
 
-    def add_record(fixture: dict[str, Any], category: str) -> None:
+    def add_record(fixture: dict[str, Any]) -> None:
+        nonlocal new_fixtures, new_available
         competition = str(fixture["competition_slug"])
         match_id = str(fixture["match_id"])
+        if match_id in results:
+            return
         lambdas = calculate_base_lambdas(
             rows_by_competition.get(competition, []), fixture
         )
         record: dict[str, Any] = {
             "match_id": match_id,
-            "match_category": category,
+            "match_category": "future",
             "competition_slug": competition,
             "season": fixture.get("season"),
             "kickoff_utc": fixture.get("kickoff_utc"),
@@ -137,11 +171,6 @@ def build_historical_predictions(
             "away_team": fixture.get("away_team"),
             "lambda_status": lambdas.get("status"),
         }
-        if category == "historical":
-            record["actual_score"] = {
-                "home": fixture.get("home_score"),
-                "away": fixture.get("away_score"),
-            }
         if lambdas.get("status") != "estimated":
             record["status"] = "unavailable"
             record["reason"] = lambdas.get("reason", "base_lambdas_unavailable")
@@ -163,44 +192,40 @@ def build_historical_predictions(
                 "history_cutoff_exclusive_utc": lambdas.get("history_cutoff_exclusive_utc"),
                 "markets": _probabilities(lambda_home, lambda_away),
             })
+            new_available += 1
         results[match_id] = record
+        new_fixtures += 1
 
-    for fixture in historical_fixtures:
-        add_record(fixture, "historical")
     for fixture in future_fixtures:
-        add_record(fixture, "future")
+        add_record(fixture)
 
-    historical_available = sum(
-        item.get("match_category") == "historical" and item.get("status") == "available"
-        for item in results.values()
-    )
-    future_available = sum(
-        item.get("match_category") == "future" and item.get("status") == "available"
-        for item in results.values()
-    )
-    total_available = historical_available + future_available
-    total_fixtures = len(historical_fixtures) + len(future_fixtures)
+    available = sum(item.get("status") == "available" for item in results.values())
+    unavailable = len(results) - available
     return {
         "schema_version": 2,
         "engine": "historical_v2",
         "model": "base_v2_lambdas_independent_poisson",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "method": "shared_pre_kickoff_base_v2_lambdas_then_market_specific_poisson_probability",
+        "method": "first_seen_pre_kickoff_base_v2_lambdas_then_market_specific_poisson_probability",
         "selection_rules": "none",
         "adjustments": "none",
         "markets": ["o15", "o25", "btts"],
         "matches": results,
         "quality": {
-            "fixtures_loaded": total_fixtures,
-            "fixtures_with_probabilities": total_available,
-            "fixtures_without_base_lambdas": total_fixtures - total_available,
-            "historical_fixtures_loaded": len(historical_fixtures),
-            "historical_fixtures_with_probabilities": historical_available,
-            "future_fixtures_loaded": len(future_fixtures),
-            "future_fixtures_with_probabilities": future_available,
-            "future_fixtures_without_base_lambdas": len(future_fixtures) - future_available,
+            "fixtures_loaded": len(results),
+            "fixtures_with_probabilities": available,
+            "fixtures_without_base_lambdas": unavailable,
+            "historical_fixtures_loaded": 0,
+            "historical_fixtures_with_probabilities": 0,
+            "future_fixtures_loaded": new_fixtures,
+            "future_fixtures_with_probabilities": new_available,
+            "future_fixtures_without_base_lambdas": new_fixtures - new_available,
+            "previous_future_snapshots_retained": retained_snapshots,
+            "retained_snapshots_with_actual_score": retained_with_score,
+            "retroactive_historical_calculations": 0,
         },
     }
+
 
 def main() -> None:
     payload = build_historical_predictions()
@@ -210,10 +235,13 @@ def main() -> None:
         encoding="utf-8",
     )
     print(
-        "Historique V2 :",
+        "V2 Hist. :",
         payload["quality"]["fixtures_with_probabilities"],
-        "matchs calculés sur",
+        "snapshots disponibles sur",
         payload["quality"]["fixtures_loaded"],
+        "rencontres suivies ; nouveaux matchs :",
+        payload["quality"]["future_fixtures_loaded"],
+        "; anciens matchs recalculés : 0",
     )
 
 
