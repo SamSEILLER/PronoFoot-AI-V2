@@ -3,7 +3,7 @@
   "engine": "O25 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_2_5",
-  "generated_at_utc": "2026-12-19T06:57:15.803183Z",
+  "generated_at_utc": "2026-12-19T07:03:17.990168Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 75.0,
@@ -2755,80 +2755,6 @@
       "history_cutoff_exclusive_utc": "2026-12-20T19:45:00Z",
       "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
-    "m_0ZWBMJ": {
-      "match_id": "m_0ZWBMJ",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-19T07:00:00Z",
-      "home_team": "Kawasaki Frontale",
-      "away_team": "Kashiwa Reysol",
-      "market": "over_2_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_2_5_count": 8,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 80.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_2_5_count": 5,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "combined_mean_pct": 65.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-19T07:00:00Z",
-      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-    },
-    "m_3weAAa": {
-      "match_id": "m_3weAAa",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-19T07:00:00Z",
-      "home_team": "Gamba Osaka",
-      "away_team": "Machida Zelvia",
-      "market": "over_2_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_2_5_count": 3,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 30.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_2_5_count": 6,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 60.0
-        },
-        "combined_mean_pct": 45.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "no",
-      "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
-      "selection_rule": "combined_mean_lt_no_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-19T07:00:00Z",
-      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-    },
     "m_31AIgJ": {
       "match_id": "m_31AIgJ",
       "competition_slug": "pt-primeira-liga",
@@ -3423,12 +3349,12 @@
     }
   },
   "quality": {
-    "fixtures_received": 92,
-    "fixtures_evaluated": 92,
+    "fixtures_received": 90,
+    "fixtures_evaluated": 90,
     "selection_candidates": 6,
-    "below_threshold": 86,
-    "selection_no_verdicts": 24,
-    "selection_neutral_verdicts": 62,
+    "below_threshold": 84,
+    "selection_no_verdicts": 23,
+    "selection_neutral_verdicts": 61,
     "insufficient_history": 0,
     "invalid_fixtures": 0
   },
@@ -3443,9 +3369,9 @@
   "fixture_quality": {
     "files_read": 12,
     "records_scanned": 98,
-    "fixtures_loaded": 92,
+    "fixtures_loaded": 90,
     "invalid_fixtures": 0,
-    "finished_or_past": 6,
+    "finished_or_past": 8,
     "duplicates": 0,
     "files_missing": 0
   }

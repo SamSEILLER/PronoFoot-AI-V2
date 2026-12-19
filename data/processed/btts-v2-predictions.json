@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "BTTS V2",
   "model": "shared_base_lambdas_independent_poisson_btts_v2",
-  "generated_at_utc": "2026-12-19T06:57:16.966155Z",
+  "generated_at_utc": "2026-12-19T07:03:18.811732Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0,
@@ -8050,207 +8050,23 @@
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
-    "m_0ZWBMJ": {
-      "match_id": "m_0ZWBMJ",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-19T07:00:00Z",
-      "home_team": "Kawasaki Frontale",
-      "away_team": "Kashiwa Reysol",
-      "history_cutoff_exclusive_utc": "2026-12-19T07:00:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.9492,
-        "lambda_away": 1.5628,
-        "lambda_total": 2.5119,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.475,
-          "away_goals_per_match": 1.075
-        },
-        "team_rates": {
-          "home_scored_per_match": 1.4,
-          "home_conceded_per_match": 1.2,
-          "away_scored_per_match": 1.4,
-          "away_conceded_per_match": 1.0
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026",
-        "history_cutoff_exclusive_utc": "2026-12-19T07:00:00Z"
-      },
-      "status": "available",
-      "market": "btts",
-      "probability_yes": 48.93,
-      "probability_no": 51.07,
-      "threshold_pct": 65.0,
-      "selection": "NEUTRE",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 48.45,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 145.0,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 69.0,
-            "adjustment_pct": -2.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": 1.0,
-        "applied_adjustment_pct": 1.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 48.93,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 0.0,
-          "wind_speed_kmh": 2.1,
-          "wind_gusts_kmh": 11.2,
-          "temperature_c": 12.0
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-18T06:13:31.825440+00:00",
-        "forecast_time_utc": "2026-12-19T07:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
-    "m_3weAAa": {
-      "match_id": "m_3weAAa",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-19T07:00:00Z",
-      "home_team": "Gamba Osaka",
-      "away_team": "Machida Zelvia",
-      "history_cutoff_exclusive_utc": "2026-12-19T07:00:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.2169,
-        "lambda_away": 1.1907,
-        "lambda_total": 1.4076,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.475,
-          "away_goals_per_match": 1.075
-        },
-        "team_rates": {
-          "home_scored_per_match": 0.8,
-          "home_conceded_per_match": 0.8,
-          "away_scored_per_match": 1.6,
-          "away_conceded_per_match": 0.4
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026",
-        "history_cutoff_exclusive_utc": "2026-12-19T07:00:00Z"
-      },
-      "status": "available",
-      "market": "btts",
-      "probability_yes": 13.03,
-      "probability_no": 86.97,
-      "threshold_pct": 65.0,
-      "selection": "NON",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 13.57,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 69.0,
-            "adjustment_pct": -2.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 69.0,
-            "adjustment_pct": -2.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": -4.0,
-        "applied_adjustment_pct": -4.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 13.03,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 2.0,
-          "wind_speed_kmh": 1.0,
-          "wind_gusts_kmh": 7.9,
-          "temperature_c": 11.2
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-18T06:13:31.875436+00:00",
-        "forecast_time_utc": "2026-12-19T07:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     }
   },
   "quality": {
     "history_matches_loaded": 2221,
     "fixtures_loaded": 98,
-    "fixtures_with_records": 92,
+    "fixtures_with_records": 90,
     "fixtures_without_features": 0,
-    "fixtures_past_or_started": 6,
+    "fixtures_past_or_started": 8,
     "fixtures_invalid_kickoff": 0,
     "fixtures_invalid_status": 0,
-    "fixtures_with_probability": 92,
+    "fixtures_with_probability": 90,
     "selected_oui": 15,
-    "selected_non": 36,
-    "selected_neutral": 41,
+    "selected_non": 35,
+    "selected_neutral": 40,
     "fixtures_insufficient_or_invalid_history": 0,
     "feature_builder": {
-      "matches_with_features": 2313,
+      "matches_with_features": 2311,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true
