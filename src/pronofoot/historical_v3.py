@@ -1,4 +1,4 @@
-"""Prospective V2 base-lambda Poisson snapshots for upcoming fixtures.
+"""Prospective V3 opponent-strength-corrected lambda Poisson snapshots for upcoming fixtures.
 
 Only fixtures that are upcoming when first encountered receive a V3 Hist.
 prediction. Their original pre-kickoff probabilities are retained after the
@@ -228,7 +228,7 @@ def build_historical_predictions(
             "historical_fixtures_with_probabilities": 0,
             "future_fixtures_loaded": new_fixtures,
             "future_fixtures_with_probabilities": new_available,
-            "future_fixtures_without_base_lambdas": new_fixtures - new_available,
+            "future_fixtures_without_corrected_lambdas": new_fixtures - new_available,
             "previous_future_snapshots_retained": retained_snapshots,
             "retained_snapshots_with_actual_score": retained_with_score,
             "retroactive_historical_calculations": 0,
