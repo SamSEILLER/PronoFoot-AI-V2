@@ -140,10 +140,18 @@ jobs:
               "o15-v1-predictions.json", "o25-v1-predictions.json", "btts-v1-predictions.json",
               "o15-v2-predictions.json", "o25-v2-predictions.json", "btts-v2-predictions.json",
           ]
-          market_ids = {
-              name: set(json.loads((root / name).read_text(encoding="utf-8")).get("matches", {}))
-              for name in market_files
-          }
+          now_utc = datetime.now(timezone.utc)
+
+          def upcoming_ids(filename):
+              matches = json.loads((root / filename).read_text(encoding="utf-8")).get("matches", {})
+              return {
+                  str(mid) for mid, item in matches.items()
+                  if isinstance(item, dict)
+                  and isinstance(item.get("kickoff_utc"), str)
+                  and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now_utc
+              }
+
+          market_ids = {name: upcoming_ids(name) for name in market_files}
           reference_ids = market_ids["o15-v1-predictions.json"]
           for name, ids in market_ids.items():
               if ids != reference_ids:
@@ -152,7 +160,6 @@ jobs:
                       f"{len(ids)} contre {len(reference_ids)} pour O15 V1."
                   )
           historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
-          now_utc = datetime.now(timezone.utc)
           historical_future_ids = {
               str(mid) for mid, item in historical.get("matches", {}).items()
               if isinstance(item, dict)
@@ -165,7 +172,10 @@ jobs:
           index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
           index_future_ids = {
               str(item.get("match_id")) for item in index.get("matches", [])
-              if isinstance(item, dict) and not item.get("historical")
+              if isinstance(item, dict)
+              and not item.get("historical")
+              and isinstance(item.get("kickoff_utc"), str)
+              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now_utc
           }
           if index_future_ids != reference_ids:
               raise SystemExit("Index V1/V2: couverture future différente des six moteurs.")
