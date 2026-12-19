@@ -110,7 +110,7 @@ def test_historical_v2_retains_first_forecast_when_fixture_finishes(tmp_path):
             },
         },
     }
-    output.parent.mkdir(parents=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(old_snapshot), encoding="utf-8")
     finished = _row("future-1", 6, "home", "away", 2, 1)
     (match_dir / "test.json").write_text(json.dumps([finished]), encoding="utf-8")
