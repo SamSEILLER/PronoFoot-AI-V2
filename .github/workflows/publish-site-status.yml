@@ -537,15 +537,10 @@ jobs:
           # Ne publier que les fichiers réellement générés et consommés par l'interface.
           cd public-site
           git config user.name "github-actions[bot]"
-          # Le statut public doit être inclus explicitement dans le commit.
-          git add data/site-status.json data/historical-v2-predictions.json
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # specialized-engine-history.json est publié par le workflow propriétaire des archives.
-          # Ne pas le republier ici : il peut évoluer entre le checkout et le push.
-          [ ! -f data/compositions.json ] || git add data/compositions.json
-          [ ! -f data/player-availability.json ] || git add data/player-availability.json
-          if [ -f data/player-availability/completed.json ]; then git add data/player-availability/completed.json; fi
-          if [ -f data/match-analytics-manifest.json ]; then git add data/match-analytics-manifest.json data/match-analytics/; fi
+          # Publier en un seul lot tous les fichiers réellement copiés dans data/.
+          # L'archive spécialisée reste exclue car ce workflow ne la copie ni ne la modifie.
+          git add -A -- data/
           if git diff --cached --quiet; then
             echo "Les données publiques sont déjà à jour."
           else
