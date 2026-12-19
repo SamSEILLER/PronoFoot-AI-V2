@@ -372,6 +372,41 @@ jobs:
                   checked += 1
           print(f"V2 historique λ base : concordance vérifiée avec les trois moteurs pour {checked} marchés futurs.")
           PY
+          # Les six moteurs, l'historique indépendant et l'Index doivent porter
+          # exactement le même périmètre de fixtures futures.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("data/processed")
+          names = [
+              "o15-v1-predictions.json", "o25-v1-predictions.json", "btts-v1-predictions.json",
+              "o15-v2-predictions.json", "o25-v2-predictions.json", "btts-v2-predictions.json",
+          ]
+          id_sets = {
+              name: set(json.loads((root / name).read_text(encoding="utf-8")).get("matches", {}))
+              for name in names
+          }
+          expected = id_sets["o15-v1-predictions.json"]
+          for name, ids in id_sets.items():
+              if ids != expected:
+                  raise SystemExit(f"Couverture des fixtures différente dans {name}.")
+          historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
+          historical_ids = {
+              str(mid) for mid, item in historical.get("matches", {}).items()
+              if isinstance(item, dict) and item.get("match_category") == "future"
+          }
+          if historical_ids != expected:
+              raise SystemExit("V2 historique: couverture future différente des six moteurs.")
+          index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
+          index_ids = {
+              str(item.get("match_id")) for item in index.get("matches", [])
+              if isinstance(item, dict) and not item.get("historical")
+          }
+          if index_ids != expected:
+              raise SystemExit("Index V1/V2: couverture future différente des six moteurs.")
+          print(f"Couverture fixtures validée : {len(expected)} matchs dans les six moteurs, V2 historique et Index.")
+          PY
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
           # Conserver l'archive spécialisée publique, puis ajouter les premiers snapshots pré-match et évaluer les scores terminés.
