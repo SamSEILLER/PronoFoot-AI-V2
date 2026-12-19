@@ -172,6 +172,16 @@ jobs:
           }
           if historical_future_ids != reference_ids:
               raise SystemExit("V2 historique: couverture future différente des six moteurs.")
+          historical_v3 = json.loads((root / "historical-v3-predictions.json").read_text(encoding="utf-8"))
+          historical_v3_future_ids = {
+              str(mid) for mid, item in historical_v3.get("matches", {}).items()
+              if isinstance(item, dict)
+              and item.get("match_category") == "future"
+              and isinstance(item.get("kickoff_utc"), str)
+              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now_utc
+          }
+          if historical_v3_future_ids != reference_ids:
+              raise SystemExit("V3 historique: couverture future différente des six moteurs.")
           index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
           index_future_ids = {
               str(item.get("match_id")) for item in index.get("matches", [])
@@ -182,7 +192,7 @@ jobs:
           }
           if index_future_ids != reference_ids:
               raise SystemExit("Index V1/V2: couverture future différente des six moteurs.")
-          print(f"Couverture harmonisée validée : {len(reference_ids)} fixtures dans les six moteurs, V2 historique et Index.")
+          print(f"Couverture harmonisée validée : {len(reference_ids)} fixtures dans les six moteurs, V2/V3 historiques et Index.")
           PY
           git diff --check
 
