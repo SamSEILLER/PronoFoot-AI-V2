@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - .github/workflows/publish-site-status.yml
+      - src/pronofoot/historical_v2.py
+      - src/pronofoot/lambda_reference.py
+      - tests/test_historical_v2.py
       # Déclencher aussi la publication dès qu'un collecteur ou moteur met à jour
       # les données sources, sans dépendre du nom exact de son workflow GitHub.
       - data/processed/**
@@ -86,6 +89,11 @@ jobs:
           # BTTS V2 : marché classique les deux équipes marquent, Poisson indépendant, seuil 70 %.
           python -m pytest -q tests/test_btts_v2.py
           python -m pronofoot.btts_v2
+          # V2 historique indépendant : mêmes lambdas de base, sans seuil ni ajustement.
+          python -m pytest -q tests/test_historical_v2.py
+          python -m pronofoot.historical_v2
+          test -s data/processed/historical-v2-predictions.json
+          python -m json.tool data/processed/historical-v2-predictions.json >/dev/null
           # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
           # Restaurer l'archive V1 dédiée avant génération pour conserver ses snapshots et compléter les scores.
           mkdir -p data/processed public-site/data
@@ -317,6 +325,53 @@ jobs:
 
           print("O15, O25 et BTTS V1/V2 : structure, métriques, bornes, sommes et verdicts validés.")
           PY
+          # Vérifier que le fichier historique indépendant couvre les fixtures futures
+          # et réutilise exactement les lambdas de base des trois moteurs V2.
+          python - <<'PY'
+          import json
+          import math
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path("data/processed")
+          historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
+          historical_matches = historical.get("matches", {})
+          sources = {
+              "o15": "o15-v2-predictions.json",
+              "o25": "o25-v2-predictions.json",
+              "btts": "btts-v2-predictions.json",
+          }
+          now = datetime.now(timezone.utc)
+          checked = 0
+          for market, filename in sources.items():
+              payload = json.loads((root / filename).read_text(encoding="utf-8"))
+              for match_id, source in (payload.get("matches") or {}).items():
+                  kickoff_text = source.get("kickoff_utc")
+                  if not isinstance(kickoff_text, str):
+                      raise SystemExit(f"{market}/{match_id}: kickoff_utc absent.")
+                  kickoff = datetime.fromisoformat(kickoff_text.replace("Z", "+00:00")).astimezone(timezone.utc)
+                  if kickoff <= now:
+                      continue
+                  record = historical_matches.get(str(match_id))
+                  if not isinstance(record, dict) or record.get("match_category") != "future":
+                      raise SystemExit(f"Historique V2 absent pour la fixture future {market}/{match_id}.")
+                  expected = source.get("expected_goals")
+                  if not isinstance(expected, dict):
+                      raise SystemExit(f"{market}/{match_id}: expected_goals absent.")
+                  if expected.get("status") != "estimated":
+                      if record.get("status") != "unavailable":
+                          raise SystemExit(f"Historique V2 devrait être indisponible pour {market}/{match_id}.")
+                      continue
+                  if record.get("status") != "available":
+                      raise SystemExit(f"Historique V2 sans probabilités malgré les lambdas disponibles: {market}/{match_id}.")
+                  for key in ("lambda_home", "lambda_away", "lambda_total"):
+                      if not math.isclose(float(record.get(key)), float(expected.get(key)), rel_tol=0, abs_tol=0.0001):
+                          raise SystemExit(f"Lambda différente entre historique et {market}/{match_id}: {key}.")
+                  if record.get("history_cutoff_exclusive_utc") != source.get("kickoff_utc"):
+                      raise SystemExit(f"Coupure temporelle incohérente pour {market}/{match_id}.")
+                  checked += 1
+          print(f"V2 historique λ base : concordance vérifiée avec les trois moteurs pour {checked} marchés futurs.")
+          PY
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
           # Conserver l'archive spécialisée publique, puis ajouter les premiers snapshots pré-match et évaluer les scores terminés.
@@ -429,6 +484,7 @@ jobs:
           cp data/processed/o25-v2-predictions.json public-site/data/o25-v2-predictions.json
           cp data/processed/btts-v1-predictions.json public-site/data/btts-v1-predictions.json
           cp data/processed/btts-v2-predictions.json public-site/data/btts-v2-predictions.json
+          cp data/processed/historical-v2-predictions.json public-site/data/historical-v2-predictions.json
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
           cp data/processed/prediction-engine-results.json public-site/data/prediction-engine-results.json
           cp data/processed/odds_latest.json public-site/data/odds_latest.json
@@ -447,7 +503,7 @@ jobs:
           cd public-site
           git config user.name "github-actions[bot]"
           # Le statut public doit être inclus explicitement dans le commit.
-          git add data/site-status.json
+          git add data/site-status.json data/historical-v2-predictions.json
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # specialized-engine-history.json est publié par le workflow propriétaire des archives.
           # Ne pas le republier ici : il peut évoluer entre le checkout et le push.
