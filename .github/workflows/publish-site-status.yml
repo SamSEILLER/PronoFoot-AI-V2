@@ -365,7 +365,7 @@ jobs:
                   if record.get("status") != "available":
                       raise SystemExit(f"Historique V2 sans probabilités malgré les lambdas disponibles: {market}/{match_id}.")
                   for key in ("lambda_home", "lambda_away", "lambda_total"):
-                      if not math.isclose(float(record.get(key)), float(expected.get(key)), rel_tol=0, abs_tol=0.0001):
+                      if float(record.get(key)) != float(expected.get(key)):
                           raise SystemExit(f"Lambda différente entre historique et {market}/{match_id}: {key}.")
                   if record.get("history_cutoff_exclusive_utc") != source.get("kickoff_utc"):
                       raise SystemExit(f"Coupure temporelle incohérente pour {market}/{match_id}.")
