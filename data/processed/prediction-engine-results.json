@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-17T20:17:26.076730Z",
+  "generated_at_utc": "2026-12-19T06:24:47.263182Z",
   "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -20,11 +20,11 @@
     "over_2_5",
     "btts"
   ],
-  "archive_v1_backfilled": 0,
+  "archive_v1_backfilled": 5,
   "counts": {
-    "total_matches": 412,
-    "future_matches": 104,
-    "historical_matches": 308
+    "total_matches": 413,
+    "future_matches": 92,
+    "historical_matches": 321
   },
   "matches": [
     {
@@ -27138,21 +27138,21 @@
       "kickoff_utc": "2026-12-18T17:30:00Z",
       "home_team": "Frosinone",
       "away_team": "Lazio",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 98.46,
-              "probability_no": 1.54,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 86.5,
               "probability_no": 13.5,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 98.46,
+              "probability_no": 1.54,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 79.09,
@@ -27162,22 +27162,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 95.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 85.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 70.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 2,
+        "away_score": 6
+      }
     },
     {
       "match_id": "m_2MOmPS",
@@ -27186,21 +27241,21 @@
       "kickoff_utc": "2026-12-18T19:30:00Z",
       "home_team": "Bayern München",
       "away_team": "Werder Bremen",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 90.94,
-              "probability_no": 9.06,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 72.53,
               "probability_no": 27.47,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 90.94,
+              "probability_no": 9.06,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 53.5,
@@ -27210,22 +27265,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 85.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 75.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
+      }
     },
     {
       "match_id": "m_16Pqtw",
@@ -27234,21 +27344,21 @@
       "kickoff_utc": "2026-12-18T19:45:00Z",
       "home_team": "Lecce",
       "away_team": "Inter",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 98.58,
-              "probability_no": 1.42,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 86.76,
               "probability_no": 13.24,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 98.58,
+              "probability_no": 1.42,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 56.39,
@@ -27258,22 +27368,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 70.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 1,
+        "away_score": 5
+      }
     },
     {
       "match_id": "m_3JESiX",
@@ -27282,21 +27447,21 @@
       "kickoff_utc": "2026-12-18T19:45:00Z",
       "home_team": "Royal Antwerp",
       "away_team": "OH Leuven",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 65.79,
-              "probability_no": 34.21,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 37.47,
               "probability_no": 62.53,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 65.79,
+              "probability_no": 34.21,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 41.45,
@@ -27306,22 +27471,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 85.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
+      }
     },
     {
       "match_id": "m_3RCAjx",
@@ -27330,21 +27550,21 @@
       "kickoff_utc": "2026-12-19T02:00:00Z",
       "home_team": "Vancouver Whitecaps",
       "away_team": "New England Revolution",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 91.26,
-              "probability_no": 8.74,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 72.23,
               "probability_no": 27.77,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 91.26,
+              "probability_no": 8.74,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 47.25,
@@ -27354,22 +27574,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 70.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 45.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 45.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
+      }
     },
     {
       "match_id": "m_1x41BM",
@@ -27378,21 +27653,21 @@
       "kickoff_utc": "2026-12-19T04:00:00Z",
       "home_team": "Kyoto Sanga FC",
       "away_team": "Fagiano Okayama FC",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 79.36,
-              "probability_no": 20.64,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 54.34,
               "probability_no": 45.66,
               "prediction": "NEUTRE",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 79.36,
+              "probability_no": 20.64,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 58.14,
@@ -27402,19 +27677,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27426,21 +27697,21 @@
       "kickoff_utc": "2026-12-19T04:00:00Z",
       "home_team": "JEF United Chiba",
       "away_team": "Cerezo Osaka",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 95.18,
-              "probability_no": 4.82,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 79.59,
               "probability_no": 20.41,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 95.18,
+              "probability_no": 4.82,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 68.21,
@@ -27450,19 +27721,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27474,21 +27741,21 @@
       "kickoff_utc": "2026-12-19T05:00:00Z",
       "home_team": "Nagoya Grampus",
       "away_team": "Sanfrecce Hiroshima",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 63.75,
-              "probability_no": 36.25,
-              "prediction": "NEUTRE",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 35.64,
               "probability_no": 64.36,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 63.75,
+              "probability_no": 36.25,
+              "prediction": "NEUTRE",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 43.11,
@@ -27498,19 +27765,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27522,21 +27785,21 @@
       "kickoff_utc": "2026-12-19T05:00:00Z",
       "home_team": "Mito Hollyhock",
       "away_team": "FC Tokyo",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 89.55,
-              "probability_no": 10.45,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 70.09,
               "probability_no": 29.91,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 89.55,
+              "probability_no": 10.45,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 14.92,
@@ -27546,19 +27809,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27570,21 +27829,21 @@
       "kickoff_utc": "2026-12-19T05:30:00Z",
       "home_team": "V-Varen Nagasaki",
       "away_team": "Urawa Red Diamonds",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 87.14,
-              "probability_no": 12.86,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 65.29,
               "probability_no": 34.71,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 87.14,
+              "probability_no": 12.86,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 59.86,
@@ -27594,19 +27853,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27618,21 +27873,21 @@
       "kickoff_utc": "2026-12-19T05:30:00Z",
       "home_team": "Avispa Fukuoka",
       "away_team": "Shimizu S-Pulse",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 80.16,
-              "probability_no": 19.84,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 54.9,
               "probability_no": 45.1,
               "prediction": "NEUTRE",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 80.16,
+              "probability_no": 19.84,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 54.89,
@@ -27642,19 +27897,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-18T06:10:36.839712Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27666,21 +27917,21 @@
       "kickoff_utc": "2026-12-19T06:00:00Z",
       "home_team": "Kashima Antlers",
       "away_team": "Tokyo Verdy",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 73.54,
-              "probability_no": 26.46,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 48.06,
               "probability_no": 51.94,
               "prediction": "NEUTRE",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 73.54,
+              "probability_no": 26.46,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 48.34,
@@ -27690,19 +27941,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T05:56:58.637454Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27714,21 +27961,21 @@
       "kickoff_utc": "2026-12-19T06:00:00Z",
       "home_team": "Vissel Kobe",
       "away_team": "Yokohama F.Marinos",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 64.36,
-              "probability_no": 35.64,
-              "prediction": "NEUTRE",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 35.98,
               "probability_no": 64.02,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 64.36,
+              "probability_no": 35.64,
+              "prediction": "NEUTRE",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 43.52,
@@ -27738,19 +27985,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T05:56:58.637454Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -27793,7 +28036,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -27841,7 +28084,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -27889,7 +28132,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -27937,7 +28180,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -27959,20 +28202,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 75.4,
-              "probability_no": 24.6,
+              "probability_yes": 73.4,
+              "probability_no": 26.6,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 48.62,
-              "probability_no": 51.38,
+              "probability_yes": 46.13,
+              "probability_no": 53.87,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 51.95,
-              "probability_no": 48.05,
+              "probability_yes": 50.56,
+              "probability_no": 49.44,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -27985,7 +28228,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28007,20 +28250,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 67.71,
-              "probability_no": 32.29,
+              "probability_yes": 67.26,
+              "probability_no": 32.74,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 39.55,
-              "probability_no": 60.45,
+              "probability_yes": 39.06,
+              "probability_no": 60.94,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 25.54,
-              "probability_no": 74.46,
+              "probability_yes": 25.8,
+              "probability_no": 74.2,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -28033,7 +28276,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28055,20 +28298,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 98.63,
-              "probability_no": 1.37,
+              "probability_yes": 98.49,
+              "probability_no": 1.51,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 86.88,
-              "probability_no": 13.12,
+              "probability_yes": 86.56,
+              "probability_no": 13.44,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 65.07,
-              "probability_no": 34.93,
+              "probability_yes": 65.65,
+              "probability_no": 34.35,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -28081,7 +28324,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28103,20 +28346,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 99.59,
-              "probability_no": 0.41,
+              "probability_yes": 99.54,
+              "probability_no": 0.46,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 89.1,
-              "probability_no": 10.9,
+              "probability_yes": 88.97,
+              "probability_no": 11.03,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 78.82,
-              "probability_no": 21.18,
+              "probability_yes": 79.28,
+              "probability_no": 20.72,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -28129,7 +28372,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28151,20 +28394,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 74.61,
-              "probability_no": 25.39,
+              "probability_yes": 74.73,
+              "probability_no": 25.27,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 47.63,
-              "probability_no": 52.37,
+              "probability_yes": 47.76,
+              "probability_no": 52.24,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.14,
-              "probability_no": 46.86,
+              "probability_yes": 53.3,
+              "probability_no": 46.7,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -28177,7 +28420,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28225,7 +28468,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28273,7 +28516,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28321,7 +28564,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28343,20 +28586,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 69.1,
-              "probability_no": 30.9,
+              "probability_yes": 68.97,
+              "probability_no": 31.03,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 41.1,
-              "probability_no": 58.9,
+              "probability_yes": 41.14,
+              "probability_no": 58.86,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 46.42,
-              "probability_no": 53.58,
+              "probability_yes": 46.34,
+              "probability_no": 53.66,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -28369,7 +28612,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28417,7 +28660,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28439,20 +28682,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 94.57,
-              "probability_no": 5.43,
+              "probability_yes": 93.84,
+              "probability_no": 6.16,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 78.39,
-              "probability_no": 21.61,
+              "probability_yes": 76.99,
+              "probability_no": 23.01,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 72.75,
-              "probability_no": 27.25,
+              "probability_yes": 70.67,
+              "probability_no": 29.33,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -28465,7 +28708,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28487,20 +28730,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 70.68,
-              "probability_no": 29.32,
+              "probability_yes": 70.91,
+              "probability_no": 29.09,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 42.9,
-              "probability_no": 57.1,
+              "probability_yes": 43.17,
+              "probability_no": 56.83,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 46.33,
-              "probability_no": 53.67,
+              "probability_yes": 46.46,
+              "probability_no": 53.54,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -28513,7 +28756,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28561,7 +28804,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28583,20 +28826,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 49.04,
-              "probability_no": 50.96,
+              "probability_yes": 49.09,
+              "probability_no": 50.91,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 22.07,
-              "probability_no": 77.93,
+              "probability_yes": 22.12,
+              "probability_no": 77.88,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 30.89,
-              "probability_no": 69.11,
+              "probability_yes": 31.02,
+              "probability_no": 68.98,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -28609,7 +28852,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28657,7 +28900,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28705,7 +28948,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28727,20 +28970,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 87.75,
-              "probability_no": 12.25,
+              "probability_yes": 87.28,
+              "probability_no": 12.72,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 66.28,
-              "probability_no": 33.72,
+              "probability_yes": 65.51,
+              "probability_no": 34.49,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 43.4,
-              "probability_no": 56.6,
+              "probability_yes": 41.43,
+              "probability_no": 58.57,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -28753,7 +28996,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28775,20 +29018,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 41.62,
-              "probability_no": 58.38,
+              "probability_yes": 41.83,
+              "probability_no": 58.17,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 16.62,
-              "probability_no": 83.38,
+              "probability_yes": 16.77,
+              "probability_no": 83.23,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 23.69,
-              "probability_no": 76.31,
+              "probability_yes": 23.78,
+              "probability_no": 76.22,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -28801,7 +29044,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28823,20 +29066,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 81.28,
-              "probability_no": 18.72,
+              "probability_yes": 81.51,
+              "probability_no": 18.49,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 56.47,
-              "probability_no": 43.53,
+              "probability_yes": 56.81,
+              "probability_no": 43.19,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 50.98,
-              "probability_no": 49.02,
+              "probability_yes": 51.08,
+              "probability_no": 48.92,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -28849,7 +29092,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28897,7 +29140,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28945,7 +29188,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -28967,20 +29210,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 88.86,
-              "probability_no": 11.14,
+              "probability_yes": 87.49,
+              "probability_no": 12.51,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 68.54,
-              "probability_no": 31.46,
+              "probability_yes": 65.86,
+              "probability_no": 34.14,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 59.92,
-              "probability_no": 40.08,
+              "probability_yes": 59.27,
+              "probability_no": 40.73,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -28993,7 +29236,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29015,20 +29258,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 44.82,
-              "probability_no": 55.18,
+              "probability_yes": 45.29,
+              "probability_no": 54.71,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 18.95,
-              "probability_no": 81.05,
+              "probability_yes": 19.23,
+              "probability_no": 80.77,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 24.28,
-              "probability_no": 75.72,
+              "probability_yes": 24.5,
+              "probability_no": 75.5,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29041,7 +29284,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29063,20 +29306,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 68.05,
-              "probability_no": 31.95,
+              "probability_yes": 68.39,
+              "probability_no": 31.61,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 40.1,
-              "probability_no": 59.9,
+              "probability_yes": 40.3,
+              "probability_no": 59.7,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 43.53,
-              "probability_no": 56.47,
+              "probability_yes": 43.75,
+              "probability_no": 56.25,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -29089,7 +29332,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29137,7 +29380,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29159,20 +29402,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 93.73,
-              "probability_no": 6.27,
+              "probability_yes": 94.2,
+              "probability_no": 5.8,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 77.27,
-              "probability_no": 22.73,
+              "probability_yes": 77.66,
+              "probability_no": 22.34,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 28.75,
-              "probability_no": 71.25,
+              "probability_yes": 28.89,
+              "probability_no": 71.11,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29185,7 +29428,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29233,7 +29476,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29255,20 +29498,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 93.02,
-              "probability_no": 6.98,
+              "probability_yes": 92.41,
+              "probability_no": 7.59,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 75.44,
-              "probability_no": 24.56,
+              "probability_yes": 74.31,
+              "probability_no": 25.69,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 63.75,
-              "probability_no": 36.25,
+              "probability_yes": 61.51,
+              "probability_no": 38.49,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -29281,7 +29524,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29303,21 +29546,21 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 66.44,
-              "probability_no": 33.56,
+              "probability_yes": 65.32,
+              "probability_no": 34.68,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 38.18,
-              "probability_no": 61.82,
+              "probability_yes": 36.97,
+              "probability_no": 63.03,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 40.57,
-              "probability_no": 59.43,
-              "prediction": "NEUTRE",
+              "probability_yes": 38.85,
+              "probability_no": 61.15,
+              "prediction": "NON",
               "threshold": 65.0
             }
           },
@@ -29329,7 +29572,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29351,20 +29594,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 82.17,
-              "probability_no": 17.83,
+              "probability_yes": 82.78,
+              "probability_no": 17.22,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 58.06,
-              "probability_no": 41.94,
+              "probability_yes": 58.63,
+              "probability_no": 41.37,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 60.92,
-              "probability_no": 39.08,
+              "probability_yes": 61.29,
+              "probability_no": 38.71,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -29377,7 +29620,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29399,20 +29642,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 87.14,
-              "probability_no": 12.86,
+              "probability_yes": 87.8,
+              "probability_no": 12.2,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 65.67,
-              "probability_no": 34.33,
+              "probability_yes": 66.36,
+              "probability_no": 33.64,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.79,
-              "probability_no": 50.21,
+              "probability_yes": 50.12,
+              "probability_no": 49.88,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -29425,7 +29668,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29473,7 +29716,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29521,7 +29764,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29543,20 +29786,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 91.61,
-              "probability_no": 8.39,
+              "probability_yes": 92.07,
+              "probability_no": 7.93,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 73.34,
-              "probability_no": 26.66,
+              "probability_yes": 73.71,
+              "probability_no": 26.29,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 33.07,
-              "probability_no": 66.93,
+              "probability_yes": 33.24,
+              "probability_no": 66.76,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29569,7 +29812,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29591,20 +29834,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 48.75,
-              "probability_no": 51.25,
+              "probability_yes": 49.02,
+              "probability_no": 50.98,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 21.85,
-              "probability_no": 78.15,
+              "probability_yes": 22.06,
+              "probability_no": 77.94,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 30.25,
-              "probability_no": 69.75,
+              "probability_yes": 30.3,
+              "probability_no": 69.7,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29617,7 +29860,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29639,20 +29882,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 63.5,
-              "probability_no": 36.5,
+              "probability_yes": 62.76,
+              "probability_no": 37.24,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 35.1,
-              "probability_no": 64.9,
+              "probability_yes": 34.35,
+              "probability_no": 65.65,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 29.85,
-              "probability_no": 70.15,
+              "probability_yes": 28.4,
+              "probability_no": 71.6,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29665,7 +29908,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29687,20 +29930,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 63.06,
-              "probability_no": 36.94,
+              "probability_yes": 62.74,
+              "probability_no": 37.26,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 34.64,
-              "probability_no": 65.36,
+              "probability_yes": 34.47,
+              "probability_no": 65.53,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 39.46,
-              "probability_no": 60.54,
+              "probability_yes": 39.26,
+              "probability_no": 60.74,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29713,7 +29956,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29735,20 +29978,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 58.76,
-              "probability_no": 41.24,
+              "probability_yes": 59.06,
+              "probability_no": 40.94,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 30.59,
-              "probability_no": 69.41,
+              "probability_yes": 30.74,
+              "probability_no": 69.26,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 38.59,
-              "probability_no": 61.41,
+              "probability_yes": 38.78,
+              "probability_no": 61.22,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -29761,7 +30004,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29783,20 +30026,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 95.09,
-              "probability_no": 4.91,
+              "probability_yes": 95.68,
+              "probability_no": 4.32,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 79.98,
-              "probability_no": 20.02,
+              "probability_yes": 80.6,
+              "probability_no": 19.4,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 77.94,
-              "probability_no": 22.06,
+              "probability_yes": 78.47,
+              "probability_no": 21.53,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -29809,7 +30052,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29857,7 +30100,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29879,20 +30122,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 92.86,
-              "probability_no": 7.14,
+              "probability_yes": 93.45,
+              "probability_no": 6.55,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 75.64,
-              "probability_no": 24.36,
+              "probability_yes": 76.25,
+              "probability_no": 23.75,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 74.51,
-              "probability_no": 25.49,
+              "probability_yes": 75.02,
+              "probability_no": 24.98,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -29905,7 +30148,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29927,14 +30170,14 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 28.5,
-              "probability_no": 71.5,
+              "probability_yes": 29.2,
+              "probability_no": 70.8,
               "prediction": "NON",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 8.81,
-              "probability_no": 91.19,
+              "probability_yes": 9.18,
+              "probability_no": 90.82,
               "prediction": "NON",
               "threshold": 65.0
             },
@@ -29953,7 +30196,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -29975,20 +30218,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 88.57,
-              "probability_no": 11.43,
+              "probability_yes": 87.17,
+              "probability_no": 12.83,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 67.62,
-              "probability_no": 32.38,
+              "probability_yes": 65.34,
+              "probability_no": 34.66,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 68.61,
-              "probability_no": 31.39,
+              "probability_yes": 67.01,
+              "probability_no": 32.99,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -30001,7 +30244,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30049,7 +30292,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30097,7 +30340,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30145,7 +30388,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30193,7 +30436,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30215,20 +30458,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 64.27,
-              "probability_no": 35.73,
+              "probability_yes": 63.95,
+              "probability_no": 36.05,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 35.89,
-              "probability_no": 64.11,
+              "probability_yes": 35.71,
+              "probability_no": 64.29,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 41.43,
-              "probability_no": 58.57,
+              "probability_yes": 41.22,
+              "probability_no": 58.78,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30241,7 +30484,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30289,7 +30532,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30337,7 +30580,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30385,7 +30628,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30407,20 +30650,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 58.45,
-              "probability_no": 41.55,
+              "probability_yes": 57.87,
+              "probability_no": 42.13,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 30.17,
-              "probability_no": 69.83,
+              "probability_yes": 29.87,
+              "probability_no": 70.13,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 37.93,
-              "probability_no": 62.07,
+              "probability_yes": 37.55,
+              "probability_no": 62.45,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -30433,7 +30676,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30455,20 +30698,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 81.15,
-              "probability_no": 18.85,
+              "probability_yes": 81.35,
+              "probability_no": 18.65,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 56.3,
-              "probability_no": 43.7,
+              "probability_yes": 56.58,
+              "probability_no": 43.42,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 56.98,
-              "probability_no": 43.02,
+              "probability_yes": 57.12,
+              "probability_no": 42.88,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30481,7 +30724,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30503,20 +30746,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 13.73,
-              "probability_no": 86.27,
+              "probability_yes": 13.66,
+              "probability_no": 86.34,
               "prediction": "NON",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 2.71,
-              "probability_no": 97.29,
+              "probability_yes": 2.7,
+              "probability_no": 97.3,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 6.62,
-              "probability_no": 93.38,
+              "probability_yes": 6.59,
+              "probability_no": 93.41,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -30529,7 +30772,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30551,20 +30794,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 90.73,
-              "probability_no": 9.27,
+              "probability_yes": 90.28,
+              "probability_no": 9.72,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 71.32,
-              "probability_no": 28.68,
+              "probability_yes": 70.96,
+              "probability_no": 29.04,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.94,
-              "probability_no": 46.06,
+              "probability_yes": 53.67,
+              "probability_no": 46.33,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30577,7 +30820,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30599,20 +30842,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 59.66,
-              "probability_no": 40.34,
+              "probability_yes": 59.06,
+              "probability_no": 40.94,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 31.3,
-              "probability_no": 68.7,
+              "probability_yes": 30.99,
+              "probability_no": 69.01,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 34.55,
-              "probability_no": 65.45,
+              "probability_yes": 34.2,
+              "probability_no": 65.8,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -30625,7 +30868,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30647,20 +30890,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 91.17,
-              "probability_no": 8.83,
+              "probability_yes": 90.71,
+              "probability_no": 9.29,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 72.08,
-              "probability_no": 27.92,
+              "probability_yes": 71.72,
+              "probability_no": 28.28,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.87,
-              "probability_no": 42.13,
+              "probability_yes": 57.58,
+              "probability_no": 42.42,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30673,7 +30916,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30695,20 +30938,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 63.29,
-              "probability_no": 36.71,
+              "probability_yes": 63.44,
+              "probability_no": 36.56,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 34.88,
-              "probability_no": 65.12,
+              "probability_yes": 35.03,
+              "probability_no": 64.97,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 40.1,
-              "probability_no": 59.9,
+              "probability_yes": 40.28,
+              "probability_no": 59.72,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30721,7 +30964,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30743,20 +30986,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 75.61,
-              "probability_no": 24.39,
+              "probability_yes": 75.8,
+              "probability_no": 24.2,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 48.88,
-              "probability_no": 51.12,
+              "probability_yes": 49.12,
+              "probability_no": 50.88,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.16,
-              "probability_no": 45.84,
+              "probability_yes": 54.34,
+              "probability_no": 45.66,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30769,7 +31012,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30817,7 +31060,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30839,20 +31082,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 49.85,
-              "probability_no": 50.15,
+              "probability_yes": 49.96,
+              "probability_no": 50.04,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 22.72,
-              "probability_no": 77.28,
+              "probability_yes": 22.82,
+              "probability_no": 77.18,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 27.6,
-              "probability_no": 72.4,
+              "probability_yes": 27.75,
+              "probability_no": 72.25,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -30865,7 +31108,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30887,20 +31130,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 85.79,
-              "probability_no": 14.21,
+              "probability_yes": 86.0,
+              "probability_no": 14.0,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 63.16,
-              "probability_no": 36.84,
+              "probability_yes": 63.49,
+              "probability_no": 36.51,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.97,
-              "probability_no": 46.03,
+              "probability_yes": 54.06,
+              "probability_no": 45.94,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30913,7 +31156,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30961,7 +31204,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -30983,20 +31226,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 87.9,
-              "probability_no": 12.1,
+              "probability_yes": 88.15,
+              "probability_no": 11.85,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 66.52,
-              "probability_no": 33.48,
+              "probability_yes": 66.94,
+              "probability_no": 33.06,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 23.92,
-              "probability_no": 76.08,
+              "probability_yes": 23.95,
+              "probability_no": 76.05,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31009,7 +31252,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31057,7 +31300,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31079,20 +31322,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 84.8,
-              "probability_no": 15.2,
+              "probability_yes": 85.0,
+              "probability_no": 15.0,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 61.64,
-              "probability_no": 38.36,
+              "probability_yes": 61.95,
+              "probability_no": 38.05,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.15,
-              "probability_no": 42.85,
+              "probability_yes": 57.27,
+              "probability_no": 42.73,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31105,7 +31348,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31153,7 +31396,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31201,7 +31444,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31223,20 +31466,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 91.47,
-              "probability_no": 8.53,
+              "probability_yes": 91.68,
+              "probability_no": 8.32,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 72.62,
-              "probability_no": 27.38,
+              "probability_yes": 72.98,
+              "probability_no": 27.02,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 46.98,
-              "probability_no": 53.02,
+              "probability_yes": 47.03,
+              "probability_no": 52.97,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31249,7 +31492,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31271,20 +31514,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 81.44,
-              "probability_no": 18.56,
+              "probability_yes": 81.59,
+              "probability_no": 18.41,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 56.7,
-              "probability_no": 43.3,
+              "probability_yes": 56.9,
+              "probability_no": 43.1,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 59.68,
-              "probability_no": 40.32,
+              "probability_yes": 59.87,
+              "probability_no": 40.13,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31297,7 +31540,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31345,7 +31588,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31393,7 +31636,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31441,7 +31684,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31489,7 +31732,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31537,7 +31780,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31585,7 +31828,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31633,7 +31876,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31681,7 +31924,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31729,7 +31972,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31777,7 +32020,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31825,7 +32068,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31873,7 +32116,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31921,7 +32164,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -31969,7 +32212,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -32017,7 +32260,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -32065,7 +32308,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
@@ -32113,7 +32356,55 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-17T20:17:25.917180Z"
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_14wGvq",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-01T20:00:00Z",
+      "home_team": "Leeds United",
+      "away_team": "Everton",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 64.23,
+              "probability_no": 35.77,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 35.85,
+              "probability_no": 64.15,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 16.09,
+              "probability_no": 83.91,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-19T06:24:47.074812Z"
         },
         "v1": {
           "prediction": null,
