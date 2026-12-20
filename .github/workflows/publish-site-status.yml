@@ -325,52 +325,54 @@ jobs:
 
           print("O15, O25 et BTTS V1/V2 : structure, métriques, bornes, sommes et verdicts validés.")
           PY
-          # Vérifier que le fichier historique indépendant couvre les fixtures futures
-          # et réutilise exactement les lambdas de base des trois moteurs V2.
+          # V2 historique calcule ses propres snapshots via le module commun
+          # lambda_reference.py. Il ne doit pas être comparé aux sorties JSON des marchés.
+          # Valider uniquement la cohérence interne de ses lambdas et probabilités.
           python - <<'PY'
           import json
           import math
-          from datetime import datetime, timezone
           from pathlib import Path
 
-          root = Path("data/processed")
-          historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
-          historical_matches = historical.get("matches", {})
-          sources = {
-              "o15": "o15-v2-predictions.json",
-              "o25": "o25-v2-predictions.json",
-              "btts": "btts-v2-predictions.json",
-          }
-          now = datetime.now(timezone.utc)
+          payload = json.loads(Path("data/processed/historical-v2-predictions.json").read_text(encoding="utf-8"))
+          if payload.get("engine") != "historical_v2":
+              raise SystemExit("V2 historique : identifiant moteur invalide.")
+          if payload.get("model") != "base_v2_lambdas_independent_poisson":
+              raise SystemExit("V2 historique : modèle de lambdas inattendu.")
+          matches = payload.get("matches")
+          if not isinstance(matches, dict):
+              raise SystemExit("V2 historique : objet matches absent ou invalide.")
+
+          def finite_nonnegative(value):
+              return (isinstance(value, (int, float)) and not isinstance(value, bool)
+                      and math.isfinite(value) and value >= 0)
+
           checked = 0
-          for market, filename in sources.items():
-              payload = json.loads((root / filename).read_text(encoding="utf-8"))
-              for match_id, source in (payload.get("matches") or {}).items():
-                  kickoff_text = source.get("kickoff_utc")
-                  if not isinstance(kickoff_text, str):
-                      raise SystemExit(f"{market}/{match_id}: kickoff_utc absent.")
-                  kickoff = datetime.fromisoformat(kickoff_text.replace("Z", "+00:00")).astimezone(timezone.utc)
-                  if kickoff <= now:
-                      continue
-                  record = historical_matches.get(str(match_id))
-                  if not isinstance(record, dict) or record.get("match_category") != "future":
-                      raise SystemExit(f"Historique V2 absent pour la fixture future {market}/{match_id}.")
-                  expected = source.get("expected_goals")
-                  if not isinstance(expected, dict):
-                      raise SystemExit(f"{market}/{match_id}: expected_goals absent.")
-                  if expected.get("status") != "estimated":
-                      if record.get("status") != "unavailable":
-                          raise SystemExit(f"Historique V2 devrait être indisponible pour {market}/{match_id}.")
-                      continue
-                  if record.get("status") != "available":
-                      raise SystemExit(f"Historique V2 sans probabilités malgré les lambdas disponibles: {market}/{match_id}.")
-                  for key in ("lambda_home", "lambda_away", "lambda_total"):
-                      if float(record.get(key)) != float(expected.get(key)):
-                          raise SystemExit(f"Lambda différente entre historique et {market}/{match_id}: {key}.")
-                  if record.get("history_cutoff_exclusive_utc") != source.get("kickoff_utc"):
-                      raise SystemExit(f"Coupure temporelle incohérente pour {market}/{match_id}.")
-                  checked += 1
-          print(f"V2 historique λ base : concordance vérifiée avec les trois moteurs pour {checked} marchés futurs.")
+          for match_id, record in matches.items():
+              if not isinstance(record, dict) or record.get("match_category") != "future":
+                  raise SystemExit(f"V2 historique/{match_id} : snapshot futur invalide.")
+              if record.get("status") == "unavailable":
+                  continue
+              if record.get("status") != "available":
+                  raise SystemExit(f"V2 historique/{match_id} : statut invalide.")
+              home = record.get("lambda_home")
+              away = record.get("lambda_away")
+              total = record.get("lambda_total")
+              if not all(finite_nonnegative(value) for value in (home, away, total)):
+                  raise SystemExit(f"V2 historique/{match_id} : lambdas absentes ou invalides.")
+              if abs(total - (home + away)) > 0.0001:
+                  raise SystemExit(f"V2 historique/{match_id} : lambda_total incohérente.")
+              markets = record.get("markets")
+              if not isinstance(markets, dict) or set(markets) != {"o15", "o25", "btts"}:
+                  raise SystemExit(f"V2 historique/{match_id} : marchés Poisson incomplets.")
+              for market, probabilities in markets.items():
+                  if not isinstance(probabilities, dict):
+                      raise SystemExit(f"V2 historique/{match_id}/{market} : probabilités invalides.")
+                  yes, no = probabilities.get("probability_yes"), probabilities.get("probability_no")
+                  if (not finite_nonnegative(yes) or not finite_nonnegative(no)
+                          or yes > 100 or no > 100 or abs(yes + no - 100) > 0.02):
+                      raise SystemExit(f"V2 historique/{match_id}/{market} : probabilités incohérentes.")
+              checked += 1
+          print(f"V2 historique : cohérence interne validée pour {checked} snapshots disponibles ; aucune égalité inter-moteurs imposée.")
           PY
           # Les six moteurs, l'historique indépendant et l'Index doivent porter
           # exactement le même périmètre de fixtures futures.
