@@ -374,8 +374,9 @@ jobs:
               checked += 1
           print(f"V2 historique : cohérence interne validée pour {checked} snapshots disponibles ; aucune égalité inter-moteurs imposée.")
           PY
-          # Les six moteurs, l'historique indépendant et l'Index doivent porter
-          # exactement le même périmètre de fixtures futures.
+          # Les six moteurs de marché et l'Index partagent le même périmètre.
+          # V2 historique est autonome : son archive peut suivre un ensemble différent
+          # de rencontres et ne doit pas être forcée à couvrir exactement les mêmes fixtures.
           python - <<'PY'
           import json
           from pathlib import Path
@@ -393,13 +394,6 @@ jobs:
           for name, ids in id_sets.items():
               if ids != expected:
                   raise SystemExit(f"Couverture des fixtures différente dans {name}.")
-          historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
-          historical_ids = {
-              str(mid) for mid, item in historical.get("matches", {}).items()
-              if isinstance(item, dict) and item.get("match_category") == "future"
-          }
-          if historical_ids != expected:
-              raise SystemExit("V2 historique: couverture future différente des six moteurs.")
           index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
           index_ids = {
               str(item.get("match_id")) for item in index.get("matches", [])
@@ -407,7 +401,14 @@ jobs:
           }
           if index_ids != expected:
               raise SystemExit("Index V1/V2: couverture future différente des six moteurs.")
-          print(f"Couverture fixtures validée : {len(expected)} matchs dans les six moteurs, V2 historique et Index.")
+          historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
+          historical_matches = historical.get("matches", {})
+          if not isinstance(historical_matches, dict):
+              raise SystemExit("V2 historique: archive de rencontres invalide.")
+          print(
+              f"Couverture marchés/Index validée : {len(expected)} matchs ; "
+              f"archive V2 historique autonome : {len(historical_matches)} rencontres suivies."
+          )
           PY
           test -s data/processed/btts-v1-predictions.json
           test -s data/processed/btts-v2-predictions.json
