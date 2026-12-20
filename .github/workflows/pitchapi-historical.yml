@@ -163,6 +163,26 @@ jobs:
         run: python -m pronofoot.prediction_engine_results
 
 
+      - name: Actualiser les scores de l'historique V3
+        run: |
+          python -m pronofoot.historical_v3
+          python -m json.tool data/processed/historical-v3-predictions.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          payload = json.loads(Path("data/processed/historical-v3-predictions.json").read_text(encoding="utf-8"))
+          matches = payload.get("matches", {})
+          quality = payload.get("quality", {})
+          if not isinstance(matches, dict):
+              raise SystemExit("Archive V3 invalide : matches doit être un objet.")
+          scored = sum(isinstance(item.get("actual_score"), dict) for item in matches.values() if isinstance(item, dict))
+          reported = quality.get("retained_snapshots_with_actual_score")
+          if reported != scored:
+              raise SystemExit(f"Archive V3 : compteur de scores incohérent ({reported}/{scored}).")
+          print(f"Historique V3 actualisé : {len(matches)} snapshots, {scored} avec score final.")
+          PY
+
       - name: Préparer le dépôt de l'interface pour la publication
         uses: actions/checkout@v4
         with:
@@ -264,9 +284,10 @@ jobs:
           cp data/processed/btts-v1-predictions.json interface/data/btts-v1-predictions.json
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           cp data/processed/specialized-engine-history.json interface/data/specialized-engine-history.json
+          cp data/processed/historical-v3-predictions.json interface/data/historical-v3-predictions.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json data/prediction-history.json data/o15-v1-predictions.json data/o25-v1-predictions.json data/btts-v1-predictions.json data/team-diagnostics.json data/specialized-engine-history.json
+          git -C interface add data/prediction-engine-results.json data/prediction-history.json data/o15-v1-predictions.json data/o25-v1-predictions.json data/btts-v1-predictions.json data/team-diagnostics.json data/specialized-engine-history.json data/historical-v3-predictions.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
@@ -295,6 +316,7 @@ jobs:
           [ ! -e data/processed/backtest/backtest-predictions-by-market.json ] || git add -A -- data/processed/backtest/backtest-predictions-by-market.json
           [ ! -e data/processed/backtest/archive-quality-audit.json ] || git add -A -- data/processed/backtest/archive-quality-audit.json
           [ ! -e data/processed/specialized-engine-history.json ] || git add -A -- data/processed/specialized-engine-history.json
+          [ ! -e data/processed/historical-v3-predictions.json ] || git add -A -- data/processed/historical-v3-predictions.json
           [ ! -e data/processed/match-analytics-manifest.json ] || git add -A -- data/processed/match-analytics-manifest.json
           [ ! -d data/processed/match-analytics ] || git add -A -- data/processed/match-analytics/
           [ ! -e data/processed/collection_report.json ] || git add -A -- data/processed/collection_report.json
