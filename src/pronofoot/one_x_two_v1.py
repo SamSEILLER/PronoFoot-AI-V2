@@ -54,9 +54,18 @@ def valid_h2h(row: Any) -> bool:
     return all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in scores) and bool(row.get("home")) and bool(row.get("away"))
 
 
-def dominant_outcome(probabilities: dict[str, float]) -> str:
+def dominant_outcomes(probabilities: dict[str, float]) -> list[str]:
+    """Retourne tous les résultats à égalité en tête, sans appliquer le départage."""
     maximum = max(probabilities.values())
-    return next(outcome for outcome in OUTCOME_ORDER if probabilities[outcome] == maximum)
+    return [
+        outcome for outcome in OUTCOME_ORDER
+        if abs(probabilities[outcome] - maximum) <= 1e-9
+    ]
+
+
+def dominant_outcome(probabilities: dict[str, float]) -> str:
+    """Applique le départage uniquement pour afficher une tendance principale."""
+    return dominant_outcomes(probabilities)[0]
 
 
 def calculate_probabilities(rows: list[dict[str, Any]], upcoming_home: str, upcoming_away: str) -> dict[str, Any]:
@@ -118,6 +127,7 @@ def calculate_probabilities(rows: list[dict[str, Any]], upcoming_home: str, upco
     concentration = probabilities[prediction]
 
     stability = "not_evaluable"
+    stability_reason = "fewer_than_three_matches"
     if len(details) >= 3:
         remaining = details[:-1]
         reduced_totals = {"1": 0, "N": 0, "2": 0}
@@ -125,7 +135,22 @@ def calculate_probabilities(rows: list[dict[str, Any]], upcoming_home: str, upco
             reduced_totals[item["outcome_for_fixture"]] += item["weight"]
         reduced_total = sum(reduced_totals.values())
         reduced_probabilities = {key: value * 100 / reduced_total for key, value in reduced_totals.items()}
-        stability = "stable" if dominant_outcome(reduced_probabilities) == prediction else "unstable"
+        full_leaders = dominant_outcomes(probabilities)
+        reduced_leaders = dominant_outcomes(reduced_probabilities)
+        # Une égalité en tête ne constitue pas une stabilité : le départage
+        # sert à afficher une tendance, pas à masquer l'ambiguïté statistique.
+        if len(full_leaders) > 1:
+            stability = "unstable"
+            stability_reason = "tie_in_full_sample"
+        elif len(reduced_leaders) > 1:
+            stability = "unstable"
+            stability_reason = "tie_after_removing_oldest"
+        elif full_leaders[0] == reduced_leaders[0]:
+            stability = "stable"
+            stability_reason = "same_unique_dominant_outcome"
+        else:
+            stability = "unstable"
+            stability_reason = "dominant_outcome_changed"
 
     warnings = []
     if len(details) == 2:
@@ -147,6 +172,7 @@ def calculate_probabilities(rows: list[dict[str, Any]], upcoming_home: str, upco
         "dominant_outcome": prediction,
         "concentration_pct": concentration,
         "stability": stability,
+        "stability_reason": stability_reason,
         "selected_matches": details,
         "warning": " ; ".join(warnings) if warnings else None,
         "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
