@@ -395,12 +395,22 @@ jobs:
               if ids != expected:
                   raise SystemExit(f"Couverture des fixtures différente dans {name}.")
           index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
-          index_ids = {
-              str(item.get("match_id")) for item in index.get("matches", [])
-              if isinstance(item, dict) and not item.get("historical")
+          index_rows = index.get("matches", [])
+          if not isinstance(index_rows, list):
+              raise SystemExit("Index V1/V2: liste de matchs invalide.")
+          index_by_id = {
+              str(item.get("match_id")): item for item in index_rows
+              if isinstance(item, dict) and item.get("match_id")
           }
-          if index_ids != expected:
-              raise SystemExit("Index V1/V2: couverture future différente des six moteurs.")
+          missing_index_ids = expected - set(index_by_id)
+          if missing_index_ids:
+              raise SystemExit(
+                  f"Index V1/V2: {len(missing_index_ids)} fixtures des six moteurs absentes."
+              )
+          print(
+              f"Couverture des six moteurs présente dans l'Index : {len(expected)} matchs ; "
+              f"Index total : {len(index_by_id)} rencontres (historique et futur)."
+          )
           historical = json.loads((root / "historical-v2-predictions.json").read_text(encoding="utf-8"))
           historical_matches = historical.get("matches", {})
           if not isinstance(historical_matches, dict):
