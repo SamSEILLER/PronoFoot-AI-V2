@@ -202,6 +202,40 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
                 fixtures.append((match_id, result))
 
     current = (now or datetime.now(UTC)).astimezone(UTC)
+    # Conserver les snapshots pré-match déjà publiés lorsque les rencontres
+    # quittent le flux des fixtures futures. Les probabilités historiques ne
+    # sont jamais recalculées après le coup d'envoi.
+    previous_payload = read_json(base / OUTPUT, {})
+    previous_matches = previous_payload.get("matches", {}) if isinstance(previous_payload, dict) else {}
+    if isinstance(previous_matches, dict):
+        current_ids = {match_id for match_id, _ in fixtures}
+        for match_id, previous in previous_matches.items():
+            if match_id not in current_ids and isinstance(previous, dict):
+                archived = dict(previous)
+                archived["historical"] = True
+                fixtures.append((str(match_id), archived))
+
+    final_scores = {}
+    history_root = base / "data/processed/matches"
+    if history_root.exists():
+        for path in sorted(history_root.glob("*.json")):
+            rows = read_json(path, [])
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                mid = str(row.get("match_id") or row.get("provider_match_id") or "").strip()
+                status = str(row.get("status") or "").strip().casefold().replace("-", "_").replace(" ", "_")
+                home_score, away_score = row.get("home_score"), row.get("away_score")
+                if mid and status in {"finished", "ft", "full_time", "fulltime", "ended", "completed", "played", "after_extra_time", "after_penalties"} and all(isinstance(value, int) and not isinstance(value, bool) and value >= 0 for value in (home_score, away_score)):
+                    final_scores[mid] = {"home_score": home_score, "away_score": away_score}
+    merged = {}
+    for match_id, item in fixtures:
+        if item.get("historical") and match_id in final_scores:
+            item["actual"] = final_scores[match_id]
+        merged[match_id] = item
+
     return {
         "schema_version": 1,
         "engine": "1X2 V1",
@@ -216,7 +250,7 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
             "tie_break_priority": ["1", "2", "N"],
             "stability_check": "recalculate_after_removing_oldest_selected_match",
         },
-        "matches": {match_id: result for match_id, result in fixtures},
+        "matches": merged,
         "quality": quality,
         "metric_type": "historical_tendency_not_calibrated_match_probability",
     }
