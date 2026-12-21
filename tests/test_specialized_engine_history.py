@@ -1,4 +1,7 @@
 import json
+from datetime import datetime, timedelta, timezone
+
+import pytest
 
 from pronofoot.specialized_engine_history import load_final_scores, update, verdict
 
@@ -291,28 +294,41 @@ def test_verdict_preserves_neutral_as_distinct_from_unavailable():
 
 
 
-def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_path):
+@pytest.mark.parametrize(
+    ("market", "filename"),
+    [
+        ("o15", "o15-v2-predictions.json"),
+        ("o25", "o25-v2-predictions.json"),
+        ("btts", "btts-v2-predictions.json"),
+    ],
+)
+def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_path, market, filename):
     processed = tmp_path / "data" / "processed"
     archive_path = processed / "specialized-engine-history.json"
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = now + timedelta(days=2)
+    generated = now - timedelta(hours=1)
+    kickoff_text = kickoff.isoformat().replace("+00:00", "Z")
+    generated_text = generated.isoformat().replace("+00:00", "Z")
     _write(archive_path, {
         "records": [{
-            "market": "o15", "engine": "v2", "match_id": "upcoming",
+            "market": market, "engine": "v2", "match_id": "upcoming",
             "competition": "league", "season": "2026/2027",
-            "kickoff_utc": "2026-12-20T12:00:00Z",
-            "snapshot_at_utc": "2026-12-10T12:00:00Z",
+            "kickoff_utc": kickoff_text,
+            "snapshot_at_utc": (generated - timedelta(days=1)).isoformat().replace("+00:00", "Z"),
             "home_team": "Home", "away_team": "Away",
             "forecast": "yes", "probability_yes": 74.91,
             "snapshot_status": "available", "selection_threshold_pct": 65,
         }]
     })
-    _write(processed / "o15-v2-predictions.json", {
-        "generated_at_utc": "2026-12-16T05:00:00Z",
+    _write(processed / filename, {
+        "generated_at_utc": generated_text,
         "matches": {
             "upcoming": {
                 "match_id": "upcoming",
                 "competition_slug": "league",
                 "season": "2026/2027",
-                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "kickoff_utc": kickoff_text,
                 "home_team": "Home",
                 "away_team": "Away",
                 "status": "available",
@@ -328,31 +344,46 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
 
     result = update(tmp_path)
     row = next(r for r in result["records"] if r["match_id"] == "upcoming")
+    assert row["market"] == market
     assert row["probability_yes"] == 69.45
     assert row["forecast"] == "yes"
-    assert row["snapshot_at_utc"] == "2026-12-16T05:00:00Z"
+    assert row["snapshot_at_utc"] == generated_text
     assert row["probability_yes_before_rest_adjustment"] == 66.14
     assert row["rest_adjustment"] == {"applied_adjustment_pct": 5}
     assert row["snapshot_refreshed_pre_kickoff"] is True
 
 
-def test_update_does_not_refresh_v2_snapshot_after_kickoff(tmp_path):
+@pytest.mark.parametrize(
+    ("market", "filename"),
+    [
+        ("o15", "o15-v2-predictions.json"),
+        ("o25", "o25-v2-predictions.json"),
+        ("btts", "btts-v2-predictions.json"),
+    ],
+)
+def test_update_does_not_refresh_v2_snapshot_after_kickoff(tmp_path, market, filename):
     processed = tmp_path / "data" / "processed"
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    kickoff = now - timedelta(days=1)
+    original_snapshot = now - timedelta(days=2)
+    generated = now - timedelta(hours=1)
+    kickoff_text = kickoff.isoformat().replace("+00:00", "Z")
+    original_snapshot_text = original_snapshot.isoformat().replace("+00:00", "Z")
     _write(processed / "specialized-engine-history.json", {
         "records": [{
-            "market": "o15", "engine": "v2", "match_id": "already-played",
-            "kickoff_utc": "2026-12-15T12:00:00Z",
-            "snapshot_at_utc": "2026-12-14T12:00:00Z",
+            "market": market, "engine": "v2", "match_id": "already-played",
+            "kickoff_utc": kickoff_text,
+            "snapshot_at_utc": original_snapshot_text,
             "forecast": "no", "probability_yes": 38.5,
             "snapshot_status": "available",
         }]
     })
-    _write(processed / "o15-v2-predictions.json", {
-        "generated_at_utc": "2026-12-16T05:00:00Z",
+    _write(processed / filename, {
+        "generated_at_utc": generated.isoformat().replace("+00:00", "Z"),
         "matches": {
             "already-played": {
                 "match_id": "already-played",
-                "kickoff_utc": "2026-12-15T12:00:00Z",
+                "kickoff_utc": kickoff_text,
                 "status": "available",
                 "selection": "OUI",
                 "probability_yes": 80.0,
@@ -362,10 +393,10 @@ def test_update_does_not_refresh_v2_snapshot_after_kickoff(tmp_path):
 
     result = update(tmp_path)
     row = next(r for r in result["records"] if r["match_id"] == "already-played")
+    assert row["market"] == market
     assert row["probability_yes"] == 38.5
     assert row["forecast"] == "no"
-    assert row["snapshot_at_utc"] == "2026-12-14T12:00:00Z"
-
+    assert row["snapshot_at_utc"] == original_snapshot_text
 
 
 def test_o15_v2_archive_uses_source_neutral_zone(tmp_path):
