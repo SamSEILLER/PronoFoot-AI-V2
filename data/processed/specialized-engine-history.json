@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-21T07:22:29.411214Z",
+  "generated_at_utc": "2026-12-21T08:07:15.989606Z",
   "method": "first_pre_kickoff_snapshot_per_engine_market_match; V1 decisions use both venue frequencies, preserve OUI exceptions, and apply a no-exception NON complement rule; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
   "records": [
     {
@@ -10,7 +10,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T20:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Vitória de Guimarães",
       "away_team": "Rio Ave",
       "forecast": "neutral",
@@ -44,7 +44,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.3704,
+        "lambda_away": 0.4486,
+        "lambda_total": 2.819,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.35,
+          "away_goals_per_match": 1.3375
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 0.6,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T20:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T20:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -93,7 +125,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T20:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Vitória de Guimarães",
       "away_team": "Rio Ave",
       "forecast": "yes",
@@ -129,7 +161,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.3704,
+        "lambda_away": 0.4486,
+        "lambda_total": 2.819,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.35,
+          "away_goals_per_match": 1.3375
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 0.6,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T20:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T20:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -178,7 +240,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T20:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Vitória de Guimarães",
       "away_team": "Rio Ave",
       "forecast": "no",
@@ -212,7 +274,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.3704,
+        "lambda_away": 0.4486,
+        "lambda_total": 2.819,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.35,
+          "away_goals_per_match": 1.3375
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 0.6,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T20:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T20:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -261,7 +355,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Celta Vigo",
       "away_team": "Deportivo A Coruña",
       "forecast": "no",
@@ -295,7 +389,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.6295,
+        "lambda_away": 0.6667,
+        "lambda_total": 1.2962,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T20:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T20:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -344,7 +470,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Celta Vigo",
       "away_team": "Deportivo A Coruña",
       "forecast": "no",
@@ -380,7 +506,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "no"
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.6295,
+        "lambda_away": 0.6667,
+        "lambda_total": 1.2962,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T20:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T20:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -429,7 +585,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Celta Vigo",
       "away_team": "Deportivo A Coruña",
       "forecast": "no",
@@ -463,7 +619,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.6295,
+        "lambda_away": 0.6667,
+        "lambda_total": 1.2962,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T20:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T20:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -512,7 +700,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Bologna",
       "away_team": "Juventus",
       "forecast": "no",
@@ -546,7 +734,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.96,
+        "lambda_away": 1.1487,
+        "lambda_total": 2.1087,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -555,7 +775,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Lens",
       "away_team": "Paris Saint-Germain",
       "forecast": "yes",
@@ -589,7 +809,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.75,
+        "lambda_away": 2.6422,
+        "lambda_total": 3.3922,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 3.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -678,7 +930,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Bologna",
       "away_team": "Juventus",
       "forecast": "yes",
@@ -714,7 +966,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.96,
+        "lambda_away": 1.1487,
+        "lambda_total": 2.1087,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -723,7 +1005,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Lens",
       "away_team": "Paris Saint-Germain",
       "forecast": "yes",
@@ -759,7 +1041,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.75,
+        "lambda_away": 2.6422,
+        "lambda_total": 3.3922,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 3.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -848,7 +1160,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Bologna",
       "away_team": "Juventus",
       "forecast": "neutral",
@@ -882,7 +1194,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.96,
+        "lambda_away": 1.1487,
+        "lambda_total": 2.1087,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -891,7 +1235,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Lens",
       "away_team": "Paris Saint-Germain",
       "forecast": "neutral",
@@ -925,7 +1269,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.75,
+        "lambda_away": 2.6422,
+        "lambda_total": 3.3922,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 3.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T19:45:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -1014,7 +1390,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Racing Santander",
       "away_team": "Athletic Club",
       "forecast": "yes",
@@ -1048,7 +1424,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.6787,
+        "lambda_away": 3.2,
+        "lambda_total": 4.8787,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 2.4,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -1057,7 +1465,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Málaga",
       "away_team": "Elche",
       "forecast": "neutral",
@@ -1091,7 +1499,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.918,
+        "lambda_away": 1.92,
+        "lambda_total": 2.838,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 3.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -1180,7 +1620,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Racing Santander",
       "away_team": "Athletic Club",
       "forecast": "yes",
@@ -1216,7 +1656,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.6787,
+        "lambda_away": 3.2,
+        "lambda_total": 4.8787,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 2.4,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -1225,7 +1695,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Málaga",
       "away_team": "Elche",
       "forecast": "yes",
@@ -1261,7 +1731,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.918,
+        "lambda_away": 1.92,
+        "lambda_total": 2.838,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 3.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -1350,7 +1850,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Racing Santander",
       "away_team": "Athletic Club",
       "forecast": "yes",
@@ -1384,7 +1884,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.6787,
+        "lambda_away": 3.2,
+        "lambda_total": 4.8787,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 2.4,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -1393,7 +1925,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Málaga",
       "away_team": "Elche",
       "forecast": "neutral",
@@ -1427,7 +1959,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.918,
+        "lambda_away": 1.92,
+        "lambda_total": 2.838,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 3.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -1516,7 +2080,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Parma",
       "away_team": "Napoli",
       "forecast": "no",
@@ -1550,7 +2114,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.4114,
+        "lambda_away": 1.641,
+        "lambda_total": 2.0525,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -1599,7 +2195,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Parma",
       "away_team": "Napoli",
       "forecast": "neutral",
@@ -1635,7 +2231,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "neutral"
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.4114,
+        "lambda_away": 1.641,
+        "lambda_total": 2.0525,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -1684,7 +2310,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T17:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Parma",
       "away_team": "Napoli",
       "forecast": "no",
@@ -1718,7 +2344,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.4114,
+        "lambda_away": 1.641,
+        "lambda_total": 2.0525,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T17:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T17:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -1767,7 +2425,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Manchester City",
       "away_team": "Tottenham Hotspur",
       "forecast": "no",
@@ -1801,7 +2459,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.9697,
+        "lambda_away": 0.9897,
+        "lambda_total": 1.9594,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2125
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -1850,7 +2540,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Manchester City",
       "away_team": "Tottenham Hotspur",
       "forecast": "neutral",
@@ -1886,7 +2576,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "neutral"
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.9697,
+        "lambda_away": 0.9897,
+        "lambda_total": 1.9594,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2125
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -1935,7 +2655,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Manchester City",
       "away_team": "Tottenham Hotspur",
       "forecast": "neutral",
@@ -1969,7 +2689,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.9697,
+        "lambda_away": 0.9897,
+        "lambda_total": 1.9594,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2125
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -2018,7 +2770,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Lille",
       "away_team": "Strasbourg",
       "forecast": "no",
@@ -2052,7 +2804,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.0,
+        "lambda_away": 0.4404,
+        "lambda_total": 1.4404,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.8,
+          "home_conceded_per_match": 0.6,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 2.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -2061,7 +2845,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Paris FC",
       "away_team": "Le Havre",
       "forecast": "yes",
@@ -2095,7 +2879,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.575,
+        "lambda_away": 1.0275,
+        "lambda_total": 4.6025,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -2184,7 +3000,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Lille",
       "away_team": "Strasbourg",
       "forecast": "neutral",
@@ -2220,7 +3036,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "neutral"
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.0,
+        "lambda_away": 0.4404,
+        "lambda_total": 1.4404,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.8,
+          "home_conceded_per_match": 0.6,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 2.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -2229,7 +3075,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Paris FC",
       "away_team": "Le Havre",
       "forecast": "yes",
@@ -2265,7 +3111,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.575,
+        "lambda_away": 1.0275,
+        "lambda_total": 4.6025,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -2354,7 +3230,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Lille",
       "away_team": "Strasbourg",
       "forecast": "no",
@@ -2388,7 +3264,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.0,
+        "lambda_away": 0.4404,
+        "lambda_total": 1.4404,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.8,
+          "home_conceded_per_match": 0.6,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 2.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -2397,7 +3305,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T16:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Paris FC",
       "away_team": "Le Havre",
       "forecast": "yes",
@@ -2431,7 +3339,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.575,
+        "lambda_away": 1.0275,
+        "lambda_total": 4.6025,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T16:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -2520,7 +3460,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T15:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Moreirense",
       "away_team": "Académico Viseu",
       "forecast": "neutral",
@@ -2554,7 +3494,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.037,
+        "lambda_away": 1.2561,
+        "lambda_total": 2.2931,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.35,
+          "away_goals_per_match": 1.3375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.4,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T15:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T15:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -2603,7 +3575,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T15:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Moreirense",
       "away_team": "Académico Viseu",
       "forecast": "yes",
@@ -2639,7 +3611,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.037,
+        "lambda_away": 1.2561,
+        "lambda_total": 2.2931,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.35,
+          "away_goals_per_match": 1.3375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.4,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T15:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T15:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -2688,7 +3690,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T15:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Moreirense",
       "away_team": "Académico Viseu",
       "forecast": "neutral",
@@ -2722,7 +3724,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.037,
+        "lambda_away": 1.2561,
+        "lambda_total": 2.2931,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.35,
+          "away_goals_per_match": 1.3375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.4,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T15:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T15:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -2771,7 +3805,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T15:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Real Madrid",
       "away_team": "Getafe",
       "forecast": "yes",
@@ -2805,7 +3839,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.7508,
+        "lambda_away": 0.0,
+        "lambda_total": 3.7508,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.0,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T15:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T15:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -2854,7 +3920,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T15:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Real Madrid",
       "away_team": "Getafe",
       "forecast": "yes",
@@ -2890,7 +3956,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.7508,
+        "lambda_away": 0.0,
+        "lambda_total": 3.7508,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.0,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T15:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T15:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -2939,7 +4035,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T15:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Real Madrid",
       "away_team": "Getafe",
       "forecast": "no",
@@ -2973,7 +4069,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.7508,
+        "lambda_away": 0.0,
+        "lambda_total": 3.7508,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.0,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T15:15:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T15:15:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -3022,7 +4150,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Chelsea",
       "away_team": "Newcastle United",
       "forecast": "neutral",
@@ -3056,7 +4184,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.3879,
+        "lambda_away": 2.5402,
+        "lambda_total": 2.9281,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2125
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 1.4,
+          "away_scored_per_match": 2.2,
+          "away_conceded_per_match": 0.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -3065,7 +4225,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Udinese",
       "away_team": "Atalanta",
       "forecast": "yes",
@@ -3099,7 +4259,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.9143,
+        "lambda_away": 3.2,
+        "lambda_total": 4.1143,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.0,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 1.8,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -3108,7 +4300,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Como",
       "away_team": "Lecce",
       "forecast": "neutral",
@@ -3142,7 +4334,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.0571,
+        "lambda_away": 0.1641,
+        "lambda_total": 2.2212,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 0.2,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -3151,7 +4375,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Le Mans",
       "away_team": "Lyon",
       "forecast": "no",
@@ -3185,7 +4409,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.225,
+        "lambda_away": 0.9394,
+        "lambda_total": 2.1644,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -3354,7 +4610,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Chelsea",
       "away_team": "Newcastle United",
       "forecast": "yes",
@@ -3390,7 +4646,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.3879,
+        "lambda_away": 2.5402,
+        "lambda_total": 2.9281,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2125
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 1.4,
+          "away_scored_per_match": 2.2,
+          "away_conceded_per_match": 0.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -3399,7 +4685,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Udinese",
       "away_team": "Atalanta",
       "forecast": "yes",
@@ -3435,7 +4721,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.9143,
+        "lambda_away": 3.2,
+        "lambda_total": 4.1143,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.0,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 1.8,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -3444,7 +4760,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Como",
       "away_team": "Lecce",
       "forecast": "yes",
@@ -3480,7 +4796,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.0571,
+        "lambda_away": 0.1641,
+        "lambda_total": 2.2212,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 0.2,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -3489,7 +4835,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Le Mans",
       "away_team": "Lyon",
       "forecast": "yes",
@@ -3525,7 +4871,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.225,
+        "lambda_away": 0.9394,
+        "lambda_total": 2.1644,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -3694,7 +5070,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Chelsea",
       "away_team": "Newcastle United",
       "forecast": "no",
@@ -3728,7 +5104,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.3879,
+        "lambda_away": 2.5402,
+        "lambda_total": 2.9281,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2125
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 1.4,
+          "away_scored_per_match": 2.2,
+          "away_conceded_per_match": 0.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -3737,7 +5145,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Udinese",
       "away_team": "Atalanta",
       "forecast": "neutral",
@@ -3771,7 +5179,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.9143,
+        "lambda_away": 3.2,
+        "lambda_total": 4.1143,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.0,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 1.8,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -3780,7 +5220,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Como",
       "away_team": "Lecce",
       "forecast": "no",
@@ -3814,7 +5254,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.0571,
+        "lambda_away": 0.1641,
+        "lambda_total": 2.2212,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 0.2,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -3823,7 +5295,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Le Mans",
       "away_team": "Lyon",
       "forecast": "neutral",
@@ -3857,7 +5329,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.225,
+        "lambda_away": 0.9394,
+        "lambda_total": 2.1644,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.6,
+          "away_goals_per_match": 1.3625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 1.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T14:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -4026,7 +5530,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T13:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Villarreal",
       "away_team": "Sevilla",
       "forecast": "neutral",
@@ -4060,7 +5564,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "neutral",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.2033,
+        "lambda_away": 0.48,
+        "lambda_total": 2.6833,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 0.4,
+          "away_scored_per_match": 1.8,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T13:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T13:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -4109,7 +5645,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T13:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Villarreal",
       "away_team": "Sevilla",
       "forecast": "yes",
@@ -4145,7 +5681,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.2033,
+        "lambda_away": 0.48,
+        "lambda_total": 2.6833,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 0.4,
+          "away_scored_per_match": 1.8,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T13:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T13:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -4194,7 +5760,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T13:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Villarreal",
       "away_team": "Sevilla",
       "forecast": "no",
@@ -4228,7 +5794,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.2033,
+        "lambda_away": 0.48,
+        "lambda_total": 2.6833,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.4,
+          "home_conceded_per_match": 0.4,
+          "away_scored_per_match": 1.8,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T13:00:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T13:00:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -4277,7 +5875,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T11:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Inter",
       "away_team": "Sassuolo",
       "forecast": "yes",
@@ -4311,7 +5909,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.52,
+        "lambda_away": 0.4376,
+        "lambda_total": 3.9576,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.8,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T11:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T11:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -4360,7 +5990,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T11:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Inter",
       "away_team": "Sassuolo",
       "forecast": "yes",
@@ -4396,7 +6026,37 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.52,
+        "lambda_away": 0.4376,
+        "lambda_total": 3.9576,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.8,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T11:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T11:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -4445,7 +6105,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-03T11:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Inter",
       "away_team": "Sassuolo",
       "forecast": "no",
@@ -4479,7 +6139,39 @@
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral",
+      "selection_threshold_pct": 65.0,
+      "selection_status": "no",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.52,
+        "lambda_away": 0.4376,
+        "lambda_total": 3.9576,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.8,
+          "home_conceded_per_match": 0.8,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 2.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-03T11:30:00Z"
+      },
+      "history_cutoff_exclusive_utc": "2027-01-03T11:30:00Z",
+      "calibration_status": "not_calibrated",
+      "snapshot_refreshed_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -4528,7 +6220,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Sporting CP",
       "away_team": "Santa Clara",
       "forecast": "no",
@@ -4643,7 +6335,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Sporting CP",
       "away_team": "Santa Clara",
       "forecast": "neutral",
@@ -4758,7 +6450,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Sporting CP",
       "away_team": "Santa Clara",
       "forecast": "neutral",
@@ -4873,7 +6565,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Espanyol",
       "away_team": "Barcelona",
       "forecast": "neutral",
@@ -4948,7 +6640,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Toulouse",
       "away_team": "Angers",
       "forecast": "yes",
@@ -5023,7 +6715,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Lorient",
       "away_team": "Auxerre",
       "forecast": "no",
@@ -5098,7 +6790,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Monaco",
       "away_team": "Nice",
       "forecast": "no",
@@ -5173,7 +6865,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Troyes",
       "away_team": "Rennes",
       "forecast": "yes",
@@ -5448,7 +7140,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Espanyol",
       "away_team": "Barcelona",
       "forecast": "yes",
@@ -5523,7 +7215,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Toulouse",
       "away_team": "Angers",
       "forecast": "yes",
@@ -5598,7 +7290,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Lorient",
       "away_team": "Auxerre",
       "forecast": "yes",
@@ -5673,7 +7365,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Monaco",
       "away_team": "Nice",
       "forecast": "neutral",
@@ -5748,7 +7440,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Troyes",
       "away_team": "Rennes",
       "forecast": "yes",
@@ -6023,7 +7715,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Espanyol",
       "away_team": "Barcelona",
       "forecast": "no",
@@ -6098,7 +7790,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Toulouse",
       "away_team": "Angers",
       "forecast": "no",
@@ -6173,7 +7865,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Lorient",
       "away_team": "Auxerre",
       "forecast": "no",
@@ -6248,7 +7940,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Monaco",
       "away_team": "Nice",
       "forecast": "no",
@@ -6323,7 +8015,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Troyes",
       "away_team": "Rennes",
       "forecast": "yes",
@@ -6598,7 +8290,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Monza",
       "away_team": "Milan",
       "forecast": "no",
@@ -6713,7 +8405,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Monza",
       "away_team": "Milan",
       "forecast": "neutral",
@@ -6828,7 +8520,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Monza",
       "away_team": "Milan",
       "forecast": "no",
@@ -6943,7 +8635,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Grenoble",
       "away_team": "Sochaux",
       "forecast": "no",
@@ -7018,7 +8710,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Clermont Foot",
       "away_team": "Pau",
       "forecast": "neutral",
@@ -7168,7 +8860,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Rodez",
       "away_team": "Red Star",
       "forecast": "yes",
@@ -7243,7 +8935,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Montpellier",
       "away_team": "Guingamp",
       "forecast": "neutral",
@@ -7318,7 +9010,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Dijon",
       "away_team": "Nantes",
       "forecast": "no",
@@ -7393,7 +9085,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Dunkerque",
       "away_team": "Boulogne",
       "forecast": "no",
@@ -7748,7 +9440,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Grenoble",
       "away_team": "Sochaux",
       "forecast": "neutral",
@@ -7823,7 +9515,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Clermont Foot",
       "away_team": "Pau",
       "forecast": "yes",
@@ -7973,7 +9665,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Rodez",
       "away_team": "Red Star",
       "forecast": "yes",
@@ -8048,7 +9740,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Montpellier",
       "away_team": "Guingamp",
       "forecast": "yes",
@@ -8123,7 +9815,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Dijon",
       "away_team": "Nantes",
       "forecast": "neutral",
@@ -8198,7 +9890,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Dunkerque",
       "away_team": "Boulogne",
       "forecast": "neutral",
@@ -8553,7 +10245,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Grenoble",
       "away_team": "Sochaux",
       "forecast": "neutral",
@@ -8628,7 +10320,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Clermont Foot",
       "away_team": "Pau",
       "forecast": "neutral",
@@ -8778,7 +10470,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Rodez",
       "away_team": "Red Star",
       "forecast": "neutral",
@@ -8853,7 +10545,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Montpellier",
       "away_team": "Guingamp",
       "forecast": "neutral",
@@ -8928,7 +10620,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Dijon",
       "away_team": "Nantes",
       "forecast": "no",
@@ -9003,7 +10695,7 @@
       "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Dunkerque",
       "away_team": "Boulogne",
       "forecast": "no",
@@ -9358,7 +11050,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "AFC Bournemouth",
       "away_team": "Aston Villa",
       "forecast": "neutral",
@@ -9433,7 +11125,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Real Sociedad",
       "away_team": "Osasuna",
       "forecast": "yes",
@@ -9588,7 +11280,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "AFC Bournemouth",
       "away_team": "Aston Villa",
       "forecast": "yes",
@@ -9663,7 +11355,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Real Sociedad",
       "away_team": "Osasuna",
       "forecast": "yes",
@@ -9818,7 +11510,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "AFC Bournemouth",
       "away_team": "Aston Villa",
       "forecast": "neutral",
@@ -9893,7 +11585,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Real Sociedad",
       "away_team": "Osasuna",
       "forecast": "neutral",
@@ -10048,7 +11740,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Roma",
       "away_team": "Frosinone",
       "forecast": "yes",
@@ -10163,7 +11855,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Roma",
       "away_team": "Frosinone",
       "forecast": "yes",
@@ -10278,7 +11970,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T17:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Roma",
       "away_team": "Frosinone",
       "forecast": "yes",
@@ -10393,7 +12085,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T16:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Brest",
       "away_team": "Marseille",
       "forecast": "neutral",
@@ -10508,7 +12200,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T16:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Brest",
       "away_team": "Marseille",
       "forecast": "yes",
@@ -10623,7 +12315,7 @@
       "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T16:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Brest",
       "away_team": "Marseille",
       "forecast": "neutral",
@@ -10738,7 +12430,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Levante",
       "away_team": "Valencia",
       "forecast": "yes",
@@ -10853,7 +12545,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Levante",
       "away_team": "Valencia",
       "forecast": "yes",
@@ -10968,7 +12660,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Levante",
       "away_team": "Valencia",
       "forecast": "neutral",
@@ -11083,7 +12775,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Liverpool",
       "away_team": "Coventry City",
       "forecast": "neutral",
@@ -11158,7 +12850,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Brentford",
       "away_team": "Crystal Palace",
       "forecast": "yes",
@@ -11233,7 +12925,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Arsenal",
       "away_team": "Ipswich Town",
       "forecast": "yes",
@@ -11308,7 +13000,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Nottingham Forest",
       "away_team": "Fulham",
       "forecast": "neutral",
@@ -11383,7 +13075,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Sunderland",
       "away_team": "Hull City",
       "forecast": "no",
@@ -11658,7 +13350,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Liverpool",
       "away_team": "Coventry City",
       "forecast": "yes",
@@ -11733,7 +13425,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Brentford",
       "away_team": "Crystal Palace",
       "forecast": "yes",
@@ -11808,7 +13500,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Arsenal",
       "away_team": "Ipswich Town",
       "forecast": "yes",
@@ -11883,7 +13575,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Nottingham Forest",
       "away_team": "Fulham",
       "forecast": "yes",
@@ -11958,7 +13650,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Sunderland",
       "away_team": "Hull City",
       "forecast": "neutral",
@@ -12233,7 +13925,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Liverpool",
       "away_team": "Coventry City",
       "forecast": "no",
@@ -12308,7 +14000,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Brentford",
       "away_team": "Crystal Palace",
       "forecast": "yes",
@@ -12383,7 +14075,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Arsenal",
       "away_team": "Ipswich Town",
       "forecast": "no",
@@ -12458,7 +14150,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Nottingham Forest",
       "away_team": "Fulham",
       "forecast": "neutral",
@@ -12533,7 +14225,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Sunderland",
       "away_team": "Hull City",
       "forecast": "no",
@@ -12808,7 +14500,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Torino",
       "away_team": "Venezia",
       "forecast": "no",
@@ -12883,7 +14575,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Fiorentina",
       "away_team": "Lazio",
       "forecast": "yes",
@@ -13038,7 +14730,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Torino",
       "away_team": "Venezia",
       "forecast": "neutral",
@@ -13113,7 +14805,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Fiorentina",
       "away_team": "Lazio",
       "forecast": "yes",
@@ -13268,7 +14960,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Torino",
       "away_team": "Venezia",
       "forecast": "no",
@@ -13343,7 +15035,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Fiorentina",
       "away_team": "Lazio",
       "forecast": "yes",
@@ -13498,7 +15190,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T13:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Rayo Vallecano",
       "away_team": "Atlético Madrid",
       "forecast": "yes",
@@ -13613,7 +15305,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T13:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Rayo Vallecano",
       "away_team": "Atlético Madrid",
       "forecast": "yes",
@@ -13728,7 +15420,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T13:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Rayo Vallecano",
       "away_team": "Atlético Madrid",
       "forecast": "neutral",
@@ -13843,7 +15535,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Manchester United",
       "forecast": "yes",
@@ -13958,7 +15650,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Manchester United",
       "forecast": "yes",
@@ -14073,7 +15765,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Manchester United",
       "forecast": "no",
@@ -14188,7 +15880,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T11:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Cagliari",
       "away_team": "Genoa",
       "forecast": "no",
@@ -14303,7 +15995,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T11:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Cagliari",
       "away_team": "Genoa",
       "forecast": "no",
@@ -14418,7 +16110,7 @@
       "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-02T11:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Cagliari",
       "away_team": "Genoa",
       "forecast": "no",
@@ -14533,7 +16225,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-01T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Leeds United",
       "away_team": "Everton",
       "forecast": "neutral",
@@ -14648,7 +16340,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-01T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Leeds United",
       "away_team": "Everton",
       "forecast": "yes",
@@ -14763,7 +16455,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-01T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Leeds United",
       "away_team": "Everton",
       "forecast": "no",
@@ -14878,7 +16570,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Ipswich Town",
       "away_team": "Chelsea",
       "forecast": "yes",
@@ -14953,7 +16645,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Aston Villa",
       "away_team": "Liverpool",
       "forecast": "neutral",
@@ -15028,7 +16720,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Estoril",
       "away_team": "Alverca",
       "forecast": "no",
@@ -15223,7 +16915,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Ipswich Town",
       "away_team": "Chelsea",
       "forecast": "yes",
@@ -15298,7 +16990,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Aston Villa",
       "away_team": "Liverpool",
       "forecast": "yes",
@@ -15373,7 +17065,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Estoril",
       "away_team": "Alverca",
       "forecast": "yes",
@@ -15568,7 +17260,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Ipswich Town",
       "away_team": "Chelsea",
       "forecast": "yes",
@@ -15643,7 +17335,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Aston Villa",
       "away_team": "Liverpool",
       "forecast": "neutral",
@@ -15718,7 +17410,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Estoril",
       "away_team": "Alverca",
       "forecast": "neutral",
@@ -15913,7 +17605,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Manchester United",
       "away_team": "Sunderland",
       "forecast": "neutral",
@@ -15988,7 +17680,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Coventry City",
       "away_team": "Brentford",
       "forecast": "yes",
@@ -16063,7 +17755,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Crystal Palace",
       "away_team": "AFC Bournemouth",
       "forecast": "yes",
@@ -16138,7 +17830,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Fulham",
       "away_team": "Arsenal",
       "forecast": "no",
@@ -16213,7 +17905,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Newcastle United",
       "away_team": "Nottingham Forest",
       "forecast": "no",
@@ -16488,7 +18180,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Manchester United",
       "away_team": "Sunderland",
       "forecast": "yes",
@@ -16563,7 +18255,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Coventry City",
       "away_team": "Brentford",
       "forecast": "yes",
@@ -16638,7 +18330,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Crystal Palace",
       "away_team": "AFC Bournemouth",
       "forecast": "yes",
@@ -16713,7 +18405,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Fulham",
       "away_team": "Arsenal",
       "forecast": "neutral",
@@ -16788,7 +18480,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Newcastle United",
       "away_team": "Nottingham Forest",
       "forecast": "neutral",
@@ -17063,7 +18755,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Manchester United",
       "away_team": "Sunderland",
       "forecast": "neutral",
@@ -17138,7 +18830,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Coventry City",
       "away_team": "Brentford",
       "forecast": "neutral",
@@ -17213,7 +18905,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Crystal Palace",
       "away_team": "AFC Bournemouth",
       "forecast": "yes",
@@ -17288,7 +18980,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Fulham",
       "away_team": "Arsenal",
       "forecast": "no",
@@ -17363,7 +19055,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-30T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Newcastle United",
       "away_team": "Nottingham Forest",
       "forecast": "no",
@@ -17638,7 +19330,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Benfica",
       "away_team": "Sporting CP",
       "forecast": "neutral",
@@ -17753,7 +19445,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Benfica",
       "away_team": "Sporting CP",
       "forecast": "yes",
@@ -17868,7 +19560,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Benfica",
       "away_team": "Sporting CP",
       "forecast": "neutral",
@@ -17983,7 +19675,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Everton",
       "away_team": "Manchester City",
       "forecast": "neutral",
@@ -18098,7 +19790,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Everton",
       "away_team": "Manchester City",
       "forecast": "yes",
@@ -18213,7 +19905,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T20:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Everton",
       "away_team": "Manchester City",
       "forecast": "neutral",
@@ -18328,7 +20020,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Hull City",
       "away_team": "Leeds United",
       "forecast": "no",
@@ -18403,7 +20095,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Tottenham Hotspur",
       "away_team": "Brighton & Hove Albion",
       "forecast": "no",
@@ -18558,7 +20250,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Hull City",
       "away_team": "Leeds United",
       "forecast": "neutral",
@@ -18633,7 +20325,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Tottenham Hotspur",
       "away_team": "Brighton & Hove Albion",
       "forecast": "no",
@@ -18788,7 +20480,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Hull City",
       "away_team": "Leeds United",
       "forecast": "no",
@@ -18863,7 +20555,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T19:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Tottenham Hotspur",
       "away_team": "Brighton & Hove Albion",
       "forecast": "no",
@@ -19018,7 +20710,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Casa Pia AC",
       "away_team": "Famalicão",
       "forecast": "yes",
@@ -19133,7 +20825,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Casa Pia AC",
       "away_team": "Famalicão",
       "forecast": "yes",
@@ -19248,7 +20940,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-29T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Casa Pia AC",
       "away_team": "Famalicão",
       "forecast": "neutral",
@@ -19363,7 +21055,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "FC Porto",
       "away_team": "Nacional",
       "forecast": "yes",
@@ -19478,7 +21170,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "FC Porto",
       "away_team": "Nacional",
       "forecast": "yes",
@@ -19593,7 +21285,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "FC Porto",
       "away_team": "Nacional",
       "forecast": "neutral",
@@ -19708,7 +21400,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Gil Vicente",
       "away_team": "Arouca",
       "forecast": "neutral",
@@ -19823,7 +21515,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Gil Vicente",
       "away_team": "Arouca",
       "forecast": "yes",
@@ -19938,7 +21630,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Gil Vicente",
       "away_team": "Arouca",
       "forecast": "neutral",
@@ -20053,7 +21745,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Marítimo",
       "away_team": "Braga",
       "forecast": "no",
@@ -20168,7 +21860,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Marítimo",
       "away_team": "Braga",
       "forecast": "neutral",
@@ -20283,7 +21975,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-28T18:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Marítimo",
       "away_team": "Braga",
       "forecast": "no",
@@ -20398,7 +22090,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T19:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Crystal Palace",
       "away_team": "Arsenal",
       "forecast": "neutral",
@@ -20513,7 +22205,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T19:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Crystal Palace",
       "away_team": "Arsenal",
       "forecast": "yes",
@@ -20628,7 +22320,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T19:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Crystal Palace",
       "away_team": "Arsenal",
       "forecast": "neutral",
@@ -20743,7 +22435,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T18:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "KV Mechelen",
       "away_team": "Zulte Waregem",
       "forecast": "yes",
@@ -20858,7 +22550,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T18:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "KV Mechelen",
       "away_team": "Zulte Waregem",
       "forecast": "yes",
@@ -20973,7 +22665,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T18:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "KV Mechelen",
       "away_team": "Zulte Waregem",
       "forecast": "yes",
@@ -21088,7 +22780,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Gent",
       "away_team": "Royal Antwerp",
       "forecast": "yes",
@@ -21203,7 +22895,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Gent",
       "away_team": "Royal Antwerp",
       "forecast": "yes",
@@ -21318,7 +23010,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Gent",
       "away_team": "Royal Antwerp",
       "forecast": "neutral",
@@ -21433,7 +23125,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T16:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Manchester United",
       "away_team": "Nottingham Forest",
       "forecast": "yes",
@@ -21548,7 +23240,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T16:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Manchester United",
       "away_team": "Nottingham Forest",
       "forecast": "yes",
@@ -21663,7 +23355,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T16:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Manchester United",
       "away_team": "Nottingham Forest",
       "forecast": "yes",
@@ -21778,7 +23470,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T15:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Santa Clara",
       "away_team": "Estrela da Amadora",
       "forecast": "neutral",
@@ -21893,7 +23585,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T15:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Santa Clara",
       "away_team": "Estrela da Amadora",
       "forecast": "yes",
@@ -22008,7 +23700,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T15:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Santa Clara",
       "away_team": "Estrela da Amadora",
       "forecast": "neutral",
@@ -22123,7 +23815,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Genk",
       "away_team": "Lommel",
       "forecast": "neutral",
@@ -22238,7 +23930,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Genk",
       "away_team": "Lommel",
       "forecast": "yes",
@@ -22353,7 +24045,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Genk",
       "away_team": "Lommel",
       "forecast": "neutral",
@@ -22468,7 +24160,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Coventry City",
       "away_team": "Chelsea",
       "forecast": "yes",
@@ -22583,7 +24275,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Coventry City",
       "away_team": "Chelsea",
       "forecast": "yes",
@@ -22698,7 +24390,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T14:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Coventry City",
       "away_team": "Chelsea",
       "forecast": "yes",
@@ -22813,7 +24505,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Anderlecht",
       "away_team": "St.Truiden",
       "forecast": "yes",
@@ -22928,7 +24620,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Anderlecht",
       "away_team": "St.Truiden",
       "forecast": "yes",
@@ -23043,7 +24735,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-27T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Anderlecht",
       "away_team": "St.Truiden",
       "forecast": "no",
@@ -23158,7 +24850,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Newcastle United",
       "away_team": "Manchester City",
       "forecast": "neutral",
@@ -23273,7 +24965,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Newcastle United",
       "away_team": "Manchester City",
       "forecast": "yes",
@@ -23388,7 +25080,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Newcastle United",
       "away_team": "Manchester City",
       "forecast": "neutral",
@@ -23503,7 +25195,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Standard Liège",
       "away_team": "Union St.Gilloise",
       "forecast": "no",
@@ -23578,7 +25270,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "RAAL La Louvière",
       "away_team": "SK Beveren",
       "forecast": "neutral",
@@ -23733,7 +25425,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Standard Liège",
       "away_team": "Union St.Gilloise",
       "forecast": "yes",
@@ -23808,7 +25500,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "RAAL La Louvière",
       "away_team": "SK Beveren",
       "forecast": "yes",
@@ -23963,7 +25655,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Standard Liège",
       "away_team": "Union St.Gilloise",
       "forecast": "no",
@@ -24038,7 +25730,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T19:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "RAAL La Louvière",
       "away_team": "SK Beveren",
       "forecast": "neutral",
@@ -24193,7 +25885,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Hull City",
       "away_team": "Liverpool",
       "forecast": "no",
@@ -24308,7 +26000,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Hull City",
       "away_team": "Liverpool",
       "forecast": "neutral",
@@ -24423,7 +26115,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T17:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Hull City",
       "away_team": "Liverpool",
       "forecast": "neutral",
@@ -24538,7 +26230,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T17:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "OH Leuven",
       "away_team": "Westerlo",
       "forecast": "neutral",
@@ -24653,7 +26345,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T17:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "OH Leuven",
       "away_team": "Westerlo",
       "forecast": "yes",
@@ -24768,7 +26460,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T17:15:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "OH Leuven",
       "away_team": "Westerlo",
       "forecast": "neutral",
@@ -24883,7 +26575,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Fulham",
       "away_team": "Brighton & Hove Albion",
       "forecast": "no",
@@ -24958,7 +26650,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Ipswich Town",
       "away_team": "Brentford",
       "forecast": "yes",
@@ -25033,7 +26725,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Everton",
       "away_team": "Sunderland",
       "forecast": "no",
@@ -25108,7 +26800,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Tottenham Hotspur",
       "away_team": "AFC Bournemouth",
       "forecast": "yes",
@@ -25183,7 +26875,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Kortrijk",
       "away_team": "Cercle Brugge",
       "forecast": "no",
@@ -25458,7 +27150,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Fulham",
       "away_team": "Brighton & Hove Albion",
       "forecast": "no",
@@ -25533,7 +27225,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Ipswich Town",
       "away_team": "Brentford",
       "forecast": "yes",
@@ -25608,7 +27300,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Everton",
       "away_team": "Sunderland",
       "forecast": "neutral",
@@ -25683,7 +27375,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Tottenham Hotspur",
       "away_team": "AFC Bournemouth",
       "forecast": "yes",
@@ -25758,7 +27450,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Kortrijk",
       "away_team": "Cercle Brugge",
       "forecast": "neutral",
@@ -26033,7 +27725,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Fulham",
       "away_team": "Brighton & Hove Albion",
       "forecast": "no",
@@ -26108,7 +27800,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Ipswich Town",
       "away_team": "Brentford",
       "forecast": "neutral",
@@ -26183,7 +27875,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Everton",
       "away_team": "Sunderland",
       "forecast": "no",
@@ -26258,7 +27950,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Tottenham Hotspur",
       "away_team": "AFC Bournemouth",
       "forecast": "neutral",
@@ -26333,7 +28025,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T15:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Kortrijk",
       "away_team": "Cercle Brugge",
       "forecast": "no",
@@ -26608,7 +28300,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Aston Villa",
       "away_team": "Leeds United",
       "forecast": "no",
@@ -26683,7 +28375,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Club Brugge",
       "away_team": "Sporting Charleroi",
       "forecast": "neutral",
@@ -26838,7 +28530,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Aston Villa",
       "away_team": "Leeds United",
       "forecast": "neutral",
@@ -26913,7 +28605,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Club Brugge",
       "away_team": "Sporting Charleroi",
       "forecast": "yes",
@@ -27068,7 +28760,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Aston Villa",
       "away_team": "Leeds United",
       "forecast": "no",
@@ -27143,7 +28835,7 @@
       "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-26T12:30:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Club Brugge",
       "away_team": "Sporting Charleroi",
       "forecast": "neutral",
@@ -27298,7 +28990,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-22T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Sporting CP",
       "away_team": "Estoril",
       "forecast": "yes",
@@ -27413,7 +29105,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-22T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Sporting CP",
       "away_team": "Estoril",
       "forecast": "yes",
@@ -27528,7 +29220,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-22T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Sporting CP",
       "away_team": "Estoril",
       "forecast": "neutral",
@@ -27643,7 +29335,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-22T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Braga",
       "away_team": "Académico Viseu",
       "forecast": "neutral",
@@ -27758,7 +29450,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-22T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Braga",
       "away_team": "Académico Viseu",
       "forecast": "yes",
@@ -27873,7 +29565,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-22T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Braga",
       "away_team": "Académico Viseu",
       "forecast": "neutral",
@@ -27988,7 +29680,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Famalicão",
       "away_team": "FC Porto",
       "forecast": "neutral",
@@ -28103,7 +29795,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Famalicão",
       "away_team": "FC Porto",
       "forecast": "yes",
@@ -28218,7 +29910,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Famalicão",
       "away_team": "FC Porto",
       "forecast": "neutral",
@@ -28333,7 +30025,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Chelsea",
       "away_team": "Aston Villa",
       "forecast": "yes",
@@ -28408,7 +30100,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Athletic Club",
       "away_team": "Real Betis",
       "forecast": "no",
@@ -28563,7 +30255,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Chelsea",
       "away_team": "Aston Villa",
       "forecast": "yes",
@@ -28638,7 +30330,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Athletic Club",
       "away_team": "Real Betis",
       "forecast": "neutral",
@@ -28793,7 +30485,7 @@
       "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Chelsea",
       "away_team": "Aston Villa",
       "forecast": "yes",
@@ -28868,7 +30560,7 @@
       "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Athletic Club",
       "away_team": "Real Betis",
       "forecast": "neutral",
@@ -29023,7 +30715,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.053363Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.025026Z",
       "home_team": "Rio Ave",
       "away_team": "Benfica",
       "forecast": "yes",
@@ -29138,7 +30830,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:27.508106Z",
+      "snapshot_at_utc": "2026-12-21T08:07:14.652639Z",
       "home_team": "Rio Ave",
       "away_team": "Benfica",
       "forecast": "yes",
@@ -29253,7 +30945,7 @@
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-12-21T18:45:00Z",
-      "snapshot_at_utc": "2026-12-21T07:22:28.598748Z",
+      "snapshot_at_utc": "2026-12-21T08:07:15.397058Z",
       "home_team": "Rio Ave",
       "away_team": "Benfica",
       "forecast": "yes",
@@ -72217,13 +73909,13 @@
       ],
       "matches_type": "dict",
       "matches_read": 89,
-      "generated_at_utc": "2026-12-21T07:22:26.979470Z",
+      "generated_at_utc": "2026-12-21T08:07:14.273865Z",
       "generated_at_parsed": true,
       "kickoff_valid": 89,
       "kickoff_missing_or_invalid": 0,
       "snapshot_before_kickoff": 89,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 18,
+      "snapshots_added": 0,
       "rejections": {}
     },
     "o15.v2": {
@@ -72245,13 +73937,13 @@
       ],
       "matches_type": "dict",
       "matches_read": 89,
-      "generated_at_utc": "2026-12-21T07:22:27.508106Z",
+      "generated_at_utc": "2026-12-21T08:07:14.652639Z",
       "generated_at_parsed": true,
       "kickoff_valid": 89,
       "kickoff_missing_or_invalid": 0,
       "snapshot_before_kickoff": 89,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 18,
+      "snapshots_added": 0,
       "rejections": {}
     },
     "o25.v1": {
@@ -72275,13 +73967,13 @@
       ],
       "matches_type": "dict",
       "matches_read": 89,
-      "generated_at_utc": "2026-12-21T07:22:27.185055Z",
+      "generated_at_utc": "2026-12-21T08:07:14.417542Z",
       "generated_at_parsed": true,
       "kickoff_valid": 89,
       "kickoff_missing_or_invalid": 0,
       "snapshot_before_kickoff": 89,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 18,
+      "snapshots_added": 0,
       "rejections": {}
     },
     "o25.v2": {
@@ -72303,13 +73995,13 @@
       ],
       "matches_type": "dict",
       "matches_read": 89,
-      "generated_at_utc": "2026-12-21T07:22:28.053363Z",
+      "generated_at_utc": "2026-12-21T08:07:15.025026Z",
       "generated_at_parsed": true,
       "kickoff_valid": 89,
       "kickoff_missing_or_invalid": 0,
       "snapshot_before_kickoff": 89,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 18,
+      "snapshots_added": 0,
       "rejections": {}
     },
     "btts.v1": {
@@ -72333,13 +74025,13 @@
       ],
       "matches_type": "dict",
       "matches_read": 89,
-      "generated_at_utc": "2026-12-21T07:22:27.390037Z",
+      "generated_at_utc": "2026-12-21T08:07:14.566012Z",
       "generated_at_parsed": true,
       "kickoff_valid": 89,
       "kickoff_missing_or_invalid": 0,
       "snapshot_before_kickoff": 89,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 18,
+      "snapshots_added": 0,
       "rejections": {}
     },
     "btts.v2": {
@@ -72361,22 +74053,22 @@
       ],
       "matches_type": "dict",
       "matches_read": 89,
-      "generated_at_utc": "2026-12-21T07:22:28.598748Z",
+      "generated_at_utc": "2026-12-21T08:07:15.397058Z",
       "generated_at_parsed": true,
       "kickoff_valid": 89,
       "kickoff_missing_or_invalid": 0,
       "snapshot_before_kickoff": 89,
       "snapshot_not_before_kickoff": 0,
-      "snapshots_added": 18,
+      "snapshots_added": 0,
       "rejections": {}
     }
   },
   "quality": {
     "snapshots_total": 1374,
-    "snapshots_added": 108,
-    "newly_evaluated": 144,
-    "v1_reclassified": 15,
-    "o15_reclassified": 33,
+    "snapshots_added": 0,
+    "newly_evaluated": 0,
+    "v1_reclassified": 0,
+    "o15_reclassified": 0,
     "snapshots_with_missing_or_unavailable_forecast": 72
   }
 }
