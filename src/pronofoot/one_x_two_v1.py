@@ -1,4 +1,5 @@
 """Moteur V1 1X2 — tendance historique pondérée des confrontations directes."""
+# Recalculation trigger after workflow validation fix.
 from __future__ import annotations
 
 import json
