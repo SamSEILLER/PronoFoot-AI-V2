@@ -154,6 +154,7 @@ def calculate_probabilities(rows: list[dict[str, Any]], upcoming_home: str, upco
 
 def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     base = Path(root)
+    current = (now or datetime.now(UTC)).astimezone(UTC)
     h2h_payload = read_json(base / INPUT_H2H, {})
     pairs = h2h_payload.get("pairs", {}) if isinstance(h2h_payload, dict) else {}
     if not isinstance(pairs, dict):
@@ -176,6 +177,13 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
                 home, away = fixture.get("home_team"), fixture.get("away_team")
                 kickoff = fixture.get("kickoff_utc")
                 if not match_id or not home or not away or not isinstance(kickoff, str):
+                    quality["invalid_fixtures"] += 1
+                    continue
+                try:
+                    kickoff_dt = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+                    if kickoff_dt.tzinfo is None or kickoff_dt.astimezone(UTC) <= current:
+                        continue
+                except ValueError:
                     quality["invalid_fixtures"] += 1
                     continue
                 pair = pairs.get(pair_key(home, away), {})
@@ -201,7 +209,6 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
                     quality["evaluated"] += 1
                 fixtures.append((match_id, result))
 
-    current = (now or datetime.now(UTC)).astimezone(UTC)
     # Conserver les snapshots pré-match déjà publiés lorsque les rencontres
     # quittent le flux des fixtures futures. Les probabilités historiques ne
     # sont jamais recalculées après le coup d'envoi.
