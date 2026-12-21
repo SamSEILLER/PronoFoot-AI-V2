@@ -136,7 +136,7 @@ jobs:
             data/processed/historical-v3-predictions.json \
             data/processed/team-diagnostics.json \
             data/processed/opponent-strength-predictions.json \
-            data/processed/corrected-lambdas-predictions.json \\
+            data/processed/corrected-lambdas-predictions.json \
             data/processed/1x2-v1-predictions.json; do
             test -s "$file"
             python -m json.tool "$file" >/dev/null
