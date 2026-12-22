@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "O15 V2",
   "model": "shared_base_lambdas_independent_poisson_o15_v2",
-  "generated_at_utc": "2026-12-21T13:24:04.132197Z",
+  "generated_at_utc": "2026-12-22T05:58:43.408260Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0,
@@ -16,98 +16,6 @@
   },
   "calibration_status": "not_calibrated",
   "matches": {
-    "m_1K4kuY": {
-      "match_id": "m_1K4kuY",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-21T20:00:00Z",
-      "home_team": "Chelsea",
-      "away_team": "Aston Villa",
-      "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.5515,
-        "lambda_away": 3.6948,
-        "lambda_total": 5.2464,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
-        },
-        "team_rates": {
-          "home_scored_per_match": 1.6,
-          "home_conceded_per_match": 1.4,
-          "away_scored_per_match": 3.2,
-          "away_conceded_per_match": 1.6
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026/2027",
-        "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z"
-      },
-      "status": "available",
-      "market": "over_1_5",
-      "probability_yes": 100.0,
-      "probability_no": 0.0,
-      "threshold_pct": 65.0,
-      "selection": "OUI",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 96.71,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 218.5,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 195.5,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": 6.0,
-        "applied_adjustment_pct": 5.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 100.0,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 74.0,
-          "wind_speed_kmh": 12.2,
-          "wind_gusts_kmh": 25.6,
-          "temperature_c": 8.4
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-20T09:34:33.606718+00:00",
-        "forecast_time_utc": "2026-12-21T20:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
     "m_38RvUl": {
       "match_id": "m_38RvUl",
       "competition_slug": "gb-premier-league",
@@ -120,8 +28,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.9697,
-        "lambda_away": 0.7918,
-        "lambda_total": 1.7614,
+        "lambda_away": 0.7758,
+        "lambda_total": 1.7455,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -129,7 +37,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -145,18 +53,18 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 54.64,
-      "probability_no": 45.36,
+      "probability_yes": 53.62,
+      "probability_no": 46.38,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 52.56,
+      "probability_yes_before_rest_adjustment": 52.08,
       "rest_adjustment": {
         "status": "available",
         "teams": {
           "home": {
-            "rest_hours": 308.0,
-            "adjustment_pct": 3.0,
+            "rest_hours": 112.5,
+            "adjustment_pct": 1.0,
             "status": "available"
           },
           "away": {
@@ -165,8 +73,8 @@
             "status": "available"
           }
         },
-        "raw_total_adjustment_pct": 6.0,
-        "applied_adjustment_pct": 5.0,
+        "raw_total_adjustment_pct": 4.0,
+        "applied_adjustment_pct": 4.0,
         "limits_pct": {
           "minimum": -12.0,
           "maximum": 5.0
@@ -174,7 +82,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 55.19,
+      "probability_yes_before_weather_adjustment": 54.16,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -220,8 +128,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.3879,
-        "lambda_away": 0.1979,
-        "lambda_total": 0.5858,
+        "lambda_away": 0.1939,
+        "lambda_total": 0.5818,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -229,7 +137,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 0.8,
@@ -245,12 +153,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 12.25,
-      "probability_no": 87.75,
+      "probability_yes": 12.11,
+      "probability_no": 87.89,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 11.72,
+      "probability_yes_before_rest_adjustment": 11.59,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -274,7 +182,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 12.31,
+      "probability_yes_before_weather_adjustment": 12.17,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -320,8 +228,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.7273,
-        "lambda_away": 2.6722,
-        "lambda_total": 3.3994,
+        "lambda_away": 2.6182,
+        "lambda_total": 3.3455,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -329,7 +237,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.2,
@@ -345,12 +253,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 89.13,
-      "probability_no": 10.87,
+      "probability_yes": 88.48,
+      "probability_no": 11.52,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 85.31,
+      "probability_yes_before_rest_adjustment": 84.69,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -374,7 +282,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 89.58,
+      "probability_yes_before_weather_adjustment": 88.92,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -420,8 +328,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.1879,
-        "lambda_away": 0.5938,
-        "lambda_total": 1.7817,
+        "lambda_away": 0.5818,
+        "lambda_total": 1.7697,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -429,7 +337,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.4,
@@ -445,12 +353,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 55.27,
-      "probability_no": 44.73,
+      "probability_yes": 54.9,
+      "probability_no": 45.1,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 53.17,
+      "probability_yes_before_rest_adjustment": 52.81,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -474,7 +382,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 55.83,
+      "probability_yes_before_weather_adjustment": 55.45,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -520,8 +428,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 2.4,
-        "lambda_away": 0.8907,
-        "lambda_total": 3.2907,
+        "lambda_away": 0.8727,
+        "lambda_total": 3.2727,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -529,7 +437,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.8,
@@ -545,12 +453,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 87.79,
-      "probability_no": 12.21,
+      "probability_yes": 87.55,
+      "probability_no": 12.45,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 84.03,
+      "probability_yes_before_rest_adjustment": 83.8,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -574,7 +482,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 88.23,
+      "probability_yes_before_weather_adjustment": 87.99,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -620,8 +528,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.1636,
-        "lambda_away": 0.9237,
-        "lambda_total": 2.0873,
+        "lambda_away": 0.9051,
+        "lambda_total": 2.0687,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -629,7 +537,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -645,12 +553,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 64.8,
-      "probability_no": 35.2,
+      "probability_yes": 64.29,
+      "probability_no": 35.71,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 61.71,
+      "probability_yes_before_rest_adjustment": 61.23,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -674,7 +582,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 64.8,
+      "probability_yes_before_weather_adjustment": 64.29,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -712,8 +620,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.7758,
-        "lambda_away": 1.5835,
-        "lambda_total": 2.3593,
+        "lambda_away": 1.5515,
+        "lambda_total": 2.3273,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -721,7 +629,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 0.8,
@@ -737,12 +645,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 71.67,
-      "probability_no": 28.33,
+      "probability_yes": 70.92,
+      "probability_no": 29.08,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 68.26,
+      "probability_yes_before_rest_adjustment": 67.54,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -766,7 +674,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 71.67,
+      "probability_yes_before_weather_adjustment": 70.92,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -804,8 +712,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.9394,
-        "lambda_away": 2.3093,
-        "lambda_total": 4.2487,
+        "lambda_away": 2.2626,
+        "lambda_total": 4.202,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -813,7 +721,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -829,12 +737,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 97.12,
-      "probability_no": 2.88,
+      "probability_yes": 96.82,
+      "probability_no": 3.18,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 92.5,
+      "probability_yes_before_rest_adjustment": 92.21,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -844,12 +752,12 @@
             "status": "available"
           },
           "away": {
-            "rest_hours": 356.5,
-            "adjustment_pct": 3.0,
+            "rest_hours": 138.0,
+            "adjustment_pct": 2.0,
             "status": "available"
           }
         },
-        "raw_total_adjustment_pct": 6.0,
+        "raw_total_adjustment_pct": 5.0,
         "applied_adjustment_pct": 5.0,
         "limits_pct": {
           "minimum": -12.0,
@@ -858,7 +766,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 97.12,
+      "probability_yes_before_weather_adjustment": 96.82,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -896,8 +804,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.5515,
-        "lambda_away": 1.7155,
-        "lambda_total": 3.267,
+        "lambda_away": 1.6808,
+        "lambda_total": 3.2323,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -905,7 +813,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -921,12 +829,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 87.92,
-      "probability_no": 12.08,
+      "probability_yes": 87.47,
+      "probability_no": 12.53,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 83.73,
+      "probability_yes_before_rest_adjustment": 83.3,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -950,7 +858,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 87.92,
+      "probability_yes_before_weather_adjustment": 87.47,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -988,8 +896,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.7758,
-        "lambda_away": 1.9794,
-        "lambda_total": 2.7551,
+        "lambda_away": 1.9394,
+        "lambda_total": 2.7152,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -997,7 +905,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -1013,12 +921,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 79.93,
-      "probability_no": 20.07,
+      "probability_yes": 79.18,
+      "probability_no": 20.82,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 76.12,
+      "probability_yes_before_rest_adjustment": 75.41,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1042,7 +950,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 79.93,
+      "probability_yes_before_weather_adjustment": 79.18,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -1080,8 +988,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.9697,
-        "lambda_away": 0.5278,
-        "lambda_total": 1.4975,
+        "lambda_away": 0.5172,
+        "lambda_total": 1.4869,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1089,7 +997,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -1105,12 +1013,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 46.34,
-      "probability_no": 53.66,
+      "probability_yes": 45.97,
+      "probability_no": 54.03,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 44.13,
+      "probability_yes_before_rest_adjustment": 43.78,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1134,14 +1042,27 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 46.34,
+      "probability_yes_before_weather_adjustment": 45.97,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.5,
+          "precipitation_probability_pct": 12.0,
+          "wind_speed_kmh": 20.5,
+          "wind_gusts_kmh": 45.4,
+          "temperature_c": 6.6
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-22T05:55:10.516674+00:00",
+        "forecast_time_utc": "2026-12-29T19:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -1159,8 +1080,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.8727,
-        "lambda_away": 0.099,
-        "lambda_total": 0.9717,
+        "lambda_away": 0.097,
+        "lambda_total": 0.9697,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1168,7 +1089,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.8,
@@ -1184,12 +1105,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 26.65,
-      "probability_no": 73.35,
+      "probability_yes": 26.58,
+      "probability_no": 73.42,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 25.38,
+      "probability_yes_before_rest_adjustment": 25.31,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1213,14 +1134,27 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 26.65,
+      "probability_yes_before_weather_adjustment": 26.58,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 22.0,
+          "wind_speed_kmh": 13.8,
+          "wind_gusts_kmh": 34.9,
+          "temperature_c": 8.2
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-22T05:55:10.518115+00:00",
+        "forecast_time_utc": "2026-12-29T19:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -1238,8 +1172,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.3576,
-        "lambda_away": 1.5835,
-        "lambda_total": 2.9411,
+        "lambda_away": 1.5515,
+        "lambda_total": 2.9091,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1247,7 +1181,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.4,
@@ -1263,12 +1197,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 83.15,
-      "probability_no": 16.85,
+      "probability_yes": 82.62,
+      "probability_no": 17.38,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 79.19,
+      "probability_yes_before_rest_adjustment": 78.69,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1292,14 +1226,27 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 83.15,
+      "probability_yes_before_weather_adjustment": 82.62,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 1.0,
+          "precipitation_probability_pct": 88.0,
+          "wind_speed_kmh": 15.9,
+          "wind_gusts_kmh": 41.4,
+          "temperature_c": 7.0
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-22T05:55:10.669995+00:00",
+        "forecast_time_utc": "2026-12-29T20:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -1317,8 +1264,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.3576,
-        "lambda_away": 1.2866,
-        "lambda_total": 2.6442,
+        "lambda_away": 1.2606,
+        "lambda_total": 2.6182,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1326,7 +1273,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -1342,12 +1289,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 77.8,
-      "probability_no": 22.2,
+      "probability_yes": 77.29,
+      "probability_no": 22.71,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 74.1,
+      "probability_yes_before_rest_adjustment": 73.61,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1371,7 +1318,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 77.8,
+      "probability_yes_before_weather_adjustment": 77.29,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1396,8 +1343,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.9697,
-        "lambda_away": 2.9691,
-        "lambda_total": 3.9388,
+        "lambda_away": 2.9091,
+        "lambda_total": 3.8788,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1405,7 +1352,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -1421,12 +1368,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 94.9,
-      "probability_no": 5.1,
+      "probability_yes": 94.41,
+      "probability_no": 5.59,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 90.38,
+      "probability_yes_before_rest_adjustment": 89.91,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1450,7 +1397,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 94.9,
+      "probability_yes_before_weather_adjustment": 94.41,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1475,8 +1422,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 2.1333,
-        "lambda_away": 2.9691,
-        "lambda_total": 5.1024,
+        "lambda_away": 2.9091,
+        "lambda_total": 5.0424,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1484,7 +1431,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -1505,7 +1452,7 @@
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 96.29,
+      "probability_yes_before_rest_adjustment": 96.1,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1554,8 +1501,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.3879,
-        "lambda_away": 1.1876,
-        "lambda_total": 1.5755,
+        "lambda_away": 1.1636,
+        "lambda_total": 1.5515,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1563,7 +1510,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 0.8,
@@ -1579,12 +1526,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 49.05,
-      "probability_no": 50.95,
+      "probability_yes": 48.23,
+      "probability_no": 51.77,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 46.71,
+      "probability_yes_before_rest_adjustment": 45.93,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1608,7 +1555,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 49.05,
+      "probability_yes_before_weather_adjustment": 48.23,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1633,8 +1580,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.7758,
-        "lambda_away": 0.7918,
-        "lambda_total": 1.5675,
+        "lambda_away": 0.7758,
+        "lambda_total": 1.5515,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1642,7 +1589,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 0.8,
@@ -1658,12 +1605,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 48.77,
-      "probability_no": 51.23,
+      "probability_yes": 48.23,
+      "probability_no": 51.77,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 46.45,
+      "probability_yes_before_rest_adjustment": 45.93,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1687,7 +1634,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 48.77,
+      "probability_yes_before_weather_adjustment": 48.23,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1712,8 +1659,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.4545,
-        "lambda_away": 2.0784,
-        "lambda_total": 3.5329,
+        "lambda_away": 2.0364,
+        "lambda_total": 3.4909,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1721,7 +1668,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.2,
@@ -1737,12 +1684,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 91.09,
-      "probability_no": 8.91,
+      "probability_yes": 90.63,
+      "probability_no": 9.37,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 86.75,
+      "probability_yes_before_rest_adjustment": 86.31,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1752,7 +1699,7 @@
             "status": "available"
           },
           "away": {
-            "rest_hours": 434.75,
+            "rest_hours": 216.25,
             "adjustment_pct": 3.0,
             "status": "available"
           }
@@ -1766,7 +1713,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 91.09,
+      "probability_yes_before_weather_adjustment": 90.63,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1791,8 +1738,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.1636,
-        "lambda_away": 1.3856,
-        "lambda_total": 2.5492,
+        "lambda_away": 1.3576,
+        "lambda_total": 2.5212,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1800,7 +1747,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -1816,17 +1763,17 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 75.88,
-      "probability_no": 24.12,
+      "probability_yes": 75.29,
+      "probability_no": 24.71,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 72.27,
+      "probability_yes_before_rest_adjustment": 71.7,
       "rest_adjustment": {
         "status": "available",
         "teams": {
           "home": {
-            "rest_hours": 411.75,
+            "rest_hours": 216.25,
             "adjustment_pct": 3.0,
             "status": "available"
           },
@@ -1845,7 +1792,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 75.88,
+      "probability_yes_before_weather_adjustment": 75.29,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1870,8 +1817,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 2.4242,
-        "lambda_away": 0.2639,
-        "lambda_total": 2.6882,
+        "lambda_away": 0.2586,
+        "lambda_total": 2.6828,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1879,7 +1826,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 2.0,
@@ -1895,12 +1842,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 78.67,
-      "probability_no": 21.33,
+      "probability_yes": 78.56,
+      "probability_no": 21.44,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 74.92,
+      "probability_yes_before_rest_adjustment": 74.82,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -1924,7 +1871,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 78.67,
+      "probability_yes_before_weather_adjustment": 78.56,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -1949,8 +1896,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 4.097,
-        "lambda_away": 0.2639,
-        "lambda_total": 4.3609,
+        "lambda_away": 0.2586,
+        "lambda_total": 4.3556,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -1958,7 +1905,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 2.6,
@@ -1974,12 +1921,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 97.82,
-      "probability_no": 2.18,
+      "probability_yes": 97.79,
+      "probability_no": 2.21,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 93.16,
+      "probability_yes_before_rest_adjustment": 93.13,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2003,7 +1950,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 97.82,
+      "probability_yes_before_weather_adjustment": 97.79,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2028,8 +1975,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 2.5212,
-        "lambda_away": 0.3959,
-        "lambda_total": 2.9171,
+        "lambda_away": 0.3879,
+        "lambda_total": 2.9091,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2037,7 +1984,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -2053,12 +2000,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 82.75,
-      "probability_no": 17.25,
+      "probability_yes": 82.62,
+      "probability_no": 17.38,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 78.81,
+      "probability_yes_before_rest_adjustment": 78.69,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2082,7 +2029,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 82.75,
+      "probability_yes_before_weather_adjustment": 82.62,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2107,8 +2054,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 2.6182,
-        "lambda_away": 1.5835,
-        "lambda_total": 4.2017,
+        "lambda_away": 1.5515,
+        "lambda_total": 4.1697,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2116,7 +2063,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.8,
@@ -2132,12 +2079,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 96.82,
-      "probability_no": 3.18,
+      "probability_yes": 96.61,
+      "probability_no": 3.39,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 92.21,
+      "probability_yes_before_rest_adjustment": 92.01,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2161,7 +2108,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 96.82,
+      "probability_yes_before_weather_adjustment": 96.61,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2186,8 +2133,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 3.4909,
-        "lambda_away": 0.4948,
-        "lambda_total": 3.9858,
+        "lambda_away": 0.4848,
+        "lambda_total": 3.9758,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2195,7 +2142,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 2.4,
@@ -2211,12 +2158,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 95.28,
-      "probability_no": 4.72,
+      "probability_yes": 95.19,
+      "probability_no": 4.81,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 90.74,
+      "probability_yes_before_rest_adjustment": 90.66,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2240,7 +2187,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 95.28,
+      "probability_yes_before_weather_adjustment": 95.19,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2265,8 +2212,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 1.5515,
-        "lambda_away": 0.8247,
-        "lambda_total": 2.3763,
+        "lambda_away": 0.8081,
+        "lambda_total": 2.3596,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2274,7 +2221,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -2290,12 +2237,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 72.06,
-      "probability_no": 27.94,
+      "probability_yes": 71.68,
+      "probability_no": 28.32,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 68.63,
+      "probability_yes_before_rest_adjustment": 68.27,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2319,7 +2266,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 72.06,
+      "probability_yes_before_weather_adjustment": 71.68,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2344,8 +2291,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.7273,
-        "lambda_away": 1.1876,
-        "lambda_total": 1.9149,
+        "lambda_away": 1.1636,
+        "lambda_total": 1.8909,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2353,7 +2300,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.0,
@@ -2369,12 +2316,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 59.9,
-      "probability_no": 40.1,
+      "probability_yes": 59.19,
+      "probability_no": 40.81,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 57.05,
+      "probability_yes_before_rest_adjustment": 56.37,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2398,7 +2345,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 59.9,
+      "probability_yes_before_weather_adjustment": 59.19,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2422,9 +2369,9 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.9697,
-        "lambda_away": 1.5835,
-        "lambda_total": 2.5532,
+        "lambda_home": 0.7273,
+        "lambda_away": 1.4545,
+        "lambda_total": 2.1818,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2432,13 +2379,13 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.0,
           "home_conceded_per_match": 0.6,
-          "away_scored_per_match": 3.2,
-          "away_conceded_per_match": 1.6
+          "away_scored_per_match": 3.0,
+          "away_conceded_per_match": 1.2
         },
         "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
         "team_reference_matches": 5,
@@ -2448,12 +2395,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 75.96,
-      "probability_no": 24.04,
+      "probability_yes": 67.3,
+      "probability_no": 32.7,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 72.34,
+      "probability_yes_before_rest_adjustment": 64.1,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2463,7 +2410,7 @@
             "status": "available"
           },
           "away": {
-            "rest_hours": 481.0,
+            "rest_hours": 285.5,
             "adjustment_pct": 3.0,
             "status": "available"
           }
@@ -2477,7 +2424,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 75.96,
+      "probability_yes_before_weather_adjustment": 67.3,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2502,8 +2449,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.3879,
-        "lambda_away": 2.5402,
-        "lambda_total": 2.9281,
+        "lambda_away": 2.4889,
+        "lambda_total": 2.8768,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2511,7 +2458,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -2527,17 +2474,17 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 82.94,
-      "probability_no": 17.06,
+      "probability_yes": 82.08,
+      "probability_no": 17.92,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 78.99,
+      "probability_yes_before_rest_adjustment": 78.17,
       "rest_adjustment": {
         "status": "available",
         "teams": {
           "home": {
-            "rest_hours": 524.5,
+            "rest_hours": 306.0,
             "adjustment_pct": 3.0,
             "status": "available"
           },
@@ -2556,7 +2503,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 82.94,
+      "probability_yes_before_weather_adjustment": 82.08,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2581,8 +2528,8 @@
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
         "lambda_home": 0.9697,
-        "lambda_away": 0.9897,
-        "lambda_total": 1.9594,
+        "lambda_away": 0.9697,
+        "lambda_total": 1.9394,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
@@ -2590,7 +2537,7 @@
         },
         "competition_baselines": {
           "home_goals_per_match": 1.65,
-          "away_goals_per_match": 1.2125
+          "away_goals_per_match": 1.2375
         },
         "team_rates": {
           "home_scored_per_match": 1.6,
@@ -2606,12 +2553,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 61.2,
-      "probability_no": 38.8,
+      "probability_yes": 60.62,
+      "probability_no": 39.38,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 58.29,
+      "probability_yes_before_rest_adjustment": 57.73,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -2635,7 +2582,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 61.2,
+      "probability_yes_before_weather_adjustment": 60.62,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -2643,98 +2590,6 @@
         "factors": [],
         "reason": "forecast_or_verified_stadium_location_unavailable",
         "collection_stage": null
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
-    "m_00dgg0": {
-      "match_id": "m_00dgg0",
-      "competition_slug": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-21T20:00:00Z",
-      "home_team": "Athletic Club",
-      "away_team": "Real Betis",
-      "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.2852,
-        "lambda_away": 0.8,
-        "lambda_total": 2.0852,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.525,
-          "away_goals_per_match": 1.5
-        },
-        "team_rates": {
-          "home_scored_per_match": 1.4,
-          "home_conceded_per_match": 0.6,
-          "away_scored_per_match": 2.0,
-          "away_conceded_per_match": 1.4
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026/2027",
-        "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z"
-      },
-      "status": "available",
-      "market": "over_1_5",
-      "probability_yes": 64.74,
-      "probability_no": 35.26,
-      "threshold_pct": 65.0,
-      "selection": "NEUTRE",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 61.66,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 196.75,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 216.0,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": 6.0,
-        "applied_adjustment_pct": 5.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 64.74,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 88.0,
-          "wind_speed_kmh": 15.0,
-          "wind_gusts_kmh": 43.2,
-          "temperature_c": 12.0
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-20T09:34:33.601616+00:00",
-        "forecast_time_utc": "2026-12-21T20:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -3266,7 +3121,7 @@
             "status": "available"
           },
           "away": {
-            "rest_hours": 506.25,
+            "rest_hours": 309.5,
             "adjustment_pct": 3.0,
             "status": "available"
           }
@@ -3439,6 +3294,85 @@
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
       "probability_yes_before_weather_adjustment": 39.04,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_2SeNTj": {
+      "match_id": "m_2SeNTj",
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-04T20:00:00Z",
+      "home_team": "Real Betis",
+      "away_team": "Deportivo Alavés",
+      "history_cutoff_exclusive_utc": "2027-01-04T20:00:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.1475,
+        "lambda_away": 1.8667,
+        "lambda_total": 5.0142,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.525,
+          "away_goals_per_match": 1.5
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-04T20:00:00Z"
+      },
+      "status": "available",
+      "market": "over_1_5",
+      "probability_yes": 100.0,
+      "probability_no": 0.0,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 96.0,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 336.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 362.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 100.0,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -5426,6 +5360,243 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     },
+    "m_348idD": {
+      "match_id": "m_348idD",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-04T19:45:00Z",
+      "home_team": "Reims",
+      "away_team": "Laval",
+      "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.5043,
+        "lambda_away": 0.9931,
+        "lambda_total": 3.4975,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.4375,
+          "away_goals_per_match": 1.45
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.8,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 2.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z"
+      },
+      "status": "available",
+      "market": "over_1_5",
+      "probability_yes": 90.7,
+      "probability_no": 9.3,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 86.38,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 552.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 576.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 90.7,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_3dhQcW": {
+      "match_id": "m_3dhQcW",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-04T19:45:00Z",
+      "home_team": "Annecy FC",
+      "away_team": "Saint-Étienne",
+      "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.0035,
+        "lambda_away": 2.3172,
+        "lambda_total": 4.3207,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.4375,
+          "away_goals_per_match": 1.45
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.8,
+          "home_conceded_per_match": 2.4,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z"
+      },
+      "status": "available",
+      "market": "over_1_5",
+      "probability_yes": 97.58,
+      "probability_no": 2.42,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 92.93,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 576.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 558.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 97.58,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_121ttc": {
+      "match_id": "m_121ttc",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-04T19:45:00Z",
+      "home_team": "Metz",
+      "away_team": "Nancy",
+      "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.5026,
+        "lambda_away": 2.7586,
+        "lambda_total": 4.2612,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.4375,
+          "away_goals_per_match": 1.45
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.8,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 2.0,
+          "away_conceded_per_match": 1.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z"
+      },
+      "status": "available",
+      "market": "over_1_5",
+      "probability_yes": 97.21,
+      "probability_no": 2.79,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 92.58,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 552.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 576.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 97.21,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
     "m_2JCyqT": {
       "match_id": "m_2JCyqT",
       "competition_slug": "be-first-division-a",
@@ -6254,190 +6425,6 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     },
-    "m_1iLjw3": {
-      "match_id": "m_1iLjw3",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-21T18:45:00Z",
-      "home_team": "Rio Ave",
-      "away_team": "Benfica",
-      "history_cutoff_exclusive_utc": "2026-12-21T18:45:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.4222,
-        "lambda_away": 5.0243,
-        "lambda_total": 6.4465,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
-        },
-        "team_rates": {
-          "home_scored_per_match": 1.6,
-          "home_conceded_per_match": 2.4,
-          "away_scored_per_match": 2.8,
-          "away_conceded_per_match": 1.2
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026/2027",
-        "history_cutoff_exclusive_utc": "2026-12-21T18:45:00Z"
-      },
-      "status": "available",
-      "market": "over_1_5",
-      "probability_yes": 100.0,
-      "probability_no": 0.0,
-      "threshold_pct": 65.0,
-      "selection": "OUI",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 98.82,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 216.75,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 166.5,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": 6.0,
-        "applied_adjustment_pct": 5.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 100.0,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 58.0,
-          "wind_speed_kmh": 14.4,
-          "wind_gusts_kmh": 35.6,
-          "temperature_c": 14.6
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-20T09:34:33.758430+00:00",
-        "forecast_time_utc": "2026-12-21T18:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
-    "m_1UlitO": {
-      "match_id": "m_1UlitO",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-21T20:45:00Z",
-      "home_team": "Famalicão",
-      "away_team": "FC Porto",
-      "history_cutoff_exclusive_utc": "2026-12-21T20:45:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.8889,
-        "lambda_away": 1.9738,
-        "lambda_total": 2.8627,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
-        },
-        "team_rates": {
-          "home_scored_per_match": 1.2,
-          "home_conceded_per_match": 1.2,
-          "away_scored_per_match": 2.2,
-          "away_conceded_per_match": 1.0
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026/2027",
-        "history_cutoff_exclusive_utc": "2026-12-21T20:45:00Z"
-      },
-      "status": "available",
-      "market": "over_1_5",
-      "probability_yes": 81.84,
-      "probability_no": 18.16,
-      "threshold_pct": 65.0,
-      "selection": "OUI",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 77.94,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 197.25,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 192.25,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": 6.0,
-        "applied_adjustment_pct": 5.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 81.84,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.1,
-          "precipitation_probability_pct": 63.0,
-          "wind_speed_kmh": 7.0,
-          "wind_gusts_kmh": 19.1,
-          "temperature_c": 13.0
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-20T09:34:33.766240+00:00",
-        "forecast_time_utc": "2026-12-21T20:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
     "m_4LWU5f": {
       "match_id": "m_4LWU5f",
       "competition_slug": "pt-primeira-liga",
@@ -6449,17 +6436,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.3333,
-        "lambda_away": 1.2561,
-        "lambda_total": 2.5894,
+        "lambda_home": 1.3458,
+        "lambda_away": 1.2,
+        "lambda_total": 2.5458,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 1.8,
@@ -6475,12 +6462,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 76.71,
-      "probability_no": 23.29,
+      "probability_yes": 75.81,
+      "probability_no": 24.19,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 73.06,
+      "probability_yes_before_rest_adjustment": 72.2,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -6504,7 +6491,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 76.71,
+      "probability_yes_before_weather_adjustment": 75.81,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -6541,17 +6528,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 3.4667,
-        "lambda_away": 0.5383,
-        "lambda_total": 4.005,
+        "lambda_home": 3.4991,
+        "lambda_away": 0.5143,
+        "lambda_total": 4.0134,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 1.8,
@@ -6567,12 +6554,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 95.42,
-      "probability_no": 4.58,
+      "probability_yes": 95.49,
+      "probability_no": 4.51,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 90.88,
+      "probability_yes_before_rest_adjustment": 90.94,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -6596,7 +6583,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 95.42,
+      "probability_yes_before_weather_adjustment": 95.49,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -6633,17 +6620,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.4815,
-        "lambda_away": 1.4654,
-        "lambda_total": 2.9469,
+        "lambda_home": 1.4953,
+        "lambda_away": 1.4,
+        "lambda_total": 2.8953,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 1.0,
@@ -6659,12 +6646,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 83.24,
-      "probability_no": 16.76,
+      "probability_yes": 82.39,
+      "probability_no": 17.61,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 79.28,
+      "probability_yes_before_rest_adjustment": 78.47,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -6688,7 +6675,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 83.24,
+      "probability_yes_before_weather_adjustment": 82.39,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -6725,17 +6712,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.4444,
-        "lambda_away": 1.3159,
-        "lambda_total": 1.7603,
+        "lambda_home": 0.4486,
+        "lambda_away": 1.2571,
+        "lambda_total": 1.7057,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 0.6,
@@ -6751,12 +6738,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 55.15,
-      "probability_no": 44.85,
+      "probability_yes": 53.39,
+      "probability_no": 46.61,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 52.52,
+      "probability_yes_before_rest_adjustment": 50.85,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -6780,7 +6767,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 55.15,
+      "probability_yes_before_weather_adjustment": 53.39,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -6817,17 +6804,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.037,
-        "lambda_away": 1.2561,
-        "lambda_total": 2.2931,
+        "lambda_home": 1.0467,
+        "lambda_away": 1.2,
+        "lambda_total": 2.2467,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 1.0,
@@ -6843,12 +6830,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 70.1,
-      "probability_no": 29.9,
+      "probability_yes": 68.95,
+      "probability_no": 31.05,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 66.76,
+      "probability_yes_before_rest_adjustment": 65.67,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -6872,7 +6859,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 70.1,
+      "probability_yes_before_weather_adjustment": 68.95,
       "weather_adjustment": {
         "status": "available",
         "signals": {
@@ -6909,17 +6896,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 2.9037,
-        "lambda_away": 0.5981,
-        "lambda_total": 3.5018,
+        "lambda_home": 2.9308,
+        "lambda_away": 0.5714,
+        "lambda_total": 3.5023,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 2.8,
@@ -6945,7 +6932,7 @@
         "status": "available",
         "teams": {
           "home": {
-            "rest_hours": 360.25,
+            "rest_hours": 168.0,
             "adjustment_pct": 3.0,
             "status": "available"
           },
@@ -7001,17 +6988,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.5333,
-        "lambda_away": 2.6916,
-        "lambda_total": 3.2249,
+        "lambda_home": 0.5383,
+        "lambda_away": 2.5714,
+        "lambda_total": 3.1097,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 0.4,
@@ -7027,12 +7014,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 87.36,
-      "probability_no": 12.64,
+      "probability_yes": 85.74,
+      "probability_no": 14.26,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 83.2,
+      "probability_yes_before_rest_adjustment": 81.66,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -7042,7 +7029,7 @@
             "status": "available"
           },
           "away": {
-            "rest_hours": 387.25,
+            "rest_hours": 190.0,
             "adjustment_pct": 3.0,
             "status": "available"
           }
@@ -7056,14 +7043,27 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 87.36,
+      "probability_yes_before_weather_adjustment": 85.74,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 6.0,
+          "wind_speed_kmh": 13.4,
+          "wind_gusts_kmh": 27.0,
+          "temperature_c": 8.5
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-22T05:55:10.674996+00:00",
+        "forecast_time_utc": "2026-12-29T18:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -7080,17 +7080,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.5407,
-        "lambda_away": 0.8972,
-        "lambda_total": 2.4379,
+        "lambda_home": 1.5551,
+        "lambda_away": 0.8571,
+        "lambda_total": 2.4123,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 2.6,
@@ -7106,17 +7106,17 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 73.47,
-      "probability_no": 26.53,
+      "probability_yes": 72.89,
+      "probability_no": 27.11,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 69.97,
+      "probability_yes_before_rest_adjustment": 69.42,
       "rest_adjustment": {
         "status": "available",
         "teams": {
           "home": {
-            "rest_hours": 360.5,
+            "rest_hours": 194.0,
             "adjustment_pct": 3.0,
             "status": "available"
           },
@@ -7135,14 +7135,27 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 73.47,
+      "probability_yes_before_weather_adjustment": 72.89,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 7.0,
+          "wind_speed_kmh": 11.2,
+          "wind_gusts_kmh": 26.3,
+          "temperature_c": 8.8
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-22T05:55:10.748112+00:00",
+        "forecast_time_utc": "2026-12-29T20:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -7159,17 +7172,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.7111,
-        "lambda_away": 1.4953,
-        "lambda_total": 2.2064,
+        "lambda_home": 0.7178,
+        "lambda_away": 1.4286,
+        "lambda_total": 2.1463,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 0.8,
@@ -7185,12 +7198,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 67.94,
-      "probability_no": 32.06,
+      "probability_yes": 66.38,
+      "probability_no": 33.62,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 64.7,
+      "probability_yes_before_rest_adjustment": 63.22,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -7214,7 +7227,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 67.94,
+      "probability_yes_before_weather_adjustment": 66.38,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -7238,17 +7251,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 0.8,
-        "lambda_away": 1.2561,
-        "lambda_total": 2.0561,
+        "lambda_home": 0.8075,
+        "lambda_away": 1.2,
+        "lambda_total": 2.0075,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 1.8,
@@ -7264,12 +7277,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 63.95,
-      "probability_no": 36.05,
+      "probability_yes": 62.58,
+      "probability_no": 37.42,
       "threshold_pct": 65.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 60.9,
+      "probability_yes_before_rest_adjustment": 59.6,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -7293,7 +7306,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 63.95,
+      "probability_yes_before_weather_adjustment": 62.58,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -7317,17 +7330,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.037,
-        "lambda_away": 1.2561,
-        "lambda_total": 2.2931,
+        "lambda_home": 1.0467,
+        "lambda_away": 1.2,
+        "lambda_total": 2.2467,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 1.4,
@@ -7343,12 +7356,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 70.1,
-      "probability_no": 29.9,
+      "probability_yes": 68.95,
+      "probability_no": 31.05,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 66.76,
+      "probability_yes_before_rest_adjustment": 65.67,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -7372,7 +7385,7 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 70.1,
+      "probability_yes_before_weather_adjustment": 68.95,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -7396,17 +7409,17 @@
       "expected_goals": {
         "status": "estimated",
         "model": "shared_base_lambdas_v1",
-        "lambda_home": 2.3704,
-        "lambda_away": 0.4486,
-        "lambda_total": 2.819,
+        "lambda_home": 2.3925,
+        "lambda_away": 0.4286,
+        "lambda_total": 2.8211,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
           "competition": 80
         },
         "competition_baselines": {
-          "home_goals_per_match": 1.35,
-          "away_goals_per_match": 1.3375
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
         },
         "team_rates": {
           "home_scored_per_match": 2.0,
@@ -7422,12 +7435,12 @@
       },
       "status": "available",
       "market": "over_1_5",
-      "probability_yes": 81.07,
-      "probability_no": 18.93,
+      "probability_yes": 81.11,
+      "probability_no": 18.89,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 77.21,
+      "probability_yes_before_rest_adjustment": 77.25,
       "rest_adjustment": {
         "status": "available",
         "teams": {
@@ -7437,7 +7450,7 @@
             "status": "available"
           },
           "away": {
-            "rest_hours": 530.5,
+            "rest_hours": 313.75,
             "adjustment_pct": 3.0,
             "status": "available"
           }
@@ -7451,7 +7464,86 @@
         "method": "proportional_probability_adjustment_before_selection",
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
-      "probability_yes_before_weather_adjustment": 81.07,
+      "probability_yes_before_weather_adjustment": 81.11,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_1qZoHc": {
+      "match_id": "m_1qZoHc",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-04T20:15:00Z",
+      "home_team": "Estoril",
+      "away_team": "Marítimo",
+      "history_cutoff_exclusive_utc": "2027-01-04T20:15:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.5551,
+        "lambda_away": 0.7143,
+        "lambda_total": 2.2694,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.3375,
+          "away_goals_per_match": 1.4
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.8,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 2.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-04T20:15:00Z"
+      },
+      "status": "available",
+      "market": "over_1_5",
+      "probability_yes": 69.51,
+      "probability_no": 30.49,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 66.2,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 556.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 362.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 69.51,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -7466,20 +7558,20 @@
     }
   },
   "quality": {
-    "history_matches_loaded": 2276,
-    "fixtures_loaded": 89,
-    "fixtures_with_records": 89,
+    "history_matches_loaded": 2280,
+    "fixtures_loaded": 90,
+    "fixtures_with_records": 90,
     "fixtures_without_features": 0,
     "fixtures_past_or_started": 0,
     "fixtures_invalid_kickoff": 0,
     "fixtures_invalid_status": 0,
-    "fixtures_with_probability": 89,
-    "selected_oui": 65,
+    "fixtures_with_probability": 90,
+    "selected_oui": 67,
     "selected_non": 4,
-    "selected_neutral": 20,
+    "selected_neutral": 19,
     "fixtures_insufficient_or_invalid_history": 0,
     "feature_builder": {
-      "matches_with_features": 2365,
+      "matches_with_features": 2370,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true
