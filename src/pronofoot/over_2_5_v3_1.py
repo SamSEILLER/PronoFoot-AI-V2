@@ -50,12 +50,6 @@ def predict_o25(corrected_lambdas: dict[str, Any]) -> dict[str, Any]:
 
 def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[str, Any]:
     config = json.loads((root / "config/competitions.json").read_text(encoding="utf-8"))
-    strength_path = root / "data/processed/opponent-strength-predictions.json"
-    try:
-        strength_payload = json.loads(strength_path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        strength_payload = {}
-    strength_matches = strength_payload.get("matches", {}) if isinstance(strength_payload, dict) else {}
     current = (now or datetime.now(UTC)).astimezone(UTC)
     results: dict[str, Any] = {}
     skipped = 0
@@ -97,9 +91,7 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
                 continue
             key = str(match_id)
             base = calculate_base_lambdas(season_history, fixture)
-            strength = strength_matches.get(key)
-            if not isinstance(strength, dict):
-                strength = calculate_opponent_strength(season_history, fixture)
+            strength = calculate_opponent_strength(season_history, fixture)
             corrected = calculate_corrected_lambdas(base, strength)
             market = predict_o25(corrected)
             item = {
