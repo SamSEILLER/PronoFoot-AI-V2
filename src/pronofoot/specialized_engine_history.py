@@ -12,7 +12,7 @@ from pronofoot.status import ROOT
 # sont retirées de cette archive ; les moteurs/fichiers de calcul restent intacts.
 SOURCES = {
     "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json"},
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3_1": "o25-v3-1-predictions.json"},
     "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json"},
 }
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
@@ -101,7 +101,7 @@ def update(root: Path = ROOT) -> dict:
     for row in records:
         # Migration contrôlée : conserver intégralement V1 et V2, exclure les
         # archives des variantes V2.1/V2.2/V2.3 de la nouvelle archive commune.
-        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2"}
+        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3_1"}
                 and row.get("market") in SOURCES and row.get("match_id")):
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
@@ -222,7 +222,7 @@ def update(root: Path = ROOT) -> dict:
                               "team_dynamics_adjustment_points", "team_dynamics",
                               "weather_adjustment_points", "weather",
                               "historical_frequencies", "no_threshold_pct", "no_rule",
-                              "selection_rule", "frequency_gate_status"):
+                              "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",\n                              "base_lambdas", "opponent_strength", "calibration_status"):
                     if field in item:
                         row[field] = item[field]
                 if engine == "v2_2":
