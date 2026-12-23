@@ -65,6 +65,7 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
                 return []
             return [x for x in payload if isinstance(x, dict)] if isinstance(payload, list) else []
         history = rows(root / "data/processed/matches" / f"{slug}.json")
+        history = [{**row, "competition_slug": str(row.get("competition_slug") or slug)} for row in history]
         future = rows(root / "data/processed/matches_future" / f"{slug}.json")
         seasons = {str(x.get("season") or "").strip() for x in history + future if str(x.get("season") or "").strip()}
         if not seasons:
