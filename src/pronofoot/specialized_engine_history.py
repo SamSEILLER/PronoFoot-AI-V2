@@ -222,7 +222,8 @@ def update(root: Path = ROOT) -> dict:
                               "team_dynamics_adjustment_points", "team_dynamics",
                               "weather_adjustment_points", "weather",
                               "historical_frequencies", "no_threshold_pct", "no_rule",
-                              "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",\n                              "base_lambdas", "opponent_strength", "calibration_status"):
+                              "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",
+                              "base_lambdas", "opponent_strength", "calibration_status"):
                     if field in item:
                         row[field] = item[field]
                 if engine == "v2_2":
