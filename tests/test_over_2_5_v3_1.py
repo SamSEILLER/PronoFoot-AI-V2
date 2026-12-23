@@ -16,7 +16,7 @@ def test_o25_probability_matches_independent_poisson_formula() -> None:
 
 def test_v31_selects_yes_at_inclusive_70_percent_threshold() -> None:
     # Find a total lambda whose O2.5 probability is above the 70% gate.
-    result = predict_o25({"status": "estimated", "lambda_home": 2.0, "lambda_away": 1.5})
+    result = predict_o25({"status": "estimated", "lambda_home": 2.0, "lambda_away": 1.8})
     assert result["status"] == "available"
     assert result["threshold_pct"] == THRESHOLD_PCT
     assert result["probability_yes"] >= 70
