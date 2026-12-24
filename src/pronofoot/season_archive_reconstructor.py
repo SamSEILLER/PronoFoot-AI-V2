@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from pronofoot.btts_v1 import _side_frequency as btts_v1_frequency
 from pronofoot.btts_v2 import btts_probability
 from pronofoot.corrected_lambdas import calculate_corrected_lambdas
 from pronofoot.lambda_reference import FINISHED_STATUSES, calculate_base_lambdas
@@ -88,23 +89,10 @@ def _v1_market(history: list[dict[str, Any]], fixture: dict[str, Any], market: s
         return {"status": "unavailable", "reason": "invalid_kickoff"}
     function = o15_frequency if market == "o15" else o25_frequency
     if market == "btts":
-        def frequency(team_id: str, venue: str) -> dict[str, Any]:
-            eligible = [r for r in history
-                        if r.get("competition_slug") == fixture["competition_slug"]
-                        and str(r.get("season") or "") == str(fixture["season"])
-                        and _dt(r.get("kickoff_utc")) is not None
-                        and _dt(r.get("kickoff_utc")) < cutoff
-                        and (str(r.get("home_team_id")) == team_id if venue == "home"
-                             else str(r.get("away_team_id")) == team_id)]
-            eligible.sort(key=lambda r: _dt(r["kickoff_utc"]), reverse=True)
-            selected = eligible[:10]
-            score_key = "home_score" if venue == "home" else "away_score"
-            yes = sum(1 for r in selected if int(r[score_key]) > 0)
-            n = len(selected)
-            return {"matches_count": n, "frequency_pct": round(100 * yes / n, 2) if n else None,
-                    "btts_count": yes, "venue": venue, "sample_limit": 10}
-        home = frequency(str(fixture["home_team_id"]), "home")
-        away = frequency(str(fixture["away_team_id"]), "away")
+        home = btts_v1_frequency(history, fixture["competition_slug"], str(fixture["season"]),
+                                 str(fixture["home_team_id"]), "home", cutoff)
+        away = btts_v1_frequency(history, fixture["competition_slug"], str(fixture["season"]),
+                                 str(fixture["away_team_id"]), "away", cutoff)
     else:
         home = function(history, fixture["competition_slug"], str(fixture["season"]),
                         str(fixture["home_team_id"]), "home", cutoff)
@@ -256,15 +244,27 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
             season_count += 1
         report_competitions.append({"slug": slug, "season": season, "status": "complete",
                                     "finished_matches": season_count})
-    # Audit every prediction cutoff and global identity.
-    unavailable = {}
+    # Audit coverage per market, not a single misleading engine-level counter.
+    coverage: dict[str, Any] = {}
     for engine in ("v1_frequency", "v2_hist", "v2_conf_rest_only", "v3_hist", "v3_1_o25", "one_x_two_v1_h2h"):
-        unavailable[engine] = sum(
-            1 for row in matches.values()
-            if (row["engines"][engine].get("status") == "unavailable"
-                or row["engines"][engine].get("lambdas", {}).get("status") == "unavailable"
-                or row["engines"][engine].get("markets", {}).get("o15", {}).get("status") == "unavailable")
-        )
+        market_counts: dict[str, dict[str, int]] = {}
+        for row in matches.values():
+            engine_data = row["engines"][engine]
+            if engine == "v1_frequency":
+                market_data = engine_data
+            elif engine == "v3_1_o25":
+                market_data = {"o25": engine_data.get("market", {})}
+            elif engine == "one_x_two_v1_h2h":
+                market_data = {"h2h": engine_data}
+            else:
+                market_data = engine_data.get("markets", {})
+            for market, result in market_data.items():
+                status = result.get("status", "unknown")
+                if status == "estimated":
+                    status = "available"
+                market_counts.setdefault(market, {}).setdefault(status, 0)
+                market_counts[market][status] += 1
+        coverage[engine] = market_counts
     payload = {"schema_version": 1, "archive_type": "single_season_reconstruction",
                "generated_at_utc": now.isoformat(), "season_scope": "latest_season_per_competition",
                "records": matches}
@@ -275,8 +275,8 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
                 "record_count": len(matches), "duplicates_skipped": duplicates}
     report = {"status": "complete", "generated_at_utc": now.isoformat(),
               "competitions": report_competitions, "matches": len(matches),
-              "duplicates_skipped": duplicates, "unavailable_by_engine": unavailable,
-              "limitations": ["V1 BTTS suit la définition configurée : fréquence de buts marqués par chaque équipe selon son lieu, et non les deux équipes marquent.",
+              "duplicates_skipped": duplicates, "coverage_by_engine_and_market": coverage,
+              "limitations": ["V1 BTTS suit exactement btts_v1.py : marché team_to_score, fréquence de buts marqués par chaque équipe selon son lieu.",
                               "1X2 H2H exige deux confrontations antérieures dans la même saison, toutes compétitions configurées confondues.",
                               "V2 Conf. utilise le repos uniquement; aucune donnée météo n'est lue."]}
     return payload, manifest, report
