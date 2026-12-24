@@ -56,16 +56,64 @@ def build_historical_predictions(root: Path = ROOT, generated_at: datetime | Non
                     and isinstance(row.get("away_score"), int) and not isinstance(row.get("away_score"), bool)
                     and row["away_score"] >= 0):
                 finished[str(mid)] = row
+    fixture_by_id: dict[str, dict[str, Any]] = {}
+    for rows in history_by_comp.values():
+        for row in rows:
+            mid = row.get("match_id") or row.get("provider_match_id")
+            if mid is not None:
+                fixture_by_id[str(mid)] = row
+    config = _read(root / "config/competitions.json", {})
+    competitions = config.get("competitions", []) if isinstance(config, dict) else []
+    for comp in competitions:
+        if not isinstance(comp, dict) or not comp.get("slug"):
+            continue
+        slug = str(comp["slug"])
+        for row in _read(future_dir / f"{slug}.json", []):
+            if isinstance(row, dict):
+                mid = row.get("match_id") or row.get("provider_match_id")
+                if mid is not None:
+                    fixture_by_id[str(mid)] = {**row, "competition_slug": str(row.get("competition_slug") or slug)}
+
     results = {}
     retained = 0
+    recalculated_existing = 0
+    recalculation_unavailable = 0
     for mid, old in previous_matches.items():
         if not isinstance(old, dict) or old.get("match_category") != "future":
             continue
-        snap = dict(old); key = str(snap.get("match_id") or mid)
+        key = str(old.get("match_id") or mid)
+        fixture = fixture_by_id.get(key)
+        snap = dict(old)
+        if fixture is not None:
+            slug = str(fixture.get("competition_slug") or old.get("competition_slug") or "")
+            history = history_by_comp.get(slug, [])
+            base = calculate_base_lambdas(history, fixture)
+            strength = calculate_opponent_strength(history, fixture)
+            corrected = calculate_corrected_lambdas(base, strength)
+            market = predict_o25(corrected)
+            snap.update({
+                "competition_slug": slug, "season": fixture.get("season"),
+                "kickoff_utc": fixture.get("kickoff_utc"),
+                "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
+                "base_lambdas": base, "opponent_strength": strength,
+                "corrected_lambdas": corrected,
+                "lambda_status": corrected.get("status"),
+                "status": market.get("status"), "market": market,
+                "threshold_pct": 70.0, "selection": market.get("selection"),
+                "probability_yes": market.get("probability_yes"),
+                "probability_no": market.get("probability_no"),
+                "selection_rule": market.get("selection_rule"),
+                "calibration_status": "not_calibrated",
+            })
+            recalculated_existing += 1
+            if market.get("status") != "available":
+                recalculation_unavailable += 1
+        else:
+            recalculation_unavailable += 1
         if key in finished:
             snap["actual_score"] = {"home": finished[key]["home_score"], "away": finished[key]["away_score"]}
-        results[key] = snap; retained += 1
-    config = _read(root / "config/competitions.json", {})
+        results[key] = snap
+        retained += 1
     new_count = 0
     for comp in config.get("competitions", []) if isinstance(config, dict) else []:
         if not isinstance(comp, dict) or not comp.get("slug"):
@@ -108,11 +156,14 @@ def build_historical_predictions(root: Path = ROOT, generated_at: datetime | Non
         "market": "o25", "threshold_pct": 70.0,
         "selection_rule": "OUI si P(O2.5) >= 70 % ; NEUTRE sinon ; aucun seuil NON",
         "adjustments": "opponent_strength_ppm_corrected_goal_rates_only",
+        "opponent_strength_grid": "v2_moderate",
         "calibration_status": "not_calibrated", "matches": results,
         "quality": {"fixtures_loaded": len(results), "fixtures_with_probabilities": available,
                     "fixtures_unavailable": len(results) - available,
                     "new_future_snapshots": new_count, "previous_snapshots_retained": retained,
-                    "retroactive_historical_calculations": 0},
+                    "retroactive_historical_calculations": 0,
+                    "existing_snapshots_recalculated": recalculated_existing,
+                    "existing_snapshots_unavailable_after_recalculation": recalculation_unavailable},
     }
 
 
