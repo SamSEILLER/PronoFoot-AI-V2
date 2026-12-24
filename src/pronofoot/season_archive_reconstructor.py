@@ -86,10 +86,28 @@ def _v1_market(history: list[dict[str, Any]], fixture: dict[str, Any], market: s
     if cutoff is None:
         return {"status": "unavailable", "reason": "invalid_kickoff"}
     function = o15_frequency if market == "o15" else o25_frequency
-    home = function(history, fixture["competition_slug"], str(fixture["season"]),
-                    str(fixture["home_team_id"]), "home", cutoff)
-    away = function(history, fixture["competition_slug"], str(fixture["season"]),
-                    str(fixture["away_team_id"]), "away", cutoff)
+    if market == "btts":
+        def frequency(team_id: str, venue: str) -> dict[str, Any]:
+            eligible = [r for r in history
+                        if r.get("competition_slug") == fixture["competition_slug"]
+                        and str(r.get("season") or "") == str(fixture["season"])
+                        and _dt(r.get("kickoff_utc")) is not None
+                        and _dt(r.get("kickoff_utc")) < cutoff
+                        and (str(r.get("home_team_id")) == team_id if venue == "home"
+                             else str(r.get("away_team_id")) == team_id)]
+            eligible.sort(key=lambda r: _dt(r["kickoff_utc"]), reverse=True)
+            selected = eligible[:10]
+            yes = sum(1 for r in selected if int(r["home_score"]) > 0 and int(r["away_score"]) > 0)
+            n = len(selected)
+            return {"matches_count": n, "frequency_pct": round(100 * yes / n, 2) if n else None,
+                    "btts_count": yes, "venue": venue, "sample_limit": 10}
+        home = frequency(str(fixture["home_team_id"]), "home")
+        away = frequency(str(fixture["away_team_id"]), "away")
+    else:
+        home = function(history, fixture["competition_slug"], str(fixture["season"]),
+                        str(fixture["home_team_id"]), "home", cutoff)
+        away = function(history, fixture["competition_slug"], str(fixture["season"]),
+                        str(fixture["away_team_id"]), "away", cutoff)
     minimum = 2
     if home["matches_count"] < minimum or away["matches_count"] < minimum:
         return {"status": "unavailable", "reason": "insufficient_team_venue_history",
@@ -180,6 +198,16 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
                 continue
             seen.add(match_id)
             history = _history_before(all_rows, fixture)
+            h2h_history = []
+            cutoff = _dt(fixture.get("kickoff_utc"))
+            for other_item in competitions:
+                other_slug = str(other_item.get("slug") or "")
+                other_rows = _load_rows(root, other_slug) if other_slug != slug else all_rows
+                h2h_history.extend(r for r in other_rows
+                                   if str(r.get("season") or "") == season
+                                   and str(r.get("status") or "").strip().lower() in FINISHED
+                                   and _valid_score(r) and _dt(r.get("kickoff_utc")) is not None
+                                   and _dt(r.get("kickoff_utc")) < cutoff)
             base = calculate_base_lambdas(history, fixture)
             strength = calculate_opponent_strength(history, fixture)
             corrected = calculate_corrected_lambdas(base, strength)
@@ -192,8 +220,7 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
                 else:
                     conf_markets[market] = result
             corrected_markets = _poisson_markets(corrected)
-            v1 = {m: _v1_market(history, fixture, m) for m in ("o15", "o25")}
-            v1["btts"] = {"status": "unavailable", "reason": "v1_btts_not_implemented_in_existing_engine"}
+            v1 = {m: _v1_market(history, fixture, m) for m in ("o15", "o25", "btts")}
             # V3.1 is the dedicated O2.5 output using corrected lambdas and 70% OUI threshold.
             v31 = corrected_markets["o25"]
             v31 = dict(v31, engine="v3_1", threshold_pct=70.0,
@@ -213,7 +240,7 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
                     "v3_hist": {"lambdas": corrected, "opponent_strength": strength,
                                 "markets": corrected_markets},
                     "v3_1_o25": {"lambdas": corrected, "market": v31},
-                    "one_x_two_v1_h2h": _h2h(history, fixture),
+                    "one_x_two_v1_h2h": _h2h(h2h_history, fixture),
                 },
             }
             matches[match_id] = record
@@ -240,8 +267,8 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
     report = {"status": "complete", "generated_at_utc": now.isoformat(),
               "competitions": report_competitions, "matches": len(matches),
               "duplicates_skipped": duplicates, "unavailable_by_engine": unavailable,
-              "limitations": ["V1 BTTS indisponible: aucun moteur V1 BTTS dédié dans le dépôt.",
-                              "1X2 H2H exige deux confrontations antérieures dans la même saison.",
+              "limitations": ["V1 BTTS est reconstruit par fréquence domicile/extérieur selon la méthode V1.",
+                              "1X2 H2H exige deux confrontations antérieures dans la même saison, toutes compétitions configurées confondues.",
                               "V2 Conf. utilise le repos uniquement; aucune donnée météo n'est lue."]}
     return payload, manifest, report
 
