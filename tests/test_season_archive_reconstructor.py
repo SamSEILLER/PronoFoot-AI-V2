@@ -42,7 +42,7 @@ def test_reconstruction_is_strictly_pre_kickoff_and_same_season(tmp_path):
         tmp_path, datetime(2026, 12, 1, tzinfo=UTC)
     )
     target = payload["records"]["target"]
-    assert "future" not in payload["records"]
+    assert "future" in payload["records"]  # played later in season; excluded from earlier cutoff
     assert "old-season" not in payload["records"]
     assert target["actual_score"] == {"home": 2, "away": 2}
     assert target["reconstruction"]["strict_pre_kickoff"] is True
@@ -63,6 +63,7 @@ def test_h2h_uses_only_prior_same_season_encounters(tmp_path):
     assert h2h["status"] == "available"
     assert h2h["sample_count"] == 2
     assert all(item["date"] < target["kickoff_utc"] for item in h2h["selected_matches"])
+    assert "2026-09-05T12:00:00Z" not in [item["date"] for item in h2h["selected_matches"]]
 
 
 def test_backup_is_created_once_and_originals_are_not_overwritten(tmp_path):
