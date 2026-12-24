@@ -81,7 +81,8 @@ def _history_before(rows: list[dict[str, Any]], fixture: dict[str, Any]) -> list
             and _dt(r.get("kickoff_utc")) < cutoff]
 
 
-def _v1_market(history: list[dict[str, Any]], fixture: dict[str, Any], market: str) -> dict[str, Any]:
+def _v1_market(history: list[dict[str, Any]], fixture: dict[str, Any], market: str,
+               config: dict[str, Any]) -> dict[str, Any]:
     cutoff = _dt(fixture.get("kickoff_utc"))
     if cutoff is None:
         return {"status": "unavailable", "reason": "invalid_kickoff"}
@@ -97,7 +98,8 @@ def _v1_market(history: list[dict[str, Any]], fixture: dict[str, Any], market: s
                              else str(r.get("away_team_id")) == team_id)]
             eligible.sort(key=lambda r: _dt(r["kickoff_utc"]), reverse=True)
             selected = eligible[:10]
-            yes = sum(1 for r in selected if int(r["home_score"]) > 0 and int(r["away_score"]) > 0)
+            score_key = "home_score" if venue == "home" else "away_score"
+            yes = sum(1 for r in selected if int(r[score_key]) > 0)
             n = len(selected)
             return {"matches_count": n, "frequency_pct": round(100 * yes / n, 2) if n else None,
                     "btts_count": yes, "venue": venue, "sample_limit": 10}
@@ -108,13 +110,14 @@ def _v1_market(history: list[dict[str, Any]], fixture: dict[str, Any], market: s
                         str(fixture["home_team_id"]), "home", cutoff)
         away = function(history, fixture["competition_slug"], str(fixture["season"]),
                         str(fixture["away_team_id"]), "away", cutoff)
-    minimum = 2
+    selection = config.get("selection", {}) if isinstance(config, dict) else {}
+    threshold = float(selection.get("minimum_frequency_pct", 75))
+    no_threshold = float(selection.get("no_threshold_pct", 50))
+    minimum = int(selection.get("minimum_matches_per_team", 2))
     if home["matches_count"] < minimum or away["matches_count"] < minimum:
         return {"status": "unavailable", "reason": "insufficient_team_venue_history",
                 "samples": {"home": home["matches_count"], "away": away["matches_count"]}}
     probability = (float(home["frequency_pct"]) + float(away["frequency_pct"])) / 2
-    threshold = 75.0
-    no_threshold = 50.0
     return {"status": "available", "probability_yes": round(probability, 2),
             "probability_no": round(100-probability, 2),
             "selection": "OUI" if probability >= threshold else "NON" if probability < no_threshold else "NEUTRE",
@@ -176,6 +179,12 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
     report_competitions = []
     duplicates = 0
     seen: set[str] = set()
+    v1_configs = {}
+    for market, filename in (("o15", "o15-v1.json"), ("o25", "o25-v1.json"), ("btts", "btts-v1.json")):
+        try:
+            v1_configs[market] = json.loads((root / "config" / filename).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            v1_configs[market] = {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 2}}
     for item in competitions:
         slug = str(item.get("slug") or "")
         if not slug:
@@ -220,7 +229,7 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
                 else:
                     conf_markets[market] = result
             corrected_markets = _poisson_markets(corrected)
-            v1 = {m: _v1_market(history, fixture, m) for m in ("o15", "o25", "btts")}
+            v1 = {m: _v1_market(history, fixture, m, v1_configs[m]) for m in ("o15", "o25", "btts")}
             # V3.1 is the dedicated O2.5 output using corrected lambdas and 70% OUI threshold.
             v31 = corrected_markets["o25"]
             v31 = dict(v31, engine="v3_1", threshold_pct=70.0,
@@ -267,7 +276,7 @@ def reconstruct(root: Path = ROOT, generated_at: datetime | None = None,
     report = {"status": "complete", "generated_at_utc": now.isoformat(),
               "competitions": report_competitions, "matches": len(matches),
               "duplicates_skipped": duplicates, "unavailable_by_engine": unavailable,
-              "limitations": ["V1 BTTS est reconstruit par fréquence domicile/extérieur selon la méthode V1.",
+              "limitations": ["V1 BTTS suit la définition configurée : fréquence de buts marqués par chaque équipe selon son lieu, et non les deux équipes marquent.",
                               "1X2 H2H exige deux confrontations antérieures dans la même saison, toutes compétitions configurées confondues.",
                               "V2 Conf. utilise le repos uniquement; aucune donnée météo n'est lue."]}
     return payload, manifest, report
