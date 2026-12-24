@@ -51,6 +51,8 @@ def test_reconstruction_is_strictly_pre_kickoff_and_same_season(tmp_path):
     assert target["engines"]["v3_hist"]["lambdas"]["status"] == "estimated"
     assert target["engines"]["v3_1_o25"]["market"]["threshold_pct"] == 70.0
     assert target["engines"]["v1_frequency"]["btts"]["status"] == "available"
+    # V1 BTTS config is team-to-score frequency: home scoring is counted even when away scores too.
+    assert target["engines"]["v1_frequency"]["btts"]["samples"]["home"]["btts_count"] == 2
     assert manifest["weather_used"] is False
     assert report["matches"] == 6
 
