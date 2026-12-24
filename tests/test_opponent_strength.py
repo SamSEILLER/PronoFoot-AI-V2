@@ -18,11 +18,11 @@ def _row(mid, day, home, away, hs, aws):
 
 
 def test_ppm_strength_bands_and_inverse_coefficients():
-    assert _level(-0.50) == ("very_weak", 0.80, 1.20)
-    assert _level(-0.20) == ("weak", 0.90, 1.10)
+    assert _level(-0.75) == ("very_weak", 0.90, 1.10)
+    assert _level(-0.25) == ("weak", 0.95, 1.05)
     assert _level(0.0) == ("average", 1.00, 1.00)
-    assert _level(0.20) == ("strong", 1.10, 0.90)
-    assert _level(0.50) == ("very_strong", 1.20, 0.80)
+    assert _level(0.25) == ("strong", 1.05, 0.95)
+    assert _level(0.75) == ("very_strong", 1.10, 0.90)
 
 
 def test_correction_is_applied_match_by_match_before_season_average():
@@ -47,15 +47,15 @@ def test_correction_is_applied_match_by_match_before_season_average():
 
     assert result["status"] == "estimated"
     # A's home sample contains a1 and a2. At a2, B is weaker (0 PPM
-    # against A's 3 PPM), so A's goals in that match are corrected by 0.80/1.20.
+    # against A's 3 PPM), so A's goals in that match are corrected by 0.90/1.10.
     assert result["home"]["played"] == 2
-    assert result["home"]["goals_scored_corrected_per_match"] == 1.8
-    assert result["home"]["goals_conceded_corrected_per_match"] == 0.6
+    assert result["home"]["goals_scored_corrected_per_match"] == 1.9
+    assert result["home"]["goals_conceded_corrected_per_match"] == 0.55
     # B's away sample contains a2 only. Against stronger A, B's goals are
-    # adjusted by 1.20 (scored) and 0.80 (conceded).
+    # adjusted by 1.10 (scored) and 0.90 (conceded).
     assert result["away"]["played"] == 1
-    assert result["away"]["goals_scored_corrected_per_match"] == 1.2
-    assert result["away"]["goals_conceded_corrected_per_match"] == 1.6
+    assert result["away"]["goals_scored_corrected_per_match"] == 1.1
+    assert result["away"]["goals_conceded_corrected_per_match"] == 1.45
 
 
 def test_under_three_matches_creates_warning_without_changing_formula():
