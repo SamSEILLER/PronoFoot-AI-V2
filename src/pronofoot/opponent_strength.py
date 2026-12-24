@@ -300,7 +300,7 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
     current = (now or datetime.now(UTC)).astimezone(UTC)
     return {
         "schema_version": 1,
-        "model": "opponent_ppm_goal_correction_v1",
+        "model": "opponent_ppm_goal_correction_v2_moderate",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "matches": results,
         "quality": {"fixtures_loaded": len(fixtures), "fixtures_with_records": len(results), "fixtures_skipped": skipped},
