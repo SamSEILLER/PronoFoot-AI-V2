@@ -4,6 +4,7 @@ on:
   push:
     branches: [rebuild-season-archive]
     paths:
+      - ".github/workflows/reconstruct-season-archive.yml"
       - "src/pronofoot/season_archive_reconstructor.py"
       - "tests/test_season_archive_reconstructor.py"
   workflow_dispatch:
