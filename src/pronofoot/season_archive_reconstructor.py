@@ -279,8 +279,13 @@ def write_archive(root: Path = ROOT, generated_at: datetime | None = None) -> di
     # Backups are byte-for-byte copies, created once and never overwritten.
     backup_root = root / "data/processed/archive-backups"
     backup_root.mkdir(parents=True, exist_ok=True)
-    for name in ("specialized-engine-history.json", "historical-v2-predictions.json",
-                 "historical-v3-predictions.json", "historical-v3-1-predictions.json"):
+    for name in (
+        "specialized-engine-history.json", "historical-v2-predictions.json",
+        "historical-v3-predictions.json", "historical-v3-1-predictions.json",
+        "o15-v1-predictions.json", "o25-v1-predictions.json",
+        "btts-v1-predictions.json", "1x2-v1-predictions.json",
+        "head-to-head.json",
+    ):
         source = root / "data/processed" / name
         target = backup_root / name
         if source.exists() and not target.exists():
