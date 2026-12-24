@@ -62,7 +62,7 @@ def calculate_corrected_lambdas(
 
     return {
         "status": "estimated",
-        "model": "opponent_strength_corrected_lambdas_v1",
+        "model": "opponent_strength_corrected_lambdas_v2_moderate",
         "lambda_home": round(lambda_home, 4),
         "lambda_away": round(lambda_away, 4),
         "lambda_total": round(lambda_home + lambda_away, 4),
@@ -142,7 +142,7 @@ def build_predictions(root: Path = ROOT, now: datetime | None = None) -> dict[st
     current = (now or datetime.now(UTC)).astimezone(UTC)
     return {
         "schema_version": 1,
-        "model": "opponent_strength_corrected_lambdas_v1",
+        "model": "opponent_strength_corrected_lambdas_v2_moderate",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "matches": results,
         "quality": {
