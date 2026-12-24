@@ -42,15 +42,16 @@ def _read_rows(path: Path) -> list[dict[str, Any]]:
 
 
 def _level(delta_ppm: float) -> tuple[str, float, float]:
-    if delta_ppm <= -0.50:
-        return "very_weak", 0.80, 1.20
-    if delta_ppm <= -0.20:
-        return "weak", 0.90, 1.10
-    if delta_ppm < 0.20:
+    """Moderate opponent-strength grid: wider neutral band, smaller coefficients."""
+    if delta_ppm <= -0.75:
+        return "very_weak", 0.90, 1.10
+    if delta_ppm <= -0.25:
+        return "weak", 0.95, 1.05
+    if delta_ppm < 0.25:
         return "average", 1.00, 1.00
-    if delta_ppm < 0.50:
-        return "strong", 1.10, 0.90
-    return "very_strong", 1.20, 0.80
+    if delta_ppm < 0.75:
+        return "strong", 1.05, 0.95
+    return "very_strong", 1.10, 0.90
 
 
 def _valid_history_row(row: dict[str, Any], competition: str, season: str) -> bool:
@@ -206,7 +207,7 @@ def calculate_opponent_strength(
 
     return {
         "status": "estimated",
-        "model": "opponent_ppm_goal_correction_v1",
+        "model": "opponent_ppm_goal_correction_v2_moderate",
         "home": home,
         "away": away,
         "current_ppm": {"home": home_current, "away": away_current},
@@ -214,11 +215,11 @@ def calculate_opponent_strength(
         "warnings": warnings,
         "method": "last_5_home_and_away_venue_matches_corrected_match_by_match_using_full_pre_match_season_ppm",
         "coefficients": {
-            "very_weak": {"goals_scored": 0.80, "goals_conceded": 1.20},
-            "weak": {"goals_scored": 0.90, "goals_conceded": 1.10},
+            "very_weak": {"goals_scored": 0.90, "goals_conceded": 1.10},
+            "weak": {"goals_scored": 0.95, "goals_conceded": 1.05},
             "average": {"goals_scored": 1.00, "goals_conceded": 1.00},
-            "strong": {"goals_scored": 1.10, "goals_conceded": 0.90},
-            "very_strong": {"goals_scored": 1.20, "goals_conceded": 0.80},
+            "strong": {"goals_scored": 1.05, "goals_conceded": 0.95},
+            "very_strong": {"goals_scored": 1.10, "goals_conceded": 0.90},
         },
         "sample_warning_threshold_matches": LOW_SAMPLE_MATCHES,
         "team_reference_matches": 5,
