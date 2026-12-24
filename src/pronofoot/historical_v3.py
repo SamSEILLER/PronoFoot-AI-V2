@@ -112,28 +112,81 @@ def build_historical_predictions(
             ):
                 finished_by_id[str(match_id)] = row
 
+    future_fixtures: list[dict[str, Any]] = []
+    fixtures_by_id: dict[str, dict[str, Any]] = {}
+    for rows in rows_by_competition.values():
+        for row in rows:
+            mid = row.get("match_id") or row.get("provider_match_id")
+            if mid is not None:
+                fixtures_by_id[str(mid)] = row
+    for path in future_files:
+        for row in _read_rows(path):
+            mid = row.get("match_id") or row.get("provider_match_id")
+            if mid is not None:
+                fixture = dict(row)
+                fixture["competition_slug"] = str(row.get("competition_slug") or path.stem)
+                fixtures_by_id[str(mid)] = fixture
+
     results: dict[str, Any] = {}
     retained_snapshots = 0
     retained_with_score = 0
+    recalculated_existing = 0
+    recalculation_unavailable = 0
 
-    # Keep only prospective snapshots from previous runs; discard all legacy
-    # retroactive records marked "historical".
+    # Recalculate every retained V3 snapshot with the current correction grid.
+    # Historical inputs are still strictly cutoff at the original kickoff.
     for match_id, old in previous_matches.items():
         if not isinstance(old, dict) or old.get("match_category") != "future":
             continue
-        snapshot = dict(old)
-        snapshot["match_id"] = str(snapshot.get("match_id") or match_id)
-        finished = finished_by_id.get(snapshot["match_id"])
+        key = str(old.get("match_id") or match_id)
+        fixture = fixtures_by_id.get(key)
+        if fixture is None:
+            snapshot = dict(old)
+            recalculation_unavailable += 1
+        else:
+            competition = str(fixture.get("competition_slug") or old.get("competition_slug") or "")
+            history = rows_by_competition.get(competition, [])
+            base_lambdas = calculate_base_lambdas(history, fixture)
+            opponent_strength = calculate_opponent_strength(history, fixture)
+            lambdas = calculate_corrected_lambdas(base_lambdas, opponent_strength)
+            snapshot = dict(old)
+            snapshot.update({
+                "competition_slug": competition,
+                "season": fixture.get("season"),
+                "kickoff_utc": fixture.get("kickoff_utc"),
+                "home_team": fixture.get("home_team"),
+                "away_team": fixture.get("away_team"),
+                "base_lambdas": base_lambdas,
+                "opponent_strength": opponent_strength,
+                "lambda_status": lambdas.get("status"),
+                "opponent_strength_model": opponent_strength.get("model"),
+                "opponent_strength_coefficients": opponent_strength.get("coefficients", {}),
+                "opponent_strength_warnings": opponent_strength.get("warnings", []),
+            })
+            if lambdas.get("status") == "estimated":
+                lh, la = float(lambdas["lambda_home"]), float(lambdas["lambda_away"])
+                snapshot.update({
+                    "status": "available", "lambda_home": lh, "lambda_away": la,
+                    "lambda_total": float(lambdas["lambda_total"]),
+                    "lambda_samples": lambdas.get("samples", {}),
+                    "competition_baselines": lambdas.get("competition_baselines", {}),
+                    "corrected_team_rates": lambdas.get("corrected_team_rates", {}),
+                    "team_rates": lambdas.get("team_rates", {}),
+                    "team_reference_matches": lambdas.get("team_reference_matches"),
+                    "competition_reference_matches": lambdas.get("competition_reference_matches"),
+                    "history_cutoff_exclusive_utc": lambdas.get("history_cutoff_exclusive_utc"),
+                    "markets": _probabilities(lh, la),
+                })
+            else:
+                snapshot.update({"status": "unavailable", "reason": lambdas.get("reason", "corrected_lambdas_unavailable"), "markets": {}})
+                recalculation_unavailable += 1
+            recalculated_existing += 1
+        finished = finished_by_id.get(key)
         if finished:
-            snapshot["actual_score"] = {
-                "home": finished["home_score"],
-                "away": finished["away_score"],
-            }
+            snapshot["actual_score"] = {"home": finished["home_score"], "away": finished["away_score"]}
             retained_with_score += 1
-        results[snapshot["match_id"]] = snapshot
+        results[key] = snapshot
         retained_snapshots += 1
-
-    future_fixtures: list[dict[str, Any]] = []
     for path in future_files:
         for row in _read_rows(path):
             competition = str(row.get("competition_slug") or path.stem)
@@ -218,6 +271,7 @@ def build_historical_predictions(
         "method": "first_seen_pre_kickoff_opponent_strength_corrected_lambdas_then_market_specific_poisson_probability",
         "selection_rules": "none",
         "adjustments": "opponent_strength_ppm_corrected_goal_rates",
+        "opponent_strength_grid": "v2_moderate",
         "markets": ["o15", "o25", "btts"],
         "matches": results,
         "quality": {
@@ -232,6 +286,8 @@ def build_historical_predictions(
             "previous_future_snapshots_retained": retained_snapshots,
             "retained_snapshots_with_actual_score": retained_with_score,
             "retroactive_historical_calculations": 0,
+            "existing_snapshots_recalculated": recalculated_existing,
+            "existing_snapshots_unavailable_after_recalculation": recalculation_unavailable,
         },
     }
 
@@ -250,7 +306,8 @@ def main() -> None:
         payload["quality"]["fixtures_loaded"],
         "rencontres suivies ; nouveaux matchs :",
         payload["quality"]["future_fixtures_loaded"],
-        "; anciens matchs recalculés : 0",
+        "; anciens matchs recalculés :",
+        payload["quality"]["existing_snapshots_recalculated"],
     )
 
 
