@@ -140,6 +140,27 @@ def update(root: Path = ROOT) -> dict:
                     diag["rejections"]["match_item_not_object"] = diag["rejections"].get("match_item_not_object", 0) + 1
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
+                key = (market, engine, str(item.get("match_id") or match_id))
+                # V3.1 historical snapshots are deliberately recalculated with
+                # the current opponent grid, including already-finished matches.
+                if engine == "v3_1" and key in indexed:
+                    existing = indexed[key]
+                    forecast, probability, state = verdict(engine, item)
+                    existing.update({
+                        "forecast": forecast,
+                        "probability_yes": probability,
+                        "snapshot_status": state,
+                        "selection_threshold_pct": item.get("threshold_pct", 70.0),
+                        "selection_status": forecast,
+                        "selection_rule": item.get("selection_rule"),
+                        "corrected_lambdas": item.get("corrected_lambdas"),
+                        "base_lambdas": item.get("base_lambdas"),
+                        "opponent_strength": item.get("opponent_strength"),
+                        "opponent_strength_grid": "v2_moderate",
+                        "historical_recalculated": True,
+                        "historical_recalculated_at_utc": now_text,
+                    })
+                    continue
                 if kickoff is None:
                     diag["kickoff_missing_or_invalid"] += 1
                     diag["rejections"]["kickoff_missing_or_invalid"] = diag["rejections"].get("kickoff_missing_or_invalid", 0) + 1
