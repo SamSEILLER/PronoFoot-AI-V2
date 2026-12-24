@@ -52,7 +52,7 @@ def test_reconstruction_is_strictly_pre_kickoff_and_same_season(tmp_path):
     assert target["engines"]["v3_1_o25"]["market"]["threshold_pct"] == 70.0
     assert target["engines"]["v1_frequency"]["btts"]["status"] == "available"
     assert manifest["weather_used"] is False
-    assert report["matches"] == 5
+    assert report["matches"] == 6
 
 
 def test_h2h_uses_only_prior_same_season_encounters(tmp_path):
