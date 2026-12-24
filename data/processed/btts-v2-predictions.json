@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "BTTS V2",
   "model": "shared_base_lambdas_independent_poisson_btts_v2",
-  "generated_at_utc": "2026-12-23T15:02:14.158172Z",
+  "generated_at_utc": "2026-12-24T09:25:20.706793Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0,
@@ -53,8 +53,8 @@
       },
       "status": "available",
       "market": "btts",
-      "probability_yes": 34.49,
-      "probability_no": 65.51,
+      "probability_yes": 34.67,
+      "probability_no": 65.33,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
@@ -86,27 +86,27 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.7,
-          "precipitation_probability_pct": 20.0,
-          "wind_speed_kmh": 18.1,
-          "wind_gusts_kmh": 65.2,
-          "temperature_c": 8.6
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 12.0,
+          "wind_speed_kmh": 28.4,
+          "wind_gusts_kmh": 55.1,
+          "temperature_c": 11.4
         },
         "factors": [
           {
             "criterion": "wind",
             "source": "wind_gusts_10m",
-            "value": 65.2,
-            "adjustment_pct": -1.0,
+            "value": 55.1,
+            "adjustment_pct": -0.5,
             "reason": "strongest_wind_signal_only"
           }
         ],
-        "raw_total_adjustment_pct": -1.0,
-        "applied_adjustment_pct": -1.0,
+        "raw_total_adjustment_pct": -0.5,
+        "applied_adjustment_pct": -0.5,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.810364+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.669994+00:00",
         "forecast_time_utc": "2026-12-26T12:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -187,16 +187,16 @@
         "status": "available",
         "signals": {
           "precipitation_mm_h": 0.2,
-          "precipitation_probability_pct": 12.0,
-          "wind_speed_kmh": 13.7,
-          "wind_gusts_kmh": 51.5,
-          "temperature_c": 10.8
+          "precipitation_probability_pct": 6.0,
+          "wind_speed_kmh": 25.2,
+          "wind_gusts_kmh": 50.8,
+          "temperature_c": 11.5
         },
         "factors": [
           {
             "criterion": "wind",
             "source": "wind_gusts_10m",
-            "value": 51.5,
+            "value": 50.8,
             "adjustment_pct": -0.5,
             "reason": "strongest_wind_signal_only"
           }
@@ -205,8 +205,8 @@
         "applied_adjustment_pct": -0.5,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.828150+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.810130+00:00",
         "forecast_time_utc": "2026-12-26T15:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -286,17 +286,17 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.3,
-          "precipitation_probability_pct": 10.0,
-          "wind_speed_kmh": 16.6,
-          "wind_gusts_kmh": 51.8,
-          "temperature_c": 10.6
+          "precipitation_mm_h": 0.1,
+          "precipitation_probability_pct": 4.0,
+          "wind_speed_kmh": 28.8,
+          "wind_gusts_kmh": 52.6,
+          "temperature_c": 11.0
         },
         "factors": [
           {
             "criterion": "wind",
             "source": "wind_gusts_10m",
-            "value": 51.8,
+            "value": 52.6,
             "adjustment_pct": -0.5,
             "reason": "strongest_wind_signal_only"
           }
@@ -305,8 +305,8 @@
         "applied_adjustment_pct": -0.5,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.842080+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.807595+00:00",
         "forecast_time_utc": "2026-12-26T15:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -353,8 +353,8 @@
       },
       "status": "available",
       "market": "btts",
-      "probability_yes": 31.87,
-      "probability_no": 68.13,
+      "probability_yes": 32.19,
+      "probability_no": 67.81,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated",
@@ -386,27 +386,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 47.0,
-          "wind_speed_kmh": 28.5,
-          "wind_gusts_kmh": 65.9,
-          "temperature_c": 7.9
+          "precipitation_mm_h": 1.9,
+          "precipitation_probability_pct": 98.0,
+          "wind_speed_kmh": 19.1,
+          "wind_gusts_kmh": 33.5,
+          "temperature_c": 6.9
         },
-        "factors": [
-          {
-            "criterion": "wind",
-            "source": "wind_gusts_10m",
-            "value": 65.9,
-            "adjustment_pct": -1.0,
-            "reason": "strongest_wind_signal_only"
-          }
-        ],
-        "raw_total_adjustment_pct": -1.0,
-        "applied_adjustment_pct": -1.0,
+        "factors": [],
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.863230+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.941718+00:00",
         "forecast_time_utc": "2026-12-26T15:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -486,17 +478,17 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.2,
-          "precipitation_probability_pct": 11.0,
-          "wind_speed_kmh": 15.5,
-          "wind_gusts_kmh": 51.5,
-          "temperature_c": 10.5
+          "precipitation_mm_h": 0.1,
+          "precipitation_probability_pct": 4.0,
+          "wind_speed_kmh": 27.0,
+          "wind_gusts_kmh": 53.3,
+          "temperature_c": 11.5
         },
         "factors": [
           {
             "criterion": "wind",
             "source": "wind_gusts_10m",
-            "value": 51.5,
+            "value": 53.3,
             "adjustment_pct": -0.5,
             "reason": "strongest_wind_signal_only"
           }
@@ -505,8 +497,8 @@
         "applied_adjustment_pct": -0.5,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.880222+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.939364+00:00",
         "forecast_time_utc": "2026-12-26T15:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -586,19 +578,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.3,
-          "precipitation_probability_pct": 19.0,
-          "wind_speed_kmh": 18.9,
-          "wind_gusts_kmh": 48.2,
-          "temperature_c": 5.8
+          "precipitation_mm_h": 0.8,
+          "precipitation_probability_pct": 87.0,
+          "wind_speed_kmh": 19.1,
+          "wind_gusts_kmh": 36.4,
+          "temperature_c": 6.8
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.899449+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:07.129661+00:00",
         "forecast_time_utc": "2026-12-26T17:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -679,18 +671,18 @@
         "status": "available",
         "signals": {
           "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 19.0,
-          "wind_speed_kmh": 22.7,
-          "wind_gusts_kmh": 49.3,
-          "temperature_c": 5.8
+          "precipitation_probability_pct": 13.0,
+          "wind_speed_kmh": 27.7,
+          "wind_gusts_kmh": 47.5,
+          "temperature_c": 5.1
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.910799+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:07.127538+00:00",
         "forecast_time_utc": "2026-12-26T20:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -3089,6 +3081,322 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     },
+    "m_265oNw": {
+      "match_id": "m_265oNw",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:30:00Z",
+      "home_team": "Ipswich Town",
+      "away_team": "Coventry City",
+      "history_cutoff_exclusive_utc": "2027-01-06T19:30:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.8909,
+        "lambda_away": 1.1636,
+        "lambda_total": 3.0545,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.8,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 2.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T19:30:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 61.31,
+      "probability_no": 38.69,
+      "threshold_pct": 65.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 58.39,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 413.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 436.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 61.31,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_0wceL1": {
+      "match_id": "m_0wceL1",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:30:00Z",
+      "home_team": "Fulham",
+      "away_team": "Tottenham Hotspur",
+      "history_cutoff_exclusive_utc": "2027-01-06T19:30:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.4848,
+        "lambda_away": 0.9697,
+        "lambda_total": 1.4545,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2375
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.8,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 1.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T19:30:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 25.04,
+      "probability_no": 74.96,
+      "threshold_pct": 65.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 23.85,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 436.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 434.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 25.04,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_07JjTH": {
+      "match_id": "m_07JjTH",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:30:00Z",
+      "home_team": "Crystal Palace",
+      "away_team": "Chelsea",
+      "history_cutoff_exclusive_utc": "2027-01-06T19:30:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.9394,
+        "lambda_away": 2.2626,
+        "lambda_total": 4.202,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.0,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 2.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T19:30:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 80.55,
+      "probability_no": 19.45,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 76.71,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 413.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 383.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 80.55,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_4YjzQt": {
+      "match_id": "m_4YjzQt",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T20:15:00Z",
+      "home_team": "Leeds United",
+      "away_team": "Manchester City",
+      "history_cutoff_exclusive_utc": "2027-01-06T20:15:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.9394,
+        "lambda_away": 0.5172,
+        "lambda_total": 2.4566,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2375
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.0,
+          "home_conceded_per_match": 0.4,
+          "away_scored_per_match": 1.6,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T20:15:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 36.3,
+      "probability_no": 63.7,
+      "threshold_pct": 65.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 34.57,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 437.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 437.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 36.3,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
     "m_1kJWrV": {
       "match_id": "m_1kJWrV",
       "competition_slug": "es-la-liga",
@@ -4906,6 +5214,401 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     },
+    "m_4GQax5": {
+      "match_id": "m_4GQax5",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T11:30:00Z",
+      "home_team": "Juventus",
+      "away_team": "Torino",
+      "history_cutoff_exclusive_utc": "2027-01-06T11:30:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.0114,
+        "lambda_away": 1.094,
+        "lambda_total": 3.1054,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.2,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.6,
+          "away_conceded_per_match": 1.6
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T11:30:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 60.49,
+      "probability_no": 39.51,
+      "threshold_pct": 65.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 57.61,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 423.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 405.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 60.49,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_0v3KST": {
+      "match_id": "m_0v3KST",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T14:00:00Z",
+      "home_team": "Frosinone",
+      "away_team": "Bologna",
+      "history_cutoff_exclusive_utc": "2027-01-06T14:00:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.1943,
+        "lambda_away": 3.0085,
+        "lambda_total": 5.2028,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 3.2,
+          "home_conceded_per_match": 2.2,
+          "away_scored_per_match": 2.0,
+          "away_conceded_per_match": 1.2
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T14:00:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 88.69,
+      "probability_no": 11.31,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 84.47,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 452.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 410.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 88.69,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_3eAZJa": {
+      "match_id": "m_3eAZJa",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T14:00:00Z",
+      "home_team": "Lecce",
+      "away_team": "Parma",
+      "history_cutoff_exclusive_utc": "2027-01-06T14:00:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.6857,
+        "lambda_away": 1.641,
+        "lambda_total": 2.3267,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.6,
+          "home_conceded_per_match": 2.4,
+          "away_scored_per_match": 1.0,
+          "away_conceded_per_match": 2.0
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T14:00:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 42.01,
+      "probability_no": 57.99,
+      "threshold_pct": 65.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 40.01,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 450.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 432.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 42.01,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_45PtIt": {
+      "match_id": "m_45PtIt",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T17:00:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Como",
+      "history_cutoff_exclusive_utc": "2027-01-06T17:00:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 2.08,
+        "lambda_away": 2.4889,
+        "lambda_total": 4.5689,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.6,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 1.4,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T17:00:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 84.25,
+      "probability_no": 15.75,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 80.24,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 405.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 432.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 84.25,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_4cJCwo": {
+      "match_id": "m_4cJCwo",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:45:00Z",
+      "home_team": "Lazio",
+      "away_team": "Inter",
+      "history_cutoff_exclusive_utc": "2027-01-06T19:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 3.0171,
+        "lambda_away": 2.188,
+        "lambda_total": 5.2052,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 2.2,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 3.2,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-06T19:45:00Z"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 88.66,
+      "probability_no": 11.34,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 84.44,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 458.25,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 456.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 88.66,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
     "m_0EOsXz": {
       "match_id": "m_0EOsXz",
       "competition_slug": "fr-ligue-1",
@@ -6399,18 +7102,18 @@
         "status": "available",
         "signals": {
           "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 12.0,
-          "wind_speed_kmh": 19.2,
-          "wind_gusts_kmh": 36.7,
-          "temperature_c": 11.8
+          "precipitation_probability_pct": 0.0,
+          "wind_speed_kmh": 18.4,
+          "wind_gusts_kmh": 38.2,
+          "temperature_c": 11.2
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.493296+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.399261+00:00",
         "forecast_time_utc": "2026-12-26T12:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -6490,19 +7193,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.3,
-          "precipitation_probability_pct": 15.0,
-          "wind_speed_kmh": 17.7,
-          "wind_gusts_kmh": 40.3,
-          "temperature_c": 11.4
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 0.0,
+          "wind_speed_kmh": 18.9,
+          "wind_gusts_kmh": 40.5,
+          "temperature_c": 10.9
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.491227+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.400600+00:00",
         "forecast_time_utc": "2026-12-26T15:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -6582,19 +7285,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.2,
-          "precipitation_probability_pct": 13.0,
-          "wind_speed_kmh": 20.8,
-          "wind_gusts_kmh": 37.8,
-          "temperature_c": 11.2
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 0.0,
+          "wind_speed_kmh": 16.4,
+          "wind_gusts_kmh": 32.8,
+          "temperature_c": 9.4
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.524305+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.530783+00:00",
         "forecast_time_utc": "2026-12-26T17:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -6674,19 +7377,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.4,
-          "precipitation_probability_pct": 17.0,
-          "wind_speed_kmh": 16.1,
-          "wind_gusts_kmh": 39.2,
-          "temperature_c": 9.5
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 0.0,
+          "wind_speed_kmh": 18.5,
+          "wind_gusts_kmh": 41.4,
+          "temperature_c": 8.4
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.527376+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.532464+00:00",
         "forecast_time_utc": "2026-12-26T19:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -6766,19 +7469,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.3,
-          "precipitation_probability_pct": 21.0,
-          "wind_speed_kmh": 18.4,
-          "wind_gusts_kmh": 38.9,
-          "temperature_c": 9.8
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 2.0,
+          "wind_speed_kmh": 20.1,
+          "wind_gusts_kmh": 38.5,
+          "temperature_c": 8.0
         },
         "factors": [],
         "raw_total_adjustment_pct": 0,
         "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-19T06:00:37.558511+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-24T07:05:06.667867+00:00",
         "forecast_time_utc": "2026-12-26T19:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -8119,19 +8822,19 @@
   },
   "quality": {
     "history_matches_loaded": 2282,
-    "fixtures_loaded": 96,
-    "fixtures_with_records": 96,
+    "fixtures_loaded": 105,
+    "fixtures_with_records": 105,
     "fixtures_without_features": 0,
     "fixtures_past_or_started": 0,
     "fixtures_invalid_kickoff": 0,
     "fixtures_invalid_status": 0,
-    "fixtures_with_probability": 96,
-    "selected_oui": 14,
-    "selected_non": 36,
-    "selected_neutral": 46,
+    "fixtures_with_probability": 105,
+    "selected_oui": 18,
+    "selected_non": 38,
+    "selected_neutral": 49,
     "fixtures_insufficient_or_invalid_history": 0,
     "feature_builder": {
-      "matches_with_features": 2378,
+      "matches_with_features": 2387,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true

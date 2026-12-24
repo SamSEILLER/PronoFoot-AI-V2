@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "1X2 V1",
   "model": "weighted_head_to_head_linear_5_4_3_2_1",
-  "generated_at_utc": "2026-12-23T15:02:14.563367Z",
+  "generated_at_utc": "2026-12-24T09:25:21.223058Z",
   "source": "data/processed/head-to-head.json + data/processed/matches_future/*.json",
   "parameters": {
     "maximum_h2h_matches": 5,
@@ -4284,6 +4284,271 @@
       "source_pair_key": "liverpool|sunderland",
       "source": "data/processed/head-to-head.json"
     },
+    "m_265oNw": {
+      "status": "insufficient_history",
+      "sample_count": 1,
+      "probabilities": {
+        "1": null,
+        "N": null,
+        "2": null
+      },
+      "prediction": null,
+      "concentration_pct": null,
+      "stability": "not_evaluable",
+      "selected_matches": [],
+      "warning": "Historique insuffisant : 2 confrontations valides minimum.",
+      "match_id": "m_265oNw",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:30:00Z",
+      "home_team": "Ipswich Town",
+      "away_team": "Coventry City",
+      "source_pair_key": "coventry city|ipswich town",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_0wceL1": {
+      "status": "available",
+      "sample_count": 5,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "probabilities": {
+        "1": 60.0,
+        "N": 40.0,
+        "2": 0.0
+      },
+      "prediction": "1",
+      "dominant_outcome": "1",
+      "concentration_pct": 60.0,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-12-03T20:00:00Z",
+          "home": "Tottenham Hotspur",
+          "away": "Fulham",
+          "score_home": 1,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 5,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2026-03-01T14:00:00Z",
+          "home": "Fulham",
+          "away": "Tottenham Hotspur",
+          "score_home": 2,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 4,
+          "outcome_for_fixture": "1"
+        },
+        {
+          "date": "2025-11-29T20:00:00Z",
+          "home": "Tottenham Hotspur",
+          "away": "Fulham",
+          "score_home": 1,
+          "score_away": 2,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 3,
+          "outcome_for_fixture": "1"
+        },
+        {
+          "date": "2025-03-16T13:30:00Z",
+          "home": "Fulham",
+          "away": "Tottenham Hotspur",
+          "score_home": 2,
+          "score_away": 0,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 2,
+          "outcome_for_fixture": "1"
+        },
+        {
+          "date": "2024-12-01T13:30:00Z",
+          "home": "Tottenham Hotspur",
+          "away": "Fulham",
+          "score_home": 1,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 1,
+          "outcome_for_fixture": "N"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_0wceL1",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:30:00Z",
+      "home_team": "Fulham",
+      "away_team": "Tottenham Hotspur",
+      "source_pair_key": "fulham|tottenham hotspur",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_07JjTH": {
+      "status": "available",
+      "sample_count": 5,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "probabilities": {
+        "1": 0.0,
+        "N": 40.0,
+        "2": 60.0
+      },
+      "prediction": "2",
+      "dominant_outcome": "2",
+      "concentration_pct": 60.0,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-12-02T19:30:00Z",
+          "home": "Chelsea",
+          "away": "Crystal Palace",
+          "score_home": 2,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 5,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2026-01-25T14:00:00Z",
+          "home": "Crystal Palace",
+          "away": "Chelsea",
+          "score_home": 1,
+          "score_away": 3,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 4,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2025-08-17T13:00:00Z",
+          "home": "Chelsea",
+          "away": "Crystal Palace",
+          "score_home": 0,
+          "score_away": 0,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 3,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2025-01-04T15:00:00Z",
+          "home": "Crystal Palace",
+          "away": "Chelsea",
+          "score_home": 1,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 2,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2024-09-01T12:30:00Z",
+          "home": "Chelsea",
+          "away": "Crystal Palace",
+          "score_home": 1,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 1,
+          "outcome_for_fixture": "N"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_07JjTH",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:30:00Z",
+      "home_team": "Crystal Palace",
+      "away_team": "Chelsea",
+      "source_pair_key": "chelsea|crystal palace",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_4YjzQt": {
+      "status": "available",
+      "sample_count": 3,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3
+      ],
+      "probabilities": {
+        "1": 0.0,
+        "N": 0.0,
+        "2": 100.0
+      },
+      "prediction": "2",
+      "dominant_outcome": "2",
+      "concentration_pct": 100.0,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-12-02T19:30:00Z",
+          "home": "Manchester City",
+          "away": "Leeds United",
+          "score_home": 2,
+          "score_away": 0,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 5,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2026-02-28T17:30:00Z",
+          "home": "Leeds United",
+          "away": "Manchester City",
+          "score_home": 0,
+          "score_away": 1,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 4,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2025-11-29T15:00:00Z",
+          "home": "Manchester City",
+          "away": "Leeds United",
+          "score_home": 3,
+          "score_away": 2,
+          "competition_id": "gb-premier-league",
+          "competition_name": "Premier League",
+          "weight": 3,
+          "outcome_for_fixture": "2"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_4YjzQt",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T20:15:00Z",
+      "home_team": "Leeds United",
+      "away_team": "Manchester City",
+      "source_pair_key": "leeds united|manchester city",
+      "source": "data/processed/head-to-head.json"
+    },
     "m_1ZiBX1": {
       "status": "available",
       "sample_count": 4,
@@ -5108,6 +5373,336 @@
       "home_team": "Milan",
       "away_team": "Fiorentina",
       "source_pair_key": "fiorentina|milan",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_4GQax5": {
+      "status": "available",
+      "sample_count": 4,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "probabilities": {
+        "1": 14.285714,
+        "N": 85.714286,
+        "2": 0.0
+      },
+      "prediction": "N",
+      "dominant_outcome": "N",
+      "concentration_pct": 85.714286,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-05-24T19:45:00Z",
+          "home": "Torino",
+          "away": "Juventus",
+          "score_home": 2,
+          "score_away": 2,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 5,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2025-11-08T17:00:00Z",
+          "home": "Juventus",
+          "away": "Torino",
+          "score_home": 0,
+          "score_away": 0,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 4,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2025-01-11T17:00:00Z",
+          "home": "Torino",
+          "away": "Juventus",
+          "score_home": 1,
+          "score_away": 1,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 3,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2024-11-09T19:45:00Z",
+          "home": "Juventus",
+          "away": "Torino",
+          "score_home": 2,
+          "score_away": 0,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 2,
+          "outcome_for_fixture": "1"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_4GQax5",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T11:30:00Z",
+      "home_team": "Juventus",
+      "away_team": "Torino",
+      "source_pair_key": "juventus|torino",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_0v3KST": {
+      "status": "insufficient_history",
+      "sample_count": 0,
+      "probabilities": {
+        "1": null,
+        "N": null,
+        "2": null
+      },
+      "prediction": null,
+      "concentration_pct": null,
+      "stability": "not_evaluable",
+      "selected_matches": [],
+      "warning": "Historique insuffisant : 2 confrontations valides minimum.",
+      "match_id": "m_0v3KST",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T14:00:00Z",
+      "home_team": "Frosinone",
+      "away_team": "Bologna",
+      "source_pair_key": "bologna|frosinone",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_3eAZJa": {
+      "status": "available",
+      "sample_count": 4,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "probabilities": {
+        "1": 50.0,
+        "N": 14.285714,
+        "2": 35.714286
+      },
+      "prediction": "1",
+      "dominant_outcome": "1",
+      "concentration_pct": 50.0,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-01-11T11:30:00Z",
+          "home": "Lecce",
+          "away": "Parma",
+          "score_home": 1,
+          "score_away": 2,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 5,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2025-10-04T13:00:00Z",
+          "home": "Parma",
+          "away": "Lecce",
+          "score_home": 0,
+          "score_away": 1,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 4,
+          "outcome_for_fixture": "1"
+        },
+        {
+          "date": "2025-01-31T19:45:00Z",
+          "home": "Parma",
+          "away": "Lecce",
+          "score_home": 1,
+          "score_away": 3,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 3,
+          "outcome_for_fixture": "1"
+        },
+        {
+          "date": "2024-09-21T18:45:00Z",
+          "home": "Lecce",
+          "away": "Parma",
+          "score_home": 2,
+          "score_away": 2,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 2,
+          "outcome_for_fixture": "N"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_3eAZJa",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T14:00:00Z",
+      "home_team": "Lecce",
+      "away_team": "Parma",
+      "source_pair_key": "lecce|parma",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_45PtIt": {
+      "status": "available",
+      "sample_count": 4,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "probabilities": {
+        "1": 21.428571,
+        "N": 64.285714,
+        "2": 14.285715
+      },
+      "prediction": "N",
+      "dominant_outcome": "N",
+      "concentration_pct": 64.285714,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-02-01T14:00:00Z",
+          "home": "Como",
+          "away": "Atalanta",
+          "score_home": 0,
+          "score_away": 0,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 5,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2025-10-04T18:45:00Z",
+          "home": "Atalanta",
+          "away": "Como",
+          "score_home": 1,
+          "score_away": 1,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 4,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2025-01-25T14:00:00Z",
+          "home": "Como",
+          "away": "Atalanta",
+          "score_home": 1,
+          "score_away": 2,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 3,
+          "outcome_for_fixture": "1"
+        },
+        {
+          "date": "2024-09-24T18:45:00Z",
+          "home": "Atalanta",
+          "away": "Como",
+          "score_home": 2,
+          "score_away": 3,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 2,
+          "outcome_for_fixture": "2"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_45PtIt",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T17:00:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Como",
+      "source_pair_key": "atalanta|como",
+      "source": "data/processed/head-to-head.json"
+    },
+    "m_4cJCwo": {
+      "status": "available",
+      "sample_count": 4,
+      "sample_limit": 5,
+      "weights": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "probabilities": {
+        "1": 0.0,
+        "N": 21.428571,
+        "2": 78.571429
+      },
+      "prediction": "2",
+      "dominant_outcome": "2",
+      "concentration_pct": 78.571429,
+      "stability": "stable",
+      "stability_reason": "same_unique_dominant_outcome",
+      "selected_matches": [
+        {
+          "date": "2026-05-09T16:00:00Z",
+          "home": "Lazio",
+          "away": "Inter",
+          "score_home": 0,
+          "score_away": 3,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 5,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2025-11-09T19:45:00Z",
+          "home": "Inter",
+          "away": "Lazio",
+          "score_home": 2,
+          "score_away": 0,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 4,
+          "outcome_for_fixture": "2"
+        },
+        {
+          "date": "2025-05-18T18:45:00Z",
+          "home": "Inter",
+          "away": "Lazio",
+          "score_home": 2,
+          "score_away": 2,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 3,
+          "outcome_for_fixture": "N"
+        },
+        {
+          "date": "2024-12-16T19:45:00Z",
+          "home": "Lazio",
+          "away": "Inter",
+          "score_home": 0,
+          "score_away": 6,
+          "competition_id": "it-serie-a",
+          "competition_name": "Serie A",
+          "weight": 2,
+          "outcome_for_fixture": "2"
+        }
+      ],
+      "warning": null,
+      "metric_type": "weighted_h2h_historical_tendency_not_calibrated_match_probability",
+      "match_id": "m_4cJCwo",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-06T19:45:00Z",
+      "home_team": "Lazio",
+      "away_team": "Inter",
+      "source_pair_key": "inter|lazio",
       "source": "data/processed/head-to-head.json"
     },
     "m_1jQfBs": {
@@ -6207,10 +6802,10 @@
     }
   },
   "quality": {
-    "fixtures_read": 96,
-    "evaluated": 75,
-    "insufficient_history": 21,
-    "pair_missing": 20,
+    "fixtures_read": 105,
+    "evaluated": 82,
+    "insufficient_history": 23,
+    "pair_missing": 21,
     "invalid_fixtures": 0
   },
   "metric_type": "historical_tendency_not_calibrated_match_probability"
