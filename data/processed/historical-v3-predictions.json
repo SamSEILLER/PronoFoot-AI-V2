@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "historical_v3",
   "model": "opponent_strength_corrected_lambdas_independent_poisson",
-  "generated_at_utc": "2026-12-24T09:26:49.659786Z",
+  "generated_at_utc": "2026-12-25T07:21:13.590191Z",
   "method": "first_seen_pre_kickoff_opponent_strength_corrected_lambdas_then_market_specific_poisson_probability",
   "selection_rules": "none",
   "adjustments": "opponent_strength_ppm_corrected_goal_rates",
@@ -22802,16 +22802,499 @@
           "probability_no": 15.97
         }
       }
+    },
+    "m_1w1uBg": {
+      "match_id": "m_1w1uBg",
+      "match_category": "future",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-07T20:00:00Z",
+      "home_team": "Manchester United",
+      "away_team": "Newcastle United",
+      "lambda_status": "estimated",
+      "base_lambdas": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.3879,
+        "lambda_away": 4.6222,
+        "lambda_total": 5.0101,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 2.2,
+          "away_conceded_per_match": 0.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-07T20:00:00Z"
+      },
+      "opponent_strength": {
+        "status": "estimated",
+        "model": "opponent_ppm_goal_correction_v2_moderate",
+        "home": {
+          "status": "estimated",
+          "played": 5,
+          "points_per_match": 0.6875,
+          "goals_scored_corrected_per_match": 1.66,
+          "goals_conceded_corrected_per_match": 2.48,
+          "low_sample_opponents_count": 0,
+          "low_sample_opponents": []
+        },
+        "away": {
+          "status": "estimated",
+          "played": 5,
+          "points_per_match": 1.5625,
+          "goals_scored_corrected_per_match": 2.19,
+          "goals_conceded_corrected_per_match": 0.4,
+          "low_sample_opponents_count": 0,
+          "low_sample_opponents": []
+        },
+        "current_ppm": {
+          "home": {
+            "played": 16,
+            "points": 11,
+            "ppm": 0.6875
+          },
+          "away": {
+            "played": 16,
+            "points": 25,
+            "ppm": 1.5625
+          }
+        },
+        "low_sample_warning": false,
+        "warnings": [],
+        "method": "last_5_home_and_away_venue_matches_corrected_match_by_match_using_full_pre_match_season_ppm",
+        "coefficients": {
+          "very_weak": {
+            "goals_scored": 0.9,
+            "goals_conceded": 1.1
+          },
+          "weak": {
+            "goals_scored": 0.95,
+            "goals_conceded": 1.05
+          },
+          "average": {
+            "goals_scored": 1.0,
+            "goals_conceded": 1.0
+          },
+          "strong": {
+            "goals_scored": 1.05,
+            "goals_conceded": 0.95
+          },
+          "very_strong": {
+            "goals_scored": 1.1,
+            "goals_conceded": 0.9
+          }
+        },
+        "sample_warning_threshold_matches": 3,
+        "team_reference_matches": 5,
+        "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
+        "history_cutoff_exclusive_utc": "2027-01-07T20:00:00Z"
+      },
+      "status": "available",
+      "lambda_home": 0.4024,
+      "lambda_away": 4.3888,
+      "lambda_total": 4.7913,
+      "lambda_samples": {
+        "home_venue": 5,
+        "away_venue": 5,
+        "competition": 80
+      },
+      "competition_baselines": {
+        "home_goals_per_match": 1.65,
+        "away_goals_per_match": 1.2375
+      },
+      "corrected_team_rates": {
+        "home_scored_per_match": 1.66,
+        "home_conceded_per_match": 2.48,
+        "away_scored_per_match": 2.19,
+        "away_conceded_per_match": 0.4
+      },
+      "opponent_strength_model": "opponent_ppm_goal_correction_v2_moderate",
+      "opponent_strength_coefficients": {
+        "very_weak": {
+          "goals_scored": 0.9,
+          "goals_conceded": 1.1
+        },
+        "weak": {
+          "goals_scored": 0.95,
+          "goals_conceded": 1.05
+        },
+        "average": {
+          "goals_scored": 1.0,
+          "goals_conceded": 1.0
+        },
+        "strong": {
+          "goals_scored": 1.05,
+          "goals_conceded": 0.95
+        },
+        "very_strong": {
+          "goals_scored": 1.1,
+          "goals_conceded": 0.9
+        }
+      },
+      "opponent_strength_warnings": [],
+      "team_rates": {},
+      "team_reference_matches": null,
+      "competition_reference_matches": null,
+      "history_cutoff_exclusive_utc": null,
+      "markets": {
+        "o15": {
+          "probability_yes": 95.19,
+          "probability_no": 4.81
+        },
+        "o25": {
+          "probability_yes": 85.66,
+          "probability_no": 14.34
+        },
+        "btts": {
+          "probability_yes": 32.72,
+          "probability_no": 67.28
+        }
+      }
+    },
+    "m_0vO1Og": {
+      "match_id": "m_0vO1Og",
+      "match_category": "future",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-07T17:30:00Z",
+      "home_team": "Sassuolo",
+      "away_team": "Udinese",
+      "lambda_status": "estimated",
+      "base_lambdas": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.28,
+        "lambda_away": 1.4222,
+        "lambda_total": 2.7022,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-07T17:30:00Z"
+      },
+      "opponent_strength": {
+        "status": "estimated",
+        "model": "opponent_ppm_goal_correction_v2_moderate",
+        "home": {
+          "status": "estimated",
+          "played": 5,
+          "points_per_match": 0.9375,
+          "goals_scored_corrected_per_match": 1.62,
+          "goals_conceded_corrected_per_match": 2.5,
+          "low_sample_opponents_count": 0,
+          "low_sample_opponents": []
+        },
+        "away": {
+          "status": "estimated",
+          "played": 5,
+          "points_per_match": 0.75,
+          "goals_scored_corrected_per_match": 0.84,
+          "goals_conceded_corrected_per_match": 1.3,
+          "low_sample_opponents_count": 0,
+          "low_sample_opponents": []
+        },
+        "current_ppm": {
+          "home": {
+            "played": 16,
+            "points": 15,
+            "ppm": 0.9375
+          },
+          "away": {
+            "played": 16,
+            "points": 12,
+            "ppm": 0.75
+          }
+        },
+        "low_sample_warning": false,
+        "warnings": [],
+        "method": "last_5_home_and_away_venue_matches_corrected_match_by_match_using_full_pre_match_season_ppm",
+        "coefficients": {
+          "very_weak": {
+            "goals_scored": 0.9,
+            "goals_conceded": 1.1
+          },
+          "weak": {
+            "goals_scored": 0.95,
+            "goals_conceded": 1.05
+          },
+          "average": {
+            "goals_scored": 1.0,
+            "goals_conceded": 1.0
+          },
+          "strong": {
+            "goals_scored": 1.05,
+            "goals_conceded": 0.95
+          },
+          "very_strong": {
+            "goals_scored": 1.1,
+            "goals_conceded": 0.9
+          }
+        },
+        "sample_warning_threshold_matches": 3,
+        "team_reference_matches": 5,
+        "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
+        "history_cutoff_exclusive_utc": "2027-01-07T17:30:00Z"
+      },
+      "status": "available",
+      "lambda_home": 1.2034,
+      "lambda_away": 1.4359,
+      "lambda_total": 2.6393,
+      "lambda_samples": {
+        "home_venue": 5,
+        "away_venue": 5,
+        "competition": 80
+      },
+      "competition_baselines": {
+        "home_goals_per_match": 1.75,
+        "away_goals_per_match": 1.4625
+      },
+      "corrected_team_rates": {
+        "home_scored_per_match": 1.62,
+        "home_conceded_per_match": 2.5,
+        "away_scored_per_match": 0.84,
+        "away_conceded_per_match": 1.3
+      },
+      "opponent_strength_model": "opponent_ppm_goal_correction_v2_moderate",
+      "opponent_strength_coefficients": {
+        "very_weak": {
+          "goals_scored": 0.9,
+          "goals_conceded": 1.1
+        },
+        "weak": {
+          "goals_scored": 0.95,
+          "goals_conceded": 1.05
+        },
+        "average": {
+          "goals_scored": 1.0,
+          "goals_conceded": 1.0
+        },
+        "strong": {
+          "goals_scored": 1.05,
+          "goals_conceded": 0.95
+        },
+        "very_strong": {
+          "goals_scored": 1.1,
+          "goals_conceded": 0.9
+        }
+      },
+      "opponent_strength_warnings": [],
+      "team_rates": {},
+      "team_reference_matches": null,
+      "competition_reference_matches": null,
+      "history_cutoff_exclusive_utc": null,
+      "markets": {
+        "o15": {
+          "probability_yes": 74.01,
+          "probability_no": 25.99
+        },
+        "o25": {
+          "probability_yes": 49.14,
+          "probability_no": 50.86
+        },
+        "btts": {
+          "probability_yes": 53.33,
+          "probability_no": 46.67
+        }
+      }
+    },
+    "m_18Ilfu": {
+      "match_id": "m_18Ilfu",
+      "match_category": "future",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-07T19:45:00Z",
+      "home_team": "Napoli",
+      "away_team": "Cagliari",
+      "lambda_status": "estimated",
+      "base_lambdas": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.6457,
+        "lambda_away": 0.6564,
+        "lambda_total": 2.3021,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-07T19:45:00Z"
+      },
+      "opponent_strength": {
+        "status": "estimated",
+        "model": "opponent_ppm_goal_correction_v2_moderate",
+        "home": {
+          "status": "estimated",
+          "played": 5,
+          "points_per_match": 1.3125,
+          "goals_scored_corrected_per_match": 1.3,
+          "goals_conceded_corrected_per_match": 1.11,
+          "low_sample_opponents_count": 0,
+          "low_sample_opponents": []
+        },
+        "away": {
+          "status": "estimated",
+          "played": 5,
+          "points_per_match": 1.0625,
+          "goals_scored_corrected_per_match": 0.83,
+          "goals_conceded_corrected_per_match": 2.33,
+          "low_sample_opponents_count": 0,
+          "low_sample_opponents": []
+        },
+        "current_ppm": {
+          "home": {
+            "played": 16,
+            "points": 21,
+            "ppm": 1.3125
+          },
+          "away": {
+            "played": 16,
+            "points": 17,
+            "ppm": 1.0625
+          }
+        },
+        "low_sample_warning": false,
+        "warnings": [],
+        "method": "last_5_home_and_away_venue_matches_corrected_match_by_match_using_full_pre_match_season_ppm",
+        "coefficients": {
+          "very_weak": {
+            "goals_scored": 0.9,
+            "goals_conceded": 1.1
+          },
+          "weak": {
+            "goals_scored": 0.95,
+            "goals_conceded": 1.05
+          },
+          "average": {
+            "goals_scored": 1.0,
+            "goals_conceded": 1.0
+          },
+          "strong": {
+            "goals_scored": 1.05,
+            "goals_conceded": 0.95
+          },
+          "very_strong": {
+            "goals_scored": 1.1,
+            "goals_conceded": 0.9
+          }
+        },
+        "sample_warning_threshold_matches": 3,
+        "team_reference_matches": 5,
+        "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
+        "history_cutoff_exclusive_utc": "2027-01-07T19:45:00Z"
+      },
+      "status": "available",
+      "lambda_home": 1.7309,
+      "lambda_away": 0.6299,
+      "lambda_total": 2.3608,
+      "lambda_samples": {
+        "home_venue": 5,
+        "away_venue": 5,
+        "competition": 80
+      },
+      "competition_baselines": {
+        "home_goals_per_match": 1.75,
+        "away_goals_per_match": 1.4625
+      },
+      "corrected_team_rates": {
+        "home_scored_per_match": 1.3,
+        "home_conceded_per_match": 1.11,
+        "away_scored_per_match": 0.83,
+        "away_conceded_per_match": 2.33
+      },
+      "opponent_strength_model": "opponent_ppm_goal_correction_v2_moderate",
+      "opponent_strength_coefficients": {
+        "very_weak": {
+          "goals_scored": 0.9,
+          "goals_conceded": 1.1
+        },
+        "weak": {
+          "goals_scored": 0.95,
+          "goals_conceded": 1.05
+        },
+        "average": {
+          "goals_scored": 1.0,
+          "goals_conceded": 1.0
+        },
+        "strong": {
+          "goals_scored": 1.05,
+          "goals_conceded": 0.95
+        },
+        "very_strong": {
+          "goals_scored": 1.1,
+          "goals_conceded": 0.9
+        }
+      },
+      "opponent_strength_warnings": [],
+      "team_rates": {},
+      "team_reference_matches": null,
+      "competition_reference_matches": null,
+      "history_cutoff_exclusive_utc": null,
+      "markets": {
+        "o15": {
+          "probability_yes": 68.29,
+          "probability_no": 31.71
+        },
+        "o25": {
+          "probability_yes": 42.0,
+          "probability_no": 58.0
+        },
+        "btts": {
+          "probability_yes": 38.46,
+          "probability_no": 61.54
+        }
+      }
     }
   },
   "quality": {
-    "fixtures_loaded": 140,
-    "fixtures_with_probabilities": 140,
+    "fixtures_loaded": 143,
+    "fixtures_with_probabilities": 143,
     "fixtures_without_corrected_lambdas": 0,
     "historical_fixtures_loaded": 0,
     "historical_fixtures_with_probabilities": 0,
-    "future_fixtures_loaded": 0,
-    "future_fixtures_with_probabilities": 0,
+    "future_fixtures_loaded": 3,
+    "future_fixtures_with_probabilities": 3,
     "future_fixtures_without_corrected_lambdas": 0,
     "previous_future_snapshots_retained": 140,
     "retained_snapshots_with_actual_score": 35,
