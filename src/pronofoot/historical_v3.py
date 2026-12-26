@@ -205,7 +205,7 @@ def build_historical_predictions(
                     "team_rates": lambdas.get("team_rates", {}),
                     "team_reference_matches": lambdas.get("team_reference_matches"),
                     "competition_reference_matches": lambdas.get("competition_reference_matches"),
-                    "history_cutoff_exclusive_utc": lambdas.get("history_cutoff_exclusive_utc"),
+                    "history_cutoff_exclusive_utc": base_lambdas.get("history_cutoff_exclusive_utc") or fixture.get("kickoff_utc"),
                     "markets": _probabilities(lh, la),
                 })
             else:
@@ -281,7 +281,7 @@ def build_historical_predictions(
                     "opponent_strength_warnings": opponent_strength.get("warnings", []),
                     "team_reference_matches": lambdas.get("team_reference_matches"),
                     "competition_reference_matches": lambdas.get("competition_reference_matches"),
-                    "history_cutoff_exclusive_utc": lambdas.get("history_cutoff_exclusive_utc"),
+                    "history_cutoff_exclusive_utc": base_lambdas.get("history_cutoff_exclusive_utc") or fixture.get("kickoff_utc"),
                     "markets": _probabilities(lambda_home, lambda_away),
                 })
                 historical_available += 1
@@ -355,7 +355,7 @@ def build_historical_predictions(
                 "team_rates": lambdas.get("team_rates", {}),
                 "team_reference_matches": lambdas.get("team_reference_matches"),
                 "competition_reference_matches": lambdas.get("competition_reference_matches"),
-                "history_cutoff_exclusive_utc": lambdas.get("history_cutoff_exclusive_utc"),
+                "history_cutoff_exclusive_utc": base_lambdas.get("history_cutoff_exclusive_utc") or fixture.get("kickoff_utc"),
                 "markets": _probabilities(lambda_home, lambda_away),
             })
             new_available += 1
