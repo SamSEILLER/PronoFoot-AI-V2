@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from uuid import uuid4
 from typing import Any
 
 from .collector import (
@@ -52,6 +53,8 @@ def rebuild_current_season(
     if not isinstance(configured, list) or not configured:
         raise ValueError("Aucune compétition configurée.")
 
+    rebuild_id = uuid4().hex
+    rebuilt_at_utc = datetime.now(UTC).isoformat()
     api = client or PitchAPIClient()
     resolved = resolve_competition_catalogue(configured, api.list_leagues())
     prepared: list[dict[str, Any]] = []
@@ -118,6 +121,9 @@ def rebuild_current_season(
         rebuilt = normalize_matches(
             item["records"], competition, season, str(raw_file), match_category="past"
         )
+        for row in rebuilt:
+            row["rebuild_id"] = rebuild_id
+            row["rebuilt_at_utc"] = rebuilt_at_utc
         _atomic_write_json(destination, [*preserved, *rebuilt])
         results.append({
             "competition": competition.get("name"),
@@ -131,6 +137,8 @@ def rebuild_current_season(
 
     report = {
         "provider": "pitchapi",
+        "rebuild_id": rebuild_id,
+        "rebuilt_at_utc": rebuilt_at_utc,
         "mode": "full_rebuild_active_season_only",
         "status": "COMPLETE",
         "generated_at_utc": datetime.now(UTC).isoformat(),

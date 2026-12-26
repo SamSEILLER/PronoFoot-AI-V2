@@ -56,6 +56,8 @@ def test_rebuild_replaces_only_active_season_and_preserves_older_seasons(tmp_pat
     assert saved[1]["season"] == "2026/2027"
     assert report["competitions"][0]["season"] == "2026/2027"
     assert report["matches_downloaded"] == 1
+    assert report["rebuild_id"] == saved[1]["rebuild_id"]
+    assert saved[1]["rebuilt_at_utc"] == report["rebuilt_at_utc"]
     assert (tmp_path / "raw/gb-premier-league/2026-2027.json").exists()
 
 
