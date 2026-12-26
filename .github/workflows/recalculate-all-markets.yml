@@ -195,6 +195,34 @@ jobs:
           historical_v3_matches = historical_v3.get("matches", {})
           if not isinstance(historical_v3_matches, dict):
               raise SystemExit("V3 historique: archive de rencontres invalide.")
+          diagnostics = json.loads((root / "team-diagnostics.json").read_text(encoding="utf-8"))
+          diagnostic_matches = diagnostics.get("matches", {})
+          if not isinstance(diagnostic_matches, dict):
+              raise SystemExit("Diagnostics équipes: archive de rencontres invalide.")
+          diagnostic_future_ids = {
+              str(mid) for mid, item in diagnostic_matches.items()
+              if isinstance(item, dict)
+              and isinstance(item.get("kickoff_utc"), str)
+              and datetime.fromisoformat(item["kickoff_utc"].replace("Z", "+00:00")) > now_utc
+          }
+          if diagnostic_future_ids != reference_ids:
+              raise SystemExit(
+                  f"Diagnostics équipes: couverture future {len(diagnostic_future_ids)} "
+                  f"différente des {len(reference_ids)} fixtures attendues."
+              )
+          malformed_diagnostics = [
+              mid for mid in reference_ids
+              if not isinstance(diagnostic_matches[mid].get("teams"), list)
+              or len(diagnostic_matches[mid]["teams"]) != 2
+          ]
+          if malformed_diagnostics:
+              raise SystemExit(
+                  f"Diagnostics équipes: {len(malformed_diagnostics)} matchs sans deux diagnostics."
+              )
+          print(
+              f"Diagnostics équipes validés : {len(diagnostic_future_ids)} fixtures couvertes ; "
+              f"{diagnostics.get('counts', {}).get('available_teams', 0)} équipes avec données suffisantes."
+          )
           index = json.loads((root / "prediction-engine-results.json").read_text(encoding="utf-8"))
           index_matches = index.get("matches", [])
           if not isinstance(index_matches, list):
