@@ -124,3 +124,28 @@ def test_four_box_shot_indicators_are_calculated_per_team():
     assert abs(aggregate["box_xg_per_shot"]["value"] - 0.225) < 1e-9
     assert abs(aggregate["box_xgot"]["value"] - 0.75) < 1e-9
     assert aggregate["matches_available"] == 2
+
+    
+def test_builder_uses_current_market_fixtures_when_goal_predictions_is_absent(tmp_path, monkeypatch):
+    import pronofoot.team_diagnostics as diagnostics_module
+
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "o15-v1-predictions.json").write_text(json.dumps({
+        "matches": {
+            "future-market": {
+                "competition_slug": "comp", "season": "2025/26",
+                "kickoff_utc": "2026-01-12T20:00:00Z",
+                "home_team": "Team", "away_team": "Opponent",
+                "home_team_id": "team", "away_team_id": "opponent",
+            }
+        }
+    }), encoding="utf-8")
+    monkeypatch.setattr(diagnostics_module, "_load_analytics", lambda _base: _analytics())
+
+    result = build_team_diagnostics(tmp_path, datetime(2026, 1, 10, tzinfo=UTC))
+
+    assert "future-market" in result["matches"]
+    assert result["matches"]["future-market"]["source"] == "independent_calculation"
+    assert len(result["matches"]["future-market"]["teams"]) == 2
+    assert result["matches"]["future-market"]["teams"][0]["status"] == "ok"
