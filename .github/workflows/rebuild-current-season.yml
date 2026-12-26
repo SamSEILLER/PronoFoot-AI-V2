@@ -34,8 +34,19 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".[dev]"
 
-      - name: Tester le reconstructeur
-        run: python -m pytest -q tests/test_rebuild_current_season.py tests/test_collector.py
+      - name: Tester le reconstructeur et la restauration
+        run: python -m pytest -q tests/test_rebuild_current_season.py tests/test_rebuild_snapshot.py tests/test_collector.py
+
+      - name: Créer le snapshot de restauration avant toute modification
+        run: python -m pronofoot.rebuild_snapshot
+
+      - name: Publier le snapshot comme artefact de restauration
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-season-before-rebuild-${{ github.run_id }}
+          path: artifacts/current-season-before-rebuild.zip
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Reconstruire uniquement les saisons actives
         env:
