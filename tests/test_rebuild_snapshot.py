@@ -23,12 +23,12 @@ def test_snapshot_can_restore_original_files(tmp_path):
     report.write_text('{"status":"old"}')
     archive = tmp_path / "snapshot.zip"
 
-    create_snapshot(config, tmp_path / "raw", processed, stats, report, archive)
+    create_snapshot(config, tmp_path / "raw", processed, stats, report, archive, root=tmp_path)
     original.write_text('[]')
     (raw / "2026.json").write_text("{}")
 
-    assert len(restore_snapshot(archive, dry_run=True)) == 4
-    restore_snapshot(archive, dry_run=False)
+    assert len(restore_snapshot(archive, dry_run=True, root=tmp_path)) == 4
+    restore_snapshot(archive, dry_run=False, root=tmp_path)
     assert original.read_text() == '[{"season":"2026/2027"}]'
     assert (raw / "2026.json").read_text() == '{"raw": true}'
 
@@ -42,4 +42,4 @@ def test_restore_rejects_path_traversal(tmp_path):
         }))
         z.writestr("../outside.txt", "bad")
     with pytest.raises(ValueError, match="Chemin interdit"):
-        restore_snapshot(archive)
+        restore_snapshot(archive, root=tmp_path)
