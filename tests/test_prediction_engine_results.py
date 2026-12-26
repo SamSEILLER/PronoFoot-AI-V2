@@ -50,7 +50,7 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     for filename in ("goal-predictions.json", "over-under-v2-predictions.json",
                      "prediction-history.json", "specialized-engine-history.json"):
         (processed / filename).write_text(json.dumps({"matches": {}, "records": []}), encoding="utf-8")
-    # Only old-1 exists in the prediction archive; prior-* are V1 context only.
+    # Only old-1 exists in the prediction archive; all three are in the active season.
     archived_v2 = {"market": "o15", "engine": "v2", "match_id": "old-1", "competition": "league",
                     "season": "2025/2026", "kickoff_utc": "2026-01-01T12:00:00Z",
                     "home_team": "Home", "away_team": "Away", "forecast": "yes",
@@ -64,8 +64,9 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     assert archived["historical"] is True
     assert archived["actual"] == {"home_score": 2, "away_score": 1}
     assert archived["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
-    assert result["archive_v1_backfilled"] == 1
-    assert [item["match_id"] for item in result["matches"]] == ["old-1"]
+    assert result["archive_v1_backfilled"] == 3
+    assert {item["match_id"] for item in result["matches"]} == {"old-1", "prior-1", "prior-2"}
+    assert all(item["current_season"] is True for item in result["matches"])
 
 
 
