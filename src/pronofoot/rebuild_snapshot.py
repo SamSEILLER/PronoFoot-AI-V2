@@ -15,6 +15,7 @@ def create_snapshot(
     stats_path: Path = Path("data/processed/season-goals.json"),
     report_path: Path = Path("data/processed/current-season-rebuild-report.json"),
     archive_path: Path = Path("artifacts/current-season-before-rebuild.zip"),
+    root: Path = Path.cwd(),
 ) -> dict:
     config = json.loads(config_path.read_text(encoding="utf-8"))
     competitions = config.get("competitions")
@@ -37,7 +38,7 @@ def create_snapshot(
         for path in sorted(paths):
             if not path.is_file():
                 continue
-            relative = path.as_posix()
+            relative = path.resolve().relative_to(root.resolve()).as_posix()
             data = path.read_bytes()
             archive.writestr(relative, data)
             files.append({"path": relative, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)})
