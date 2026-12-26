@@ -49,6 +49,7 @@ def create_snapshot(
 
     root = root.resolve()
     archive_path = archive_path if archive_path.is_absolute() else root / archive_path
+    archive_path = archive_path.resolve()
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     files = []
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
@@ -66,4 +67,6 @@ def create_snapshot(
             "managed_paths": managed_paths,
         }
         archive.writestr("SNAPSHOT-MANIFEST.json", json.dumps(manifest, indent=2) + "\n")
+    if not archive_path.is_file() or archive_path.stat().st_size == 0:
+        raise RuntimeError(f"Snapshot non créé ou vide: {archive_path}")
     return {"archive": str(archive_path), "files": len(files), "manifest": manifest}
