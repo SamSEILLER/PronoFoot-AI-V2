@@ -132,6 +132,8 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
                 "calculation_status": _prediction_status(prediction, "v1"),
                 "source": "same_competition_current_season_last_10_finished_matches_reconstructed_at_kickoff",
                 "snapshot_stage": "historical_backfill",
+                "historical_recalculated": True,
+                "recalculated_at_utc": current.isoformat().replace("+00:00", "Z"),
             }
             created += 1
     return created
