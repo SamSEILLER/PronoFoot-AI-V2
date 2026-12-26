@@ -137,6 +137,8 @@ def rebuild_current_season(
 
     report = {
         "provider": "pitchapi",
+        "rebuild_id": rebuild_id,
+        "rebuilt_at_utc": rebuilt_at_utc,
         "mode": "full_rebuild_active_season_only",
         "status": "COMPLETE",
         "generated_at_utc": datetime.now(UTC).isoformat(),
