@@ -47,6 +47,8 @@ def create_snapshot(
         if raw_dir.exists():
             paths.update(p for p in raw_dir.rglob("*") if p.is_file())
 
+    root = root.resolve()
+    archive_path = archive_path if archive_path.is_absolute() else root / archive_path
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     files = []
     with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
