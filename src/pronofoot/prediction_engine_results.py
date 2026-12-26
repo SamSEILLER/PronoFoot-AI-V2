@@ -60,29 +60,56 @@ def _enrich_v1(markets: Any) -> Any:
     return markets
 def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list[dict]],
                             current: datetime) -> int:
-    """Calculate V1 for every finished archived match missing a V1 snapshot."""
+    """Reconstruct V1 for every finished match in each competition's current season.
+
+    The match itself and all later results are excluded by _market_snapshot's
+    strict kickoff cutoff. Records are added to the existing consolidated feed.
+    """
     created = 0
+
+    def season_key(value: str) -> tuple[int, str]:
+        digits = "".join(char for char in value if char.isdigit())
+        return (int(digits[:4]) if len(digits) >= 4 else 0, value)
+
     for competition, rows in rows_by_comp.items():
+        seasons = {
+            str(item.get("season") or "").strip()
+            for item in rows if str(item.get("season") or "").strip()
+        }
+        if not seasons:
+            continue
+        current_season = max(seasons, key=season_key)
         for row in rows:
             kickoff = _dt(row.get("kickoff_utc") or row.get("date"))
             status = str(row.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
             home_score, away_score = row.get("home_score"), row.get("away_score")
             if (kickoff is None or kickoff > current or status not in v1.FINISHED_STATUSES
+                    or str(row.get("season") or "").strip() != current_season
                     or not isinstance(home_score, int) or isinstance(home_score, bool) or home_score < 0
                     or not isinstance(away_score, int) or isinstance(away_score, bool) or away_score < 0):
                 continue
             match_id = str(row.get("match_id") or row.get("provider_match_id") or "").strip()
             season = str(row.get("season") or "")
             home_id, away_id = row.get("home_team_id"), row.get("away_team_id")
-            if not match_id or not season or not home_id or not away_id:
+            if not match_id or not home_id or not away_id:
                 continue
-            # Enrich only matches already present in the prediction archives.
-            # Fixture files are calculation context, not a source for creating
-            # thousands of new archive entries.
+
             record = records.get(match_id)
             if not isinstance(record, dict):
-                continue
+                record = {
+                    "match_id": match_id,
+                    "competition": competition,
+                    "season": season,
+                    "kickoff_utc": row.get("kickoff_utc") or row.get("date"),
+                    "home_team": row.get("home_team"),
+                    "away_team": row.get("away_team"),
+                    "historical": True,
+                    "engines": {},
+                    "actual": None,
+                }
+                records[match_id] = record
             record["historical"] = True
+            record["current_season"] = True
             if not isinstance(record.get("actual"), dict) or not record.get("actual"):
                 record["actual"] = {"home_score": home_score, "away_score": away_score}
             engines = record.setdefault("engines", {})
@@ -103,12 +130,11 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
             engines["v1"] = {
                 "prediction": prediction,
                 "calculation_status": _prediction_status(prediction, "v1"),
-                "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+                "source": "same_competition_current_season_last_10_finished_matches_reconstructed_at_kickoff",
                 "snapshot_stage": "historical_backfill",
             }
             created += 1
     return created
-
 
 def _prediction_status(markets: Any, engine: str) -> str:
     """Return one normalized engine status for both live and archived snapshots."""
