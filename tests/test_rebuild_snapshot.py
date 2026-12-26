@@ -76,3 +76,25 @@ def test_snapshot_archive_path_is_created_under_workspace(tmp_path, monkeypatch)
     assert archive.is_file()
     with zipfile.ZipFile(archive) as snapshot:
         assert "SNAPSHOT-MANIFEST.json" in snapshot.namelist()
+
+
+def test_module_entry_point_creates_snapshot(monkeypatch, tmp_path):
+    import runpy
+    import sys
+
+    config = tmp_path / "config" / "competitions.json"
+    config.parent.mkdir()
+    config.write_text(json.dumps({"competitions": [{"slug": "league-one"}]}))
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["pronofoot.rebuild_snapshot"],
+    )
+    source = __import__("inspect").getsourcefile(create_snapshot)
+    assert source is not None
+    runpy.run_module("pronofoot.rebuild_snapshot", run_name="__main__")
+    archive = tmp_path / "artifacts" / "current-season-before-rebuild.zip"
+    assert archive.is_file()
+    with zipfile.ZipFile(archive) as snapshot:
+        assert "SNAPSHOT-MANIFEST.json" in snapshot.namelist()
