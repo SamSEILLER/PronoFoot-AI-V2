@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 
-def restore_snapshot(archive_path: Path, *, dry_run: bool = True) -> list[str]:
+def restore_snapshot(archive_path: Path, *, dry_run: bool = True, root: Path = Path.cwd()) -> list[str]:
     restored: list[str] = []
     with zipfile.ZipFile(archive_path) as archive:
         names = archive.namelist()
@@ -27,7 +27,7 @@ def restore_snapshot(archive_path: Path, *, dry_run: bool = True) -> list[str]:
             data = archive.read(name)
             if hashlib.sha256(data).hexdigest() != item["sha256"]:
                 raise ValueError(f"Contrôle SHA-256 échoué: {name}")
-            destination = Path(*relative.parts)
+            destination = root / Path(*relative.parts)
             if not dry_run:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 temporary = destination.with_suffix(destination.suffix + ".restore-tmp")
