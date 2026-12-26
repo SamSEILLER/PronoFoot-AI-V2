@@ -39,6 +39,40 @@ def test_historical_v3_backfills_finished_current_season_fixture(tmp_path):
     assert result["quality"]["retroactive_historical_calculations"] == 1
 
 
+def test_historical_v3_backfill_calculates_only_from_pre_kickoff_history(tmp_path, monkeypatch):
+    match_dir = tmp_path / "data/processed/matches"
+    match_dir.mkdir(parents=True)
+    prior = _row("prior", 1, score=(2, 0))
+    target = _row("target", 6, score=(1, 1))
+    (match_dir / "test.json").write_text(json.dumps([prior, target]), encoding="utf-8")
+
+    monkeypatch.setattr(historical_v3, "calculate_base_lambdas", lambda history, fixture: {
+        "status": "estimated", "lambda_home": 1.0, "lambda_away": 1.0,
+        "lambda_total": 2.0, "competition_baselines": {"home_goals_per_match": 1.4, "away_goals_per_match": 1.2},
+        "samples": {"home_venue": 1, "away_venue": 1, "competition": 1},
+        "history_cutoff_exclusive_utc": fixture["kickoff_utc"],
+    })
+    monkeypatch.setattr(historical_v3, "calculate_opponent_strength", lambda *_: {
+        "status": "estimated", "model": "opponent_ppm_goal_correction_v2_moderate",
+        "home": {"status": "estimated", "goals_scored_corrected_per_match": 2.0, "goals_conceded_corrected_per_match": 1.0},
+        "away": {"status": "estimated", "goals_scored_corrected_per_match": 1.0, "goals_conceded_corrected_per_match": 2.0},
+        "coefficients": {}, "warnings": [],
+    })
+    monkeypatch.setattr(historical_v3, "calculate_corrected_lambdas", lambda base, strength: {
+        "status": "estimated", "lambda_home": 2.0, "lambda_away": 1.0, "lambda_total": 3.0,
+        "competition_baselines": base["competition_baselines"], "samples": base["samples"],
+        "corrected_team_rates": {},
+    })
+
+    result = build_historical_predictions(tmp_path, datetime(2026, 8, 7, tzinfo=UTC))
+    item = result["matches"]["target"]
+    assert item["historical_recalculated"] is True
+    assert item["actual_score"] == {"home": 1, "away": 1}
+    assert item["status"] == "available"
+    assert item["history_cutoff_exclusive_utc"] == item["kickoff_utc"]
+    assert item["markets"] == _probabilities(2.0, 1.0)
+
+
 def test_historical_v3_uses_opponent_corrected_lambdas_and_freezes_snapshot(tmp_path, monkeypatch):
     match_dir = tmp_path / "data/processed/matches"
     future_dir = tmp_path / "data/processed/matches_future"
