@@ -70,3 +70,17 @@ def create_snapshot(
     if not archive_path.is_file() or archive_path.stat().st_size == 0:
         raise RuntimeError(f"Snapshot non créé ou vide: {archive_path}")
     return {"archive": str(archive_path), "files": len(files), "manifest": manifest}
+
+
+def main() -> None:
+    """Create the pre-rebuild archive when invoked as a module."""
+    result = create_snapshot()
+    print(
+        f"Snapshot créé: {result['archive']} "
+        f"({result['files']} fichiers sauvegardés).",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()
