@@ -271,7 +271,14 @@ def build_team_diagnostics(root: Path | str | None = None, now: datetime | None 
     base = Path(root) if root is not None else ROOT
     current = (now or datetime.now(UTC)).astimezone(UTC)
     analytics = _load_analytics(base)
-    goal_payload = _read(base / "data/processed/goal-predictions.json", {})
+    # O15 V1 est la source canonique des fixtures futures du pipeline actuel.
+    # goal-predictions.json n'est plus produit par le workflow centralisé.
+    fixture_payload = _read(base / "data/processed/o15-v1-predictions.json", {})
+    fixture_matches = fixture_payload.get("matches", {}) if isinstance(fixture_payload, dict) else {}
+    if not isinstance(fixture_matches, dict) or not fixture_matches:
+        # Compatibilité avec les anciens environnements qui produisent encore ce fichier.
+        legacy_payload = _read(base / "data/processed/goal-predictions.json", {})
+        fixture_matches = legacy_payload.get("matches", {}) if isinstance(legacy_payload, dict) else {}
     archive = _read(base / "data/processed/prediction-history-v3-poisson.json", {})
     matches: dict[str, dict] = {}
 
@@ -291,8 +298,7 @@ def build_team_diagnostics(root: Path | str | None = None, now: datetime | None 
                 "kickoff_utc": record.get("kickoff_utc"),
             }
 
-    goal_matches = goal_payload.get("matches", {}) if isinstance(goal_payload, dict) else {}
-    for raw_mid, match in goal_matches.items():
+    for raw_mid, match in fixture_matches.items():
         if not isinstance(match, dict):
             continue
         mid = str(raw_mid)
