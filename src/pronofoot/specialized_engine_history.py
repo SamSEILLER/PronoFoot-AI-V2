@@ -495,8 +495,8 @@ def update(root: Path = ROOT) -> dict:
                 if forecast is None:
                     diag["rejections"][state] = diag["rejections"].get(state, 0) + 1
 
-    # Reclasser les verdicts V1 depuis les deux fréquences figées,
-    # sans utiliser leur moyenne et sans créer d'exception pour le NON.
+    # Reclasser les verdicts V1 depuis la moyenne arithmétique des deux fréquences,
+    # avec les seuils OUI propres à chaque marché et NON strictement sous 50 %.
     reclassified_v1 = 0
     v1_rules = {
         "o15": {"threshold": 70, "simple_mean": True},
