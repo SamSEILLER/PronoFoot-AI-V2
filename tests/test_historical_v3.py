@@ -21,22 +21,17 @@ def _row(mid, day, status="finished", score=(2, 1)):
     }
 
 
-def test_historical_v3_backfills_finished_current_season_fixture(tmp_path):
+def test_historical_v3_does_not_backfill_finished_current_season_fixture(tmp_path):
     match_dir = tmp_path / "data/processed/matches"
     match_dir.mkdir(parents=True)
     (match_dir / "test.json").write_text(
         json.dumps([_row("old", 1)]), encoding="utf-8"
     )
     result = build_historical_predictions(tmp_path, datetime(2026, 12, 17, tzinfo=UTC))
-    item = result["matches"]["old"]
-    assert item["match_category"] == "historical"
-    assert item["current_season"] is True
-    assert item["historical_recalculated"] is True
-    assert item["snapshot_stage"] == "historical_backfill"
-    assert item["actual_score"] == {"home": 2, "away": 1}
-    assert item["status"] == "unavailable"
-    assert result["quality"]["historical_fixtures_loaded"] == 1
-    assert result["quality"]["retroactive_historical_calculations"] == 1
+    assert result["matches"] == {}
+    assert result["quality"]["historical_fixtures_loaded"] == 0
+    assert result["quality"]["retroactive_historical_calculations"] == 0
+
 
 
 def test_historical_v3_backfill_calculates_only_from_pre_kickoff_history(tmp_path, monkeypatch):
