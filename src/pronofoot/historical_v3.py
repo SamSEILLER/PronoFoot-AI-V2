@@ -212,6 +212,10 @@ def build_historical_predictions(
                 snapshot.update({"status": "unavailable", "reason": lambdas.get("reason", "corrected_lambdas_unavailable"), "markets": {}})
                 recalculation_unavailable += 1
             recalculated_existing += 1
+        # A match may have moved from the prospective archive into the
+        # retrospective loop since the last run. Count only those scores that
+        # remain attached to retained prospective snapshots; historical rows
+        # are counted by the historical loop below.
         finished = finished_by_id.get(key)
         if finished:
             snapshot["actual_score"] = {"home": finished["home_score"], "away": finished["away_score"]}
