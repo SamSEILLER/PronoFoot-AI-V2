@@ -83,10 +83,10 @@ jobs:
           # O25 V2 : moteur Poisson indépendant, seuil provisoire de 70 %.
           python -m pytest -q tests/test_over_2_5_v2.py
           python -m pronofoot.over_2_5_v2
-          # BTTS V1 applique la règle moyenne : OUI >= 75 %, NON < 50 %, sinon NEUTRE.
+          # BTTS V1 applique la moyenne simple : OUI >= 65 %, NON < 50 %, sinon NEUTRE.
           python -m pytest -q tests/test_btts_v1.py
           python -m pronofoot.btts_v1
-          # BTTS V2 : marché classique les deux équipes marquent, Poisson indépendant, seuil 70 %.
+          # BTTS V2 : marché classique les deux équipes marquent, Poisson indépendant, seuil 65 %.
           python -m pytest -q tests/test_btts_v2.py
           python -m pronofoot.btts_v2
           # V2 historique indépendant : mêmes lambdas de base, sans seuil ni ajustement.
@@ -226,8 +226,9 @@ jobs:
                       market in v1_envelope_markets and payload.get("market") != v1_envelope_markets[market]):
                   raise SystemExit(f"{market.upper()} V1 : enveloppe ou marché invalide.")
               params = payload.get("selection_parameters")
+              expected_threshold = {"o15": 70, "o25": 70, "btts": 65}[market]
               if (not isinstance(params, dict)
-                      or params.get("minimum_frequency_pct") != 75
+                      or params.get("minimum_frequency_pct") != expected_threshold
                       or params.get("no_threshold_pct") != 50
                       or params.get("aggregation") != "simple_mean_home_venue_and_away_venue_frequencies"):
                   raise SystemExit(
@@ -269,13 +270,13 @@ jobs:
                             and all(number(value) for value in values))
                   expected_status = (
                       "insufficient_history" if not enough
-                      else "candidate" if mean >= 75 else "below_threshold"
+                      else "candidate" if mean >= expected_threshold else "below_threshold"
                   )
                   expected_verdict = (
                       None if not enough
-                      else "yes" if mean >= 75 else "no" if mean < 50 else "neutral"
+                      else "yes" if mean >= expected_threshold else "no" if mean < 50 else "neutral"
                   )
-                  if (item.get("selection_threshold_pct") != 75
+                  if (item.get("selection_threshold_pct") != expected_threshold
                           or item.get("selection_no_threshold_pct") != 50
                           or item.get("selection_status") != expected_status
                           or item.get("selection_verdict") != expected_verdict):
