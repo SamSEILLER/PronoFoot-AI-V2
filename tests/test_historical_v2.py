@@ -21,7 +21,7 @@ def _row(mid, day, home, away, hs, aws):
     }
 
 
-def test_historical_v2_backfills_finished_current_season_with_strict_cutoff(tmp_path):
+def test_historical_v2_does_not_backfill_finished_current_season(tmp_path):
     match_dir = tmp_path / "data/processed/matches"
     match_dir.mkdir(parents=True)
     rows = [
@@ -37,19 +37,11 @@ def test_historical_v2_backfills_finished_current_season_with_strict_cutoff(tmp_
         tmp_path, datetime(2026, 12, 17, tzinfo=UTC)
     )
 
-    assert set(result["matches"]) == {"h1", "h2", "a1", "a2", "already-finished"}
-    item = result["matches"]["already-finished"]
-    assert item["match_category"] == "historical"
-    assert item["current_season"] is True
-    assert item["historical_recalculated"] is True
-    assert item["snapshot_stage"] == "historical_backfill"
-    assert item["actual_score"] == {"home": 1, "away": 1}
-    assert item["status"] == "available"
-    assert item["history_cutoff_exclusive_utc"] == item["kickoff_utc"]
-    assert result["quality"]["historical_fixtures_loaded"] == 5
-    assert result["quality"]["historical_fixtures_with_probabilities"] == 1
-    assert result["quality"]["retroactive_historical_calculations"] == 5
-    assert result["quality"]["fixtures_loaded"] == 5
+    assert result["matches"] == {}
+    assert result["quality"]["historical_fixtures_loaded"] == 0
+    assert result["quality"]["historical_fixtures_with_probabilities"] == 0
+    assert result["quality"]["retroactive_historical_calculations"] == 0
+    assert result["quality"]["fixtures_loaded"] == 0
 
 
 def test_historical_v2_includes_future_fixtures_with_shared_base_lambdas(tmp_path):
