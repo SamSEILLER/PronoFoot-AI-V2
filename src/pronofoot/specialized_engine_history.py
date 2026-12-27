@@ -503,6 +503,7 @@ def update(root: Path = ROOT) -> dict:
         "o25": {"threshold": 65, "exception": 75, "floor": 60, "inclusive": True},
         "btts": {"threshold": 70, "exception": 90, "floor": 60, "inclusive": False},
     }
+    # Keep the module-level verdict() callable; use selection_verdict for local outcomes.
     for row in indexed.values():
         if row.get("engine") != "v1" or row.get("market") not in v1_rules:
             continue
