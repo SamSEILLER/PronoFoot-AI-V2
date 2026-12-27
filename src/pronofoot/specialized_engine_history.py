@@ -520,26 +520,19 @@ def update(root: Path = ROOT) -> dict:
         )
         previous_forecast = row.get("forecast")
         if enough:
-            if rule.get("simple_mean"):
-                combined_mean = (float(home_pct) + float(away_pct)) / 2
-                if combined_mean >= rule["threshold"]:
-                    v1_decision = "yes"
-                    selection_rule = "combined_mean_gte_threshold"
-                    selection_status = "candidate"
-                elif combined_mean < 50:
-                    v1_decision = "no"
-                    selection_rule = "combined_mean_lt_50_strict"
-                    selection_status = "below_threshold"
-                else:
-                    v1_decision = "neutral"
-                    selection_rule = "combined_mean_between_50_and_threshold"
-                    selection_status = "neutral"
+            combined_mean = (float(home_pct) + float(away_pct)) / 2
+            if combined_mean >= rule["threshold"]:
+                v1_decision = "yes"
+                selection_rule = "combined_mean_gte_threshold"
+                selection_status = "candidate"
+            elif combined_mean < 50:
+                v1_decision = "no"
+                selection_rule = "combined_mean_lt_50_strict"
+                selection_status = "below_threshold"
             else:
-                v1_decision = "yes" if combined_mean >= rule["threshold"] else "no" if combined_mean < 50 else "neutral"
-                selection_status = "candidate" if v1_decision == "yes" else "below_threshold" if v1_decision == "no" else "neutral"
-                selection_rule = ("combined_mean_gte_threshold" if v1_decision == "yes"
-                                  else "combined_mean_lt_50_strict" if v1_decision == "no"
-                                  else "combined_mean_between_50_and_threshold")
+                v1_decision = "neutral"
+                selection_rule = "combined_mean_between_50_and_threshold"
+                selection_status = "neutral"
             row["forecast"] = v1_decision
             row["selection_status"] = selection_status
             row["selection_verdict"] = v1_decision
