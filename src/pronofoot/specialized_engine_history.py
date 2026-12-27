@@ -176,7 +176,7 @@ def backfill_current_season_v2(
                     continue
                 config = read_json(root / "config" / config_name, {})
                 selection = config.get("selection", {}) if isinstance(config, dict) else {}
-                threshold = selection.get("minimum_probability_pct", 65.0)
+                threshold = selection.get("minimum_probability_pct", V2_HIST_THRESHOLDS[market])
                 if (isinstance(threshold, bool) or not isinstance(threshold, (int, float))
                         or not 0 <= float(threshold) <= 100):
                     raise ValueError(f"Seuil V2 invalide dans config/{config_name}")
@@ -501,7 +501,7 @@ def update(root: Path = ROOT) -> dict:
     v1_rules = {
         "o15": {"threshold": 70, "simple_mean": True},
         "o25": {"threshold": 70, "simple_mean": True},
-        "btts": {"threshold": 70, "exception": 90, "floor": 60, "inclusive": False},
+        "btts": {"threshold": 65, "simple_mean": True},
     }
     for row in indexed.values():
         if row.get("engine") != "v1" or row.get("market") not in v1_rules:
@@ -579,11 +579,9 @@ def update(root: Path = ROOT) -> dict:
         if (row.get("snapshot_status") == "available"
                 and isinstance(probability, (int, float))
                 and not isinstance(probability, bool)):
-            row["selection_threshold_pct"] = 65
-            # Reproduire exactement la règle O15 V2 source :
-            # OUI >= 65 %, NON si P(NON) > 60 % (donc P(OUI) < 40 %),
-            # NEUTRE dans la zone intermédiaire.
-            row["forecast"] = "yes" if probability >= 65 else "no" if probability < 40 else "neutral"
+            row["selection_threshold_pct"] = 70
+            # Règle O15 V2 : OUI >= 70 %, NON si P(OUI) < 40 %, sinon NEUTRE.
+            row["forecast"] = "yes" if probability >= 70 else "no" if probability < 40 else "neutral"
             row["selection_status"] = row["forecast"]
         if row.get("forecast") != previous_forecast or row.get("selection_threshold_pct") != previous_threshold:
             reclassified_o15 += 1
