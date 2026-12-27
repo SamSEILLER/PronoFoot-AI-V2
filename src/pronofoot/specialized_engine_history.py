@@ -20,13 +20,14 @@ V2_MARKET_CONFIGS = {
     "btts": ("btts-v2.json", predict_btts),
 }
 
-# L'archive publique ne conserve que V1 et V2. Les variantes V2.1/V2.2/V2.3
-# sont retirées de cette archive ; les moteurs/fichiers de calcul restent intacts.
+# L'archive conserve V1, V2 et V3 Hist. Les variantes expérimentales V2.x
+# et l'ancien V3.1 O2.5 sont exclues de l'archive commune.
 SOURCES = {
-    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3_1": "o25-v3-1-predictions.json"},
-    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json"},
+    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
+    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
 }
+V3_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
 PUBLIC_ARCHIVE = ROOT / "public-site/data/specialized-engine-history.json"
 MATCH_DIR = ROOT / "data/processed/matches"
@@ -225,6 +226,77 @@ def backfill_current_season_v2(
                     totals["unavailable"] += 1
     return totals
 
+
+def backfill_current_season_v3_hist(
+    root: Path, indexed: dict[tuple[str, str, str], dict], now: datetime
+) -> dict[str, int]:
+    """Publish V3 Hist O1.5/O2.5/BTTS from corrected-lambda probabilities."""
+    payload = read_json(root / "data/processed/historical-v3-predictions.json", {})
+    matches = payload.get("matches", {}) if isinstance(payload, dict) else {}
+    if not isinstance(matches, dict):
+        matches = {}
+    totals = {"matches_considered": 0, "records_added": 0, "available": 0, "unavailable": 0}
+    generated = dt(payload.get("generated_at_utc")) if isinstance(payload, dict) else None
+    generated_text = (generated or now).isoformat().replace("+00:00", "Z")
+    for match_id, item in matches.items():
+        if not isinstance(item, dict) or item.get("current_season") is not True:
+            continue
+        kickoff = dt(item.get("kickoff_utc"))
+        if kickoff is None:
+            continue
+        totals["matches_considered"] += 1
+        key_id = str(item.get("match_id") or match_id)
+        actual_score = item.get("actual_score") if isinstance(item.get("actual_score"), dict) else {}
+        home_score, away_score = actual_score.get("home"), actual_score.get("away")
+        valid_score = (
+            isinstance(home_score, int) and not isinstance(home_score, bool) and home_score >= 0
+            and isinstance(away_score, int) and not isinstance(away_score, bool) and away_score >= 0
+        )
+        for market, threshold in V3_HIST_THRESHOLDS.items():
+            market_data = item.get("markets", {}).get(market, {}) if isinstance(item.get("markets"), dict) else {}
+            probability = market_data.get("probability_yes") if isinstance(market_data, dict) else None
+            available = (
+                item.get("status") == "available"
+                and isinstance(probability, (int, float)) and not isinstance(probability, bool)
+                and 0 <= float(probability) <= 100
+            )
+            probability = float(probability) if available else None
+            forecast = None if not available else (
+                "yes" if probability >= threshold else "no" if probability < 40.0 else "neutral"
+            )
+            outcome = actual_outcome(market, home_score, away_score) if valid_score else None
+            correct = (
+                forecast == ("yes" if outcome else "no")
+                if forecast in {"yes", "no"} and outcome is not None else None
+            )
+            row = {
+                "market": market, "engine": "v3hist", "match_id": key_id,
+                "competition": item.get("competition_slug"), "season": item.get("season"),
+                "kickoff_utc": item.get("kickoff_utc"),
+                "snapshot_at_utc": item.get("snapshot_at_utc") or generated_text,
+                "snapshot_stage": item.get("snapshot_stage") or ("historical_backfill" if kickoff <= now else "prospective_snapshot"),
+                "historical_backfill": bool(item.get("historical_backfill", kickoff <= now)),
+                "historical_recalculated": bool(item.get("historical_recalculated", kickoff <= now)),
+                "home_team": item.get("home_team"), "away_team": item.get("away_team"),
+                "forecast": forecast, "probability_yes": probability,
+                "snapshot_status": "available" if available else "unavailable",
+                "actual": ({"home_score": home_score, "away_score": away_score, "yes": outcome} if valid_score else None),
+                "correct": correct, "selection_threshold_pct": threshold, "no_threshold_pct": 40.0,
+                "selection_rule": "oui_si_seuil_configure_non_si_probability_yes_lt_40_sinon_neutre",
+                "lambda_home": item.get("lambda_home"), "lambda_away": item.get("lambda_away"),
+                "lambda_total": item.get("lambda_total"), "corrected_team_rates": item.get("corrected_team_rates", {}),
+                "opponent_strength": item.get("opponent_strength", {}),
+                "lambda_samples": item.get("lambda_samples", {}),
+                "history_cutoff_exclusive_utc": item.get("history_cutoff_exclusive_utc") or item.get("kickoff_utc"),
+                "calibration_status": item.get("calibration_status", "not_calibrated"),
+                "metric_type": "independent_poisson_probability_opponent_strength_corrected",
+            }
+            indexed[(market, "v3hist", key_id)] = row
+            totals["records_added"] += 1
+            totals["available" if available else "unavailable"] += 1
+    return totals
+
+
 def update(root: Path = ROOT) -> dict:
     archive_path = root / "data/processed/specialized-engine-history.json"
     previous = read_json(archive_path, {})
@@ -235,7 +307,7 @@ def update(root: Path = ROOT) -> dict:
     for row in records:
         # Migration contrôlée : conserver intégralement V1 et V2, exclure les
         # archives des variantes V2.1/V2.2/V2.3 de la nouvelle archive commune.
-        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3_1"}
+        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist"}
                 and row.get("market") in SOURCES and row.get("match_id")):
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
@@ -247,7 +319,8 @@ def update(root: Path = ROOT) -> dict:
     now = datetime.now(timezone.utc)
     now_text = now.isoformat().replace("+00:00", "Z")
     historical_v2_backfill = backfill_current_season_v2(root, indexed, now)
-    added = historical_v2_backfill["records_added"]
+    historical_v3_backfill = backfill_current_season_v3_hist(root, indexed, now)
+    added = historical_v2_backfill["records_added"] + historical_v3_backfill["records_added"]
     diagnostics: dict[str, dict] = {}
     for market, engines in SOURCES.items():
         for engine, filename in engines.items():
@@ -266,6 +339,10 @@ def update(root: Path = ROOT) -> dict:
                     "snapshot_before_kickoff": 0, "snapshot_not_before_kickoff": 0,
                     "snapshots_added": 0, "rejections": {}}
             diagnostics[f"{market}.{engine}"] = diag
+            if engine == "v3hist":
+                diag["snapshots_added"] = historical_v3_backfill["records_added"] // 3
+                diag["matches_read"] = historical_v3_backfill["matches_considered"]
+                continue
             if not isinstance(matches, dict):
                 diag["rejections"]["matches_not_object"] = 1
                 continue
@@ -276,26 +353,6 @@ def update(root: Path = ROOT) -> dict:
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
                 key = (market, engine, str(item.get("match_id") or match_id))
-                # V3.1 historical snapshots are deliberately recalculated with
-                # the current opponent grid, including already-finished matches.
-                if engine == "v3_1" and key in indexed:
-                    existing = indexed[key]
-                    forecast, probability, state = verdict(engine, item)
-                    existing.update({
-                        "forecast": forecast,
-                        "probability_yes": probability,
-                        "snapshot_status": state,
-                        "selection_threshold_pct": item.get("threshold_pct", 70.0),
-                        "selection_status": forecast,
-                        "selection_rule": item.get("selection_rule"),
-                        "corrected_lambdas": item.get("corrected_lambdas"),
-                        "base_lambdas": item.get("base_lambdas"),
-                        "opponent_strength": item.get("opponent_strength"),
-                        "opponent_strength_grid": "v2_moderate",
-                        "historical_recalculated": True,
-                        "historical_recalculated_at_utc": now_text,
-                    })
-                    continue
                 if kickoff is None:
                     diag["kickoff_missing_or_invalid"] += 1
                     diag["rejections"]["kickoff_missing_or_invalid"] = diag["rejections"].get("kickoff_missing_or_invalid", 0) + 1
@@ -538,6 +595,7 @@ def update(root: Path = ROOT) -> dict:
         "quality": {"snapshots_total": len(ordered), "snapshots_added": added,
                     "newly_evaluated": evaluated, "v1_reclassified": reclassified_v1, "o15_reclassified": reclassified_o15,
                     "v2_historical_backfill": historical_v2_backfill,
+                    "v3_hist_historical_backfill": historical_v3_backfill,
                     "snapshots_with_missing_or_unavailable_forecast": sum(r.get("forecast") is None for r in ordered)},
     }
     archive_path.parent.mkdir(parents=True, exist_ok=True)

@@ -488,3 +488,48 @@ def test_o15_v2_archive_uses_source_neutral_zone(tmp_path):
     assert verdicts["o15-yes"] == "yes"
     assert verdicts["o15-neutral"] == "neutral"
     assert verdicts["o15-no"] == "no"
+
+def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    _write(processed / "specialized-engine-history.json", {
+        "records": [{
+            "market": "o25", "engine": "v3_1", "match_id": "retired-v31",
+            "kickoff_utc": "2026-12-20T12:00:00Z",
+            "forecast": "yes", "probability_yes": 80.0,
+            "snapshot_status": "available",
+        }]
+    })
+    _write(processed / "historical-v3-predictions.json", {
+        "generated_at_utc": "2026-12-27T06:00:00Z",
+        "matches": {
+            "v3-match": {
+                "match_id": "v3-match",
+                "competition_slug": "league",
+                "season": "2026/2027",
+                "current_season": True,
+                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "home_team": "Home",
+                "away_team": "Away",
+                "status": "available",
+                "lambda_home": 1.4,
+                "lambda_away": 1.1,
+                "markets": {
+                    "o15": {"probability_yes": 69.9, "probability_no": 30.1},
+                    "o25": {"probability_yes": 70.0, "probability_no": 30.0},
+                    "btts": {"probability_yes": 65.0, "probability_no": 35.0},
+                },
+            }
+        },
+    })
+
+    result = update(tmp_path)
+    rows = {row["market"]: row for row in result["records"] if row["engine"] == "v3hist"}
+    assert rows["o15"]["selection_threshold_pct"] == 70.0
+    assert rows["o15"]["forecast"] == "neutral"
+    assert rows["o25"]["selection_threshold_pct"] == 70.0
+    assert rows["o25"]["forecast"] == "yes"
+    assert rows["btts"]["selection_threshold_pct"] == 65.0
+    assert rows["btts"]["forecast"] == "yes"
+    assert not any(row["engine"] == "v3_1" for row in result["records"])
+    assert set(result["summary"]["o25"]) == {"v1", "v2", "v3hist"}
+
