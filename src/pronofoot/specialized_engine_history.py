@@ -27,6 +27,7 @@ SOURCES = {
     "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
     "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
 }
+V2_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 V3_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
 PUBLIC_ARCHIVE = ROOT / "public-site/data/specialized-engine-history.json"
@@ -319,6 +320,31 @@ def update(root: Path = ROOT) -> dict:
     now = datetime.now(timezone.utc)
     now_text = now.isoformat().replace("+00:00", "Z")
     historical_v2_backfill = backfill_current_season_v2(root, indexed, now)
+    # Reclassify retrospective V2 Hist rows using the approved market thresholds.
+    # Probabilities/lambdas remain unchanged; only the selection verdict changes.
+    v2_hist_reclassified = 0
+    for row in indexed.values():
+        market = row.get("market")
+        if (row.get("engine") != "v2" or market not in V2_HIST_THRESHOLDS
+                or row.get("snapshot_stage") != "historical_backfill"
+                or row.get("snapshot_status") != "available"):
+            continue
+        probability = row.get("probability_yes")
+        if not isinstance(probability, (int, float)) or isinstance(probability, bool):
+            continue
+        threshold = V2_HIST_THRESHOLDS[market]
+        forecast = "yes" if float(probability) >= threshold else "no" if float(probability) < 40.0 else "neutral"
+        row.update({
+            "forecast": forecast,
+            "selection_status": forecast,
+            "selection_threshold_pct": threshold,
+            "no_threshold_pct": 40.0,
+            "selection_rule": "oui_at_or_above_configured_threshold_non_strictly_below_40_else_neutral",
+            "historical_recalculated": True,
+            "recalculated_at_utc": now_text,
+        })
+        v2_hist_reclassified += 1
+    historical_v2_backfill["records_reclassified"] = v2_hist_reclassified
     historical_v3_backfill = backfill_current_season_v3_hist(root, indexed, now)
     added = historical_v2_backfill["records_added"] + historical_v3_backfill["records_added"]
     diagnostics: dict[str, dict] = {}
