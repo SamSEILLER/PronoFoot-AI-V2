@@ -512,6 +512,23 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
                     "o25": {"probability_yes": 70.0, "probability_no": 30.0},
                     "btts": {"probability_yes": 65.0, "probability_no": 35.0},
                 },
+            },
+            "unverified-past": {
+                "match_id": "unverified-past",
+                "competition_slug": "league",
+                "season": "2026/2027",
+                "current_season": True,
+                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "home_team": "Past Home",
+                "away_team": "Past Away",
+                "status": "available",
+                "lambda_home": 1.4,
+                "lambda_away": 1.1,
+                "markets": {
+                    "o15": {"probability_yes": 69.9, "probability_no": 30.1},
+                    "o25": {"probability_yes": 70.0, "probability_no": 30.0},
+                    "btts": {"probability_yes": 65.0, "probability_no": 35.0},
+                },
             }
         },
     })
@@ -524,6 +541,9 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
     assert rows["o25"]["forecast"] == "yes"
     assert rows["btts"]["selection_threshold_pct"] == 65.0
     assert rows["btts"]["forecast"] == "yes"
+    assert "unverified-past" not in {
+        row["match_id"] for row in result["records"] if row["engine"] == "v3hist"
+    }
     assert not any(row["engine"] == "v3_1" for row in result["records"])
     assert set(result["summary"]["o25"]) == {"v1", "v2", "v3hist"}
 
