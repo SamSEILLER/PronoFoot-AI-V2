@@ -147,7 +147,7 @@ def test_o15_mean_exactly_50_is_neutral():
         else:
             row["home_score"], row["away_score"] = 0, 2
     result = build_o15_predictions(_fixture(), rows,
-        {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
+        {"selection": {"minimum_frequency_pct": 70, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
     assert row["historical_frequency"]["combined_mean_pct"] == 50
     assert row["selection_verdict"] == "neutral"
@@ -158,7 +158,7 @@ def test_o15_mean_below_50_is_non():
     for row in rows:
         row["home_score"], row["away_score"] = 0, 0
     result = build_o15_predictions(_fixture(), rows,
-        {"selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
+        {"selection": {"minimum_frequency_pct": 70, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
     assert result["matches"]["future"]["selection_verdict"] == "no"
 
 
