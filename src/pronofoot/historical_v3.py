@@ -1,8 +1,7 @@
 """V3 opponent-strength-corrected Poisson snapshots for the current season.
 
-Upcoming fixtures retain their prospective snapshots. Finished current-season
-matches receive explicitly labelled retrospective calculations using only
-same-season results strictly earlier than the original kickoff.
+Upcoming fixtures receive prospective snapshots. Finished fixtures retain only
+an original pre-kickoff snapshot, if one exists; no retrospective forecast is created.
 """
 from __future__ import annotations
 
