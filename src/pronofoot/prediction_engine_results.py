@@ -237,7 +237,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         if "v1" not in record["engines"]:
             rows = rows_by_comp.get(comp, [])
             if home_id and away_id and season:
-                markets = {market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate) for market, predicate in v1.MARKETS.items()}
+                markets = {market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate, v1.MARKET_THRESHOLDS_V1.get(market, v1.THRESHOLD_V1)) for market, predicate in v1.MARKETS.items()}
                 record["engines"]["v1"] = {"prediction": _enrich_v1(markets), "calculation_status": "available" if all(item["status"] != "unavailable" for item in markets.values()) else "partial", "source": "same_competition_season_last_10_finished_matches"}
             else:
                 record["engines"]["v1"] = {"prediction": None, "calculation_status": "unavailable", "reason": "missing_team_ids_or_season"}
@@ -282,7 +282,7 @@ def build_results(root: Path | str | None = None, now: datetime | None = None) -
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
         "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
         "engines": {
-            "v1": {"name": "Fréquences historiques", "threshold": 75, "no_threshold": 50, "minimum_sample_per_team": 2,
+            "v1": {"name": "Fréquences historiques", "threshold": 70, "thresholds": {"over_1_5": 70, "over_2_5": 70, "btts": 75}, "no_threshold": 50, "minimum_sample_per_team": 2,
                    "calibration_status": "descriptive_not_probability"},
             "v2": {"name": "Base commune des buts attendus avec ajustement repos", "calibration_status": "not_calibrated"},
         },
