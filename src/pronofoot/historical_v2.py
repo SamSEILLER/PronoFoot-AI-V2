@@ -165,65 +165,10 @@ def build_historical_predictions(
         results[snapshot["match_id"]] = snapshot
         retained_snapshots += 1
 
+    # Do not synthesize forecasts for finished fixtures. Only preserve genuine
+    # pre-kickoff snapshots above; final scores remain in the match archive.
     historical_loaded = 0
     historical_available = 0
-    for competition, rows in rows_by_competition.items():
-        current_season = current_seasons.get(competition)
-        for fixture in rows:
-            season = str(fixture.get("season") or "").strip()
-            status = str(fixture.get("status") or "").strip().lower()
-            match_id = fixture.get("match_id") or fixture.get("provider_match_id")
-            kickoff = _kickoff(fixture.get("kickoff_utc"))
-            if (not current_season or season != current_season
-                    or status not in FINISHED_STATUSES
-                    or match_id is None or not str(match_id).strip()
-                    or kickoff is None or kickoff.astimezone(UTC) > current
-                    or not _valid_score(fixture.get("home_score"))
-                    or not _valid_score(fixture.get("away_score"))):
-                continue
-            key = str(match_id)
-            if key in results:
-                continue
-            lambdas = calculate_base_lambdas(rows, fixture)
-            record: dict[str, Any] = {
-                "match_id": key,
-                "match_category": "historical",
-                "current_season": True,
-                "historical_recalculated": True,
-                "snapshot_stage": "historical_backfill",
-                "recalculated_at_utc": current.isoformat().replace("+00:00", "Z"),
-                "competition_slug": competition,
-                "season": season,
-                "kickoff_utc": fixture.get("kickoff_utc"),
-                "home_team": fixture.get("home_team"),
-                "away_team": fixture.get("away_team"),
-                "actual_score": {"home": fixture["home_score"], "away": fixture["away_score"]},
-                "lambda_status": lambdas.get("status"),
-            }
-            if lambdas.get("status") != "estimated":
-                record["status"] = "unavailable"
-                record["reason"] = lambdas.get("reason", "base_lambdas_unavailable")
-                record["lambda_samples"] = lambdas.get("samples", {})
-                record["markets"] = {}
-            else:
-                lambda_home = float(lambdas["lambda_home"])
-                lambda_away = float(lambdas["lambda_away"])
-                record.update({
-                    "status": "available",
-                    "lambda_home": lambda_home,
-                    "lambda_away": lambda_away,
-                    "lambda_total": float(lambdas["lambda_total"]),
-                    "lambda_samples": lambdas.get("samples", {}),
-                    "competition_baselines": lambdas.get("competition_baselines", {}),
-                    "team_rates": lambdas.get("team_rates", {}),
-                    "team_reference_matches": lambdas.get("team_reference_matches"),
-                    "competition_reference_matches": lambdas.get("competition_reference_matches"),
-                    "history_cutoff_exclusive_utc": lambdas.get("history_cutoff_exclusive_utc"),
-                    "markets": _probabilities(lambda_home, lambda_away),
-                })
-                historical_available += 1
-            results[key] = record
-            historical_loaded += 1
 
     future_fixtures: list[dict[str, Any]] = []
     for competition, rows in future_rows_by_competition.items():
