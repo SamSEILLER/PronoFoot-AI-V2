@@ -12,6 +12,7 @@ from pronofoot.rest_adjustment import apply_rest_adjustment
 from pronofoot.over_1_5_v2 import predict_o15
 from pronofoot.over_2_5_v2 import predict_o25
 from pronofoot.btts_v2 import predict_btts
+from pronofoot.selection_rules import apply_frequency_selection
 
 V2_MARKET_CONFIGS = {
     "o15": ("o15-v2.json", predict_o15),
@@ -179,6 +180,7 @@ def backfill_current_season_v2(
                     raise ValueError(f"Seuil V2 invalide dans config/{config_name}")
                 prediction = predictor(expected, float(threshold))
                 prediction = apply_rest_adjustment(prediction, active_rows, fixture)
+                prediction = apply_frequency_selection(prediction, None, float(threshold), market)
                 forecast, probability, state = verdict("v2", prediction)
                 row = {
                     "market": market,
