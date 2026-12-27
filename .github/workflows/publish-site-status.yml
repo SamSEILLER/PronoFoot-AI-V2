@@ -214,6 +214,7 @@ jobs:
           }
           # O15 V1 conserve son enveloppe historique sans champ top-level "market".
           v1_envelope_markets = {"o25": "over_2_5", "btts": "team_to_score"}
+          v1_thresholds = {"o15": 70, "o25": 70, "btts": 65}
           v2_markets = {
               "o15": ("o15-v2-predictions.json", "over_1_5"),
               "o25": ("o25-v2-predictions.json", "over_2_5"),
@@ -226,9 +227,9 @@ jobs:
                       market in v1_envelope_markets and payload.get("market") != v1_envelope_markets[market]):
                   raise SystemExit(f"{market.upper()} V1 : enveloppe ou marché invalide.")
               params = payload.get("selection_parameters")
-              expected_threshold = {"o15": 70, "o25": 70, "btts": 65}[market]
+              expected_threshold = v1_thresholds[market]
               if (not isinstance(params, dict)
-                      or params.get("minimum_frequency_pct") != expected_threshold
+                      or round(params.get("minimum_frequency_pct", -1), 6) != expected_threshold
                       or params.get("no_threshold_pct") != 50
                       or params.get("aggregation") != "simple_mean_home_venue_and_away_venue_frequencies"):
                   raise SystemExit(
@@ -276,7 +277,7 @@ jobs:
                       None if not enough
                       else "yes" if mean >= expected_threshold else "no" if mean < 50 else "neutral"
                   )
-                  if (item.get("selection_threshold_pct") != expected_threshold
+                  if (round(item.get("selection_threshold_pct", -1), 6) != expected_threshold
                           or item.get("selection_no_threshold_pct") != 50
                           or item.get("selection_status") != expected_status
                           or item.get("selection_verdict") != expected_verdict):
