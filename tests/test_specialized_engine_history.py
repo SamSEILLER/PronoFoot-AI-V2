@@ -260,7 +260,7 @@ def test_update_does_not_backfill_v1_from_post_kickoff_source(tmp_path):
     assert "historical_frequency" not in row
 
 
-def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_path):
+def test_update_reclassifies_archived_v1_and_v2_decisions_at_current_thresholds(tmp_path):
     processed = tmp_path / "data" / "processed"
     archive_path = processed / "specialized-engine-history.json"
     _write(archive_path, {
@@ -280,6 +280,20 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
                 },
             },
             {
+                "market": "btts", "engine": "v1", "match_id": "btts-v1-65",
+                "kickoff_utc": "2026-12-06T12:30:00Z",
+                "snapshot_at_utc": "2026-12-05T12:30:00Z",
+                "forecast": "neutral", "probability_yes": None,
+                "snapshot_status": "historical_frequency_filter",
+                "selection_threshold_pct": 70, "selection_status": "neutral",
+                "minimum_matches_per_side": 2,
+                "historical_frequency": {
+                    "home_team_home": {"frequency_pct": 70, "matches_count": 10},
+                    "away_team_away": {"frequency_pct": 60, "matches_count": 10},
+                    "combined_mean_pct": 65,
+                },
+            },
+            {
                 "market": "o15", "engine": "v2", "match_id": "v2-65",
                 "kickoff_utc": "2026-12-06T13:00:00Z",
                 "snapshot_at_utc": "2026-12-05T13:00:00Z",
@@ -290,6 +304,7 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
     })
     _write(processed / "matches" / "league.json", [
         {"match_id": "v1-90-65", "status": "finished", "home_score": 2, "away_score": 0},
+        {"match_id": "btts-v1-65", "status": "finished", "home_score": 2, "away_score": 1},
         {"match_id": "v2-65", "status": "finished", "home_score": 2, "away_score": 0},
     ])
 
@@ -298,9 +313,12 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
     assert rows["v1-90-65"]["forecast"] == "yes"
     assert rows["v1-90-65"]["selection_threshold_pct"] == 70
     assert rows["v1-90-65"]["selection_rule"] == "combined_mean_gte_threshold"
+    assert rows["btts-v1-65"]["forecast"] == "yes"
+    assert rows["btts-v1-65"]["selection_threshold_pct"] == 65
+    assert rows["btts-v1-65"]["selection_rule"] == "combined_mean_gte_threshold"
     assert rows["v2-65"]["forecast"] == "neutral"
     assert rows["v2-65"]["selection_threshold_pct"] == 70
-    assert result["quality"]["o15_reclassified"] == 2
+    assert result["quality"]["o15_reclassified"] == 3
 
 
 def test_update_removes_retired_v21_records_from_common_archive(tmp_path):
