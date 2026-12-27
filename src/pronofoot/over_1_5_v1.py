@@ -14,7 +14,7 @@ DEFAULT_CONFIG = {
     "engine": "O15 V1",
     "market": "over_1_5",
     "model": "historical_same_competition_season_venue_frequency_v1",
-    "selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 70, "no_threshold_pct": 50, "minimum_matches_per_team": 2},
 }
 
 
@@ -45,7 +45,7 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, float, int]:
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_frequency_pct", 75)
+    threshold = selection.get("minimum_frequency_pct", 70)
     no_threshold = selection.get("no_threshold_pct", 50)
     minimum = selection.get("minimum_matches_per_team", 2)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
