@@ -343,7 +343,7 @@ def test_update_excludes_retired_v22_and_v23_variants_from_common_archive(tmp_pa
         })
     result = update(tmp_path)
     assert not any(row["engine"] in {"v2_2", "v2_3"} for row in result["records"])
-    assert result["summary"]["o15"].keys() == {"v1", "v2"}
+    assert result["summary"]["o15"].keys() == {"v1", "v2", "v3hist"}
 
 
 def test_verdict_preserves_neutral_as_distinct_from_unavailable():
