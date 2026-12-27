@@ -27,7 +27,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "engine": "O15 V2",
     "market": "over_1_5",
     "model": "shared_base_lambdas_independent_poisson_o15_v2",
-    "selection": {"minimum_probability_pct": 65.0},
+    "selection": {"minimum_probability_pct": 70.0},
     "estimation": {
         "minimum_team_venue_matches": 1,
         "maximum_team_venue_matches": 5,
@@ -129,7 +129,7 @@ def estimate_expected_goals(
 
 def predict_o15(
     expected_goals: dict[str, Any],
-    minimum_probability_pct: float = 65.0,
+    minimum_probability_pct: float = 70.0,
 ) -> dict[str, Any]:
     if (not _valid_rate(minimum_probability_pct) or minimum_probability_pct > 100):
         raise ValueError("minimum_probability_pct doit être compris entre 0 et 100.")
@@ -245,7 +245,7 @@ def apply_weather_adjustment(
     updated["probability_yes_before_weather_adjustment"] = round(before, 2)
     updated["probability_yes"] = after
     updated["probability_no"] = round(100.0 - after, 2)
-    threshold = float(updated.get("threshold_pct", 65.0))
+    threshold = float(updated.get("threshold_pct", 70.0))
     updated["selection"] = "OUI" if after >= threshold else "NON" if after < 40.0 else "NEUTRE"
     updated["weather_adjustment"] = {
         "status": "available" if all(value is not None for value in signals.values()) else "partial",
@@ -307,7 +307,7 @@ def build_predictions(root: Path | str | None = None, now: datetime | None = Non
         config = DEFAULT_CONFIG
     selection = config.get("selection") if isinstance(config.get("selection"), dict) else {}
     estimation = config.get("estimation") if isinstance(config.get("estimation"), dict) else {}
-    threshold = selection.get("minimum_probability_pct", 65.0)
+    threshold = selection.get("minimum_probability_pct", 70.0)
     minimum_team = estimation.get("minimum_team_venue_matches", 2)
         # Validate settings before processing a potentially large fixture set.
     if not _valid_rate(threshold) or threshold > 100:
