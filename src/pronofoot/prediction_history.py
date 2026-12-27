@@ -11,6 +11,7 @@ from .status import ROOT
 ARCHIVE_PATH = Path("data/processed/prediction-history.json")
 MIN_SAMPLE = 2
 THRESHOLD_V1 = 75
+MARKET_THRESHOLDS_V1 = {"over_1_5": 70, "over_2_5": 70, "btts": THRESHOLD_V1}
 NO_THRESHOLD_V1 = 50
 FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
 MARKETS = {
@@ -69,11 +70,12 @@ def _rate(rows: list[dict[str, Any]], team_id: str, kickoff: datetime,
 
 
 def _market_snapshot(rows: list[dict[str, Any]], home_id: str, away_id: str,
-                     kickoff: datetime, season: str, predicate: Any) -> dict[str, Any]:
+                     kickoff: datetime, season: str, predicate: Any,
+                     threshold: int = THRESHOLD_V1) -> dict[str, Any]:
     home = _rate(rows, home_id, kickoff, season, predicate)
     away = _rate(rows, away_id, kickoff, season, predicate)
-    status = _status(home["percentage"], away["percentage"], home["matches"], away["matches"])
-    return {"status": status, "threshold": THRESHOLD_V1, "no_threshold": NO_THRESHOLD_V1,
+    status = _status(home["percentage"], away["percentage"], home["matches"], away["matches"], threshold)
+    return {"status": status, "threshold": threshold, "no_threshold": NO_THRESHOLD_V1,
             "combined_mean_pct": round((home["percentage"] + away["percentage"]) / 2, 2)
                 if home["percentage"] is not None and away["percentage"] is not None else None,
             "home_frequency": home, "away_frequency": away}
@@ -114,7 +116,8 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
         if not home_id or not away_id or not season:
             continue
         rows = matches_by_comp.get(str(item.get("competition_slug") or ""), [])
-        markets = {name: _market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
+        markets = {name: _market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate,
+                                          MARKET_THRESHOLDS_V1.get(name, THRESHOLD_V1))
                    for name, predicate in MARKETS.items()}
         if key in indexed:
             # Les snapshots existants restent figés : on ne recalcule pas leurs fréquences.
@@ -139,9 +142,10 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
                 continue
             home = market.get("home_frequency") or {}
             away = market.get("away_frequency") or {}
+            threshold = MARKET_THRESHOLDS_V1.get(market_name, THRESHOLD_V1)
             market["status"] = _status(home.get("percentage"), away.get("percentage"),
-                                       int(home.get("matches") or 0), int(away.get("matches") or 0))
-            market["threshold"] = THRESHOLD_V1
+                                       int(home.get("matches") or 0), int(away.get("matches") or 0), threshold)
+            market["threshold"] = threshold
             market["no_threshold"] = NO_THRESHOLD_V1
             market["combined_mean_pct"] = (
                 round((float(home["percentage"]) + float(away["percentage"])) / 2, 2)
