@@ -38,7 +38,7 @@ def _rows_by_comp(base: Path) -> dict[str, list[dict]]:
 def _enrich_v1(markets: Any) -> Any:
     if not isinstance(markets, dict):
         return markets
-    for market in markets.values():
+    for market_name, market in markets.items():
         if not isinstance(market, dict):
             continue
         home, away = market.get("home_frequency"), market.get("away_frequency")
@@ -54,9 +54,10 @@ def _enrich_v1(markets: Any) -> Any:
             round((float(home_pct) + float(away_pct)) / 2, 2)
             if home_pct is not None and away_pct is not None else None
         )
-        market["threshold"] = v1.THRESHOLD_V1
+        threshold = v1.MARKET_THRESHOLDS_V1.get(market_name, v1.THRESHOLD_V1)
+        market["threshold"] = threshold
         market["no_threshold"] = v1.NO_THRESHOLD_V1
-        market["status"] = v1._status(home_pct, away_pct, home_n, away_n)
+        market["status"] = v1._status(home_pct, away_pct, home_n, away_n, threshold)
     return markets
 def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list[dict]],
                             current: datetime) -> int:
@@ -123,7 +124,8 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
             if "v1" in engines:
                 continue
             markets = {
-                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
+                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate,
+                                            v1.MARKET_THRESHOLDS_V1.get(market, v1.THRESHOLD_V1))
                 for market, predicate in v1.MARKETS.items()
             }
             prediction = _enrich_v1(markets)
@@ -175,7 +177,7 @@ def _historical_records(base: Path) -> dict[str, dict]:
         mid = str(record["match_id"])
         target = combined.setdefault(mid, {"match_id": mid, "competition": record.get("competition_slug") or record.get("competition"), "season": record.get("season"), "kickoff_utc": record.get("kickoff_utc"), "home_team": record.get("home_team"), "away_team": record.get("away_team"), "historical": True, "engines": {}, "actual": record.get("actual")})
         prediction = _enrich_v1(record.get("prediction"))
-        target["engines"]["v1"] = {"prediction": prediction, "calculation_status": _prediction_status(prediction, "v1"), "evaluation_status": record.get("evaluation_status"), "evaluation": record.get("evaluation"), "snapshot_at_utc": record.get("snapshot_at_utc"), "snapshot_stage": record.get("snapshot_stage"), "model": record.get("model"), "threshold": v1.THRESHOLD_V1, "no_threshold": v1.NO_THRESHOLD_V1, "thresholds": record.get("thresholds", {}), "calibration_status": record.get("calibration_status", "descriptive_not_probability")}
+        target["engines"]["v1"] = {"prediction": prediction, "calculation_status": _prediction_status(prediction, "v1"), "evaluation_status": record.get("evaluation_status"), "evaluation": record.get("evaluation"), "snapshot_at_utc": record.get("snapshot_at_utc"), "snapshot_stage": record.get("snapshot_stage"), "model": record.get("model"), "threshold": v1.THRESHOLD_V1, "thresholds": dict(v1.MARKET_THRESHOLDS_V1), "no_threshold": v1.NO_THRESHOLD_V1, "thresholds": record.get("thresholds", {}), "calibration_status": record.get("calibration_status", "descriptive_not_probability")}
         if record.get("actual"): target["actual"] = record["actual"]
     market_names = {"o15": "over_1_5", "o25": "over_2_5", "btts": "btts"}
     archive = _read(base / "data/processed/specialized-engine-history.json", {})
