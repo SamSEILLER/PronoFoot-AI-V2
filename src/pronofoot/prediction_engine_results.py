@@ -124,21 +124,9 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
                 continue
             if "v1" in engines:
                 continue
-            markets = {
-                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate,
-                                            v1.MARKET_THRESHOLDS_V1.get(market, v1.THRESHOLD_V1))
-                for market, predicate in v1.MARKETS.items()
-            }
-            prediction = _enrich_v1(markets)
-            engines["v1"] = {
-                "prediction": prediction,
-                "calculation_status": _prediction_status(prediction, "v1"),
-                "source": "same_competition_current_season_last_10_finished_matches_reconstructed_at_kickoff",
-                "snapshot_stage": "historical_backfill",
-                "historical_recalculated": True,
-                "recalculated_at_utc": current.isoformat().replace("+00:00", "Z"),
-            }
-            created += 1
+            # Keep the match and its real score, but do not synthesize a V1
+            # forecast for a finished fixture. Only archived pre-kickoff
+            # snapshots loaded above may populate engines.v1.
     return created
 
 def _prediction_status(markets: Any, engine: str) -> str:
