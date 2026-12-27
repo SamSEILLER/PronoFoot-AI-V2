@@ -176,10 +176,10 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
     assert o15["historical_frequency"]["home_team_home"]["matches_count"] == 5
     assert o15["historical_frequency"]["away_team_away"]["matches_count"] == 5
     assert o15["historical_frequency"]["combined_mean_pct"] == 80.0
-    assert o15["selection_threshold_pct"] == 80.0
+    assert o15["selection_threshold_pct"] == 70
     o25 = next(r for r in rows if r["match_id"] == "o25-v1")
     assert o25["forecast"] == "yes"
-    assert o25["selection_threshold_pct"] == 65
+    assert o25["selection_threshold_pct"] == 70
 
 
 
@@ -222,7 +222,7 @@ def test_update_backfills_legacy_v1_details_only_from_pre_kickoff_source(tmp_pat
     assert row["historical_frequency"]["home_team_home"]["matches_count"] == 4
     assert row["historical_frequency"]["away_team_away"]["matches_count"] == 5
     assert row["historical_frequency"]["combined_mean_pct"] == 87.5
-    assert row["selection_threshold_pct"] == 80
+    assert row["selection_threshold_pct"] == 70
     assert row["frequency_backfilled_pre_kickoff"] is True
 
 
@@ -296,8 +296,8 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
     result = update(tmp_path)
     rows = {r["match_id"]: r for r in result["records"]}
     assert rows["v1-90-65"]["forecast"] == "yes"
-    assert rows["v1-90-65"]["selection_threshold_pct"] == 80
-    assert rows["v1-90-65"]["selection_rule"] == "one_side_at_least_90_other_at_least_65"
+    assert rows["v1-90-65"]["selection_threshold_pct"] == 70
+    assert rows["v1-90-65"]["selection_rule"] == "combined_mean_gte_threshold"
     assert rows["v2-65"]["forecast"] == "yes"
     assert rows["v2-65"]["selection_threshold_pct"] == 65
     assert result["quality"]["o15_reclassified"] == 2

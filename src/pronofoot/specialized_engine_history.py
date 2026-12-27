@@ -499,8 +499,8 @@ def update(root: Path = ROOT) -> dict:
     # sans utiliser leur moyenne et sans créer d'exception pour le NON.
     reclassified_v1 = 0
     v1_rules = {
-        "o15": {"threshold": 80, "exception": 90, "floor": 65, "inclusive": True},
-        "o25": {"threshold": 65, "exception": 75, "floor": 60, "inclusive": True},
+        "o15": {"threshold": 70, "simple_mean": True},
+        "o25": {"threshold": 70, "simple_mean": True},
         "btts": {"threshold": 70, "exception": 90, "floor": 60, "inclusive": False},
     }
     for row in indexed.values():
@@ -520,33 +520,44 @@ def update(root: Path = ROOT) -> dict:
         )
         previous_forecast = row.get("forecast")
         if enough:
-            normal_yes = home_pct >= rule["threshold"] and away_pct >= rule["threshold"]
-            home_trigger = home_pct >= rule["exception"] if rule["inclusive"] else home_pct > rule["exception"]
-            away_trigger = away_pct >= rule["exception"] if rule["inclusive"] else away_pct > rule["exception"]
-            exception_yes = (
-                (home_trigger and away_pct >= rule["floor"])
-                or (away_trigger and home_pct >= rule["floor"])
-            )
-            if normal_yes or exception_yes:
-                row["forecast"] = "yes"
-                row["selection_status"] = "candidate"
-                row["selection_verdict"] = "yes"
-                row["selection_rule"] = (
-                    "both_sides_at_threshold" if normal_yes
-                    else "one_side_at_least_90_other_at_least_65" if row["market"] == "o15"
-                    else "one_side_at_least_75_other_at_least_60" if row["market"] == "o25"
-                    else "one_side_over_90_other_at_least_60"
-                )
-            elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
-                row["forecast"] = "no"
-                row["selection_status"] = "below_threshold"
-                row["selection_verdict"] = "no"
-                row["selection_rule"] = "both_sides_at_or_below_complement_no_exception"
+            if rule.get("simple_mean"):
+                combined_mean = (float(home_pct) + float(away_pct)) / 2
+                if combined_mean >= rule["threshold"]:
+                    verdict = "yes"
+                    selection_rule = "combined_mean_gte_threshold"
+                    selection_status = "candidate"
+                elif combined_mean < 50:
+                    verdict = "no"
+                    selection_rule = "combined_mean_lt_50_strict"
+                    selection_status = "below_threshold"
+                else:
+                    verdict = "neutral"
+                    selection_rule = "combined_mean_between_50_and_70"
+                    selection_status = "neutral"
             else:
-                row["forecast"] = "neutral"
-                row["selection_status"] = "neutral"
-                row["selection_verdict"] = "neutral"
-                row["selection_rule"] = "intermediate_zone"
+                normal_yes = home_pct >= rule["threshold"] and away_pct >= rule["threshold"]
+                home_trigger = home_pct > rule["exception"]
+                away_trigger = away_pct > rule["exception"]
+                exception_yes = (
+                    (home_trigger and away_pct >= rule["floor"])
+                    or (away_trigger and home_pct >= rule["floor"])
+                )
+                if normal_yes or exception_yes:
+                    verdict = "yes"
+                    selection_status = "candidate"
+                    selection_rule = "both_sides_at_threshold" if normal_yes else "one_side_over_90_other_at_least_60"
+                elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
+                    verdict = "no"
+                    selection_status = "below_threshold"
+                    selection_rule = "both_sides_at_or_below_complement_no_exception"
+                else:
+                    verdict = "neutral"
+                    selection_status = "neutral"
+                    selection_rule = "intermediate_zone"
+            row["forecast"] = verdict
+            row["selection_status"] = selection_status
+            row["selection_verdict"] = verdict
+            row["selection_rule"] = selection_rule
             row["selection_threshold_pct"] = rule["threshold"]
         else:
             row["forecast"] = None
@@ -559,7 +570,8 @@ def update(root: Path = ROOT) -> dict:
     # Conserver le reclassement historique déjà en place pour O15 V2.
     reclassified_o15 = reclassified_v1
     for row in indexed.values():
-        if row.get("market") != "o15" or row.get("engine") != "v2":
+        if (row.get("market") != "o15" or row.get("engine") != "v2"
+                or row.get("snapshot_stage") == "historical_backfill"):
             continue
         previous_forecast = row.get("forecast")
         previous_threshold = row.get("selection_threshold_pct")
