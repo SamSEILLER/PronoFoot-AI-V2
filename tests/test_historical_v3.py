@@ -90,6 +90,10 @@ def test_historical_v3_uses_opponent_corrected_lambdas_and_freezes_snapshot(tmp_
     output = tmp_path / "data/processed/historical-v3-predictions.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(first), encoding="utf-8")
+    monkeypatch.setattr(historical_v3, "calculate_corrected_lambdas", lambda *_: {
+        "status": "estimated", "lambda_home": 9.0, "lambda_away": 9.0, "lambda_total": 18.0,
+        "competition_baselines": {}, "samples": {}, "corrected_team_rates": {},
+    })
     (match_dir / "test.json").write_text(
         json.dumps([_row("future", 6)]), encoding="utf-8"
     )
