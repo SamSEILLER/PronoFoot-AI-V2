@@ -48,7 +48,7 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     for market in ("over_1_5", "over_2_5", "btts"):
         prediction = record["prediction"][market]
         assert prediction["status"] in ("yes", "no", "neutral", "unavailable")
-        assert prediction["threshold"] == 75
+        assert prediction["threshold"] == (75 if market == "btts" else 70)
         assert prediction["no_threshold"] == 50
         assert isinstance(prediction["combined_mean_pct"], (int, float))
         assert "tier" not in prediction
@@ -167,3 +167,19 @@ def test_btts_v1_uses_mean_thresholds_and_minimum_two_matches():
     assert _status(49, 50, 2, 2) == "no"
     assert _status(100, 100, 1, 2) == "unavailable"
     assert _status(100, 100, 2, 1) == "unavailable"
+
+
+def test_o15_o25_v1_market_thresholds_are_70_while_btts_is_unchanged():
+    from pronofoot.prediction_history import MARKET_THRESHOLDS_V1, _market_snapshot
+    assert MARKET_THRESHOLDS_V1["over_1_5"] == 70
+    assert MARKET_THRESHOLDS_V1["over_2_5"] == 70
+    assert MARKET_THRESHOLDS_V1["btts"] == 75
+    rows = []
+    for i in range(2):
+        rows.append({"match_id": f"h{i}", "kickoff_utc": f"2026-08-0{i+1}T12:00:00Z", "season": "2026/2027", "home_team_id": "h", "away_team_id": f"x{i}", "home_score": 2, "away_score": 0, "status": "finished"})
+        rows.append({"match_id": f"a{i}", "kickoff_utc": f"2026-08-0{i+1}T13:00:00Z", "season": "2026/2027", "home_team_id": f"y{i}", "away_team_id": "a", "home_score": 0, "away_score": 1, "status": "finished"})
+    kickoff = datetime(2026, 8, 3, tzinfo=UTC)
+    predicate = lambda hs, aws: hs + aws >= 2
+    result = _market_snapshot(rows, "h", "a", kickoff, "2026/2027", predicate, 70)
+    assert result["threshold"] == 70
+    assert result["status"] == "yes"
