@@ -535,25 +535,11 @@ def update(root: Path = ROOT) -> dict:
                     selection_rule = "combined_mean_between_50_and_threshold"
                     selection_status = "neutral"
             else:
-                normal_yes = home_pct >= rule["threshold"] and away_pct >= rule["threshold"]
-                home_trigger = home_pct > rule["exception"]
-                away_trigger = away_pct > rule["exception"]
-                exception_yes = (
-                    (home_trigger and away_pct >= rule["floor"])
-                    or (away_trigger and home_pct >= rule["floor"])
-                )
-                if normal_yes or exception_yes:
-                    v1_decision = "yes"
-                    selection_status = "candidate"
-                    selection_rule = "both_sides_at_threshold" if normal_yes else "one_side_over_90_other_at_least_60"
-                elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
-                    v1_decision = "no"
-                    selection_status = "below_threshold"
-                    selection_rule = "both_sides_at_or_below_complement_no_exception"
-                else:
-                    v1_decision = "neutral"
-                    selection_status = "neutral"
-                    selection_rule = "intermediate_zone"
+                v1_decision = "yes" if combined_mean >= rule["threshold"] else "no" if combined_mean < 50 else "neutral"
+                selection_status = "candidate" if v1_decision == "yes" else "below_threshold" if v1_decision == "no" else "neutral"
+                selection_rule = ("combined_mean_gte_threshold" if v1_decision == "yes"
+                                  else "combined_mean_lt_50_strict" if v1_decision == "no"
+                                  else "combined_mean_between_50_and_threshold")
             row["forecast"] = v1_decision
             row["selection_status"] = selection_status
             row["selection_verdict"] = v1_decision
