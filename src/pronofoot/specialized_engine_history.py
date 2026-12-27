@@ -532,7 +532,7 @@ def update(root: Path = ROOT) -> dict:
                     selection_status = "below_threshold"
                 else:
                     v1_decision = "neutral"
-                    selection_rule = "combined_mean_between_50_and_70"
+                    selection_rule = "combined_mean_between_50_and_threshold"
                     selection_status = "neutral"
             else:
                 normal_yes = home_pct >= rule["threshold"] and away_pct >= rule["threshold"]
