@@ -177,7 +177,7 @@ def test_o15_o25_v1_market_thresholds_are_70_while_btts_is_unchanged():
     rows = []
     for i in range(2):
         rows.append({"match_id": f"h{i}", "kickoff_utc": f"2026-08-0{i+1}T12:00:00Z", "season": "2026/2027", "home_team_id": "h", "away_team_id": f"x{i}", "home_score": 2, "away_score": 0, "status": "finished"})
-        rows.append({"match_id": f"a{i}", "kickoff_utc": f"2026-08-0{i+1}T13:00:00Z", "season": "2026/2027", "home_team_id": f"y{i}", "away_team_id": "a", "home_score": 0, "away_score": 1, "status": "finished"})
+        rows.append({"match_id": f"a{i}", "kickoff_utc": f"2026-08-0{i+1}T13:00:00Z", "season": "2026/2027", "home_team_id": f"y{i}", "away_team_id": "a", "home_score": 0, "away_score": 2, "status": "finished"})
     kickoff = datetime(2026, 8, 3, tzinfo=UTC)
     predicate = lambda hs, aws: hs + aws >= 2
     result = _market_snapshot(rows, "h", "a", kickoff, "2026/2027", predicate, 70)
