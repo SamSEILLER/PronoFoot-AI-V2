@@ -135,7 +135,7 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
     processed = tmp_path / "data" / "processed"
     fixtures = [
         ("o15", "v1", "o15-v1-predictions.json", "over_1_5", 80.0, "candidate", 5, 5),
-        ("o25", "v1", "o25-v1-predictions.json", "over_2_5", 75.0, "below_threshold", 6, 3),
+        ("o25", "v1", "o25-v1-predictions.json", "over_2_5", 70.0, "candidate", 6, 3),
         ("btts", "v1", "btts-v1-predictions.json", "team_to_score", 70.0, "candidate", 7, 5),
     ]
     for offset, (market, engine, filename, market_name, threshold, selection, home_n, away_n) in enumerate(fixtures):
@@ -298,8 +298,8 @@ def test_update_reclassifies_archived_o15_decisions_at_current_thresholds(tmp_pa
     assert rows["v1-90-65"]["forecast"] == "yes"
     assert rows["v1-90-65"]["selection_threshold_pct"] == 70
     assert rows["v1-90-65"]["selection_rule"] == "combined_mean_gte_threshold"
-    assert rows["v2-65"]["forecast"] == "yes"
-    assert rows["v2-65"]["selection_threshold_pct"] == 65
+    assert rows["v2-65"]["forecast"] == "neutral"
+    assert rows["v2-65"]["selection_threshold_pct"] == 70
     assert result["quality"]["o15_reclassified"] == 2
 
 
@@ -378,7 +378,7 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
             "snapshot_at_utc": (generated - timedelta(days=1)).isoformat().replace("+00:00", "Z"),
             "home_team": "Home", "away_team": "Away",
             "forecast": "yes", "probability_yes": 74.91,
-            "snapshot_status": "available", "selection_threshold_pct": 65,
+            "snapshot_status": "available", "selection_threshold_pct": 70,
         }]
     })
     _write(processed / filename, {
@@ -394,7 +394,7 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
                 "status": "available",
                 "selection": "OUI",
                 "probability_yes": 69.45,
-                "threshold_pct": 65,
+                "threshold_pct": 70,
                 "no_threshold_pct": 60,
                 "probability_yes_before_rest_adjustment": 66.14,
                 "rest_adjustment": {"applied_adjustment_pct": 5},
@@ -406,7 +406,7 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
     row = next(r for r in result["records"] if r["match_id"] == "upcoming")
     assert row["market"] == market
     assert row["probability_yes"] == 69.45
-    assert row["forecast"] == "yes"
+    assert row["forecast"] == ("yes" if market == "btts" else "neutral")
     assert row["snapshot_at_utc"] == generated_text
     assert row["probability_yes_before_rest_adjustment"] == 66.14
     assert row["rest_adjustment"] == {"applied_adjustment_pct": 5}
@@ -463,7 +463,7 @@ def test_o15_v2_archive_uses_source_neutral_zone(tmp_path):
     processed = tmp_path / "data" / "processed"
     rows = {}
     for match_id, probability, selection in (
-        ("o15-yes", 65.0, "OUI"),
+        ("o15-yes", 70.0, "OUI"),
         ("o15-neutral", 50.0, "NEUTRE"),
         ("o15-no", 39.0, "NON"),
     ):
@@ -475,8 +475,8 @@ def test_o15_v2_archive_uses_source_neutral_zone(tmp_path):
             "status": "available",
             "selection": selection,
             "probability_yes": probability,
-            "threshold_pct": 65,
-            "no_threshold_pct": 60,
+            "threshold_pct": 70,
+            "no_threshold_pct": 40,
         }
     _write(processed / "o15-v2-predictions.json", {
         "generated_at_utc": "2026-12-16T05:00:00Z",
@@ -565,5 +565,5 @@ def test_update_reclassifies_v2_historical_backfill_at_market_thresholds(tmp_pat
     assert rows["v2-btts"]["forecast"] == "yes"
     assert rows["v2-btts"]["selection_threshold_pct"] == 65
     assert rows["prospective"]["forecast"] == "yes"
-    assert rows["prospective"]["selection_threshold_pct"] == 65
+    assert rows["prospective"]["selection_threshold_pct"] == 70
     assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 3
