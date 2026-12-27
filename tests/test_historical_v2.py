@@ -134,6 +134,7 @@ def test_historical_v2_retains_first_forecast_when_fixture_finishes(tmp_path):
     assert item["lambda_home"] == 1.4
     assert item["lambda_away"] == 1.1
     assert item["actual_score"] == {"home": 2, "away": 1}
+    assert item["match_category"] == "historical"
     assert "old-retroactive" not in result["matches"]
     assert result["quality"]["previous_future_snapshots_retained"] == 1
     assert result["quality"]["retained_snapshots_with_actual_score"] == 1
