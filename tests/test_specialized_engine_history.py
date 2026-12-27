@@ -59,64 +59,39 @@ def test_update_adds_final_score_and_refreshes_corrected_score(tmp_path):
 
 
 
-def test_update_backfills_current_season_v2_confidence_for_finished_matches(tmp_path):
+def test_update_does_not_backfill_current_season_v2_for_finished_matches(tmp_path):
     processed = tmp_path / "data" / "processed"
     matches = processed / "matches" / "league.json"
     _write(matches, [
         {
-            "match_id": "old-season",
-            "competition_slug": "league",
-            "season": "2025/2026",
-            "kickoff_utc": "2026-05-01T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "A", "away_team_id": "D",
-            "home_team": "Home A", "away_team": "Away D",
-            "home_score": 8, "away_score": 0,
-        },
-        {
-            "match_id": "prior-home",
-            "competition_slug": "league",
-            "season": "2026/2027",
-            "kickoff_utc": "2026-08-01T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "A", "away_team_id": "X",
+            "match_id": "prior-home", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-08-01T12:00:00Z",
+            "status": "finished", "home_team_id": "A", "away_team_id": "X",
             "home_team": "Home A", "away_team": "Away X",
             "home_score": 2, "away_score": 1,
         },
         {
-            "match_id": "prior-away",
-            "competition_slug": "league",
-            "season": "2026/2027",
-            "kickoff_utc": "2026-08-02T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "B", "away_team_id": "D",
+            "match_id": "prior-away", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-08-02T12:00:00Z",
+            "status": "finished", "home_team_id": "B", "away_team_id": "D",
             "home_team": "Home B", "away_team": "Away D",
             "home_score": 1, "away_score": 0,
         },
         {
-            "match_id": "target",
-            "competition_slug": "league",
-            "season": "2026/2027",
-            "kickoff_utc": "2026-08-03T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "A", "away_team_id": "D",
+            "match_id": "target", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-08-03T12:00:00Z",
+            "status": "finished", "home_team_id": "A", "away_team_id": "D",
             "home_team": "Home A", "away_team": "Away D",
             "home_score": 1, "away_score": 1,
         },
     ])
 
     result = update(tmp_path)
-    rows = [row for row in result["records"]
-            if row.get("engine") == "v2" and row.get("match_id") == "target"]
-    assert {row["market"] for row in rows} == {"o15", "o25", "btts"}
-    assert all(row["historical_backfill"] is True for row in rows)
-    assert all(row["historical_recalculated"] is True for row in rows)
-    assert all(row["snapshot_stage"] == "historical_backfill" for row in rows)
-    assert all(row["history_cutoff_exclusive_utc"] == "2026-08-03T12:00:00Z" for row in rows)
-    assert all(row["expected_goals"]["samples"]["competition"] == 2 for row in rows)
-    assert all(row["actual"]["home_score"] == 1 and row["actual"]["away_score"] == 1 for row in rows)
-    assert result["quality"]["v2_historical_backfill"]["matches_considered"] == 3
-    assert result["quality"]["v2_historical_backfill"]["records_added"] == 9
+    assert not any(row.get("engine") == "v2" and row.get("match_id") == "target"
+                   for row in result["records"])
+    assert result["quality"]["v2_historical_backfill"]["matches_considered"] == 0
+    assert result["quality"]["v2_historical_backfill"]["records_added"] == 0
+
 
 def test_load_final_scores_accepts_extra_time_finished_status(tmp_path):
     matches = tmp_path / "data" / "processed" / "matches"
