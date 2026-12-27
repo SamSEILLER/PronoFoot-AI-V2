@@ -156,6 +156,7 @@ def build_historical_predictions(
     results: dict[str, Any] = {}
     retained_snapshots = 0
     retained_with_score = 0
+    historical_with_score = 0
     recalculated_existing = 0
     recalculation_unavailable = 0
 
@@ -290,6 +291,8 @@ def build_historical_predictions(
                 })
                 historical_available += 1
             results[key] = record
+            if isinstance(record.get("actual_score"), dict):
+                historical_with_score += 1
             historical_loaded += 1
 
     future_fixtures: list[dict[str, Any]] = []
@@ -394,6 +397,8 @@ def build_historical_predictions(
             "future_fixtures_without_corrected_lambdas": new_fixtures - new_available,
             "previous_future_snapshots_retained": retained_snapshots,
             "retained_snapshots_with_actual_score": retained_with_score,
+            "historical_fixtures_with_actual_score": historical_with_score,
+            "total_fixtures_with_actual_score": retained_with_score + historical_with_score,
             "retroactive_historical_calculations": historical_loaded,
             "existing_snapshots_recalculated": recalculated_existing,
             "existing_snapshots_unavailable_after_recalculation": recalculation_unavailable,
