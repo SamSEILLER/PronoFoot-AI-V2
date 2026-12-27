@@ -220,9 +220,10 @@ def build_historical_predictions(
         finished = finished_by_id.get(key)
         if finished:
             snapshot["actual_score"] = {"home": finished["home_score"], "away": finished["away_score"]}
-            retained_with_score += 1
         snapshot["current_season"] = True
         results[key] = snapshot
+        if isinstance(snapshot.get("actual_score"), dict):
+            retained_with_score += 1
         retained_snapshots += 1
 
     historical_loaded = 0
