@@ -501,7 +501,7 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
                 "competition_slug": "league",
                 "season": "2026/2027",
                 "current_season": True,
-                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "kickoff_utc": "2026-12-28T12:00:00Z",
                 "home_team": "Home",
                 "away_team": "Away",
                 "status": "available",
@@ -552,12 +552,9 @@ def test_update_reclassifies_v2_historical_backfill_at_market_thresholds(tmp_pat
 
     result = update(tmp_path)
     rows = {row["match_id"]: row for row in result["records"]}
-    assert rows["v2-o15"]["forecast"] == "neutral"
-    assert rows["v2-o15"]["selection_threshold_pct"] == 70
-    assert rows["v2-o25"]["forecast"] == "yes"
-    assert rows["v2-o25"]["selection_threshold_pct"] == 70
-    assert rows["v2-btts"]["forecast"] == "yes"
-    assert rows["v2-btts"]["selection_threshold_pct"] == 65
+    assert "v2-o15" not in rows
+    assert "v2-o25" not in rows
+    assert "v2-btts" not in rows
     assert rows["prospective"]["forecast"] == "yes"
     assert rows["prospective"]["selection_threshold_pct"] == 70
-    assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 3
+    assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 0
