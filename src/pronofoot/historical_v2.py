@@ -154,6 +154,9 @@ def build_historical_predictions(
         snapshot["match_id"] = str(snapshot.get("match_id") or match_id)
         finished = finished_by_id.get(snapshot["match_id"])
         if finished:
+            # Preserve the first pre-kickoff forecast, but reclassify its lifecycle
+            # once the provider confirms the final score.
+            snapshot["match_category"] = "historical"
             snapshot["actual_score"] = {
                 "home": finished["home_score"],
                 "away": finished["away_score"],
