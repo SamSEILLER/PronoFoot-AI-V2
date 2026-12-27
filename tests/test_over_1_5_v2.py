@@ -69,10 +69,10 @@ def test_expected_goals_does_not_fallback_to_overall_team_rates():
 
 
 def test_probability_model_oui_threshold_is_fixed_and_inclusive():
-    market = predict_o15({"status": "estimated", "lambda_home": 1.5, "lambda_away": 1.0}, 65)
+    market = predict_o15({"status": "estimated", "lambda_home": 1.5, "lambda_away": 1.0}, 70)
     assert market["status"] == "available"
-    assert market["threshold_pct"] == 65
-    assert market["selection"] == ("OUI" if market["probability_yes"] >= 65 else "NON" if market["probability_yes"] < 40 else "NEUTRE")
+    assert market["threshold_pct"] == 70
+    assert market["selection"] == ("OUI" if market["probability_yes"] >= 70 else "NON" if market["probability_yes"] < 40 else "NEUTRE")
 
 
 def test_prediction_preserves_unavailable_expected_goals():
@@ -125,7 +125,7 @@ def test_build_predictions_uses_only_strictly_prior_history(tmp_path):
     (tmp_path / "data/processed/matches/test.json").write_text(json.dumps(history))
     (tmp_path / "data/processed/matches_future/test.json").write_text(json.dumps(future))
     (tmp_path / "config/o15-v2.json").write_text(json.dumps({
-        "selection":{"minimum_probability_pct":65},
+        "selection":{"minimum_probability_pct":70},
         "estimation":{"minimum_team_venue_matches":2,"minimum_competition_matches":5,"prior_matches":5}
     }))
     result = build_predictions(tmp_path, datetime(2026, 8, 10, tzinfo=UTC))
@@ -273,7 +273,7 @@ def test_weather_adjustment_combines_factors_and_caps_penalty_at_two_percent():
     from pronofoot.over_1_5_v2 import apply_weather_adjustment
 
     result = {"status": "available", "probability_yes": 80.0, "probability_no": 20.0,
-              "threshold_pct": 65.0, "selection": "OUI"}
+              "threshold_pct": 70.0, "selection": "OUI"}
     weather = _verified_weather_payload(
         precipitation=6.0, precipitation_probability=90,
         wind_speed_10m=42.0, wind_gusts_10m=70.0, temperature_2m=33.0,
@@ -293,7 +293,7 @@ def test_weather_adjustment_does_not_double_count_wind_or_penalize_uncertain_rai
     from pronofoot.over_1_5_v2 import apply_weather_adjustment
 
     result = {"status": "available", "probability_yes": 70.0, "probability_no": 30.0,
-              "threshold_pct": 65.0, "selection": "OUI"}
+              "threshold_pct": 70.0, "selection": "OUI"}
     weather = _verified_weather_payload(
         precipitation=4.0, precipitation_probability=40,
         wind_speed_10m=35.0, wind_gusts_10m=52.0, temperature_2m=10.0,
@@ -310,7 +310,7 @@ def test_weather_adjustment_is_zero_when_forecast_or_stadium_location_is_unverif
     from pronofoot.over_1_5_v2 import apply_weather_adjustment
 
     result = {"status": "available", "probability_yes": 70.0, "probability_no": 30.0,
-              "threshold_pct": 65.0, "selection": "OUI"}
+              "threshold_pct": 70.0, "selection": "OUI"}
     weather = _verified_weather_payload(
         precipitation=8.0, precipitation_probability=95,
         wind_speed_10m=50.0, wind_gusts_10m=75.0, temperature_2m=35.0,
