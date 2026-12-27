@@ -145,6 +145,12 @@ def backfill_current_season_v3_hist(
         kickoff = dt(item.get("kickoff_utc"))
         if kickoff is None:
             continue
+        snapshot_at = dt(item.get("snapshot_at_utc"))
+        # Past fixtures are eligible only when the source proves that this
+        # exact snapshot existed before kickoff. Unstamped retrospective rows
+        # must not be reintroduced as historical forecasts.
+        if kickoff <= now and (snapshot_at is None or snapshot_at >= kickoff):
+            continue
         totals["matches_considered"] += 1
         key_id = str(item.get("match_id") or match_id)
         actual_score = item.get("actual_score") if isinstance(item.get("actual_score"), dict) else {}
@@ -175,9 +181,9 @@ def backfill_current_season_v3_hist(
                 "competition": item.get("competition_slug"), "season": item.get("season"),
                 "kickoff_utc": item.get("kickoff_utc"),
                 "snapshot_at_utc": item.get("snapshot_at_utc") or generated_text,
-                "snapshot_stage": item.get("snapshot_stage") or ("historical_backfill" if kickoff <= now else "prospective_snapshot"),
-                "historical_backfill": bool(item.get("historical_backfill", kickoff <= now)),
-                "historical_recalculated": bool(item.get("historical_recalculated", kickoff <= now)),
+                "snapshot_stage": item.get("snapshot_stage") or "prospective_snapshot",
+                "historical_backfill": False,
+                "historical_recalculated": False,
                 "home_team": item.get("home_team"), "away_team": item.get("away_team"),
                 "forecast": forecast, "probability_yes": probability,
                 "snapshot_status": "available" if available else "unavailable",
