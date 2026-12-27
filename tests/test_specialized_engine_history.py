@@ -136,7 +136,7 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
     fixtures = [
         ("o15", "v1", "o15-v1-predictions.json", "over_1_5", 80.0, "candidate", 5, 5),
         ("o25", "v1", "o25-v1-predictions.json", "over_2_5", 70.0, "candidate", 6, 3),
-        ("btts", "v1", "btts-v1-predictions.json", "team_to_score", 70.0, "candidate", 7, 5),
+        ("btts", "v1", "btts-v1-predictions.json", "team_to_score", 65.0, "candidate", 7, 5),
     ]
     for offset, (market, engine, filename, market_name, threshold, selection, home_n, away_n) in enumerate(fixtures):
         match_id = f"{market}-v1"
@@ -543,16 +543,16 @@ def test_update_reclassifies_v2_historical_backfill_at_market_thresholds(tmp_pat
         "records": [
             {"market": "o15", "engine": "v2", "match_id": "v2-o15",
              "snapshot_stage": "historical_backfill", "snapshot_status": "available",
-             "probability_yes": 69.5, "forecast": "no", "selection_threshold_pct": 65},
+             "probability_yes": 69.5, "forecast": "no", "selection_threshold_pct": 70},
             {"market": "o25", "engine": "v2", "match_id": "v2-o25",
              "snapshot_stage": "historical_backfill", "snapshot_status": "available",
-             "probability_yes": 72.0, "forecast": "yes", "selection_threshold_pct": 65},
+             "probability_yes": 72.0, "forecast": "yes", "selection_threshold_pct": 70},
             {"market": "btts", "engine": "v2", "match_id": "v2-btts",
              "snapshot_stage": "historical_backfill", "snapshot_status": "available",
              "probability_yes": 66.0, "forecast": "yes", "selection_threshold_pct": 65},
             {"market": "o25", "engine": "v2", "match_id": "prospective",
              "snapshot_stage": "prospective_snapshot", "snapshot_status": "available",
-             "probability_yes": 72.0, "forecast": "yes", "selection_threshold_pct": 65},
+             "probability_yes": 72.0, "forecast": "yes", "selection_threshold_pct": 70},
         ]
     }
     _write(processed / "specialized-engine-history.json", archive)
