@@ -533,3 +533,37 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
     assert not any(row["engine"] == "v3_1" for row in result["records"])
     assert set(result["summary"]["o25"]) == {"v1", "v2", "v3hist"}
 
+
+
+
+def test_update_reclassifies_v2_historical_backfill_at_market_thresholds(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    archive = {
+        "records": [
+            {"market": "o15", "engine": "v2", "match_id": "v2-o15",
+             "snapshot_stage": "historical_backfill", "snapshot_status": "available",
+             "probability_yes": 69.5, "forecast": "no", "selection_threshold_pct": 65},
+            {"market": "o25", "engine": "v2", "match_id": "v2-o25",
+             "snapshot_stage": "historical_backfill", "snapshot_status": "available",
+             "probability_yes": 72.0, "forecast": "yes", "selection_threshold_pct": 65},
+            {"market": "btts", "engine": "v2", "match_id": "v2-btts",
+             "snapshot_stage": "historical_backfill", "snapshot_status": "available",
+             "probability_yes": 66.0, "forecast": "yes", "selection_threshold_pct": 65},
+            {"market": "o25", "engine": "v2", "match_id": "prospective",
+             "snapshot_stage": "prospective_snapshot", "snapshot_status": "available",
+             "probability_yes": 72.0, "forecast": "yes", "selection_threshold_pct": 65},
+        ]
+    }
+    _write(processed / "specialized-engine-history.json", archive)
+
+    result = update(tmp_path)
+    rows = {row["match_id"]: row for row in result["records"]}
+    assert rows["v2-o15"]["forecast"] == "neutral"
+    assert rows["v2-o15"]["selection_threshold_pct"] == 70
+    assert rows["v2-o25"]["forecast"] == "yes"
+    assert rows["v2-o25"]["selection_threshold_pct"] == 70
+    assert rows["v2-btts"]["forecast"] == "yes"
+    assert rows["v2-btts"]["selection_threshold_pct"] == 65
+    assert rows["prospective"]["forecast"] == "yes"
+    assert rows["prospective"]["selection_threshold_pct"] == 65
+    assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 3
