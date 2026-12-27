@@ -523,15 +523,15 @@ def update(root: Path = ROOT) -> dict:
             if rule.get("simple_mean"):
                 combined_mean = (float(home_pct) + float(away_pct)) / 2
                 if combined_mean >= rule["threshold"]:
-                    verdict = "yes"
+                    v1_decision = "yes"
                     selection_rule = "combined_mean_gte_threshold"
                     selection_status = "candidate"
                 elif combined_mean < 50:
-                    verdict = "no"
+                    v1_decision = "no"
                     selection_rule = "combined_mean_lt_50_strict"
                     selection_status = "below_threshold"
                 else:
-                    verdict = "neutral"
+                    v1_decision = "neutral"
                     selection_rule = "combined_mean_between_50_and_70"
                     selection_status = "neutral"
             else:
@@ -543,20 +543,20 @@ def update(root: Path = ROOT) -> dict:
                     or (away_trigger and home_pct >= rule["floor"])
                 )
                 if normal_yes or exception_yes:
-                    verdict = "yes"
+                    v1_decision = "yes"
                     selection_status = "candidate"
                     selection_rule = "both_sides_at_threshold" if normal_yes else "one_side_over_90_other_at_least_60"
                 elif home_pct <= 100 - rule["threshold"] and away_pct <= 100 - rule["threshold"]:
-                    verdict = "no"
+                    v1_decision = "no"
                     selection_status = "below_threshold"
                     selection_rule = "both_sides_at_or_below_complement_no_exception"
                 else:
-                    verdict = "neutral"
+                    v1_decision = "neutral"
                     selection_status = "neutral"
                     selection_rule = "intermediate_zone"
-            row["forecast"] = verdict
+            row["forecast"] = v1_decision
             row["selection_status"] = selection_status
-            row["selection_verdict"] = verdict
+            row["selection_verdict"] = v1_decision
             row["selection_rule"] = selection_rule
             row["selection_threshold_pct"] = rule["threshold"]
         else:
