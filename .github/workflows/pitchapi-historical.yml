@@ -178,7 +178,7 @@ jobs:
           if not isinstance(matches, dict):
               raise SystemExit("Archive V3 invalide : matches doit être un objet.")
           scored = sum(isinstance(item.get("actual_score"), dict) for item in matches.values() if isinstance(item, dict))
-          reported = quality.get("retained_snapshots_with_actual_score")
+          reported = quality.get("total_fixtures_with_actual_score", quality.get("retained_snapshots_with_actual_score"))
           if reported != scored:
               raise SystemExit(f"Archive V3 : compteur de scores incohérent ({reported}/{scored}).")
           print(f"Historique V3 actualisé : {len(matches)} snapshots, {scored} avec score final.")
