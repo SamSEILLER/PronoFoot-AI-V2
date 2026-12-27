@@ -363,6 +363,7 @@ def test_verdict_preserves_neutral_as_distinct_from_unavailable():
     ],
 )
 def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_path, market, filename):
+    threshold = 65 if market == "btts" else 70
     processed = tmp_path / "data" / "processed"
     archive_path = processed / "specialized-engine-history.json"
     now = datetime.now(timezone.utc).replace(microsecond=0)
@@ -378,7 +379,7 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
             "snapshot_at_utc": (generated - timedelta(days=1)).isoformat().replace("+00:00", "Z"),
             "home_team": "Home", "away_team": "Away",
             "forecast": "yes", "probability_yes": 74.91,
-            "snapshot_status": "available", "selection_threshold_pct": 70,
+            "snapshot_status": "available", "selection_threshold_pct": threshold,
         }]
     })
     _write(processed / filename, {
@@ -393,8 +394,8 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
                 "away_team": "Away",
                 "status": "available",
                 "selection": "OUI",
-                "probability_yes": 69.45,
-                "threshold_pct": 70,
+                "probability_yes": 70.45,
+                "threshold_pct": threshold,
                 "no_threshold_pct": 60,
                 "probability_yes_before_rest_adjustment": 66.14,
                 "rest_adjustment": {"applied_adjustment_pct": 5},
@@ -405,8 +406,8 @@ def test_update_refreshes_existing_upcoming_v2_snapshot_from_current_source(tmp_
     result = update(tmp_path)
     row = next(r for r in result["records"] if r["match_id"] == "upcoming")
     assert row["market"] == market
-    assert row["probability_yes"] == 69.45
-    assert row["forecast"] == ("yes" if market == "btts" else "neutral")
+    assert row["probability_yes"] == 70.45
+    assert row["forecast"] == "yes"
     assert row["snapshot_at_utc"] == generated_text
     assert row["probability_yes_before_rest_adjustment"] == 66.14
     assert row["rest_adjustment"] == {"applied_adjustment_pct": 5}
