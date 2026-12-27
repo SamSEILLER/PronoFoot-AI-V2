@@ -124,6 +124,9 @@ jobs:
       - name: Calculer les diagnostics partagés des équipes
         run: python -m pronofoot.team_diagnostics
 
+      - name: Recalculer V3 Hist (λ corrigés) pour les trois marchés
+        run: python -m pronofoot.historical_v3
+
       - name: Actualiser les snapshots spécialisés et les scores finaux
         run: python -m pronofoot.specialized_engine_history
 
