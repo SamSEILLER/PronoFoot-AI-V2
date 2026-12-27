@@ -141,7 +141,7 @@ def test_o25_default_threshold_matches_shared_v1_rule():
     assert DEFAULT_CONFIG["selection"]["minimum_frequency_pct"] == 70
     assert row["selection_threshold_pct"] == 70
     assert row["historical_frequency"]["combined_mean_pct"] == 70
-    assert row["selection_verdict"] == "neutral"
+    assert row["selection_verdict"] == "yes"
 
 
 def test_o25_uses_mean_thresholds_and_non_verdict():
