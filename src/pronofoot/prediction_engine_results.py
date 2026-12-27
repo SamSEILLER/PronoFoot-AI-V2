@@ -61,10 +61,10 @@ def _enrich_v1(markets: Any) -> Any:
     return markets
 def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list[dict]],
                             current: datetime) -> int:
-    """Reconstruct V1 for every finished match in each competition's current season.
+    """Ensure finished match metadata and final scores remain in the feed.
 
-    The match itself and all later results are excluded by _market_snapshot's
-    strict kickoff cutoff. Records are added to the existing consolidated feed.
+    Only genuine archived pre-kickoff snapshots may populate the V1 engine.
+    This function never synthesizes a forecast for a finished match.
     """
     created = 0
 
@@ -124,21 +124,9 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
                 continue
             if "v1" in engines:
                 continue
-            markets = {
-                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate,
-                                            v1.MARKET_THRESHOLDS_V1.get(market, v1.THRESHOLD_V1))
-                for market, predicate in v1.MARKETS.items()
-            }
-            prediction = _enrich_v1(markets)
-            engines["v1"] = {
-                "prediction": prediction,
-                "calculation_status": _prediction_status(prediction, "v1"),
-                "source": "same_competition_current_season_last_10_finished_matches_reconstructed_at_kickoff",
-                "snapshot_stage": "historical_backfill",
-                "historical_recalculated": True,
-                "recalculated_at_utc": current.isoformat().replace("+00:00", "Z"),
-            }
-            created += 1
+            # Keep the match and its real score, but do not synthesize a V1
+            # forecast for a finished fixture. Only archived pre-kickoff
+            # snapshots loaded above may populate engines.v1.
     return created
 
 def _prediction_status(markets: Any, engine: str) -> str:
@@ -173,7 +161,10 @@ def _historical_records(base: Path) -> dict[str, dict]:
     v1_archive = _read(base / "data/processed/prediction-history.json", {})
     combined: dict[str, dict] = {}
     for record in v1_archive.get("records", []) if isinstance(v1_archive, dict) else []:
-        if not isinstance(record, dict) or not record.get("match_id"):
+        if (not isinstance(record, dict) or not record.get("match_id")
+                or record.get("historical_backfill") is True
+                or record.get("historical_recalculated") is True
+                or record.get("snapshot_stage") == "historical_backfill"):
             continue
         mid = str(record["match_id"])
         target = combined.setdefault(mid, {"match_id": mid, "competition": record.get("competition_slug") or record.get("competition"), "season": record.get("season"), "kickoff_utc": record.get("kickoff_utc"), "home_team": record.get("home_team"), "away_team": record.get("away_team"), "historical": True, "engines": {}, "actual": record.get("actual")})
@@ -184,7 +175,12 @@ def _historical_records(base: Path) -> dict[str, dict]:
     archive = _read(base / "data/processed/specialized-engine-history.json", {})
     v2_predictions: dict[str, dict] = {}
     for row in archive.get("records", []) if isinstance(archive, dict) else []:
-        if not isinstance(row, dict) or row.get("engine") != "v2" or row.get("market") not in market_names: continue
+        if (not isinstance(row, dict) or row.get("engine") != "v2"
+                or row.get("market") not in market_names
+                or row.get("historical_backfill") is True
+                or row.get("historical_recalculated") is True
+                or row.get("snapshot_stage") == "historical_backfill"):
+            continue
         mid = str(row.get("match_id") or "")
         if not mid: continue
         target = combined.setdefault(mid, {"match_id": mid, "competition": row.get("competition"), "season": row.get("season"), "kickoff_utc": row.get("kickoff_utc"), "home_team": row.get("home_team"), "away_team": row.get("away_team"), "historical": True, "engines": {}, "actual": row.get("actual")})

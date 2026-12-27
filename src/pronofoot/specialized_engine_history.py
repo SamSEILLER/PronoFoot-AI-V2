@@ -114,118 +114,13 @@ def _season_key(value: str) -> tuple[int, str]:
 def backfill_current_season_v2(
     root: Path, indexed: dict[tuple[str, str, str], dict], now: datetime
 ) -> dict[str, int]:
-    """Reconstruct V2 confidence decisions for finished matches in active seasons.
+    """Do not reconstruct forecasts for finished matches.
 
-    This is explicitly retrospective, not a genuine archived forecast. Every
-    lambda and rest feature is restricted to finished same-competition,
-    same-season matches strictly before the target kickoff. No historical
-    weather adjustment is fabricated when a verified pre-kickoff snapshot is
-    unavailable.
+    Genuine pre-kickoff snapshots are retained from source prediction files.
+    Finished match results remain available in the match archive.
     """
-    match_dir = root / "data/processed/matches"
-    if not match_dir.exists():
-        return {"matches_considered": 0, "records_added": 0, "available": 0,
-                "unavailable": 0, "competitions": 0}
-
-    totals = {"matches_considered": 0, "records_added": 0, "available": 0,
-              "unavailable": 0, "competitions": 0}
-    now_text = now.isoformat().replace("+00:00", "Z")
-
-    for path in sorted(match_dir.glob("*.json")):
-        rows = read_json(path, [])
-        if not isinstance(rows, list):
-            continue
-        competition_rows = []
-        for raw in rows:
-            if not isinstance(raw, dict):
-                continue
-            row = dict(raw)
-            row.setdefault("competition_slug", path.stem)
-            competition_rows.append(row)
-        seasons = {
-            str(row.get("season") or "").strip()
-            for row in competition_rows if str(row.get("season") or "").strip()
-        }
-        if not seasons:
-            continue
-        current_season = max(seasons, key=_season_key)
-        active_rows = [
-            row for row in competition_rows
-            if str(row.get("season") or "").strip() == current_season
-        ]
-        if not active_rows:
-            continue
-        totals["competitions"] += 1
-
-        for fixture in active_rows:
-            status = str(fixture.get("status") or "").strip().lower().replace("-", "_").replace(" ", "_")
-            kickoff = dt(fixture.get("kickoff_utc"))
-            match_id = str(fixture.get("match_id") or fixture.get("provider_match_id") or "").strip()
-            home_score, away_score = fixture.get("home_score"), fixture.get("away_score")
-            if (status not in FINISHED or kickoff is None or kickoff > now
-                    or not match_id
-                    or not all(isinstance(x, int) and not isinstance(x, bool) and x >= 0
-                               for x in (home_score, away_score))):
-                continue
-            totals["matches_considered"] += 1
-            expected = calculate_base_lambdas(active_rows, fixture)
-            for market, (config_name, predictor) in V2_MARKET_CONFIGS.items():
-                key = (market, "v2", match_id)
-                if key in indexed:
-                    # Preserve a genuine pre-kickoff snapshot if one already exists.
-                    continue
-                config = read_json(root / "config" / config_name, {})
-                selection = config.get("selection", {}) if isinstance(config, dict) else {}
-                threshold = selection.get("minimum_probability_pct", V2_HIST_THRESHOLDS[market])
-                if (isinstance(threshold, bool) or not isinstance(threshold, (int, float))
-                        or not 0 <= float(threshold) <= 100):
-                    raise ValueError(f"Seuil V2 invalide dans config/{config_name}")
-                prediction = predictor(expected, float(threshold))
-                prediction = apply_rest_adjustment(prediction, active_rows, fixture)
-                prediction = apply_frequency_selection(prediction, None, float(threshold), market)
-                forecast, probability, state = verdict("v2", prediction)
-                row = {
-                    "market": market,
-                    "engine": "v2",
-                    "match_id": match_id,
-                    "competition": fixture.get("competition_slug") or path.stem,
-                    "season": current_season,
-                    "kickoff_utc": fixture.get("kickoff_utc"),
-                    # This timestamp is a reconstruction cutoff, not a real
-                    # contemporaneous snapshot; snapshot_stage makes that explicit.
-                    "snapshot_at_utc": fixture.get("kickoff_utc"),
-                    "snapshot_stage": "historical_backfill",
-                    "historical_backfill": True,
-                    "historical_recalculated": True,
-                    "recalculated_at_utc": now_text,
-                    "history_cutoff_exclusive_utc": fixture.get("kickoff_utc"),
-                    "home_team": fixture.get("home_team"),
-                    "away_team": fixture.get("away_team"),
-                    "forecast": forecast,
-                    "probability_yes": probability,
-                    "snapshot_status": state,
-                    "selection_status": forecast,
-                    "selection_threshold_pct": float(threshold),
-                    "no_threshold_pct": 40.0,
-                    "selection_rule": "oui_at_or_above_configured_threshold_non_strictly_below_40_else_neutral",
-                    "expected_goals": expected,
-                    "rest_adjustment": prediction.get("rest_adjustment"),
-                    "probability_yes_before_rest_adjustment": prediction.get("probability_yes_before_rest_adjustment"),
-                    "weather_adjustment": {
-                        "status": "unavailable",
-                        "reason": "no_verified_pre_kickoff_weather_snapshot_for_historical_backfill",
-                    },
-                    "actual": None,
-                    "correct": None,
-                    "calibration_status": "not_calibrated",
-                }
-                indexed[key] = row
-                totals["records_added"] += 1
-                if state == "available":
-                    totals["available"] += 1
-                else:
-                    totals["unavailable"] += 1
-    return totals
+    return {"matches_considered": 0, "records_added": 0, "available": 0,
+            "unavailable": 0, "competitions": 0}
 
 
 def backfill_current_season_v3_hist(
@@ -242,8 +137,19 @@ def backfill_current_season_v3_hist(
     for match_id, item in matches.items():
         if not isinstance(item, dict) or item.get("current_season") is not True:
             continue
+        # Never copy retrospectively reconstructed forecasts into the archive.
+        if (item.get("historical_backfill") is True
+                or item.get("historical_recalculated") is True
+                or item.get("snapshot_stage") == "historical_backfill"):
+            continue
         kickoff = dt(item.get("kickoff_utc"))
         if kickoff is None:
+            continue
+        snapshot_at = dt(item.get("snapshot_at_utc"))
+        # Past fixtures are eligible only when the source proves that this
+        # exact snapshot existed before kickoff. Unstamped retrospective rows
+        # must not be reintroduced as historical forecasts.
+        if kickoff <= now and (snapshot_at is None or snapshot_at >= kickoff):
             continue
         totals["matches_considered"] += 1
         key_id = str(item.get("match_id") or match_id)
@@ -275,9 +181,9 @@ def backfill_current_season_v3_hist(
                 "competition": item.get("competition_slug"), "season": item.get("season"),
                 "kickoff_utc": item.get("kickoff_utc"),
                 "snapshot_at_utc": item.get("snapshot_at_utc") or generated_text,
-                "snapshot_stage": item.get("snapshot_stage") or ("historical_backfill" if kickoff <= now else "prospective_snapshot"),
-                "historical_backfill": bool(item.get("historical_backfill", kickoff <= now)),
-                "historical_recalculated": bool(item.get("historical_recalculated", kickoff <= now)),
+                "snapshot_stage": item.get("snapshot_stage") or "prospective_snapshot",
+                "historical_backfill": False,
+                "historical_recalculated": False,
                 "home_team": item.get("home_team"), "away_team": item.get("away_team"),
                 "forecast": forecast, "probability_yes": probability,
                 "snapshot_status": "available" if available else "unavailable",
@@ -309,7 +215,10 @@ def update(root: Path = ROOT) -> dict:
         # Migration contrôlée : conserver intégralement V1 et V2, exclure les
         # archives des variantes V2.1/V2.2/V2.3 de la nouvelle archive commune.
         if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist"}
-                and row.get("market") in SOURCES and row.get("match_id")):
+                and row.get("market") in SOURCES and row.get("match_id")
+                and row.get("historical_backfill") is not True
+                and row.get("historical_recalculated") is not True
+                and row.get("snapshot_stage") != "historical_backfill"):
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
     # Flag legacy O15 V2.1 snapshots without changing their original forecast.

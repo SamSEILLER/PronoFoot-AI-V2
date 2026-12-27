@@ -59,64 +59,39 @@ def test_update_adds_final_score_and_refreshes_corrected_score(tmp_path):
 
 
 
-def test_update_backfills_current_season_v2_confidence_for_finished_matches(tmp_path):
+def test_update_does_not_backfill_current_season_v2_for_finished_matches(tmp_path):
     processed = tmp_path / "data" / "processed"
     matches = processed / "matches" / "league.json"
     _write(matches, [
         {
-            "match_id": "old-season",
-            "competition_slug": "league",
-            "season": "2025/2026",
-            "kickoff_utc": "2026-05-01T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "A", "away_team_id": "D",
-            "home_team": "Home A", "away_team": "Away D",
-            "home_score": 8, "away_score": 0,
-        },
-        {
-            "match_id": "prior-home",
-            "competition_slug": "league",
-            "season": "2026/2027",
-            "kickoff_utc": "2026-08-01T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "A", "away_team_id": "X",
+            "match_id": "prior-home", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-08-01T12:00:00Z",
+            "status": "finished", "home_team_id": "A", "away_team_id": "X",
             "home_team": "Home A", "away_team": "Away X",
             "home_score": 2, "away_score": 1,
         },
         {
-            "match_id": "prior-away",
-            "competition_slug": "league",
-            "season": "2026/2027",
-            "kickoff_utc": "2026-08-02T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "B", "away_team_id": "D",
+            "match_id": "prior-away", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-08-02T12:00:00Z",
+            "status": "finished", "home_team_id": "B", "away_team_id": "D",
             "home_team": "Home B", "away_team": "Away D",
             "home_score": 1, "away_score": 0,
         },
         {
-            "match_id": "target",
-            "competition_slug": "league",
-            "season": "2026/2027",
-            "kickoff_utc": "2026-08-03T12:00:00Z",
-            "status": "finished",
-            "home_team_id": "A", "away_team_id": "D",
+            "match_id": "target", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": "2026-08-03T12:00:00Z",
+            "status": "finished", "home_team_id": "A", "away_team_id": "D",
             "home_team": "Home A", "away_team": "Away D",
             "home_score": 1, "away_score": 1,
         },
     ])
 
     result = update(tmp_path)
-    rows = [row for row in result["records"]
-            if row.get("engine") == "v2" and row.get("match_id") == "target"]
-    assert {row["market"] for row in rows} == {"o15", "o25", "btts"}
-    assert all(row["historical_backfill"] is True for row in rows)
-    assert all(row["historical_recalculated"] is True for row in rows)
-    assert all(row["snapshot_stage"] == "historical_backfill" for row in rows)
-    assert all(row["history_cutoff_exclusive_utc"] == "2026-08-03T12:00:00Z" for row in rows)
-    assert all(row["expected_goals"]["samples"]["competition"] == 2 for row in rows)
-    assert all(row["actual"]["home_score"] == 1 and row["actual"]["away_score"] == 1 for row in rows)
-    assert result["quality"]["v2_historical_backfill"]["matches_considered"] == 3
-    assert result["quality"]["v2_historical_backfill"]["records_added"] == 9
+    assert not any(row.get("engine") == "v2" and row.get("match_id") == "target"
+                   for row in result["records"])
+    assert result["quality"]["v2_historical_backfill"]["matches_considered"] == 0
+    assert result["quality"]["v2_historical_backfill"]["records_added"] == 0
+
 
 def test_load_final_scores_accepts_extra_time_finished_status(tmp_path):
     matches = tmp_path / "data" / "processed" / "matches"
@@ -526,9 +501,26 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
                 "competition_slug": "league",
                 "season": "2026/2027",
                 "current_season": True,
-                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "kickoff_utc": "2026-12-28T12:00:00Z",
                 "home_team": "Home",
                 "away_team": "Away",
+                "status": "available",
+                "lambda_home": 1.4,
+                "lambda_away": 1.1,
+                "markets": {
+                    "o15": {"probability_yes": 69.9, "probability_no": 30.1},
+                    "o25": {"probability_yes": 70.0, "probability_no": 30.0},
+                    "btts": {"probability_yes": 65.0, "probability_no": 35.0},
+                },
+            },
+            "unverified-past": {
+                "match_id": "unverified-past",
+                "competition_slug": "league",
+                "season": "2026/2027",
+                "current_season": True,
+                "kickoff_utc": "2026-12-20T12:00:00Z",
+                "home_team": "Past Home",
+                "away_team": "Past Away",
                 "status": "available",
                 "lambda_home": 1.4,
                 "lambda_away": 1.1,
@@ -549,6 +541,9 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
     assert rows["o25"]["forecast"] == "yes"
     assert rows["btts"]["selection_threshold_pct"] == 65.0
     assert rows["btts"]["forecast"] == "yes"
+    assert "unverified-past" not in {
+        row["match_id"] for row in result["records"] if row["engine"] == "v3hist"
+    }
     assert not any(row["engine"] == "v3_1" for row in result["records"])
     assert set(result["summary"]["o25"]) == {"v1", "v2", "v3hist"}
 
@@ -577,12 +572,9 @@ def test_update_reclassifies_v2_historical_backfill_at_market_thresholds(tmp_pat
 
     result = update(tmp_path)
     rows = {row["match_id"]: row for row in result["records"]}
-    assert rows["v2-o15"]["forecast"] == "neutral"
-    assert rows["v2-o15"]["selection_threshold_pct"] == 70
-    assert rows["v2-o25"]["forecast"] == "yes"
-    assert rows["v2-o25"]["selection_threshold_pct"] == 70
-    assert rows["v2-btts"]["forecast"] == "yes"
-    assert rows["v2-btts"]["selection_threshold_pct"] == 65
+    assert "v2-o15" not in rows
+    assert "v2-o25" not in rows
+    assert "v2-btts" not in rows
     assert rows["prospective"]["forecast"] == "yes"
     assert rows["prospective"]["selection_threshold_pct"] == 70
-    assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 3
+    assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 0
