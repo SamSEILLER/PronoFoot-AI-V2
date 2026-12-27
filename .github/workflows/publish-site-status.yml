@@ -350,8 +350,21 @@ jobs:
 
           checked = 0
           for match_id, record in matches.items():
-              if not isinstance(record, dict) or record.get("match_category") != "future":
-                  raise SystemExit(f"V2 historique/{match_id} : snapshot futur invalide.")
+              if (not isinstance(record, dict)
+                      or record.get("match_category") not in {"future", "historical"}):
+                  raise SystemExit(f"V2 historique/{match_id} : catégorie de snapshot invalide.")
+              if (record.get("historical_backfill") is True
+                      or record.get("historical_recalculated") is True
+                      or record.get("snapshot_stage") == "historical_backfill"):
+                  raise SystemExit(f"V2 historique/{match_id} : pronostic rétrospectif interdit.")
+              if record.get("match_category") == "historical":
+                  actual = record.get("actual_score")
+                  if (not isinstance(actual, dict)
+                          or not isinstance(actual.get("home"), int)
+                          or isinstance(actual.get("home"), bool) or actual.get("home") < 0
+                          or not isinstance(actual.get("away"), int)
+                          or isinstance(actual.get("away"), bool) or actual.get("away") < 0):
+                      raise SystemExit(f"V2 historique/{match_id} : score final absent pour un snapshot historique.")
               if record.get("status") == "unavailable":
                   continue
               if record.get("status") != "available":
