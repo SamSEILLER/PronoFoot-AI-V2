@@ -1,7 +1,7 @@
 """Moteur spécialisé BTTS V1 — fréquences historiques pré-match, sans Poisson.
 
-Sélection : OUI si la moyenne atteint 75 % ; NON si elle est strictement inférieure à 50 % ;
-et aucun verdict NON (sinon NEUTRE si l’historique est suffisant).
+Sélection : OUI si la moyenne atteint 65 % ; NON si elle est strictement inférieure à 50 % ;
+sinon NEUTRE si l’historique est suffisant.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ DEFAULT_CONFIG = {
     "engine": "BTTS V1 · équipe marque",
     "market": "team_to_score",
     "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
-    "selection": {"minimum_frequency_pct": 75, "no_threshold_pct": 50, "minimum_matches_per_team": 2},
+    "selection": {"minimum_frequency_pct": 65, "no_threshold_pct": 50, "minimum_matches_per_team": 2},
 }
 
 
@@ -26,7 +26,7 @@ def _selection_config(config: dict[str, Any]) -> tuple[float, float, int]:
     selection = config.get("selection")
     if not isinstance(selection, dict):
         selection = {}
-    threshold = selection.get("minimum_frequency_pct", 75)
+    threshold = selection.get("minimum_frequency_pct", 65)
     no_threshold = selection.get("no_threshold_pct", 50)
     minimum = selection.get("minimum_matches_per_team", 2)
     if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not 0 <= threshold <= 100:
