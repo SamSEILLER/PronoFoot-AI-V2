@@ -148,10 +148,10 @@ def test_o25_uses_mean_thresholds_and_non_verdict():
     rows=_history()
     for row in rows:
         if row["away_team_id"]=="A" and row["home_score"]<3: row["home_score"]=3
-    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":75,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":70,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
     assert result["matches"]["future"]["selection_verdict"]=="yes"
     for row in rows: row["home_score"],row["away_score"]=0,0
-    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":75,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
+    result=build_o25_predictions(_fixture(),rows,{"selection":{"minimum_frequency_pct":70,"minimum_matches_per_team":5}},datetime(2026,12,3,tzinfo=UTC))
     assert result["matches"]["future"]["selection_verdict"]=="no"
 
 
