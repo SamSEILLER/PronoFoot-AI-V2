@@ -28,7 +28,7 @@ def test_prediction_status_marks_partial_and_unavailable():
     assert _prediction_status({}, "v2") == "unavailable"
 
 
-def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
+def test_build_results_keeps_finished_matches_without_reconstructing_v1(tmp_path):
     from datetime import UTC, datetime
     from pronofoot.prediction_engine_results import build_results
 
@@ -57,12 +57,11 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     for filename in ("goal-predictions.json", "over-under-v2-predictions.json",
                      "prediction-history.json", "specialized-engine-history.json"):
         (processed / filename).write_text(json.dumps({"matches": {}, "records": []}), encoding="utf-8")
-    # Only old-1 exists in the prediction archive; all three are in the active season.
     archived_v2 = {"market": "o15", "engine": "v2", "match_id": "old-1", "competition": "league",
-                    "season": "2025/2026", "kickoff_utc": "2026-01-01T12:00:00Z",
-                    "home_team": "Home", "away_team": "Away", "forecast": "yes",
-                    "probability_yes": 80.0, "selection_threshold_pct": 65,
-                    "actual": {"home_score": 2, "away_score": 1, "yes": True}}
+                   "season": "2025/2026", "kickoff_utc": "2026-01-01T12:00:00Z",
+                   "home_team": "Home", "away_team": "Away", "forecast": "yes",
+                   "probability_yes": 80.0, "selection_threshold_pct": 65,
+                   "actual": {"home_score": 2, "away_score": 1, "yes": True}}
     (processed / "specialized-engine-history.json").write_text(
         json.dumps({"records": [archived_v2]}), encoding="utf-8"
     )
@@ -70,12 +69,10 @@ def test_build_results_backfills_v1_for_finished_archived_matches(tmp_path):
     archived = next(item for item in result["matches"] if item["match_id"] == "old-1")
     assert archived["historical"] is True
     assert archived["actual"] == {"home_score": 2, "away_score": 1}
-    assert archived["engines"]["v1"]["source"].endswith("reconstructed_at_kickoff")
-    assert archived["engines"]["v1"]["prediction"]["over_1_5"]["threshold"] == 70
-    assert archived["engines"]["v1"]["prediction"]["over_2_5"]["threshold"] == 70
-    assert archived["engines"]["v1"]["prediction"]["btts"]["threshold"] == 75
-    assert result["engines"]["v1"]["thresholds"] == {"over_1_5": 70, "over_2_5": 70, "btts": 75}
-    assert result["archive_v1_backfilled"] == 3
+    assert archived["engines"]["v1"]["calculation_status"] == "unavailable"
+    assert archived["engines"]["v1"]["prediction"] is None
+    assert archived["engines"]["v2"]["calculation_status"] == "partial"
+    assert result["archive_v1_backfilled"] == 0
     assert {item["match_id"] for item in result["matches"]} == {"old-1", "prior-1", "prior-2"}
     assert all(item["current_season"] is True for item in result["matches"])
     assert "previous-season" not in {item["match_id"] for item in result["matches"]}
