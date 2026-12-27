@@ -15,6 +15,9 @@ def test_historical_engine_statuses_are_normalized(tmp_path):
     (processed / 'specialized-engine-history.json').write_text(json.dumps({'records': rows}), encoding='utf-8')
     engines = _historical_records(tmp_path)['match-1']['engines']
     assert engines['v1']['calculation_status'] == 'available'
+    assert engines['v1']['prediction']['over_1_5']['threshold'] == 70
+    assert engines['v1']['prediction']['over_2_5']['threshold'] == 70
+    assert engines['v1']['prediction']['btts']['threshold'] == 75
     assert engines['v2']['calculation_status'] == 'available'
     assert engines['v2']['prediction']['over_1_5']['threshold'] == 65
     assert engines['v2']['prediction']['over_1_5']['probability_yes'] == 75.0

@@ -38,7 +38,7 @@ def _rows_by_comp(base: Path) -> dict[str, list[dict]]:
 def _enrich_v1(markets: Any) -> Any:
     if not isinstance(markets, dict):
         return markets
-    for market in markets.values():
+    for market_name, market in markets.items():
         if not isinstance(market, dict):
             continue
         home, away = market.get("home_frequency"), market.get("away_frequency")
@@ -54,9 +54,10 @@ def _enrich_v1(markets: Any) -> Any:
             round((float(home_pct) + float(away_pct)) / 2, 2)
             if home_pct is not None and away_pct is not None else None
         )
-        market["threshold"] = v1.THRESHOLD_V1
+        threshold = v1.MARKET_THRESHOLDS_V1.get(market_name, v1.THRESHOLD_V1)
+        market["threshold"] = threshold
         market["no_threshold"] = v1.NO_THRESHOLD_V1
-        market["status"] = v1._status(home_pct, away_pct, home_n, away_n)
+        market["status"] = v1._status(home_pct, away_pct, home_n, away_n, threshold)
     return markets
 def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list[dict]],
                             current: datetime) -> int:
@@ -123,7 +124,8 @@ def _backfill_archived_v1(records: dict[str, dict], rows_by_comp: dict[str, list
             if "v1" in engines:
                 continue
             markets = {
-                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate)
+                market: v1._market_snapshot(rows, str(home_id), str(away_id), kickoff, season, predicate,
+                                            v1.MARKET_THRESHOLDS_V1.get(market, v1.THRESHOLD_V1))
                 for market, predicate in v1.MARKETS.items()
             }
             prediction = _enrich_v1(markets)
