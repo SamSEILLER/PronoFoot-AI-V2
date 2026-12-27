@@ -1,8 +1,7 @@
 """V2 base-lambda Poisson snapshots for the current season.
 
-Upcoming fixtures keep their first pre-kickoff snapshot. Finished current-season
-matches receive an explicitly labelled retrospective calculation using only
-same-season results strictly earlier than their original kickoff.
+Upcoming fixtures receive prospective snapshots. Finished fixtures retain only
+an original pre-kickoff snapshot, if one exists; no retrospective forecast is created.
 """
 from __future__ import annotations
 
@@ -80,10 +79,10 @@ def _season_key(value: str) -> tuple[int, str]:
 def build_historical_predictions(
     root: Path = ROOT, generated_at: datetime | None = None
 ) -> dict[str, Any]:
-    """Rebuild current-season retrospective records and retain prospective snapshots.
+    """Build prospective V2 predictions and retain genuine first snapshots.
 
-    Every historical calculation is cutoff strictly before the match kickoff.
-    Existing genuine future snapshots remain immutable once their match starts.
+    Finished fixtures without a prior prospective snapshot are not backfilled.
+    Existing forecasts are preserved and paired with final scores when available.
     """
     current = (generated_at or datetime.now(UTC)).astimezone(UTC)
     match_dir = root / "data/processed/matches"
