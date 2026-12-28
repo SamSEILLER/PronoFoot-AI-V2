@@ -15,7 +15,7 @@ def test_update_adds_final_score_and_refreshes_corrected_score(tmp_path):
     processed = tmp_path / "data" / "processed"
     match_id = "match-123"
     prediction = {
-        "generated_at_utc": "2026-12-05T12:00:00Z",
+        "generated_at_utc": "2026-12-06T10:00:00Z",
         "matches": {
             match_id: {
                 "match_id": match_id,
@@ -117,7 +117,7 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
         match_id = f"{market}-v1"
         kickoff = f"2026-12-0{6 + offset}T12:00:00Z"
         _write(processed / filename, {
-            "generated_at_utc": f"2026-12-0{5 + offset}T10:00:00Z",
+            "generated_at_utc": f"2026-12-0{6 + offset}T10:00:00Z",
             "matches": {
                 match_id: {
                     "match_id": match_id,
@@ -144,7 +144,8 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
 
     result = update(tmp_path)
     rows = [r for r in result["records"] if r["engine"] == "v1"]
-    assert [r["match_id"] for r in rows] == ["btts-v1", "o25-v1", "o15-v1"]
+    assert [r["match_id"] for r in rows] == ["o25-v1", "o15-v1"]
+    assert not any(r["match_id"] == "btts-v1" for r in result["records"])
     o15 = next(r for r in rows if r["match_id"] == "o15-v1")
     assert o15["forecast"] == "yes"
     assert o15["probability_yes"] is None
