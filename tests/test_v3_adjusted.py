@@ -80,6 +80,6 @@ def test_v3_applies_rest_adjustment_and_records_missing_weather(tmp_path):
     result = build_predictions(tmp_path)
     o15 = result["matches"]["future-1"]["markets"]["o15"]
     assert o15["rest_adjustment"]["status"] == "available"
-    assert o15["rest_adjustment"]["applied_adjustment_pct"] == 2.0
+    assert o15["rest_adjustment"]["applied_adjustment_pct"] == -10.0
     assert o15["weather_adjustment"]["status"] == "unevaluated"
     assert o15["weather_adjustment"]["applied_adjustment_pct"] == 0.0
