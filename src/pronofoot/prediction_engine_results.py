@@ -55,6 +55,10 @@ def _enrich_v1(markets: Any) -> Any:
             if home_pct is not None and away_pct is not None else None
         )
         threshold = v1.MARKET_THRESHOLDS_V1.get(market_name, v1.THRESHOLD_V1)
+        previous_threshold = market.get("threshold")
+        if (previous_threshold is not None and previous_threshold != threshold
+                and "original_threshold_pct" not in market):
+            market["original_threshold_pct"] = previous_threshold
         market["threshold"] = threshold
         market["no_threshold"] = v1.NO_THRESHOLD_V1
         market["status"] = v1._status(home_pct, away_pct, home_n, away_n, threshold)
@@ -169,7 +173,7 @@ def _historical_records(base: Path) -> dict[str, dict]:
         mid = str(record["match_id"])
         target = combined.setdefault(mid, {"match_id": mid, "competition": record.get("competition_slug") or record.get("competition"), "season": record.get("season"), "kickoff_utc": record.get("kickoff_utc"), "home_team": record.get("home_team"), "away_team": record.get("away_team"), "historical": True, "engines": {}, "actual": record.get("actual")})
         prediction = _enrich_v1(record.get("prediction"))
-        target["engines"]["v1"] = {"prediction": prediction, "calculation_status": _prediction_status(prediction, "v1"), "evaluation_status": record.get("evaluation_status"), "evaluation": record.get("evaluation"), "snapshot_at_utc": record.get("snapshot_at_utc"), "snapshot_stage": record.get("snapshot_stage"), "model": record.get("model"), "threshold": v1.THRESHOLD_V1, "no_threshold": v1.NO_THRESHOLD_V1, "thresholds": record.get("thresholds", {}), "calibration_status": record.get("calibration_status", "descriptive_not_probability")}
+        target["engines"]["v1"] = {"prediction": prediction, "calculation_status": _prediction_status(prediction, "v1"), "evaluation_status": record.get("evaluation_status"), "evaluation": record.get("evaluation"), "snapshot_at_utc": record.get("snapshot_at_utc"), "snapshot_stage": record.get("snapshot_stage"), "model": record.get("model"), "threshold": v1.THRESHOLD_V1, "no_threshold": v1.NO_THRESHOLD_V1, "thresholds": dict(v1.MARKET_THRESHOLDS_V1), "calibration_status": record.get("calibration_status", "descriptive_not_probability")}
         if record.get("actual"): target["actual"] = record["actual"]
     market_names = {"o15": "over_1_5", "o25": "over_2_5", "btts": "btts"}
     archive = _read(base / "data/processed/specialized-engine-history.json", {})
