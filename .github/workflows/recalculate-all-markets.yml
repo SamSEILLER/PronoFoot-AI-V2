@@ -21,12 +21,22 @@ jobs:
         with:
           ref: main
 
+      - name: Générer le token GitHub App pour l'interface
+        id: interface-app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.PRONOFOOT_APP_ID }}
+          private-key: ${{ secrets.PRONOFOOT_APP_PRIVATE_KEY }}
+          owner: SamSEILLER
+          repositories: PronoFoot-AI-interface
+          permission-contents: write
+
       - name: Checkout données du site
         uses: actions/checkout@v4
         with:
           repository: SamSEILLER/PronoFoot-AI-interface
           path: interface-data
-          token: ${{ secrets.PRonoFOOT_INTERFACE_TOKEN }}
+          token: ${{ steps.interface-app-token.outputs.token }}
 
       - name: Installer Python
         uses: actions/setup-python@v5
