@@ -145,9 +145,9 @@ def backfill_current_season_v3_hist(
         kickoff = dt(item.get("kickoff_utc"))
         if kickoff is None:
             continue
-        snapshot_at = dt(item.get("snapshot_at_utc"))
-        # V3 Hist collection starts on the shared approved UTC date. Missing or
-        # older snapshot timestamps cannot prove membership in this collection.
+        snapshot_at = dt(item.get("snapshot_at_utc")) or generated
+        # The source generation timestamp is the fallback for older V3 payloads
+        # that do not carry a per-match snapshot timestamp.
         if snapshot_at is None or snapshot_at < COLLECTION_START_UTC:
             continue
         # Past fixtures are eligible only when the source proves that this
@@ -222,14 +222,8 @@ def update(root: Path = ROOT) -> dict:
                 and row.get("historical_backfill") is not True
                 and row.get("historical_recalculated") is not True
                 and row.get("snapshot_stage") != "historical_backfill"):
-            # BTTS V1 is intentionally frozen: preserve its archive rows byte-for-byte
-            # at the record level, without applying the shared date filter.
-            if row.get("market") == "btts" and row.get("engine") == "v1":
-                indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
-                continue
-            snapshot_at = dt(row.get("snapshot_at_utc"))
-            if snapshot_at is None or snapshot_at < COLLECTION_START_UTC:
-                continue
+            # Existing archive rows are retained, including snapshots predating
+            # the collection cutoff. The cutoff applies only to new source imports.
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
 
@@ -313,9 +307,6 @@ def update(root: Path = ROOT) -> dict:
                     diag["rejections"][reason] = diag["rejections"].get(reason, 0) + 1
                     continue
                 diag["snapshot_before_kickoff"] += 1
-                if snapshot < COLLECTION_START_UTC:
-                    diag["rejections"]["before_collection_start"] = diag["rejections"].get("before_collection_start", 0) + 1
-                    continue
                 forecast, probability, state = verdict(engine, item)
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if key in indexed:
