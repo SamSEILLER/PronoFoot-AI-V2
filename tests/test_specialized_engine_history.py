@@ -291,7 +291,8 @@ def test_update_reclassifies_archived_v1_and_v2_decisions_at_current_thresholds(
     # BTTS V1 is explicitly frozen: keep its archived verdict and metadata unchanged.
     assert rows["btts-v1-65"]["forecast"] == "neutral"
     assert rows["btts-v1-65"]["selection_threshold_pct"] == 70
-    assert rows["btts-v1-65"]["selection_rule"] == "historical_frequency_filter"
+    assert rows["btts-v1-65"]["selection_status"] == "neutral"
+    assert "selection_rule" not in rows["btts-v1-65"]
     assert rows["v2-65"]["forecast"] == "neutral"
     assert rows["v2-65"]["selection_threshold_pct"] == 70
     assert result["quality"]["o15_reclassified"] == 2
