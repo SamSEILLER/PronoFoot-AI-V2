@@ -7,6 +7,8 @@ on:
     paths:
       - .github/workflows/publish-site-status.yml
       - src/pronofoot/historical_v2.py
+      - src/pronofoot/v1_predictions.py
+      - tests/test_v1_predictions.py
       - src/pronofoot/lambda_reference.py
       - tests/test_historical_v2.py
       # Déclencher aussi la publication dès qu'un collecteur ou moteur met à jour
@@ -110,6 +112,11 @@ jobs:
           python -m pronofoot.prediction_engine_results
           test -s data/processed/prediction-engine-results.json
           python -m json.tool data/processed/prediction-engine-results.json >/dev/null
+          # Source unique V1 : enveloppe des trois marchés + index V1 historique.
+          python -m pytest -q tests/test_v1_predictions.py
+          python -m pronofoot.v1_predictions
+          test -s data/processed/v1-predictions.json
+          python -m json.tool data/processed/v1-predictions.json >/dev/null
           # Publier l'archive V1 dans un fichier versionné distinct.
           cp data/processed/prediction-history.json public-site/data/prediction-history-v1.json
           # Les fixtures publiques ne sont pas générées par un module séparé.
@@ -540,6 +547,7 @@ jobs:
           cp data/processed/head-to-head.json public-site/data/head-to-head.json
           cp data/processed/weather.json public-site/data/weather.json
           cp data/processed/season-goals.json public-site/data/season-goals.json
+          cp data/processed/v1-predictions.json public-site/data/v1-predictions.json
           cp data/processed/o15-v1-predictions.json public-site/data/o15-v1-predictions.json
           cp data/processed/o15-v2-predictions.json public-site/data/o15-v2-predictions.json
           cp data/processed/o15-v2-validation.json public-site/data/o15-v2-validation.json
