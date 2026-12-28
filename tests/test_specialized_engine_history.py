@@ -288,12 +288,13 @@ def test_update_reclassifies_archived_v1_and_v2_decisions_at_current_thresholds(
     assert rows["v1-90-65"]["forecast"] == "yes"
     assert rows["v1-90-65"]["selection_threshold_pct"] == 70
     assert rows["v1-90-65"]["selection_rule"] == "combined_mean_gte_threshold"
-    assert rows["btts-v1-65"]["forecast"] == "yes"
-    assert rows["btts-v1-65"]["selection_threshold_pct"] == 65
-    assert rows["btts-v1-65"]["selection_rule"] == "combined_mean_gte_threshold"
+    # BTTS V1 is explicitly frozen: keep its archived verdict and metadata unchanged.
+    assert rows["btts-v1-65"]["forecast"] == "neutral"
+    assert rows["btts-v1-65"]["selection_threshold_pct"] == 70
+    assert rows["btts-v1-65"]["selection_rule"] == "historical_frequency_filter"
     assert rows["v2-65"]["forecast"] == "neutral"
     assert rows["v2-65"]["selection_threshold_pct"] == 70
-    assert result["quality"]["o15_reclassified"] == 3
+    assert result["quality"]["o15_reclassified"] == 2
 
 
 def test_update_removes_retired_v21_records_from_common_archive(tmp_path):
