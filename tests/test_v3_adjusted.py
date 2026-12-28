@@ -1,0 +1,85 @@
+import json
+from datetime import UTC, datetime
+
+import pytest
+
+from pronofoot.v3_adjusted import build_predictions
+
+
+def _write(path, payload):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def _snapshot(**overrides):
+    record = {
+        "match_id": "future-1",
+        "match_category": "future",
+        "current_season": True,
+        "competition_slug": "test",
+        "season": "2026/2027",
+        "kickoff_utc": "2026-12-30T18:00:00Z",
+        "home_team": "Home",
+        "away_team": "Away",
+        "status": "available",
+        "lambda_home": 1.0,
+        "lambda_away": 1.0,
+        "lambda_total": 2.0,
+    }
+    record.update(overrides)
+    return record
+
+
+def _root(tmp_path, snapshot=None):
+    _write(tmp_path / "data/processed/historical-v3-predictions.json", {
+        "engine": "historical_v3",
+        "matches": {"future-1": snapshot or _snapshot()},
+    })
+    _write(tmp_path / "config/o15-v2.json", {"selection": {"minimum_probability_pct": 70}})
+    _write(tmp_path / "config/o25-v2.json", {"selection": {"minimum_probability_pct": 70}})
+    _write(tmp_path / "config/btts-v2.json", {"selection": {"minimum_probability_pct": 65}})
+    _write(tmp_path / "data/processed/matches/test.json", [])
+    return tmp_path
+
+
+def test_v3_uses_v3_hist_corrected_lambdas_and_three_poisson_markets(tmp_path):
+    result = build_predictions(_root(tmp_path), datetime(2026, 12, 28, tzinfo=UTC))
+    item = result["matches"]["future-1"]
+    assert item["source_lambdas"] == {"lambda_home": 1.0, "lambda_away": 1.0, "lambda_total": 2.0}
+    assert item["markets"]["o15"]["probability_yes"] == pytest.approx(59.4, abs=0.1)
+    assert item["markets"]["o25"]["probability_yes"] == pytest.approx(32.32, abs=0.1)
+    assert item["markets"]["btts"]["probability_yes"] == pytest.approx(39.96, abs=0.1)
+    assert item["markets"]["o15"]["threshold_pct"] == 70
+    assert item["markets"]["btts"]["threshold_pct"] == 65
+    assert all(m["probability_yes"] + m["probability_no"] == 100 for m in item["markets"].values())
+
+
+def test_v3_keeps_missing_corrected_lambdas_unavailable(tmp_path):
+    result = build_predictions(_root(tmp_path, _snapshot(status="unavailable", lambda_home=None, lambda_away=None)))
+    item = result["matches"]["future-1"]
+    assert item["status"] == "unavailable"
+    assert item["markets"] == {}
+
+
+def test_v3_applies_rest_adjustment_and_records_missing_weather(tmp_path):
+    history = [{
+        "match_id": "prior-home", "status": "finished",
+        "kickoff_utc": "2026-12-29T18:00:00Z",
+        "home_team": "Home", "away_team": "Other",
+        "home_team_id": "h", "away_team_id": "x",
+        "home_score": 1, "away_score": 0,
+    }, {
+        "match_id": "prior-away", "status": "finished",
+        "kickoff_utc": "2026-12-29T18:00:00Z",
+        "home_team": "Other2", "away_team": "Away",
+        "home_team_id": "y", "away_team_id": "a",
+        "home_score": 0, "away_score": 1,
+    }]
+    _root(tmp_path)
+    _write(tmp_path / "data/processed/matches/test.json", history)
+    result = build_predictions(tmp_path)
+    o15 = result["matches"]["future-1"]["markets"]["o15"]
+    assert o15["rest_adjustment"]["status"] == "available"
+    assert o15["rest_adjustment"]["applied_adjustment_pct"] == -10.0
+    assert o15["weather_adjustment"]["status"] == "unevaluated"
+    assert o15["weather_adjustment"]["applied_adjustment_pct"] == 0.0
