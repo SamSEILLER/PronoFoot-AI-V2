@@ -15,7 +15,7 @@ def test_update_adds_final_score_and_refreshes_corrected_score(tmp_path):
     processed = tmp_path / "data" / "processed"
     match_id = "match-123"
     prediction = {
-        "generated_at_utc": "2026-12-05T12:00:00Z",
+        "generated_at_utc": "2026-12-06T10:00:00Z",
         "matches": {
             match_id: {
                 "match_id": match_id,
@@ -117,7 +117,7 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
         match_id = f"{market}-v1"
         kickoff = f"2026-12-0{6 + offset}T12:00:00Z"
         _write(processed / filename, {
-            "generated_at_utc": f"2026-12-0{5 + offset}T10:00:00Z",
+            "generated_at_utc": f"2026-12-0{6 + offset}T10:00:00Z",
             "matches": {
                 match_id: {
                     "match_id": match_id,
@@ -144,7 +144,8 @@ def test_update_archives_v1_frequencies_threshold_and_newest_first(tmp_path):
 
     result = update(tmp_path)
     rows = [r for r in result["records"] if r["engine"] == "v1"]
-    assert [r["match_id"] for r in rows] == ["btts-v1", "o25-v1", "o15-v1"]
+    assert [r["match_id"] for r in rows] == ["o25-v1", "o15-v1"]
+    assert not any(r["match_id"] == "btts-v1" for r in result["records"])
     o15 = next(r for r in rows if r["match_id"] == "o15-v1")
     assert o15["forecast"] == "yes"
     assert o15["probability_yes"] is None
@@ -288,12 +289,14 @@ def test_update_reclassifies_archived_v1_and_v2_decisions_at_current_thresholds(
     assert rows["v1-90-65"]["forecast"] == "yes"
     assert rows["v1-90-65"]["selection_threshold_pct"] == 70
     assert rows["v1-90-65"]["selection_rule"] == "combined_mean_gte_threshold"
-    assert rows["btts-v1-65"]["forecast"] == "yes"
-    assert rows["btts-v1-65"]["selection_threshold_pct"] == 65
-    assert rows["btts-v1-65"]["selection_rule"] == "combined_mean_gte_threshold"
+    # BTTS V1 is explicitly frozen: keep its archived verdict and metadata unchanged.
+    assert rows["btts-v1-65"]["forecast"] == "neutral"
+    assert rows["btts-v1-65"]["selection_threshold_pct"] == 70
+    assert rows["btts-v1-65"]["selection_status"] == "neutral"
+    assert "selection_rule" not in rows["btts-v1-65"]
     assert rows["v2-65"]["forecast"] == "neutral"
     assert rows["v2-65"]["selection_threshold_pct"] == 70
-    assert result["quality"]["o15_reclassified"] == 3
+    assert result["quality"]["o15_reclassified"] == 2
 
 
 def test_update_removes_retired_v21_records_from_common_archive(tmp_path):

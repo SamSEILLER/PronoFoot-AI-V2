@@ -32,6 +32,7 @@ ARCHIVE = ROOT / "data/processed/specialized-engine-history.json"
 PUBLIC_ARCHIVE = ROOT / "public-site/data/specialized-engine-history.json"
 MATCH_DIR = ROOT / "data/processed/matches"
 FINISHED = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed", "played", "after_extra_time", "after_penalties"}
+COLLECTION_START_UTC = datetime(2026, 12, 6, tzinfo=timezone.utc)
 
 
 def read_json(path: Path, default: Any) -> Any:
@@ -144,7 +145,11 @@ def backfill_current_season_v3_hist(
         kickoff = dt(item.get("kickoff_utc"))
         if kickoff is None:
             continue
-        snapshot_at = dt(item.get("snapshot_at_utc"))
+        snapshot_at = dt(item.get("snapshot_at_utc")) or generated
+        # The source generation timestamp is the fallback for older V3 payloads
+        # that do not carry a per-match snapshot timestamp.
+        if snapshot_at is None or snapshot_at < COLLECTION_START_UTC:
+            continue
         # Past fixtures are eligible only when the source proves that this
         # exact snapshot existed before kickoff. Unstamped retrospective rows
         # must not be reintroduced as historical forecasts.
@@ -217,6 +222,8 @@ def update(root: Path = ROOT) -> dict:
                 and row.get("historical_backfill") is not True
                 and row.get("historical_recalculated") is not True
                 and row.get("snapshot_stage") != "historical_backfill"):
+            # Existing archive rows are retained, including snapshots predating
+            # the collection cutoff. The cutoff applies only to new source imports.
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
 
@@ -276,6 +283,13 @@ def update(root: Path = ROOT) -> dict:
                 diag["rejections"]["matches_not_object"] = 1
                 continue
             snapshot = generated or now
+            # BTTS V1 is explicitly out of scope: do not import, refresh, or
+            # reclassify its archive records in this updater.
+            if market == "btts" and engine == "v1":
+                continue
+            if snapshot < COLLECTION_START_UTC:
+                diag["rejections"]["before_collection_start"] = len(matches)
+                continue
             for match_id, item in matches.items():
                 if not isinstance(item, dict):
                     diag["rejections"]["match_item_not_object"] = diag["rejections"].get("match_item_not_object", 0) + 1
@@ -398,7 +412,6 @@ def update(root: Path = ROOT) -> dict:
     v1_rules = {
         "o15": {"threshold": 70, "simple_mean": True},
         "o25": {"threshold": 70, "simple_mean": True},
-        "btts": {"threshold": 65, "simple_mean": True},
     }
     for row in indexed.values():
         if row.get("engine") != "v1" or row.get("market") not in v1_rules:
@@ -465,6 +478,8 @@ def update(root: Path = ROOT) -> dict:
     scores = load_final_scores(root)
     evaluated = 0
     for row in indexed.values():
+        if row.get("market") == "btts" and row.get("engine") == "v1":
+            continue
         score = scores.get(str(row.get("match_id")))
         if score is None:
             continue
