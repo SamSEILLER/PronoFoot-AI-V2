@@ -21,6 +21,13 @@ jobs:
         with:
           ref: main
 
+      - name: Checkout données du site
+        uses: actions/checkout@v4
+        with:
+          repository: SamSEILLER/PronoFoot-AI-interface
+          path: interface-data
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
@@ -58,6 +65,7 @@ jobs:
           set -e
           python -m pytest -q tests/test_historical_v3.py tests/test_v3_adjusted.py
           python -m pronofoot.historical_v3
+          cp interface-data/data/processed/matches/*.json data/processed/matches/
           python -m pronofoot.v3_adjusted
 
       - name: Valider les sorties V3 Hist et V3 ajusté
