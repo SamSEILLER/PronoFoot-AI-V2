@@ -48,7 +48,7 @@ def test_only_j_minus_one_snapshot_is_archived_and_immutable(tmp_path):
     for market in ("over_1_5", "over_2_5", "btts"):
         prediction = record["prediction"][market]
         assert prediction["status"] in ("yes", "no", "neutral", "unavailable")
-        assert prediction["threshold"] == (75 if market == "btts" else 70)
+        assert prediction["threshold"] == (65 if market == "btts" else 70)
         assert prediction["no_threshold"] == 50
         assert isinstance(prediction["combined_mean_pct"], (int, float))
         assert "tier" not in prediction
@@ -161,19 +161,20 @@ def test_btts_historical_event_definition(scores, expected_btts):
     assert result["percentage"] == (100 if expected_btts else 0)
 
 
-def test_btts_v1_uses_mean_thresholds_and_minimum_two_matches():
-    assert _status(75, 75, 2, 2) == "yes"
+def test_btts_v1_uses_65_percent_mean_threshold_and_minimum_two_matches():
+    assert _status(65, 65, 2, 2) == "yes"
+    assert _status(64.99, 64.99, 2, 2) == "neutral"
     assert _status(50, 50, 2, 2) == "neutral"
     assert _status(49, 50, 2, 2) == "no"
     assert _status(100, 100, 1, 2) == "unavailable"
     assert _status(100, 100, 2, 1) == "unavailable"
 
 
-def test_o15_o25_v1_market_thresholds_are_70_while_btts_is_unchanged():
+def test_o15_o25_v1_thresholds_are_70_and_btts_is_65():
     from pronofoot.prediction_history import MARKET_THRESHOLDS_V1, _market_snapshot
     assert MARKET_THRESHOLDS_V1["over_1_5"] == 70
     assert MARKET_THRESHOLDS_V1["over_2_5"] == 70
-    assert MARKET_THRESHOLDS_V1["btts"] == 75
+    assert MARKET_THRESHOLDS_V1["btts"] == 65
     rows = []
     for i in range(2):
         rows.append({"match_id": f"h{i}", "kickoff_utc": f"2026-08-0{i+1}T12:00:00Z", "season": "2026/2027", "home_team_id": "h", "away_team_id": f"x{i}", "home_score": 2, "away_score": 0, "status": "finished"})
@@ -183,3 +184,32 @@ def test_o15_o25_v1_market_thresholds_are_70_while_btts_is_unchanged():
     result = _market_snapshot(rows, "h", "a", kickoff, "2026/2027", predicate, 70)
     assert result["threshold"] == 70
     assert result["status"] == "yes"
+
+
+def test_existing_btts_archive_is_reclassified_without_changing_saved_frequencies(tmp_path):
+    processed = tmp_path / "data/processed"
+    processed.mkdir(parents=True)
+    (processed / "goal-predictions.json").write_text(json.dumps({"matches": {}}), encoding="utf-8")
+    original = {
+        "match_id": "old-btts",
+        "kickoff_utc": "2026-08-12T12:00:00Z",
+        "snapshot_at_utc": "2026-08-11T12:00:00Z",
+        "evaluation_status": "pending",
+        "prediction": {
+            "btts": {
+                "status": "neutral", "threshold": 75, "no_threshold": 50,
+                "home_frequency": {"matches": 10, "percentage": 70},
+                "away_frequency": {"matches": 10, "percentage": 60},
+                "combined_mean_pct": 65
+            }
+        }
+    }
+    archive = processed / "prediction-history.json"
+    archive.write_text(json.dumps({"records": [original]}), encoding="utf-8")
+    result = build_prediction_history(tmp_path, datetime(2026, 8, 11, 13, tzinfo=UTC))
+    market = result["records"][0]["prediction"]["btts"]
+    assert market["status"] == "yes"
+    assert market["threshold"] == 65
+    assert market["original_threshold_pct"] == 75
+    assert market["home_frequency"]["percentage"] == 70
+    assert market["away_frequency"]["percentage"] == 60

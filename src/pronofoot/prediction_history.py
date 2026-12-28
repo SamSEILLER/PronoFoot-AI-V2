@@ -10,7 +10,7 @@ from .status import ROOT
 
 ARCHIVE_PATH = Path("data/processed/prediction-history.json")
 MIN_SAMPLE = 2
-THRESHOLD_V1 = 75
+THRESHOLD_V1 = 65
 MARKET_THRESHOLDS_V1 = {"over_1_5": 70, "over_2_5": 70, "btts": THRESHOLD_V1}
 NO_THRESHOLD_V1 = 50
 FINISHED_STATUSES = {"finished", "ft", "full_time", "fulltime", "ended", "completed", "after_extra_time", "after_penalties"}
@@ -143,6 +143,10 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
             home = market.get("home_frequency") or {}
             away = market.get("away_frequency") or {}
             threshold = MARKET_THRESHOLDS_V1.get(market_name, THRESHOLD_V1)
+            previous_threshold = market.get("threshold")
+            if (previous_threshold is not None and previous_threshold != threshold
+                    and "original_threshold_pct" not in market):
+                market["original_threshold_pct"] = previous_threshold
             market["status"] = _status(home.get("percentage"), away.get("percentage"),
                                        int(home.get("matches") or 0), int(away.get("matches") or 0), threshold)
             market["threshold"] = threshold
@@ -177,7 +181,7 @@ def build_prediction_history(root: Path = ROOT, now: datetime | None = None, arc
 
     ordered = sorted(indexed.values(), key=lambda r: str(r.get("kickoff_utc") or ""), reverse=True)
     result = {"schema_version": 2, "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si la moyenne atteint 75 %, NON si elle est strictement inférieure à 50 %, sinon NEUTRE ; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
+              "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si la moyenne atteint 65 %, NON si elle est strictement inférieure à 50 %, sinon NEUTRE ; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité.",
               "records": ordered, "created_this_run": created}
     archive_path.parent.mkdir(parents=True, exist_ok=True)
     archive_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
