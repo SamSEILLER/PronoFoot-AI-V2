@@ -53,6 +53,43 @@ jobs:
           python -m pronofoot.btts_v1
           python -m pronofoot.btts_v2
 
+      - name: Recalculer V3 Hist puis V3 ajusté
+        run: |
+          set -e
+          python -m pytest -q tests/test_historical_v3.py tests/test_v3_adjusted.py
+          python -m pronofoot.historical_v3
+          python -m pronofoot.v3_adjusted
+
+      - name: Valider les sorties V3 Hist et V3 ajusté
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("data/processed")
+          hist=json.loads((root/"historical-v3-predictions.json").read_text(encoding="utf-8"))
+          adjusted=json.loads((root/"v3-predictions.json").read_text(encoding="utf-8"))
+          if hist.get("engine")!="historical_v3" or not isinstance(hist.get("matches"),dict):
+              raise SystemExit("V3 Hist: sortie invalide")
+          if adjusted.get("engine")!="v3_adjusted" or not isinstance(adjusted.get("matches"),dict):
+              raise SystemExit("V3 ajusté: sortie invalide")
+          expected={"o15":70,"o25":70,"btts":65}
+          for market,threshold in expected.items():
+              selection=adjusted.get("selection",{}).get(market,{})
+              if selection.get("minimum_probability_pct")!=threshold or selection.get("no_threshold_pct")!=40.0:
+                  raise SystemExit(f"V3 ajusté {market}: seuils invalides: {selection}")
+          for match_id,item in adjusted["matches"].items():
+              if item.get("status")!="available": continue
+              for market,threshold in expected.items():
+                  result=item.get("markets",{}).get(market)
+                  if not isinstance(result,dict): raise SystemExit(f"{match_id}/{market}: marché absent")
+                  probability=result.get("probability_yes")
+                  if not isinstance(probability,(int,float)): raise SystemExit(f"{match_id}/{market}: probabilité absente")
+                  verdict="OUI" if probability>=threshold else "NON" if probability<40 else "NEUTRE"
+                  if result.get("selection")!=verdict or result.get("threshold_pct")!=threshold:
+                      raise SystemExit(f"{match_id}/{market}: verdict/seuil non conforme")
+          print("V3 Hist et V3 ajusté validés :", len(adjusted["matches"]), "matchs.")
+          PY
+
       - name: Valider les sorties O15/O25/BTTS sans publication
         run: |
           set -e
