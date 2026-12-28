@@ -77,7 +77,7 @@ def build_v1_predictions(root: Path | str | None = None,
             "historical": row.get("historical"),
             "current_season": row.get("current_season"),
             "actual": row.get("actual"),
-            "engine": v1_engine,
+            "engines": {"v1": v1_engine},
         })
 
     result = {
