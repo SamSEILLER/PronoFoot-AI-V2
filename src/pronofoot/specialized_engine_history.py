@@ -20,8 +20,7 @@ V2_MARKET_CONFIGS = {
     "btts": ("btts-v2.json", predict_btts),
 }
 
-# L'archive conserve V1, V2 et V3 Hist. Les variantes expérimentales V2.x
-# et l'ancien V3.1 O2.5 sont exclues de l'archive commune.
+# L'archive publique conserve uniquement les moteurs déclarés dans SOURCES.
 SOURCES = {
     "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
     "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
@@ -212,8 +211,7 @@ def update(root: Path = ROOT) -> dict:
         records = []
     indexed = {}
     for row in records:
-        # Migration contrôlée : conserver intégralement V1 et V2, exclure les
-        # archives des variantes V2.1/V2.2/V2.3 de la nouvelle archive commune.
+        # Migration contrôlée : ne conserver que les moteurs et marchés actifs déclarés dans SOURCES.
         if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist"}
                 and row.get("market") in SOURCES and row.get("match_id")
                 and row.get("historical_backfill") is not True
@@ -221,10 +219,6 @@ def update(root: Path = ROOT) -> dict:
                 and row.get("snapshot_stage") != "historical_backfill"):
             indexed[(row["market"], row["engine"], str(row["match_id"]))] = row
 
-    # Flag legacy O15 V2.1 snapshots without changing their original forecast.
-    for row in indexed.values():
-        if row.get("market") == "o15" and row.get("engine") == "v2_1" and "team_dynamics" not in row:
-            row.setdefault("adjustment_snapshot_version", "legacy_without_team_dynamics")
 
     now = datetime.now(timezone.utc)
     now_text = now.isoformat().replace("+00:00", "Z")
@@ -364,20 +358,14 @@ def update(root: Path = ROOT) -> dict:
                     "forecast": forecast, "probability_yes": probability,
                     "snapshot_status": state, "actual": None, "correct": None,
                 }
-                # Preserve the exact base and criterion payload for every specialized variant.
+                # Preserve only fields produced by the active V1/V2/V3 Hist engines.
                 for field in ("base_probability_yes", "probability_yes_before_rest_adjustment",
-                              "rest_adjustment", "fatigue_adjustment_points",
-                              "team_dynamics_adjustment_points", "team_dynamics",
-                              "weather_adjustment_points", "weather",
+                              "rest_adjustment", "weather_adjustment_points", "weather",
                               "historical_frequencies", "no_threshold_pct", "no_rule",
                               "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",
                               "base_lambdas", "opponent_strength", "calibration_status"):
                     if field in item:
                         row[field] = item[field]
-                if engine == "v2_2":
-                    row["adjustment_snapshot_version"] = "team_dynamics_only_v1"
-                elif engine in {"v2_3"}:
-                    row["adjustment_snapshot_version"] = "weather_diagnostic_only_v1"
                 # V1 is a historical-frequency filter, not a probability model.
                 # Preserve the exact two venue frequencies and the threshold
                 # produced by the V1 JSON; never derive or invent a probability.
