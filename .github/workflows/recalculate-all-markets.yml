@@ -109,7 +109,7 @@ jobs:
 
       - name: Publier le fichier V3 ajusté vers l'interface
         env:
-          GH_TOKEN: ${{ secrets.PRonoFOOT_INTERFACE_TOKEN }}
+          GH_TOKEN: ${{ steps.interface-app-token.outputs.token }}
         run: |
           set -e
           test -s data/processed/v3-predictions.json
