@@ -581,3 +581,67 @@ def test_update_reclassifies_v2_historical_backfill_at_market_thresholds(tmp_pat
     assert rows["prospective"]["forecast"] == "yes"
     assert rows["prospective"]["selection_threshold_pct"] == 70
     assert result["quality"]["v2_historical_backfill"]["records_reclassified"] == 0
+
+
+def test_update_archives_v3_adjusted_and_evaluates_original_forecast(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    kickoff = "2026-12-29T18:00:00Z"
+    generated = "2026-12-29T10:00:00Z"
+    markets = {
+        "o15": {"status": "available", "probability_yes": 75.0, "selection": "OUI", "threshold_pct": 70.0},
+        "o25": {"status": "available", "probability_yes": 35.0, "selection": "NON", "threshold_pct": 70.0},
+        "btts": {"status": "available", "probability_yes": 68.0, "selection": "OUI", "threshold_pct": 65.0},
+    }
+    _write(processed / "v3-predictions.json", {
+        "generated_at_utc": generated,
+        "engine": "v3_adjusted",
+        "matches": {"v3-match": {
+            "match_id": "v3-match", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": kickoff,
+            "home_team": "Home", "away_team": "Away",
+            "status": "available", "snapshot_at_utc": generated,
+            "markets": markets, "lambda_home": 1.8, "lambda_away": 1.2,
+            "adjustment_order": ["rest", "weather"],
+        }},
+    })
+    _write(processed / "matches" / "league.json", [{
+        "match_id": "v3-match", "status": "finished",
+        "home_score": 2, "away_score": 1,
+    }])
+
+    result = update(tmp_path)
+    rows = {r["market"]: r for r in result["records"] if r["engine"] == "v3adj"}
+    assert set(rows) == {"o15", "o25", "btts"}
+    assert rows["o15"]["forecast"] == "yes"
+    assert rows["o15"]["probability_yes"] == 75.0
+    assert rows["o15"]["actual"]["yes"] is True
+    assert rows["o15"]["correct"] is True
+    assert rows["o25"]["forecast"] == "no"
+    assert rows["o25"]["actual"]["yes"] is True
+    assert rows["o25"]["correct"] is False
+    assert rows["btts"]["forecast"] == "yes"
+    assert rows["btts"]["correct"] is True
+    assert rows["o15"]["snapshot_at_utc"] == generated
+    assert rows["o15"]["lambda_home"] == 1.8
+    assert result["summary"]["o15"]["v3adj"]["evaluated"] == 1
+
+
+def test_update_does_not_import_v3_adjusted_post_kickoff_snapshot(tmp_path):
+    processed = tmp_path / "data" / "processed"
+    kickoff = "2026-12-29T12:00:00Z"
+    generated = "2026-12-29T13:00:00Z"
+    _write(processed / "v3-predictions.json", {
+        "generated_at_utc": generated,
+        "engine": "v3_adjusted",
+        "matches": {"late-v3": {
+            "match_id": "late-v3", "kickoff_utc": kickoff,
+            "snapshot_at_utc": generated, "status": "available",
+            "markets": {
+                "o15": {"status": "available", "probability_yes": 80, "selection": "OUI"},
+                "o25": {"status": "available", "probability_yes": 50, "selection": "NEUTRE"},
+                "btts": {"status": "available", "probability_yes": 65, "selection": "OUI"},
+            },
+        }},
+    })
+    result = update(tmp_path)
+    assert not any(row["engine"] == "v3adj" for row in result["records"])
