@@ -112,3 +112,42 @@ def test_historical_v3_is_unavailable_when_canonical_corrected_lambdas_are_missi
 def test_historical_v3_probabilities_are_complementary():
     for result in _probabilities(1.45, 1.10).values():
         assert round(result["probability_yes"] + result["probability_no"], 2) == 100.0
+
+
+def test_historical_v3_rebuilds_legacy_upcoming_snapshot_from_canonical_lambdas(tmp_path, monkeypatch):
+    match_dir = tmp_path / "data/processed/matches"
+    future_dir = tmp_path / "data/processed/matches_future"
+    processed_dir = tmp_path / "data/processed"
+    match_dir.mkdir(parents=True)
+    future_dir.mkdir(parents=True)
+    fixture = _row("future", 6, "not_started")
+    fixture["kickoff_utc"] = "2026-08-06T12:00:00Z"
+    (match_dir / "test.json").write_text(json.dumps([_row("prior", 1)]), encoding="utf-8")
+    (future_dir / "test.json").write_text(json.dumps([fixture]), encoding="utf-8")
+    # Simulate a pre-fix V3 snapshot: it has no canonical source marker.
+    (processed_dir / "historical-v3-predictions.json").write_text(json.dumps({
+        "matches": {"future": {
+            "match_id": "future", "match_category": "future",
+            "kickoff_utc": fixture["kickoff_utc"], "lambda_home": 9.0,
+            "lambda_away": 9.0, "markets": {"o25": {"probability_yes": 99.0}}
+        }}
+    }), encoding="utf-8")
+    (processed_dir / "corrected-lambdas-predictions.json").write_text(json.dumps({
+        "matches": {"future": {
+            "status": "estimated", "model": "canonical-corrected-v2",
+            "lambda_home": 2.0, "lambda_away": 1.0, "lambda_total": 3.0,
+            "competition_baselines": {"home_goals_per_match": 1.4, "away_goals_per_match": 1.2},
+            "samples": {"home_venue": 5, "away_venue": 5, "competition": 80},
+            "corrected_team_rates": {"home_scored_per_match": 2.0},
+        }}
+    }), encoding="utf-8")
+    monkeypatch.setattr(historical_v3, "calculate_base_lambdas", lambda *_: {
+        "status": "estimated", "lambda_home": 1.0, "lambda_away": 1.0,
+        "lambda_total": 2.0, "competition_baselines": {}, "samples": {},
+    })
+
+    result = build_historical_predictions(tmp_path, datetime(2026, 8, 5, tzinfo=UTC))
+    item = result["matches"]["future"]
+    assert (item["lambda_home"], item["lambda_away"]) == (2.0, 1.0)
+    assert item["corrected_lambda_source"] == "corrected-lambdas-predictions.json"
+    assert item["markets"] == _probabilities(2.0, 1.0)
