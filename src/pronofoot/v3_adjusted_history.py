@@ -131,6 +131,7 @@ def update(root: Path = ROOT) -> dict:
         raise SystemExit("V3 ajusté: matches absent ou invalide.")
     generated = parse_dt(source.get("generated_at_utc"))
     imported = 0
+    expected_pre_match: set[tuple[str, str]] = set()
     for match_id, item in matches.items():
         if not isinstance(item, dict):
             continue
@@ -149,6 +150,7 @@ def update(root: Path = ROOT) -> dict:
             probability = md.get("probability_yes")
             if not isinstance(probability, (int, float)) or isinstance(probability, bool) or not 0 <= float(probability) <= 100:
                 continue
+            expected_pre_match.add((market, key_id))
             selection = str(md.get("selection") or "").strip().lower()
             forecast = {"oui": "yes", "yes": "yes", "non": "no", "no": "no",
                         "neutre": "neutral", "neutral": "neutral"}.get(selection)
@@ -181,6 +183,11 @@ def update(root: Path = ROOT) -> dict:
                 "adjustment_order": item.get("adjustment_order"),
             }
             imported += 1
+
+    missing_pre_match = expected_pre_match - set(indexed)
+    if missing_pre_match:
+        sample = sorted(missing_pre_match)[:10]
+        raise SystemExit(f"Archive V3 ajusté incomplète: {len(missing_pre_match)} snapshots manquants; exemples={sample}")
 
     scores = load_final_scores(root)
     evaluated = 0
