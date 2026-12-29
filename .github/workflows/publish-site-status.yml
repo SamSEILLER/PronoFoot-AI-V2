@@ -468,8 +468,10 @@ jobs:
           if [ -s public-site/data/specialized-engine-history.json ]; then
             cp public-site/data/specialized-engine-history.json data/processed/specialized-engine-history.json
           fi
+          python -m pytest -q tests/test_specialized_engine_history.py
           python -m pronofoot.specialized_engine_history
           test -s data/processed/specialized-engine-history.json
+          cp data/processed/specialized-engine-history.json public-site/data/specialized-engine-history.json
           python - <<'PY'
           import json
           from datetime import datetime, timezone
