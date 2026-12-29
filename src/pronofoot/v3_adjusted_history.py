@@ -333,7 +333,13 @@ def update(root: Path = ROOT) -> dict:
     reconstruction = reconstruct_finished_matches(root, indexed)
     source_payload = read(root / "data/processed/v3-adjusted-historical-source.json")
     source_matches = source_payload.get("matches", {}) if isinstance(source_payload, dict) else {}
-    if isinstance(source_matches, dict) and source_matches:
+    # Minimal unit fixtures may not include the backfill source. Enforce the
+    # immutable-source contract only when the production source file exists.
+    source_path = root / "data/processed/v3-adjusted-historical-source.json"
+    # The publication workflow validates the production source strictly (11
+    # snapshots). Unit fixtures may intentionally provide an empty source to
+    # test migration/evaluation without requesting a historical backfill.
+    if source_path.is_file() and isinstance(source_matches, dict) and source_matches:
         expected = len(source_matches)
         reconstructed = reconstruction.get("matches_reconstructed", 0)
         if reconstructed != expected:
