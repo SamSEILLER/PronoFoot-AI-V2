@@ -62,10 +62,13 @@ def export_pending(
     history_path: Path = DEFAULT_HISTORY,
     now: datetime | None = None,
     window_days: int = 7,
+    collection_stage: str = "J-2",
 ) -> dict[str, Any]:
     """Construit le fichier à transmettre à ChatGPT pour les 7 jours à venir."""
     if window_days < 1 or window_days > 14:
         raise ValueError("window_days doit être compris entre 1 et 14.")
+    if collection_stage not in {"J-2", "J-1"}:
+        raise ValueError("collection_stage doit être J-2 ou J-1.")
     current = (now or datetime.now(UTC)).astimezone(UTC)
     end = current + timedelta(days=window_days)
     history = _read_json(history_path, {"records": []})
@@ -100,6 +103,7 @@ def export_pending(
             "kickoff_utc": kickoff.isoformat(),
             "home_team": {"name": match.get("home_team"), "team_id": match.get("home_team_id")},
             "away_team": {"name": match.get("away_team"), "team_id": match.get("away_team_id")},
+            "collection_stage": collection_stage,
             "research_status": "not_researched",
             "checked_at_utc": None,
             "coverage": {"home": "not_checked", "away": "not_checked"},
@@ -116,7 +120,7 @@ def export_pending(
         "instructions": {
             "do_not_infer_absence_from_missing_information": True,
             "allowed_coverage": sorted(COVERAGE),
-            "fact_fields": ["player_name", "team_side", "category", "status", "confidence", "details", "source_url", "source_title", "published_at_utc"],
+            "fact_fields": ["player_name", "team_side", "category", "status", "confidence", "position", "importance", "minutes_share", "details", "source_url", "source_title", "published_at_utc"],
             "source_rule": "Chaque fait doit être appuyé par une URL consultable. Sans source, ne pas ajouter le fait.",
             "empty_rule": "Si rien n'est trouvé, utiliser coverage=partial ou not_checked, jamais checked_no_issue sans vérification explicite.",
             "history_rule": "Les faits sourcés des observations précédentes restent documentés tant qu'aucune source plus récente ne les contredit explicitement. Une recherche vide, partielle ou not_checked ne supprime jamais ces faits. Conserver leur date et leur source ; un retour ou une disponibilité explicitement documenté(e) peut remplacer un ancien signalement pour le même joueur.",
@@ -166,6 +170,14 @@ def _validate_match(match: Any) -> list[str]:
             errors.append(prefix + ": status invalide")
         if fact.get("confidence") not in CONFIDENCE:
             errors.append(prefix + ": confidence invalide")
+        if fact.get("position") not in {"goalkeeper", "defender", "midfielder", "attacker"}:
+            errors.append(prefix + ": position invalide ou manquante")
+        if fact.get("importance") not in {"key", "secondary"}:
+            errors.append(prefix + ": importance invalide ou manquante")
+        minutes = fact.get("minutes_share")
+        if (isinstance(minutes, bool) or not isinstance(minutes, (int, float))
+                or not 0 <= minutes <= 1):
+            errors.append(prefix + ": minutes_share doit être compris entre 0 et 1")
         if fact.get("source_url") and not str(fact["source_url"]).startswith(("https://", "http://")):
             errors.append(prefix + ": source_url doit être une URL HTTP(S)")
     sources = match.get("sources", [])
@@ -273,9 +285,10 @@ def main() -> None:
     parser.add_argument("--history", type=Path, default=DEFAULT_HISTORY)
     parser.add_argument("--latest", type=Path, default=DEFAULT_LATEST)
     parser.add_argument("--days", type=int, default=7)
+    parser.add_argument("--stage", choices=("J-2", "J-1"), default="J-2")
     args = parser.parse_args()
     if args.action == "export":
-        result = export_pending(args.matches_root, args.pending, args.history, window_days=args.days)
+        result = export_pending(args.matches_root, args.pending, args.history, window_days=args.days, collection_stage=args.stage)
         print(json.dumps({"status": "COMPLETE", "matches_exported": len(result["matches"]), "file": str(args.pending)}, ensure_ascii=False))
     else:
         print(json.dumps(import_completed(args.completed, args.history, args.latest), ensure_ascii=False))
