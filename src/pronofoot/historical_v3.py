@@ -171,8 +171,20 @@ def build_historical_predictions(
                 and old_season != current_seasons[old_competition]):
             continue
         key = str(old.get("match_id") or match_id)
-        snapshot = dict(old)
+        old_kickoff = _kickoff(old.get("kickoff_utc"))
         finished = finished_by_id.get(key)
+        # Rebuild legacy upcoming snapshots that predate the canonical-lambda
+        # source marker. They may contain values from the former independent
+        # correction path. Once a canonical snapshot is created, keep it frozen;
+        # never recalculate a fixture after kickoff.
+        if (
+            finished is None
+            and old_kickoff is not None
+            and old_kickoff.astimezone(UTC) > current
+            and old.get("corrected_lambda_source") != "corrected-lambdas-predictions.json"
+        ):
+            continue
+        snapshot = dict(old)
         if finished:
             snapshot["match_category"] = "historical"
             snapshot["actual_score"] = {
