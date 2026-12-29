@@ -45,7 +45,12 @@ def probabilities(lambda_home: float, lambda_away: float) -> dict[str, dict[str,
         "btts": btts_probability(lambda_home, lambda_away),
     }
     return {
-        market: {"probability_yes": round(p * 100, 2), "probability_no": round((1 - p) * 100, 2)}
+        market: {
+            "probability_yes": round(p * 100, 2),
+            "probability_no": round((1 - p) * 100, 2),
+            "selection": "OUI" if p * 100 >= 70.0 else "NON" if p * 100 < 40.0 else "NEUTRE",
+            "threshold_pct": 70.0,
+        }
         for market, p in values.items()
     }
 
@@ -126,6 +131,9 @@ def apply_player_adjustment(
         return unchanged
     if checked < COLLECTION_START:
         unchanged["reason"] = "before_collection_start"
+        return unchanged
+    if checked > now:
+        unchanged["reason"] = "observation_after_calculation_time"
         return unchanged
     facts = availability.get("facts")
     if not isinstance(facts, list) or not facts:
