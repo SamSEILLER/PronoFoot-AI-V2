@@ -109,9 +109,10 @@ jobs:
           mkdir -p interface/data/player-availability
           cp data/processed/player-availability/chatgpt-latest.json interface/data/player-availability/chatgpt-latest.json
           cp data/processed/player-availability/pending.json interface/data/player-availability/pending.json
+          cp data/processed/historical-v3-joueur-predictions.json interface/data/historical-v3-joueur-predictions.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/player-availability/chatgpt-latest.json data/player-availability/pending.json
+          git -C interface add data/player-availability/chatgpt-latest.json data/player-availability/pending.json data/historical-v3-joueur-predictions.json
           if git -C interface diff --cached --quiet; then
             echo "Données publiques déjà à jour."
           else
