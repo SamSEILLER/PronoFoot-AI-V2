@@ -130,7 +130,13 @@ jobs:
           if [ -s public-site/data/v3-predictions.json ]; then
             cp public-site/data/v3-predictions.json data/processed/v3-predictions.json
           fi
-          # V3 : snapshots de lambdas corrigés, puis moteur ajusté partagé sur les trois marchés.
+          # Source canonique des lambdas corrigées : générer d'abord la force des adversaires,
+          # puis les lambdas corrigées consommées à l'identique par V3 Hist et l'interface.
+          python -m pronofoot.opponent_strength
+          python -m pronofoot.corrected_lambdas
+          test -s data/processed/corrected-lambdas-predictions.json
+          python -m json.tool data/processed/corrected-lambdas-predictions.json >/dev/null
+          # V3 : snapshots depuis la source canonique des lambdas corrigées, puis moteur ajusté.
           python -m pytest -q tests/test_historical_v3.py
           python -m pronofoot.historical_v3
           python -m pytest -q tests/test_v3_adjusted.py
