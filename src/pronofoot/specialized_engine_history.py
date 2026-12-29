@@ -22,7 +22,7 @@ V2_MARKET_CONFIGS = {
 
 # L'archive publique conserve uniquement les moteurs déclarés dans SOURCES.
 SOURCES = {
-    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
+    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
     "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
     "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
 }
@@ -217,7 +217,7 @@ def update(root: Path = ROOT) -> dict:
     indexed = {}
     for row in records:
         # Migration contrôlée : ne conserver que les moteurs et marchés actifs déclarés dans SOURCES.
-        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist"}
+        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist", "v3adj"}
                 and row.get("market") in SOURCES and row.get("match_id")
                 and row.get("historical_backfill") is not True
                 and row.get("historical_recalculated") is not True
@@ -283,6 +283,10 @@ def update(root: Path = ROOT) -> dict:
                 diag["rejections"]["matches_not_object"] = 1
                 continue
             snapshot = generated or now
+            # V3 ajusté stores an immutable per-match snapshot timestamp.
+            # Use it on later publications instead of the feed generation time.
+            if engine == "v3adj":
+                snapshot = dt(item.get("snapshot_at_utc")) or snapshot
             # BTTS V1 is explicitly out of scope: do not import, refresh, or
             # reclassify its archive records in this updater.
             if market == "btts" and engine == "v1":
@@ -375,9 +379,11 @@ def update(root: Path = ROOT) -> dict:
                 # Preserve only fields produced by the active V1/V2/V3 Hist engines.
                 for field in ("base_probability_yes", "probability_yes_before_rest_adjustment",
                               "rest_adjustment", "weather_adjustment_points", "weather",
-                              "historical_frequencies", "no_threshold_pct", "no_rule",
+                              "weather_adjustment", "historical_frequencies", "no_threshold_pct", "no_rule",
                               "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",
-                              "base_lambdas", "opponent_strength", "calibration_status"):
+                              "base_lambdas", "opponent_strength", "calibration_status",
+                              "lambda_home", "lambda_away", "lambda_total", "source_lambdas",
+                              "adjustment_order", "snapshot_at_utc"):
                     if field in item:
                         row[field] = item[field]
                 # V1 is a historical-frequency filter, not a probability model.
