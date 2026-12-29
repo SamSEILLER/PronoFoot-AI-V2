@@ -25,6 +25,7 @@ def _snapshot(**overrides):
         "lambda_home": 1.0,
         "lambda_away": 1.0,
         "lambda_total": 2.0,
+        "corrected_lambda_source": "corrected-lambdas-predictions.json",
     }
     record.update(overrides)
     return record
@@ -113,3 +114,34 @@ def test_v3_preserves_original_adjusted_forecast_and_attaches_final_score(tmp_pa
     assert item["markets"]["o15"]["selection"] == "OUI"
     assert item["actual_score"] == {"home": 2, "away": 1}
     assert item["match_category"] == "historical"
+
+
+def test_v3_rebuilds_legacy_upcoming_adjusted_snapshot_from_canonical_lambdas(tmp_path):
+    root = _root(tmp_path, _snapshot(lambda_home=2.0, lambda_away=0.5))
+    stale = {
+        "match_id": "future-1", "match_category": "future",
+        "kickoff_utc": "2026-12-30T18:00:00Z",
+        "status": "available", "lambda_home": 9.0, "lambda_away": 9.0,
+        "markets": {"o15": {"probability_yes": 99.0}},
+        "snapshot_at_utc": "2026-12-27T10:00:00Z",
+    }
+    _write(root / "data/processed/v3-predictions.json", {
+        "engine": "v3_adjusted", "matches": {"future-1": stale},
+    })
+
+    result = build_predictions(root, datetime(2026, 12, 29, tzinfo=UTC))
+    item = result["matches"]["future-1"]
+    assert item["source_lambdas"] == {
+        "lambda_home": 2.0, "lambda_away": 0.5, "lambda_total": 2.0
+    }
+    assert item["corrected_lambda_source"] == "corrected-lambdas-predictions.json"
+    assert item["markets"]["o15"]["probability_yes"] != 99.0
+
+
+def test_v3_fails_closed_when_corrected_lambda_source_is_not_marked(tmp_path):
+    snapshot = _snapshot()
+    snapshot.pop("corrected_lambda_source")
+    result = build_predictions(_root(tmp_path, snapshot))
+    item = result["matches"]["future-1"]
+    assert item["status"] == "unavailable"
+    assert item["markets"] == {}

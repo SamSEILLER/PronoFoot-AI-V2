@@ -51,6 +51,16 @@ def _threshold(root: Path, config_path: str, default: float) -> float:
     return float(value)
 
 
+def _parse_kickoff(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return parsed.astimezone(UTC) if parsed.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
 def _market_result(market: str, lambda_home: float, lambda_away: float,
                    threshold: float) -> dict[str, Any]:
     probability = MARKETS[market][3](lambda_home, lambda_away)
@@ -114,7 +124,16 @@ def build_predictions(root: Path | str | None = None,
             if key in snapshot
         }
         previous_record = previous_matches.get(str(match_id))
-        if isinstance(previous_record, dict):
+        previous_kickoff = _parse_kickoff(previous_record.get("kickoff_utc")) if isinstance(previous_record, dict) else None
+        source_is_canonical = snapshot.get("corrected_lambda_source") == "corrected-lambdas-predictions.json"
+        legacy_upcoming = (
+            isinstance(previous_record, dict)
+            and previous_record.get("match_category") == "future"
+            and previous_kickoff is not None
+            and previous_kickoff > now
+            and previous_record.get("corrected_lambda_source") != "corrected-lambdas-predictions.json"
+        )
+        if isinstance(previous_record, dict) and not legacy_upcoming:
             preserved = dict(previous_record)
             if not preserved.get("snapshot_at_utc") and isinstance(previous_generated, str):
                 preserved["snapshot_at_utc"] = previous_generated
@@ -131,6 +150,7 @@ def build_predictions(root: Path | str | None = None,
             continue
 
         record["source_engine"] = "historical_v3"
+        record["corrected_lambda_source"] = snapshot.get("corrected_lambda_source")
         record["snapshot_at_utc"] = now.isoformat().replace("+00:00", "Z")
         record["source_lambdas"] = {
             "lambda_home": snapshot.get("lambda_home"),
@@ -139,7 +159,8 @@ def build_predictions(root: Path | str | None = None,
         }
 
         valid = (
-            snapshot.get("status") == "available"
+            source_is_canonical
+            and snapshot.get("status") == "available"
             and isinstance(snapshot.get("lambda_home"), (int, float))
             and not isinstance(snapshot.get("lambda_home"), bool)
             and isinstance(snapshot.get("lambda_away"), (int, float))
@@ -148,7 +169,7 @@ def build_predictions(root: Path | str | None = None,
             and math.isfinite(snapshot["lambda_away"]) and snapshot["lambda_away"] >= 0
         )
         if not valid:
-            record.update({"status": "unavailable", "reason": snapshot.get("reason", "corrected_lambdas_unavailable"), "markets": {}})
+            record.update({"status": "unavailable", "reason": snapshot.get("reason", "canonical_corrected_lambdas_missing_or_unmarked"), "markets": {}})
             output[str(match_id)] = record
             counts["unavailable"] += 1
             continue
