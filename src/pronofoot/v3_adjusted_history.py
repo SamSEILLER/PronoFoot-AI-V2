@@ -342,10 +342,12 @@ def update(root: Path = ROOT) -> dict:
                 f"{reconstructed}/{expected} matchs; "
                 f"diagnostic={reconstruction.get('reconstruction_rejections', {})}"
             )
-        if reconstruction.get("records_reconstructed", 0) != expected * len(MARKETS):
+        expected_keys = {(market, str(match_id)) for match_id in source_matches for market in MARKETS}
+        present_keys = expected_keys.intersection(indexed)
+        if len(present_keys) != len(expected_keys):
             raise SystemExit(
                 "Reconstruction V3 ajusté incomplète: "
-                f"{reconstruction.get('records_reconstructed', 0)}/{expected * len(MARKETS)} lignes."
+                f"{len(present_keys)}/{len(expected_keys)} lignes présentes."
             )
 
     scores = load_final_scores(root)
