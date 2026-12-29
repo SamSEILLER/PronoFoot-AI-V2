@@ -117,6 +117,17 @@ def test_reconstruct_finished_match_from_pre_kickoff_history_and_flag_weather_mi
         "home_team": "Home", "away_team": "Away", "home_score": 2, "away_score": 1,
     })
     write(processed / "matches" / "league.json", history)
+    write(processed / "specialized-engine-history.json", {
+        "records": [
+            {
+                "engine": "v3hist", "market": market, "match_id": "target",
+                "kickoff_utc": "2026-12-27T18:00:00Z",
+                "snapshot_at_utc": "2026-12-27T10:00:00Z",
+                "lambda_home": 1.8, "lambda_away": 1.2, "lambda_total": 3.0,
+            }
+            for market in ("o15", "o25", "btts")
+        ]
+    })
 
     indexed = {}
     result = reconstruct_finished_matches(tmp_path, indexed)
@@ -124,6 +135,7 @@ def test_reconstruct_finished_match_from_pre_kickoff_history_and_flag_weather_mi
     assert result["matches_considered"] == 1
     assert result["matches_reconstructed"] == 1
     assert result["records_reconstructed"] == 3
+    assert result["matches_with_v3hist_snapshot"] == 1
     assert result["matches_without_historical_weather"] == 1
     assert {(market, mid) for market, mid in indexed} == {
         ("o15", "target"), ("o25", "target"), ("btts", "target")
