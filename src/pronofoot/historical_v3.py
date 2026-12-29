@@ -12,8 +12,6 @@ from typing import Any
 
 from pronofoot.btts_v2 import btts_probability
 from pronofoot.lambda_reference import calculate_base_lambdas
-from pronofoot.opponent_strength import calculate_opponent_strength
-from pronofoot.corrected_lambdas import calculate_corrected_lambdas
 from pronofoot.over_1_5_v2 import over_1_5_probability
 from pronofoot.over_2_5_v2 import over_2_5_probability
 from pronofoot.status import ROOT
@@ -91,6 +89,9 @@ def build_historical_predictions(
     future_dir = root / "data/processed/matches_future"
     output_path = root / "data/processed/historical-v3-predictions.json"
     previous = _read_previous(output_path)
+    corrected_payload = _read_previous(root / "data/processed/corrected-lambdas-predictions.json")
+    corrected_matches = corrected_payload.get("matches", {})
+    corrected_matches = corrected_matches if isinstance(corrected_matches, dict) else {}
     previous_matches = previous.get("matches", {})
     previous_matches = previous_matches if isinstance(previous_matches, dict) else {}
 
@@ -217,8 +218,10 @@ def build_historical_predictions(
             return
         history = rows_by_competition.get(competition, [])
         base_lambdas = calculate_base_lambdas(history, fixture)
-        opponent_strength = calculate_opponent_strength(history, fixture)
-        lambdas = calculate_corrected_lambdas(base_lambdas, opponent_strength)
+        # V3 must consume the canonical corrected-lambda snapshot used by the UI.
+        # Do not rebuild opponent-strength corrections independently here.
+        corrected = corrected_matches.get(match_id)
+        lambdas = corrected if isinstance(corrected, dict) else {"status": "unavailable", "reason": "canonical_corrected_lambdas_missing"}
         record: dict[str, Any] = {
             "match_id": match_id,
             "match_category": "future",
@@ -230,7 +233,7 @@ def build_historical_predictions(
             "away_team": fixture.get("away_team"),
             "lambda_status": lambdas.get("status"),
             "base_lambdas": base_lambdas,
-            "opponent_strength": opponent_strength,
+            "corrected_lambda_source": "corrected-lambdas-predictions.json",
         }
         if lambdas.get("status") != "estimated":
             record["status"] = "unavailable"
@@ -248,10 +251,7 @@ def build_historical_predictions(
                 "lambda_samples": lambdas.get("samples", {}),
                 "competition_baselines": lambdas.get("competition_baselines", {}),
                 "corrected_team_rates": lambdas.get("corrected_team_rates", {}),
-                "opponent_strength_model": opponent_strength.get("model"),
-                "opponent_strength_coefficients": opponent_strength.get("coefficients", {}),
-                "opponent_strength_warnings": opponent_strength.get("warnings", []),
-                "team_rates": lambdas.get("team_rates", {}),
+                "corrected_lambda_model": lambdas.get("model"),
                 "team_reference_matches": lambdas.get("team_reference_matches"),
                 "competition_reference_matches": lambdas.get("competition_reference_matches"),
                 "history_cutoff_exclusive_utc": base_lambdas.get("history_cutoff_exclusive_utc") or fixture.get("kickoff_utc"),
