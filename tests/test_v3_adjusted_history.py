@@ -27,6 +27,10 @@ def test_v3_adjusted_migrates_shared_records_into_separate_archive_and_evaluates
         })
     write(processed / "specialized-engine-history.json", {"records": old_rows})
     write(processed / "specialized-engine-history-v3-adjusted.json", {"records": []})
+    # Explicitly empty source models a normal unit-test fixture with no
+    # historical backfill requested; production workflow separately requires
+    # the 11-match immutable backfill source.
+    write(processed / "v3-adjusted-historical-source.json", {"matches": {}})
     write(processed / "v3-predictions.json", {
         "generated_at_utc": "2026-12-29T10:00:00Z",
         "matches": {
