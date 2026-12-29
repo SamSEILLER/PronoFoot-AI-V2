@@ -83,3 +83,33 @@ def test_v3_applies_rest_adjustment_and_records_missing_weather(tmp_path):
     assert o15["rest_adjustment"]["applied_adjustment_pct"] == -10.0
     assert o15["weather_adjustment"]["status"] == "unevaluated"
     assert o15["weather_adjustment"]["applied_adjustment_pct"] == 0.0
+
+
+def test_v3_preserves_original_adjusted_forecast_and_attaches_final_score(tmp_path):
+    root = _root(tmp_path)
+    first = build_predictions(root, datetime(2026, 12, 28, tzinfo=UTC))
+    original = first["matches"]["future-1"]
+    original["markets"]["o15"]["probability_yes"] = 73.21
+    original["markets"]["o15"]["selection"] = "OUI"
+    _write(root / "data/processed/v3-predictions.json", {
+        "engine": "v3_adjusted",
+        "matches": {"future-1": original},
+    })
+    finished = _snapshot(
+        match_category="historical",
+        kickoff_utc="2026-12-28T18:00:00Z",
+        actual_score={"home": 2, "away": 1},
+        lambda_home=2.5,
+        lambda_away=0.5,
+    )
+    _write(root / "data/processed/historical-v3-predictions.json", {
+        "engine": "historical_v3",
+        "matches": {"future-1": finished},
+    })
+
+    result = build_predictions(root, datetime(2026, 12, 29, tzinfo=UTC))
+    item = result["matches"]["future-1"]
+    assert item["markets"]["o15"]["probability_yes"] == 73.21
+    assert item["markets"]["o15"]["selection"] == "OUI"
+    assert item["actual_score"] == {"home": 2, "away": 1}
+    assert item["match_category"] == "historical"
