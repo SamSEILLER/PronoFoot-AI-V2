@@ -124,16 +124,16 @@ def migrate(root: Path = ROOT) -> dict:
 
 
 def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
-    """Reconstruct labelled historical V3 adjusted records from pre-kickoff data only.
+    """Backfill V3 adjusted using archived V3 Hist pre-match lambdas.
 
-    Corrected lambdas, team rest and market probabilities are recalculated using
-    match history strictly before each fixture kickoff. Historical weather is
-    used only when a cached forecast exists; otherwise it is explicitly marked
-    unevaluated and no weather penalty is applied.
+    This deliberately reuses the V3 Hist corrected lambdas already captured
+    before kickoff. It never recalculates those lambdas with post-match data.
+    Rest is recomputed from strictly pre-kickoff match history. Weather is
+    applied only if a historical forecast cache exists.
     """
     match_dir = root / "data/processed/matches"
     histories: dict[str, list[dict]] = {}
-    finished: list[dict] = []
+    finished: dict[str, dict] = {}
     for path in sorted(match_dir.glob("*.json")) if match_dir.exists() else []:
         rows = read(path, [])
         if not isinstance(rows, list):
@@ -154,28 +154,44 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
                     and status in FINISHED and match_id is not None
                     and isinstance(home, int) and not isinstance(home, bool) and home >= 0
                     and isinstance(away, int) and not isinstance(away, bool) and away >= 0):
-                finished.append({**row, "match_id": str(match_id)})
+                finished[str(match_id)] = {**row, "match_id": str(match_id)}
         histories[competition] = normalized
+
+    # V3 Hist is the authoritative corrected-lambda source for this backfill.
+    shared = read(root / "data/processed/specialized-engine-history.json")
+    v3hist: dict[str, dict] = {}
+    rows = shared.get("records", []) if isinstance(shared, dict) else []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict) or row.get("engine") != "v3hist":
+            continue
+        match_id = str(row.get("match_id") or "")
+        if match_id not in finished:
+            continue
+        kickoff = parse_dt(row.get("kickoff_utc"))
+        snapshot = parse_dt(row.get("snapshot_at_utc"))
+        fixture_kickoff = parse_dt(finished[match_id].get("kickoff_utc"))
+        if kickoff is None or fixture_kickoff is None or kickoff != fixture_kickoff:
+            continue
+        if snapshot is None or snapshot >= fixture_kickoff:
+            continue
+        if not all(isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool)
+                   and math.isfinite(float(row[k])) and float(row[k]) >= 0
+                   for k in ("lambda_home", "lambda_away")):
+            continue
+        v3hist.setdefault(match_id, row)
 
     reconstructed_matches = 0
     reconstructed_records = 0
     unavailable_matches = 0
     weather_unavailable = 0
     now_text = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-    for fixture in sorted(finished, key=lambda x: (x.get("kickoff_utc") or "", x["match_id"])):
-        match_id = fixture["match_id"]
-        kickoff = parse_dt(fixture.get("kickoff_utc"))
-        if kickoff is None:
+    for match_id, fixture in sorted(finished.items(), key=lambda item: (item[1].get("kickoff_utc") or "", item[0])):
+        source = v3hist.get(match_id)
+        if source is None:
+            unavailable_matches += 1
             continue
         competition = str(fixture.get("competition_slug") or "")
         history = histories.get(competition, [])
-        base = calculate_base_lambdas(history, fixture)
-        opponent = calculate_opponent_strength(history, fixture)
-        lambdas = calculate_corrected_lambdas(base, opponent)
-        if lambdas.get("status") != "estimated":
-            unavailable_matches += 1
-            continue
-
         weather = _read_weather_payload(root, match_id)
         if weather is None:
             weather_unavailable += 1
@@ -183,8 +199,8 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
             key = (market, match_id)
             if key in indexed:
                 continue
-            result = _market_result(market, float(lambdas["lambda_home"]),
-                                    float(lambdas["lambda_away"]), THRESHOLDS[market])
+            result = _market_result(market, float(source["lambda_home"]),
+                                    float(source["lambda_away"]), THRESHOLDS[market])
             result = apply_rest_adjustment(result, history, fixture)
             result = apply_weather_adjustment(result, weather, fixture)
             probability = float(result["probability_yes"])
@@ -199,6 +215,7 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
                 "market": market, "engine": "v3adj", "match_id": match_id,
                 "competition": competition, "season": fixture.get("season"),
                 "kickoff_utc": fixture.get("kickoff_utc"),
+                "snapshot_at_utc": source.get("snapshot_at_utc"),
                 "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
                 "forecast": forecast, "probability_yes": probability,
                 "snapshot_status": "available", "actual": {
@@ -207,23 +224,19 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
                 "selection_threshold_pct": THRESHOLDS[market], "no_threshold_pct": 40.0,
                 "selection_rule": "yes_at_threshold_no_below_40_else_neutral",
                 "calibration_status": "experimental_not_calibrated",
-                "source_lambdas": {
-                    "lambda_home": lambdas["lambda_home"],
-                    "lambda_away": lambdas["lambda_away"],
-                    "lambda_total": lambdas["lambda_total"],
-                },
-                "lambda_home": lambdas["lambda_home"],
-                "lambda_away": lambdas["lambda_away"],
-                "lambda_total": lambdas["lambda_total"],
+                "source_lambdas": {"lambda_home": source["lambda_home"],
+                                   "lambda_away": source["lambda_away"],
+                                   "lambda_total": source.get("lambda_total")},
+                "lambda_home": source["lambda_home"], "lambda_away": source["lambda_away"],
+                "lambda_total": source.get("lambda_total"),
                 "probability_yes_before_rest_adjustment": result.get("probability_yes_before_rest_adjustment"),
                 "probability_yes_before_weather_adjustment": result.get("probability_yes_before_weather_adjustment"),
                 "rest_adjustment": result.get("rest_adjustment"),
                 "weather_adjustment": result.get("weather_adjustment"),
                 "adjustment_order": ["rest", "weather"],
-                "historical_reconstructed": True,
-                "historical_backfill": True,
+                "historical_reconstructed": True, "historical_backfill": True,
                 "snapshot_stage": "historical_backfill",
-                "forecast_origin": "reconstructed_from_data_available_before_kickoff",
+                "forecast_origin": "v3hist_pre_kickoff_corrected_lambdas_plus_v3_adjustments",
                 "reconstructed_at_utc": now_text,
                 "weather_historical_status": "available" if weather is not None else "unavailable",
             }
@@ -232,9 +245,10 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
 
     return {
         "matches_considered": len(finished),
+        "matches_with_v3hist_snapshot": len(v3hist),
         "matches_reconstructed": reconstructed_matches,
         "records_reconstructed": reconstructed_records,
-        "matches_without_lambdas": unavailable_matches,
+        "matches_without_v3hist_snapshot": unavailable_matches,
         "matches_without_historical_weather": weather_unavailable,
     }
 
