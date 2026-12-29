@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from pronofoot.v3_player import apply_player_adjustment, build_archive
 
 
-NOW = datetime(2026, 12, 30, 12, tzinfo=UTC)
+NOW = datetime(2026, 12, 31, 13, tzinfo=UTC)
 BASE = {
     "status": "available", "match_category": "future",
     "kickoff_utc": "2027-01-02T18:00:00Z",
@@ -57,6 +57,7 @@ def test_valid_j1_fact_adjusts_lambdas_and_recalculates_all_markets():
     assert result["lambda_home"] < BASE["lambda_home"]
     assert result["lambda_away"] == BASE["lambda_away"]
     assert set(result["markets"]) == {"o15", "o25", "btts"}
+    assert all(item["selection"] in {"OUI", "NON", "NEUTRE"} for item in result["markets"].values())
     assert result["facts_used"][0]["source_url"].startswith("https://")
 
 
