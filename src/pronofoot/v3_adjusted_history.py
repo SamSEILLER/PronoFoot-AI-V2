@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MARKETS = ("o15", "o25", "btts")
 THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 COLLECTION_START = datetime(2026, 12, 6, tzinfo=timezone.utc)
+RECONSTRUCTION_START = datetime(2026, 12, 27, 12, 30, tzinfo=timezone.utc)
 FINISHED = {"finished", "ft", "full_time", "full-time", "fulltime", "ended",
             "completed", "played", "after_extra_time", "after_penalties"}
 
@@ -149,7 +150,7 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
             status = str(row.get("status") or "").strip().lower().replace(" ", "_")
             home, away = row.get("home_score"), row.get("away_score")
             match_id = row.get("match_id") or row.get("provider_match_id")
-            if (kickoff is not None and COLLECTION_START <= kickoff <= datetime.now(timezone.utc)
+            if (kickoff is not None and RECONSTRUCTION_START <= kickoff <= datetime.now(timezone.utc)
                     and status in FINISHED and match_id is not None
                     and isinstance(home, int) and not isinstance(home, bool) and home >= 0
                     and isinstance(away, int) and not isinstance(away, bool) and away >= 0):
