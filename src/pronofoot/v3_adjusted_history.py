@@ -220,4 +220,11 @@ def update(root: Path = ROOT) -> dict:
 
 
 if __name__ == "__main__":
-    update()
+    import sys
+    action = sys.argv[1] if len(sys.argv) > 1 else "update"
+    if action == "migrate":
+        migrate()
+    elif action == "update":
+        update()
+    else:
+        raise SystemExit("usage: python -m pronofoot.v3_adjusted_history [migrate|update]")
