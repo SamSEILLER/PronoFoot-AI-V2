@@ -86,6 +86,8 @@ jobs:
           if [ -s interface-data/data/specialized-engine-history-v3-adjusted.json ]; then
             cp interface-data/data/specialized-engine-history-v3-adjusted.json data/processed/specialized-engine-history-v3-adjusted.json
           fi
+          # Migrer les anciennes lignes V3 ajusté avant le traitement de l'archive commune.
+          python -m pronofoot.v3_adjusted_history migrate
 
       - name: Recalculer V3 Hist puis V3 ajusté
         run: |
@@ -93,7 +95,7 @@ jobs:
           python -m pytest -q tests/test_historical_v3.py tests/test_v3_adjusted.py
           python -m pronofoot.historical_v3
           python -m pronofoot.v3_adjusted
-          python -m pytest -q tests/test_specialized_engine_history.py
+          python -m pytest -q tests/test_specialized_engine_history.py tests/test_v3_adjusted_history.py
           python -m pronofoot.specialized_engine_history
           python -m pronofoot.v3_adjusted_history
 
