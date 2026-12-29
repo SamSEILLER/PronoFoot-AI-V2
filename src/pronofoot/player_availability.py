@@ -67,8 +67,8 @@ def export_pending(
     """Construit le fichier à transmettre à ChatGPT pour les 7 jours à venir."""
     if window_days < 1 or window_days > 14:
         raise ValueError("window_days doit être compris entre 1 et 14.")
-    if collection_stage not in {"J-2", "J-1"}:
-        raise ValueError("collection_stage doit être J-2 ou J-1.")
+    if collection_stage not in {"AUTO", "J-2", "J-1"}:
+        raise ValueError("collection_stage doit être AUTO, J-2 ou J-1.")
     current = (now or datetime.now(UTC)).astimezone(UTC)
     end = current + timedelta(days=window_days)
     history = _read_json(history_path, {"records": []})
@@ -83,6 +83,15 @@ def export_pending(
         kickoff = _kickoff(match)
         if match_id is None or kickoff is None or not (current < kickoff <= end):
             continue
+        days_to_kickoff = (kickoff.date() - current.date()).days
+        stage = collection_stage
+        if stage == "AUTO":
+            if days_to_kickoff == 2:
+                stage = "J-2"
+            elif days_to_kickoff == 1:
+                stage = "J-1"
+            else:
+                continue
         key = str(match_id)
         if key in seen:
             continue
@@ -103,7 +112,7 @@ def export_pending(
             "kickoff_utc": kickoff.isoformat(),
             "home_team": {"name": match.get("home_team"), "team_id": match.get("home_team_id")},
             "away_team": {"name": match.get("away_team"), "team_id": match.get("away_team_id")},
-            "collection_stage": collection_stage,
+            "collection_stage": stage,
             "research_status": "not_researched",
             "checked_at_utc": None,
             "coverage": {"home": "not_checked", "away": "not_checked"},
@@ -284,7 +293,7 @@ def main() -> None:
     parser.add_argument("--history", type=Path, default=DEFAULT_HISTORY)
     parser.add_argument("--latest", type=Path, default=DEFAULT_LATEST)
     parser.add_argument("--days", type=int, default=7)
-    parser.add_argument("--stage", choices=("J-2", "J-1"), default="J-2")
+    parser.add_argument("--stage", choices=("AUTO", "J-2", "J-1"), default="AUTO")
     args = parser.parse_args()
     if args.action == "export":
         result = export_pending(args.matches_root, args.pending, args.history, window_days=args.days, collection_stage=args.stage)
