@@ -134,47 +134,51 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
     """
     match_dir = root / "data/processed/matches"
     histories: dict[str, list[dict]] = {}
-    finished: dict[str, dict] = {}
     for path in sorted(match_dir.glob("*.json")) if match_dir.exists() else []:
         rows = read(path, [])
-        if not isinstance(rows, list):
-            continue
-        competition = path.stem
-        normalized = []
-        for raw in rows:
-            if not isinstance(raw, dict):
-                continue
-            row = dict(raw)
-            row.setdefault("competition_slug", competition)
-            normalized.append(row)
-            kickoff = parse_dt(row.get("kickoff_utc"))
-            status = str(row.get("status") or "").strip().lower().replace(" ", "_")
-            home, away = row.get("home_score"), row.get("away_score")
-            match_id = row.get("match_id") or row.get("provider_match_id")
-            if (kickoff is not None and RECONSTRUCTION_START <= kickoff <= datetime.now(timezone.utc)
-                    and status in FINISHED and match_id is not None
-                    and isinstance(home, int) and not isinstance(home, bool) and home >= 0
-                    and isinstance(away, int) and not isinstance(away, bool) and away >= 0):
-                finished[str(match_id)] = {**row, "match_id": str(match_id)}
-        histories[competition] = normalized
+        if isinstance(rows, list):
+            histories[path.stem] = [
+                {**row, "competition_slug": row.get("competition_slug") or path.stem}
+                for row in rows if isinstance(row, dict)
+            ]
 
-    # Recover immutable pre-kickoff V3 Hist snapshots from the Git-history
-    # source file. The live rolling V3 Hist feed contains future fixtures only
-    # and therefore cannot be used to backfill already-finished matches.
+    # Use the immutable list of pre-kickoff snapshots as the reconstruction
+    # index, then attach final scores by exact match ID. This avoids depending
+    # on a separate status-string filter to discover the very same fixtures.
     source_payload = read(root / "data/processed/v3-adjusted-historical-source.json")
     source_matches = source_payload.get("matches", {}) if isinstance(source_payload, dict) else {}
     source_snapshot = parse_dt(source_payload.get("generated_at_utc")) if isinstance(source_payload, dict) else None
+    final_scores = load_final_scores(root)
+    finished: dict[str, dict] = {}
     v3hist: dict[str, dict] = {}
+    rejected = {"invalid_snapshot_time": 0, "snapshot_after_kickoff": 0,
+                "invalid_lambdas": 0, "missing_final_score": 0}
     for match_id, row in source_matches.items() if isinstance(source_matches, dict) else []:
         if not isinstance(row, dict):
             continue
         fixture_kickoff = parse_dt(row.get("kickoff_utc"))
-        if source_snapshot is None or fixture_kickoff is None or source_snapshot >= fixture_kickoff:
+        if source_snapshot is None or fixture_kickoff is None:
+            rejected["invalid_snapshot_time"] += 1
+            continue
+        if source_snapshot >= fixture_kickoff:
+            rejected["snapshot_after_kickoff"] += 1
+            continue
+        if fixture_kickoff < RECONSTRUCTION_START:
             continue
         if not all(isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool)
                    and math.isfinite(float(row[k])) and float(row[k]) >= 0
                    for k in ("lambda_home", "lambda_away")):
+            rejected["invalid_lambdas"] += 1
             continue
+        score = final_scores.get(str(match_id))
+        if score is None:
+            rejected["missing_final_score"] += 1
+            continue
+        finished[str(match_id)] = {
+            **row, "match_id": str(match_id),
+            "home_score": score["home_score"], "away_score": score["away_score"],
+            "status": score.get("status", "finished"),
+        }
         v3hist[str(match_id)] = {**row, "snapshot_at_utc": source_payload.get("generated_at_utc")}
 
     reconstructed_matches = 0
@@ -241,12 +245,14 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
         reconstructed_matches += 1
 
     return {
+        "source_matches_considered": len(source_matches) if isinstance(source_matches, dict) else 0,
         "matches_considered": len(finished),
         "matches_with_v3hist_snapshot": len(set(finished).intersection(v3hist)),
         "matches_reconstructed": reconstructed_matches,
         "records_reconstructed": reconstructed_records,
         "matches_without_v3hist_snapshot": unavailable_matches,
         "matches_without_historical_weather": weather_unavailable,
+        "reconstruction_rejections": rejected,
     }
 
 
