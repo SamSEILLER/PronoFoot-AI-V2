@@ -82,6 +82,7 @@ def build_predictions(root: Path | str | None = None,
     # must never replace a pre-kickoff probability with a post-match estimate.
     previous_payload = _read_json(base / "data/processed/v3-predictions.json")
     previous_matches = previous_payload.get("matches", {}) if isinstance(previous_payload, dict) else {}
+    previous_generated = previous_payload.get("generated_at_utc") if isinstance(previous_payload, dict) else None
     if not isinstance(previous_matches, dict):
         previous_matches = {}
 
@@ -115,6 +116,8 @@ def build_predictions(root: Path | str | None = None,
         previous_record = previous_matches.get(str(match_id))
         if isinstance(previous_record, dict):
             preserved = dict(previous_record)
+            if not preserved.get("snapshot_at_utc") and isinstance(previous_generated, str):
+                preserved["snapshot_at_utc"] = previous_generated
             if snapshot.get("actual_score") is not None:
                 preserved["actual_score"] = snapshot["actual_score"]
                 preserved["match_category"] = "historical"
@@ -128,6 +131,7 @@ def build_predictions(root: Path | str | None = None,
             continue
 
         record["source_engine"] = "historical_v3"
+        record["snapshot_at_utc"] = now.isoformat().replace("+00:00", "Z")
         record["source_lambdas"] = {
             "lambda_home": snapshot.get("lambda_home"),
             "lambda_away": snapshot.get("lambda_away"),
