@@ -471,8 +471,11 @@ jobs:
           if [ -s public-site/data/specialized-engine-history-v3-adjusted.json ]; then
             cp public-site/data/specialized-engine-history-v3-adjusted.json data/processed/specialized-engine-history-v3-adjusted.json
           fi
-          python -m pytest -q tests/test_specialized_engine_history.py
+          # Migrer les anciennes lignes V3 ajusté avant que le registre commun les écarte.
+          python -m pronofoot.v3_adjusted_history migrate
+          python -m pytest -q tests/test_specialized_engine_history.py tests/test_v3_adjusted_history.py
           python -m pronofoot.specialized_engine_history
+          # Archiver les nouveaux snapshots V3 ajusté et rattacher les scores dans son fichier indépendant.
           python -m pronofoot.v3_adjusted_history
           test -s data/processed/specialized-engine-history.json
           test -s data/processed/specialized-engine-history-v3-adjusted.json
