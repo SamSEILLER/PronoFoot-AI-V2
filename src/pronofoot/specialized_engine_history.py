@@ -22,9 +22,9 @@ V2_MARKET_CONFIGS = {
 
 # L'archive publique conserve uniquement les moteurs déclarés dans SOURCES.
 SOURCES = {
-    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
-    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
+    "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
+    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
 }
 V2_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 V3_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
@@ -217,7 +217,7 @@ def update(root: Path = ROOT) -> dict:
     indexed = {}
     for row in records:
         # Migration contrôlée : ne conserver que les moteurs et marchés actifs déclarés dans SOURCES.
-        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist", "v3adj"}
+        if (isinstance(row, dict) and row.get("engine") in {"v1", "v2", "v3hist"}
                 and row.get("market") in SOURCES and row.get("match_id")
                 and row.get("historical_backfill") is not True
                 and row.get("historical_recalculated") is not True
@@ -288,8 +288,6 @@ def update(root: Path = ROOT) -> dict:
             if market == "btts" and engine == "v1":
                 continue
             if feed_snapshot < COLLECTION_START_UTC and engine != "v3adj":
-                diag["rejections"]["before_collection_start"] = len(matches)
-                continue
                 diag["rejections"]["before_collection_start"] = len(matches)
                 continue
             for match_id, item in matches.items():
