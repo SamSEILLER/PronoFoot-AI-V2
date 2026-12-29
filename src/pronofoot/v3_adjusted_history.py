@@ -331,6 +331,22 @@ def update(root: Path = ROOT) -> dict:
         raise SystemExit(f"Archive V3 ajusté incomplète: {len(missing_pre_match)} snapshots manquants; exemples={sample}")
 
     reconstruction = reconstruct_finished_matches(root, indexed)
+    source_payload = read(root / "data/processed/v3-adjusted-historical-source.json")
+    source_matches = source_payload.get("matches", {}) if isinstance(source_payload, dict) else {}
+    if isinstance(source_matches, dict) and source_matches:
+        expected = len(source_matches)
+        reconstructed = reconstruction.get("matches_reconstructed", 0)
+        if reconstructed != expected:
+            raise SystemExit(
+                "Reconstruction V3 ajusté incomplète: "
+                f"{reconstructed}/{expected} matchs; "
+                f"diagnostic={reconstruction.get('reconstruction_rejections', {})}"
+            )
+        if reconstruction.get("records_reconstructed", 0) != expected * len(MARKETS):
+            raise SystemExit(
+                "Reconstruction V3 ajusté incomplète: "
+                f"{reconstruction.get('records_reconstructed', 0)}/{expected * len(MARKETS)} lignes."
+            )
 
     scores = load_final_scores(root)
     evaluated = 0
