@@ -170,13 +170,12 @@ def _validate_match(match: Any) -> list[str]:
             errors.append(prefix + ": status invalide")
         if fact.get("confidence") not in CONFIDENCE:
             errors.append(prefix + ": confidence invalide")
-        if fact.get("position") not in {"goalkeeper", "defender", "midfielder", "attacker"}:
-            errors.append(prefix + ": position invalide ou manquante")
-        if fact.get("importance") not in {"key", "secondary"}:
-            errors.append(prefix + ": importance invalide ou manquante")
+        if fact.get("position") is not None and fact.get("position") not in {"goalkeeper", "defender", "midfielder", "attacker"}:
+            errors.append(prefix + ": position invalide")
+        if fact.get("importance") is not None and fact.get("importance") not in {"key", "secondary"}:
+            errors.append(prefix + ": importance invalide")
         minutes = fact.get("minutes_share")
-        if (isinstance(minutes, bool) or not isinstance(minutes, (int, float))
-                or not 0 <= minutes <= 1):
+        if minutes is not None and (isinstance(minutes, bool) or not isinstance(minutes, (int, float)) or not 0 <= minutes <= 1):
             errors.append(prefix + ": minutes_share doit être compris entre 0 et 1")
         if fact.get("source_url") and not str(fact["source_url"]).startswith(("https://", "http://")):
             errors.append(prefix + ": source_url doit être une URL HTTP(S)")
