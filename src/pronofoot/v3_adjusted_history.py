@@ -158,28 +158,24 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
                 finished[str(match_id)] = {**row, "match_id": str(match_id)}
         histories[competition] = normalized
 
-    # V3 Hist is the authoritative corrected-lambda source for this backfill.
-    shared = read(root / "data/processed/specialized-engine-history.json")
+    # Recover immutable pre-kickoff V3 Hist snapshots from the Git-history
+    # source file. The live rolling V3 Hist feed contains future fixtures only
+    # and therefore cannot be used to backfill already-finished matches.
+    source_payload = read(root / "data/processed/v3-adjusted-historical-source.json")
+    source_matches = source_payload.get("matches", {}) if isinstance(source_payload, dict) else {}
+    source_snapshot = parse_dt(source_payload.get("generated_at_utc")) if isinstance(source_payload, dict) else None
     v3hist: dict[str, dict] = {}
-    rows = shared.get("records", []) if isinstance(shared, dict) else []
-    for row in rows if isinstance(rows, list) else []:
-        if not isinstance(row, dict) or row.get("engine") != "v3hist":
+    for match_id, row in source_matches.items() if isinstance(source_matches, dict) else []:
+        if not isinstance(row, dict):
             continue
-        match_id = str(row.get("match_id") or "")
-        if match_id not in finished:
-            continue
-        kickoff = parse_dt(row.get("kickoff_utc"))
-        snapshot = parse_dt(row.get("snapshot_at_utc"))
-        fixture_kickoff = parse_dt(finished[match_id].get("kickoff_utc"))
-        if kickoff is None or fixture_kickoff is None or kickoff != fixture_kickoff:
-            continue
-        if snapshot is None or snapshot >= fixture_kickoff:
+        fixture_kickoff = parse_dt(row.get("kickoff_utc"))
+        if source_snapshot is None or fixture_kickoff is None or source_snapshot >= fixture_kickoff:
             continue
         if not all(isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool)
                    and math.isfinite(float(row[k])) and float(row[k]) >= 0
                    for k in ("lambda_home", "lambda_away")):
             continue
-        v3hist.setdefault(match_id, row)
+        v3hist[str(match_id)] = {**row, "snapshot_at_utc": source_payload.get("generated_at_utc")}
 
     reconstructed_matches = 0
     reconstructed_records = 0
@@ -246,7 +242,7 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
 
     return {
         "matches_considered": len(finished),
-        "matches_with_v3hist_snapshot": len(v3hist),
+        "matches_with_v3hist_snapshot": len(set(finished).intersection(v3hist)),
         "matches_reconstructed": reconstructed_matches,
         "records_reconstructed": reconstructed_records,
         "matches_without_v3hist_snapshot": unavailable_matches,
