@@ -548,7 +548,7 @@ def test_v3_hist_archive_uses_market_specific_thresholds_and_removes_v31(tmp_pat
         row["match_id"] for row in result["records"] if row["engine"] == "v3hist"
     }
     assert not any(row["engine"] == "v3_1" for row in result["records"])
-    assert set(result["summary"]["o25"]) == {"v1", "v2", "v3hist"}
+    assert set(result["summary"]["o25"]) == {"v1", "v2", "v3hist", "v3adj"}
 
 
 
