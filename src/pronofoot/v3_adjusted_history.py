@@ -14,7 +14,11 @@ from pronofoot.over_1_5_v2 import _read_weather_payload, apply_weather_adjustmen
 from pronofoot.rest_adjustment import apply_rest_adjustment
 from pronofoot.v3_adjusted import _market_result
 
-ROOT = Path(__file__).resolve().parents[2]
+# The workflow installs the package before running it with python -m.
+# In that case __file__ points into site-packages, not the checked-out
+# repository. Resolve data paths from the workflow working directory first.
+_CWD = Path.cwd().resolve()
+ROOT = _CWD if (_CWD / "data/processed").is_dir() else Path(__file__).resolve().parents[2]
 MARKETS = ("o15", "o25", "btts")
 THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 COLLECTION_START = datetime(2026, 12, 6, tzinfo=timezone.utc)
