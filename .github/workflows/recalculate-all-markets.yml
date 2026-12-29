@@ -70,6 +70,17 @@ jobs:
           python -m pronofoot.btts_v1
           python -m pronofoot.btts_v2
 
+      - name: Restaurer les archives V3 publiées
+        run: |
+          set -e
+          mkdir -p data/processed
+          if [ -s interface-data/data/historical-v3-predictions.json ]; then
+            cp interface-data/data/historical-v3-predictions.json data/processed/historical-v3-predictions.json
+          fi
+          if [ -s interface-data/data/v3-predictions.json ]; then
+            cp interface-data/data/v3-predictions.json data/processed/v3-predictions.json
+          fi
+
       - name: Recalculer V3 Hist puis V3 ajusté
         run: |
           set -e
