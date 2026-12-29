@@ -333,22 +333,26 @@ def update(root: Path = ROOT) -> dict:
     reconstruction = reconstruct_finished_matches(root, indexed)
     source_payload = read(root / "data/processed/v3-adjusted-historical-source.json")
     source_matches = source_payload.get("matches", {}) if isinstance(source_payload, dict) else {}
-    if isinstance(source_matches, dict) and source_matches:
-        expected = len(source_matches)
-        reconstructed = reconstruction.get("matches_reconstructed", 0)
-        if reconstructed != expected:
-            raise SystemExit(
-                "Reconstruction V3 ajusté incomplète: "
-                f"{reconstructed}/{expected} matchs; "
-                f"diagnostic={reconstruction.get('reconstruction_rejections', {})}"
-            )
-        expected_keys = {(market, str(match_id)) for match_id in source_matches for market in MARKETS}
-        present_keys = expected_keys.intersection(indexed)
-        if len(present_keys) != len(expected_keys):
-            raise SystemExit(
-                "Reconstruction V3 ajusté incomplète: "
-                f"{len(present_keys)}/{len(expected_keys)} lignes présentes."
-            )
+    if not isinstance(source_matches, dict) or not source_matches:
+        raise SystemExit(
+            "Source historique V3 ajusté absente ou vide: reconstruction interdite; "
+            "aucune archive vide ne doit être publiée."
+        )
+    expected = len(source_matches)
+    reconstructed = reconstruction.get("matches_reconstructed", 0)
+    if reconstructed != expected:
+        raise SystemExit(
+            "Reconstruction V3 ajusté incomplète: "
+            f"{reconstructed}/{expected} matchs; "
+            f"diagnostic={reconstruction.get('reconstruction_rejections', {})}"
+        )
+    expected_keys = {(market, str(match_id)) for match_id in source_matches for market in MARKETS}
+    present_keys = expected_keys.intersection(indexed)
+    if len(present_keys) != len(expected_keys):
+        raise SystemExit(
+            "Reconstruction V3 ajusté incomplète: "
+            f"{len(present_keys)}/{len(expected_keys)} lignes présentes."
+        )
 
     scores = load_final_scores(root)
     evaluated = 0
