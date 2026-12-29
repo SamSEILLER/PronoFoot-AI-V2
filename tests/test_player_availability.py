@@ -137,3 +137,19 @@ def test_newer_return_replaces_older_injury_fact(tmp_path):
     assert len(facts) == 1
     assert facts[0]["category"] == "return"
     assert facts[0]["status"] == "available"
+
+
+def test_auto_export_assigns_j2_then_j1_by_kickoff_date(tmp_path):
+    root = tmp_path / "future"
+    root.mkdir()
+    (root / "matches.json").write_text(json.dumps([
+        _match("j2", "2026-11-18T18:00:00Z"),
+        _match("j1", "2026-11-17T18:00:00Z"),
+        _match("later", "2026-11-20T18:00:00Z"),
+    ]))
+    payload = export_pending(
+        root, tmp_path / "pending.json", tmp_path / "history.json",
+        datetime(2026, 11, 16, 12, tzinfo=UTC), collection_stage="AUTO",
+    )
+    stages = {row["match_id"]: row["collection_stage"] for row in payload["matches"]}
+    assert stages == {"j2": "J-2", "j1": "J-1"}
