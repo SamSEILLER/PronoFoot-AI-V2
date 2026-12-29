@@ -87,3 +87,52 @@ def test_v3_adjusted_does_not_import_snapshot_after_kickoff(tmp_path):
     })
     result = update(tmp_path)
     assert result["records"] == []
+
+
+
+def test_reconstruct_finished_match_from_pre_kickoff_history_and_flag_weather_missing(tmp_path):
+    from pronofoot.v3_adjusted_history import reconstruct_finished_matches
+
+    processed = tmp_path / "data" / "processed"
+    history = []
+    for index in range(5):
+        history.append({
+            "match_id": f"home-{index}", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": f"2026-12-{10 + index:02d}T18:00:00Z",
+            "status": "finished", "home_team_id": "H", "away_team_id": f"X{index}",
+            "home_team": "Home", "away_team": f"Opponent {index}",
+            "home_score": 2, "away_score": 1,
+        })
+        history.append({
+            "match_id": f"away-{index}", "competition_slug": "league",
+            "season": "2026/2027", "kickoff_utc": f"2026-12-{10 + index:02d}T20:00:00Z",
+            "status": "finished", "home_team_id": f"Y{index}", "away_team_id": "A",
+            "home_team": f"Opponent away {index}", "away_team": "Away",
+            "home_score": 1, "away_score": 2,
+        })
+    history.append({
+        "match_id": "target", "competition_slug": "league",
+        "season": "2026/2027", "kickoff_utc": "2026-12-27T18:00:00Z",
+        "status": "finished", "home_team_id": "H", "away_team_id": "A",
+        "home_team": "Home", "away_team": "Away", "home_score": 2, "away_score": 1,
+    })
+    write(processed / "matches" / "league.json", history)
+
+    indexed = {}
+    result = reconstruct_finished_matches(tmp_path, indexed)
+
+    assert result["matches_considered"] == 1
+    assert result["matches_reconstructed"] == 1
+    assert result["records_reconstructed"] == 3
+    assert result["matches_without_historical_weather"] == 1
+    assert {(market, mid) for market, mid in indexed} == {
+        ("o15", "target"), ("o25", "target"), ("btts", "target")
+    }
+    for row in indexed.values():
+        assert row["historical_reconstructed"] is True
+        assert row["historical_backfill"] is True
+        assert row["snapshot_stage"] == "historical_backfill"
+        assert row["actual"]["home_score"] == 2
+        assert row["weather_adjustment"]["status"] == "unevaluated"
+        assert row["weather_historical_status"] == "unavailable"
+        assert row["rest_adjustment"] is not None
