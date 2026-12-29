@@ -339,7 +339,7 @@ def test_update_excludes_retired_v22_and_v23_variants_from_common_archive(tmp_pa
         })
     result = update(tmp_path)
     assert result["summary"]["o15"].keys() == {"v1", "v2", "v3hist"}
-    assert result["summary"]["o15"].keys() == {"v1", "v2", "v3hist", "v3adj"}
+    assert result["summary"]["o15"].keys() == {"v1", "v2", "v3hist"}
 
 
 def test_verdict_preserves_neutral_as_distinct_from_unavailable():
