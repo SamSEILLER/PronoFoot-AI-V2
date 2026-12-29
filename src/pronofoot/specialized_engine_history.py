@@ -298,7 +298,7 @@ def update(root: Path = ROOT) -> dict:
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
                 snapshot = (dt(item.get("snapshot_at_utc")) or feed_snapshot) if engine == "v3adj" else feed_snapshot
-                key = (market, engine, str(item.get("match_id") or match_id))
+                key_id = str(item.get("match_id") or match_id)
                 if kickoff is None:
                     diag["kickoff_missing_or_invalid"] += 1
                     diag["rejections"]["kickoff_missing_or_invalid"] = diag["rejections"].get("kickoff_missing_or_invalid", 0) + 1
@@ -313,106 +313,116 @@ def update(root: Path = ROOT) -> dict:
                     diag["rejections"][reason] = diag["rejections"].get(reason, 0) + 1
                     continue
                 diag["snapshot_before_kickoff"] += 1
-                forecast, probability, state = verdict(engine, item)
-                key = (market, engine, str(item.get("match_id") or match_id))
-                if key in indexed:
-                    existing = indexed[key]
-                    # Pour un match encore à jouer, la source V2 courante fait foi :
-                    # remplacer un ancien snapshot pré-match afin que History et Index
-                    # affichent exactement la même probabilité. Les matchs commencés
-                    # ou terminés restent immuables.
-                    if engine == "v2" and kickoff > now:
-                        existing.update({
-                            "competition": item.get("competition_slug"),
-                            "season": item.get("season"),
-                            "kickoff_utc": item.get("kickoff_utc"),
-                            "home_team": item.get("home_team"),
-                            "away_team": item.get("away_team"),
-                            "snapshot_at_utc": snapshot.isoformat().replace("+00:00", "Z"),
-                            "forecast": forecast,
-                            "probability_yes": probability,
-                            "snapshot_status": state,
-                            "selection_threshold_pct": item.get("threshold_pct", item.get("selection_threshold_pct")),
-                            "selection_status": forecast,
-                        })
-                        for field in (
-                            "probability_yes_before_rest_adjustment", "rest_adjustment",
-                            "no_threshold_pct", "no_rule", "selection_rule",
-                            "expected_goals", "history_cutoff_exclusive_utc",
-                            "calibration_status",
-                        ):
-                            if field in item:
-                                existing[field] = item[field]
-                        existing["snapshot_refreshed_pre_kickoff"] = True
-                    # Backfill V1 details on legacy rows only when the current
-                    # source file itself was generated before kickoff. The
-                    # original snapshot timestamp/verdict remain untouched.
-                    if engine == "v1":
-                        frequency = item.get("historical_frequency")
-                        if (not isinstance(existing.get("historical_frequency"), dict)
-                                and isinstance(frequency, dict)):
-                            home_frequency = frequency.get("home_team_home")
-                            away_frequency = frequency.get("away_team_away")
-                            existing["historical_frequency"] = {
-                                "home_team_home": dict(home_frequency) if isinstance(home_frequency, dict) else None,
-                                "away_team_away": dict(away_frequency) if isinstance(away_frequency, dict) else None,
-                                "combined_mean_pct": frequency.get("combined_mean_pct"),
-                            }
-                            existing["selection_threshold_pct"] = item.get("selection_threshold_pct")
-                            existing["minimum_matches_per_side"] = item.get("minimum_matches_per_side")
-                            existing["selection_status"] = item.get("selection_status")
-                            existing["selection_verdict"] = item.get("selection_verdict")
-                            existing["selection_rule"] = item.get("selection_rule")
-                            existing["selection_reason"] = item.get("selection_reason")
-                            existing["metric_type"] = item.get("metric_type", "historical_frequency_not_prediction_probability")
-                            existing["frequency_snapshot_at_utc"] = snapshot.isoformat().replace("+00:00", "Z")
-                            existing["frequency_backfilled_pre_kickoff"] = True
-                    continue
-                row = {
-                    "market": market, "engine": engine,
-                    "match_id": str(item.get("match_id") or match_id),
-                    "competition": item.get("competition_slug"), "season": item.get("season"),
-                    "kickoff_utc": item.get("kickoff_utc"),
-                    "snapshot_at_utc": snapshot.isoformat().replace("+00:00", "Z"),
-                    "home_team": item.get("home_team"), "away_team": item.get("away_team"),
-                    "forecast": forecast, "probability_yes": probability,
-                    "snapshot_status": state, "actual": None, "correct": None,
-                }
-                # Preserve only fields produced by the active V1/V2/V3 Hist engines.
-                for field in ("base_probability_yes", "probability_yes_before_rest_adjustment",
-                              "rest_adjustment", "weather_adjustment_points", "weather",
-                              "weather_adjustment", "historical_frequencies", "no_threshold_pct", "no_rule",
-                              "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",
-                              "base_lambdas", "opponent_strength", "calibration_status",
-                              "lambda_home", "lambda_away", "lambda_total", "source_lambdas",
-                              "adjustment_order", "snapshot_at_utc"):
-                    if field in item:
-                        row[field] = item[field]
-                # V1 is a historical-frequency filter, not a probability model.
-                # Preserve the exact two venue frequencies and the threshold
-                # produced by the V1 JSON; never derive or invent a probability.
-                if engine == "v1":
-                    frequency = item.get("historical_frequency")
-                    frequency = frequency if isinstance(frequency, dict) else {}
-                    home_frequency = frequency.get("home_team_home")
-                    away_frequency = frequency.get("away_team_away")
-                    row["historical_frequency"] = {
-                        "home_team_home": dict(home_frequency) if isinstance(home_frequency, dict) else None,
-                        "away_team_away": dict(away_frequency) if isinstance(away_frequency, dict) else None,
-                        "combined_mean_pct": frequency.get("combined_mean_pct"),
+
+                # V3 ajusté exposes all three markets in a single match record.
+                # Emit one specialized archive row for each market using its
+                # own verdict/probability while sharing the same pre-match timestamp.
+                market_items = (
+                    [(m, item.get("markets", {}).get(m, {})) for m in ("o15", "o25", "btts")]
+                    if engine == "v3adj" else [(market, item)]
+                )
+                for record_market, market_item in market_items:
+                    if not isinstance(market_item, dict):
+                        diag["rejections"]["market_item_missing"] = diag["rejections"].get("market_item_missing", 0) + 1
+                        continue
+                    forecast, probability, state = verdict(engine, market_item)
+                    key = (record_market, engine, key_id)
+                    if key in indexed:
+                        # V3 adjusted snapshots are immutable after the
+                        # pre-match insertion. V2 refresh policy remains untouched.
+                        if engine == "v3adj":
+                            continue
+                        existing = indexed[key]
+                        if engine == "v2" and kickoff > now:
+                            existing.update({
+                                "competition": item.get("competition_slug"),
+                                "season": item.get("season"),
+                                "kickoff_utc": item.get("kickoff_utc"),
+                                "home_team": item.get("home_team"),
+                                "away_team": item.get("away_team"),
+                                "snapshot_at_utc": snapshot.isoformat().replace("+00:00", "Z"),
+                                "forecast": forecast,
+                                "probability_yes": probability,
+                                "snapshot_status": state,
+                                "selection_threshold_pct": item.get("threshold_pct", item.get("selection_threshold_pct")),
+                                "selection_status": forecast,
+                            })
+                            for field in (
+                                "probability_yes_before_rest_adjustment", "rest_adjustment",
+                                "no_threshold_pct", "no_rule", "selection_rule",
+                                "expected_goals", "history_cutoff_exclusive_utc",
+                                "calibration_status",
+                            ):
+                                if field in market_item:
+                                    existing[field] = market_item[field]
+                            existing["snapshot_refreshed_pre_kickoff"] = True
+                        if engine == "v1":
+                            frequency = market_item.get("historical_frequency")
+                            if (not isinstance(existing.get("historical_frequency"), dict)
+                                    and isinstance(frequency, dict)):
+                                home_frequency = frequency.get("home_team_home")
+                                away_frequency = frequency.get("away_team_away")
+                                existing["historical_frequency"] = {
+                                    "home_team_home": dict(home_frequency) if isinstance(home_frequency, dict) else None,
+                                    "away_team_away": dict(away_frequency) if isinstance(away_frequency, dict) else None,
+                                    "combined_mean_pct": frequency.get("combined_mean_pct"),
+                                }
+                                existing["selection_threshold_pct"] = market_item.get("selection_threshold_pct")
+                                existing["minimum_matches_per_side"] = market_item.get("minimum_matches_per_side")
+                                existing["selection_status"] = market_item.get("selection_status")
+                                existing["selection_verdict"] = market_item.get("selection_verdict")
+                                existing["selection_rule"] = market_item.get("selection_rule")
+                                existing["selection_reason"] = market_item.get("selection_reason")
+                                existing["metric_type"] = market_item.get("metric_type", "historical_frequency_not_prediction_probability")
+                                existing["frequency_snapshot_at_utc"] = snapshot.isoformat().replace("+00:00", "Z")
+                                existing["frequency_backfilled_pre_kickoff"] = True
+                        continue
+
+                    row = {
+                        "market": record_market, "engine": engine,
+                        "match_id": key_id,
+                        "competition": item.get("competition_slug"), "season": item.get("season"),
+                        "kickoff_utc": item.get("kickoff_utc"),
+                        "snapshot_at_utc": snapshot.isoformat().replace("+00:00", "Z"),
+                        "home_team": item.get("home_team"), "away_team": item.get("away_team"),
+                        "forecast": forecast, "probability_yes": probability,
+                        "snapshot_status": state, "actual": None, "correct": None,
                     }
-                    row["selection_threshold_pct"] = item.get("selection_threshold_pct")
-                    row["minimum_matches_per_side"] = item.get("minimum_matches_per_side")
-                    row["selection_status"] = item.get("selection_status")
-                    row["selection_verdict"] = item.get("selection_verdict")
-                    row["selection_rule"] = item.get("selection_rule")
-                    row["selection_reason"] = item.get("selection_reason")
-                    row["metric_type"] = item.get("metric_type", "historical_frequency_not_prediction_probability")
-                indexed[key] = row
-                added += 1
-                diag["snapshots_added"] += 1
-                if forecast is None:
-                    diag["rejections"][state] = diag["rejections"].get(state, 0) + 1
+                    for field in (
+                        "base_probability_yes", "probability_yes_before_rest_adjustment",
+                        "rest_adjustment", "weather_adjustment_points", "weather",
+                        "weather_adjustment", "historical_frequencies", "no_threshold_pct", "no_rule",
+                        "selection_rule", "frequency_gate_status", "threshold_pct", "corrected_lambdas",
+                        "base_lambdas", "opponent_strength", "calibration_status",
+                        "lambda_home", "lambda_away", "lambda_total", "source_lambdas",
+                        "adjustment_order", "snapshot_at_utc", "calibration_status",
+                    ):
+                        if field in market_item:
+                            row[field] = market_item[field]
+                        elif field in item:
+                            row[field] = item[field]
+                    if engine == "v1":
+                        frequency = market_item.get("historical_frequency")
+                        frequency = frequency if isinstance(frequency, dict) else {}
+                        home_frequency = frequency.get("home_team_home")
+                        away_frequency = frequency.get("away_team_away")
+                        row["historical_frequency"] = {
+                            "home_team_home": dict(home_frequency) if isinstance(home_frequency, dict) else None,
+                            "away_team_away": dict(away_frequency) if isinstance(away_frequency, dict) else None,
+                            "combined_mean_pct": frequency.get("combined_mean_pct"),
+                        }
+                        row["selection_threshold_pct"] = market_item.get("selection_threshold_pct")
+                        row["minimum_matches_per_side"] = market_item.get("minimum_matches_per_side")
+                        row["selection_status"] = market_item.get("selection_status")
+                        row["selection_verdict"] = market_item.get("selection_verdict")
+                        row["selection_rule"] = market_item.get("selection_rule")
+                        row["selection_reason"] = market_item.get("selection_reason")
+                        row["metric_type"] = market_item.get("metric_type", "historical_frequency_not_prediction_probability")
+                    indexed[key] = row
+                    added += 1
+                    diag["snapshots_added"] += 1
+                    if forecast is None:
+                        diag["rejections"][state] = diag["rejections"].get(state, 0) + 1
 
     # Reclasser les verdicts V1 depuis la moyenne arithmétique des deux fréquences,
     # avec les seuils OUI propres à chaque marché et NON strictement sous 50 %.
