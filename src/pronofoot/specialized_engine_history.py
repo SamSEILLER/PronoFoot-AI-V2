@@ -282,16 +282,14 @@ def update(root: Path = ROOT) -> dict:
             if not isinstance(matches, dict):
                 diag["rejections"]["matches_not_object"] = 1
                 continue
-            snapshot = generated or now
-            # V3 ajusté stores an immutable per-match snapshot timestamp.
-            # Use it on later publications instead of the feed generation time.
-            if engine == "v3adj":
-                snapshot = dt(item.get("snapshot_at_utc")) or snapshot
+            feed_snapshot = generated or now
             # BTTS V1 is explicitly out of scope: do not import, refresh, or
             # reclassify its archive records in this updater.
             if market == "btts" and engine == "v1":
                 continue
-            if snapshot < COLLECTION_START_UTC:
+            if feed_snapshot < COLLECTION_START_UTC and engine != "v3adj":
+                diag["rejections"]["before_collection_start"] = len(matches)
+                continue
                 diag["rejections"]["before_collection_start"] = len(matches)
                 continue
             for match_id, item in matches.items():
@@ -299,12 +297,16 @@ def update(root: Path = ROOT) -> dict:
                     diag["rejections"]["match_item_not_object"] = diag["rejections"].get("match_item_not_object", 0) + 1
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
+                snapshot = (dt(item.get("snapshot_at_utc")) or feed_snapshot) if engine == "v3adj" else feed_snapshot
                 key = (market, engine, str(item.get("match_id") or match_id))
                 if kickoff is None:
                     diag["kickoff_missing_or_invalid"] += 1
                     diag["rejections"]["kickoff_missing_or_invalid"] = diag["rejections"].get("kickoff_missing_or_invalid", 0) + 1
                     continue
                 diag["kickoff_valid"] += 1
+                if snapshot < COLLECTION_START_UTC:
+                    diag["rejections"]["before_collection_start"] = diag["rejections"].get("before_collection_start", 0) + 1
+                    continue
                 if snapshot >= kickoff:
                     diag["snapshot_not_before_kickoff"] += 1
                     reason = "generated_timestamp_missing_or_invalid" if generated is None else "snapshot_at_or_after_kickoff"
