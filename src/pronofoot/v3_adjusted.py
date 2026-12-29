@@ -132,7 +132,6 @@ def build_predictions(root: Path | str | None = None,
             and previous_kickoff is not None
             and previous_kickoff > now
             and previous_record.get("corrected_lambda_source") != "corrected-lambdas-predictions.json"
-            and source_is_canonical
         )
         if isinstance(previous_record, dict) and not legacy_upcoming:
             preserved = dict(previous_record)
