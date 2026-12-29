@@ -117,16 +117,14 @@ def test_reconstruct_finished_match_from_pre_kickoff_history_and_flag_weather_mi
         "home_team": "Home", "away_team": "Away", "home_score": 2, "away_score": 1,
     })
     write(processed / "matches" / "league.json", history)
-    write(processed / "specialized-engine-history.json", {
-        "records": [
-            {
-                "engine": "v3hist", "market": market, "match_id": "target",
+    write(processed / "v3-adjusted-historical-source.json", {
+        "generated_at_utc": "2026-12-27T10:00:00Z",
+        "matches": {
+            "target": {
                 "kickoff_utc": "2026-12-27T18:00:00Z",
-                "snapshot_at_utc": "2026-12-27T10:00:00Z",
                 "lambda_home": 1.8, "lambda_away": 1.2, "lambda_total": 3.0,
             }
-            for market in ("o15", "o25", "btts")
-        ]
+        }
     })
 
     indexed = {}
