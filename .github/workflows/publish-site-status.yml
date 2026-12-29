@@ -100,6 +100,15 @@ jobs:
           python -m pronofoot.historical_v2
           test -s data/processed/historical-v2-predictions.json
           python -m json.tool data/processed/historical-v2-predictions.json >/dev/null
+          # Restaurer les archives V3 publiées avant tout recalcul : elles portent les
+          # snapshots pré-match et les probabilités ajustées à préserver après le coup d'envoi.
+          mkdir -p data/processed public-site/data
+          if [ -s public-site/data/historical-v3-predictions.json ]; then
+            cp public-site/data/historical-v3-predictions.json data/processed/historical-v3-predictions.json
+          fi
+          if [ -s public-site/data/v3-predictions.json ]; then
+            cp public-site/data/v3-predictions.json data/processed/v3-predictions.json
+          fi
           # V3 : snapshots de lambdas corrigés, puis moteur ajusté partagé sur les trois marchés.
           python -m pytest -q tests/test_historical_v3.py
           python -m pronofoot.historical_v3
