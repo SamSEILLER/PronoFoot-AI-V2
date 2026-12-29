@@ -78,6 +78,13 @@ def build_predictions(root: Path | str | None = None,
     if not isinstance(source_matches, dict):
         raise ValueError("Source V3 Hist: matches absent ou invalide.")
 
+    # Keep the first adjusted forecast for each fixture. Rebuilding the feed
+    # must never replace a pre-kickoff probability with a post-match estimate.
+    previous_payload = _read_json(base / "data/processed/v3-predictions.json")
+    previous_matches = previous_payload.get("matches", {}) if isinstance(previous_payload, dict) else {}
+    if not isinstance(previous_matches, dict):
+        previous_matches = {}
+
     histories = _load_history(base)
     thresholds = {
         market: _threshold(base, config, default)
@@ -105,6 +112,21 @@ def build_predictions(root: Path | str | None = None,
                         "season", "kickoff_utc", "home_team", "away_team", "actual_score")
             if key in snapshot
         }
+        previous_record = previous_matches.get(str(match_id))
+        if isinstance(previous_record, dict):
+            preserved = dict(previous_record)
+            if snapshot.get("actual_score") is not None:
+                preserved["actual_score"] = snapshot["actual_score"]
+                preserved["match_category"] = "historical"
+            preserved["current_season"] = snapshot.get("current_season", True)
+            output[str(match_id)] = preserved
+            counts["available" if preserved.get("status") == "available" else "unavailable"] += 1
+            if preserved.get("match_category") == "future":
+                counts["future"] += 1
+            elif preserved.get("match_category") == "historical":
+                counts["historical"] += 1
+            continue
+
         record["source_engine"] = "historical_v3"
         record["source_lambdas"] = {
             "lambda_home": snapshot.get("lambda_home"),
