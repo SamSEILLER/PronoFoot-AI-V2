@@ -23,8 +23,8 @@ V2_MARKET_CONFIGS = {
 # L'archive publique conserve uniquement les moteurs déclarés dans SOURCES.
 SOURCES = {
     "o15": {"v1": "o15-v1-predictions.json", "v2": "o15-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
-    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
-    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json"},
+    "o25": {"v1": "o25-v1-predictions.json", "v2": "o25-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
+    "btts": {"v1": "btts-v1-predictions.json", "v2": "btts-v2-predictions.json", "v3hist": "historical-v3-predictions.json", "v3adj": "v3-predictions.json"},
 }
 V2_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
 V3_HIST_THRESHOLDS = {"o15": 70.0, "o25": 70.0, "btts": 65.0}
@@ -318,7 +318,7 @@ def update(root: Path = ROOT) -> dict:
                 # Emit one specialized archive row for each market using its
                 # own verdict/probability while sharing the same pre-match timestamp.
                 market_items = (
-                    [(m, item.get("markets", {}).get(m, {})) for m in ("o15", "o25", "btts")]
+                    [(market, item.get("markets", {}).get(market, {}))]
                     if engine == "v3adj" else [(market, item)]
                 )
                 for record_market, market_item in market_items:
