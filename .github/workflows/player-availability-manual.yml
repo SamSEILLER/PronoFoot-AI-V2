@@ -70,8 +70,11 @@ jobs:
           python -m pronofoot.player_availability import
           echo "Import terminé."
 
-      - name: Générer les prochains matchs à compléter
-        run: python -m pronofoot.player_availability export --days 7
+      - name: Générer les recherches joueurs J-2 et actualisations J-1
+        run: python -m pronofoot.player_availability export --days 7 --stage AUTO
+
+      - name: Construire l’archive indépendante V3 Joueur
+        run: python -m pronofoot.v3_player
 
       - name: Valider les fichiers résultants
         run: |
@@ -84,7 +87,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed/player-availability/completed.json data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json data/processed/player-availability/pending.json
+          git add data/processed/player-availability/completed.json data/processed/player-availability/chatgpt-history.json data/processed/player-availability/chatgpt-latest.json data/processed/player-availability/pending.json data/processed/historical-v3-joueur-predictions.json
           if git diff --cached --quiet; then
             echo "Aucune modification des données du moteur."
           else
