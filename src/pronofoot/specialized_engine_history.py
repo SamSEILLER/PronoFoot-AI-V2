@@ -287,7 +287,7 @@ def update(root: Path = ROOT) -> dict:
             # reclassify its archive records in this updater.
             if market == "btts" and engine == "v1":
                 continue
-            if feed_snapshot < COLLECTION_START_UTC and engine != "v3adj":
+            if feed_snapshot < COLLECTION_START_UTC:
                 diag["rejections"]["before_collection_start"] = len(matches)
                 continue
             for match_id, item in matches.items():
@@ -295,7 +295,7 @@ def update(root: Path = ROOT) -> dict:
                     diag["rejections"]["match_item_not_object"] = diag["rejections"].get("match_item_not_object", 0) + 1
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
-                snapshot = (dt(item.get("snapshot_at_utc")) or feed_snapshot) if engine == "v3adj" else feed_snapshot
+                snapshot = feed_snapshot
                 key_id = str(item.get("match_id") or match_id)
                 if kickoff is None:
                     diag["kickoff_missing_or_invalid"] += 1
@@ -315,10 +315,7 @@ def update(root: Path = ROOT) -> dict:
                 # V3 ajusté exposes all three markets in a single match record.
                 # Emit one specialized archive row for each market using its
                 # own verdict/probability while sharing the same pre-match timestamp.
-                market_items = (
-                    [(market, item.get("markets", {}).get(market, {}))]
-                    if engine == "v3adj" else [(market, item)]
-                )
+                market_items = [(market, item)]
                 for record_market, market_item in market_items:
                     if not isinstance(market_item, dict):
                         diag["rejections"]["market_item_missing"] = diag["rejections"].get("market_item_missing", 0) + 1
@@ -326,10 +323,6 @@ def update(root: Path = ROOT) -> dict:
                     forecast, probability, state = verdict(engine, market_item)
                     key = (record_market, engine, key_id)
                     if key in indexed:
-                        # V3 adjusted snapshots are immutable after the
-                        # pre-match insertion. V2 refresh policy remains untouched.
-                        if engine == "v3adj":
-                            continue
                         existing = indexed[key]
                         if engine == "v2" and kickoff > now:
                             existing.update({
