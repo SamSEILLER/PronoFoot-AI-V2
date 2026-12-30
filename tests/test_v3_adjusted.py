@@ -145,3 +145,20 @@ def test_v3_fails_closed_when_corrected_lambda_source_is_not_marked(tmp_path):
     item = result["matches"]["future-1"]
     assert item["status"] == "unavailable"
     assert item["markets"] == {}
+
+
+def test_v3_adjusted_recalculates_until_kickoff_then_freezes(tmp_path):
+    root = _root(tmp_path)
+    source = root / "data/processed/historical-v3-predictions.json"
+
+    def run(day, **overrides):
+        _write(source, {"engine": "historical_v3", "matches": {"future-1": _snapshot(**overrides)}})
+        result = build_predictions(root, datetime(2026, 12, day, tzinfo=UTC))
+        _write(root / "data/processed/v3-predictions.json", result)
+        return result["matches"]["future-1"]
+
+    assert run(28)["lambda_home"] == 1.0
+    assert run(29, lambda_home=2.0)["lambda_home"] == 2.0
+    missing = run(29, status="unavailable", lambda_home=None, lambda_away=None)
+    assert missing["lambda_home"] == 2.0
+    assert run(31, lambda_home=3.0)["lambda_home"] == 2.0

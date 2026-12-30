@@ -150,3 +150,22 @@ def test_reconstruct_finished_match_from_pre_kickoff_history_and_flag_weather_mi
         assert row["weather_adjustment"]["status"] == "unevaluated"
         assert row["weather_historical_status"] == "unavailable"
         assert row["rest_adjustment"] is not None
+
+
+def test_v3_adjusted_archive_follows_latest_forecast_until_kickoff(tmp_path):
+    processed = tmp_path / "data" / "processed"
+
+    def run(kickoff, probability):
+        write(processed / "v3-predictions.json", {
+            "generated_at_utc": "2026-12-20T10:00:00Z",
+            "matches": {"m": {
+                "match_id": "m", "kickoff_utc": kickoff,
+                "markets": {"o15": {"status": "available", "probability_yes": probability, "selection": "OUI"}},
+            }},
+        })
+        return update(tmp_path)["records"][0]["probability_yes"]
+
+    assert run("2099-01-01T18:00:00Z", 71.0) == 71.0
+    assert run("2099-01-01T18:00:00Z", 82.0) == 82.0
+    # Kickoff has passed: the archived forecast no longer changes.
+    assert run("2026-12-21T18:00:00Z", 95.0) == 82.0

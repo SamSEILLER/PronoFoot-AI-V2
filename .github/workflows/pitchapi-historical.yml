@@ -126,6 +126,7 @@ jobs:
 
       - name: Recalculer V3 Hist (λ corrigés) pour les trois marchés
         run: |
+          python -m pronofoot.opponent_strength
           python -m pronofoot.corrected_lambdas
           python -m pronofoot.historical_v3
 
@@ -171,6 +172,7 @@ jobs:
 
       - name: Actualiser les scores de l'historique V3
         run: |
+          python -m pronofoot.opponent_strength
           python -m pronofoot.corrected_lambdas
           python -m pronofoot.historical_v3
           python -m json.tool data/processed/historical-v3-predictions.json > /dev/null
@@ -292,9 +294,11 @@ jobs:
           cp data/processed/team-diagnostics.json interface/data/team-diagnostics.json
           cp data/processed/specialized-engine-history.json interface/data/specialized-engine-history.json
           cp data/processed/historical-v3-predictions.json interface/data/historical-v3-predictions.json
+          cp data/processed/opponent-strength-predictions.json interface/data/opponent-strength-predictions.json
+          cp data/processed/corrected-lambdas-predictions.json interface/data/corrected-lambdas-predictions.json
           git -C interface config user.name "github-actions[bot]"
           git -C interface config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C interface add data/prediction-engine-results.json data/prediction-history.json data/o15-v1-predictions.json data/o25-v1-predictions.json data/btts-v1-predictions.json data/team-diagnostics.json data/specialized-engine-history.json data/historical-v3-predictions.json
+          git -C interface add data/prediction-engine-results.json data/prediction-history.json data/o15-v1-predictions.json data/o25-v1-predictions.json data/btts-v1-predictions.json data/team-diagnostics.json data/specialized-engine-history.json data/historical-v3-predictions.json data/opponent-strength-predictions.json data/corrected-lambdas-predictions.json
           if git -C interface diff --cached --quiet; then
             echo "Le JSON de l'interface est déjà à jour."
           else
