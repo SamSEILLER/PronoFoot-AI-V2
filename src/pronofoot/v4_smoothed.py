@@ -95,6 +95,13 @@ def calculate_smoothed_lambdas(
         "lambda_away": round(lambda_away, 4),
         "lambda_total": round(lambda_home + lambda_away, 4),
         "samples": samples,
+        # Totaux bruts, pour que le site puisse détailler le calcul.
+        "team_totals": {
+            "home_scored": sum(r["home_score"] for r in home_rows),
+            "home_conceded": sum(r["away_score"] for r in home_rows),
+            "away_scored": sum(r["away_score"] for r in away_rows),
+            "away_conceded": sum(r["home_score"] for r in away_rows),
+        },
         "competition_baselines": {
             "home_goals_per_match": round(league_home, 4),
             "away_goals_per_match": round(league_away, 4),

@@ -38,6 +38,7 @@ def test_team_average_is_blended_with_league_average():
     attack = (1 + 30 * league_home) / 35
     defence = (7 + 30 * league_home) / 35
     assert result["lambda_home"] == pytest.approx(attack * defence / league_home, abs=1e-4)
+    assert result["team_totals"] == {"home_scored": 1, "home_conceded": 5, "away_scored": 5, "away_conceded": 7}
 
 
 def test_later_and_previous_season_matches_are_ignored():
