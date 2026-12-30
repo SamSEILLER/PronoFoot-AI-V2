@@ -45,8 +45,9 @@ def test_later_and_previous_season_matches_are_ignored():
     assert calculate_smoothed_lambdas(_history() + extra, FIXTURE) == calculate_smoothed_lambdas(_history(), FIXTURE)
 
 
-def test_five_venue_matches_are_required():
-    assert calculate_smoothed_lambdas(_history(4), FIXTURE)["status"] == "unavailable"
+def test_two_venue_matches_are_required():
+    assert calculate_smoothed_lambdas(_history(2), FIXTURE)["status"] == "estimated"
+    assert calculate_smoothed_lambdas(_history(1), FIXTURE)["status"] == "unavailable"
 
 
 def _write(path, payload):

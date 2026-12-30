@@ -28,7 +28,7 @@ from pronofoot.status import ROOT
 
 OUTPUT_NAME = "data/processed/v4-smoothed-predictions.json"
 PRIOR_WEIGHT = 30
-MIN_VENUE_MATCHES = 5
+MIN_VENUE_MATCHES = 2
 LEAGUE_REFERENCE_MATCHES = 80
 # Championnats sur lesquels la méthode a été testée (2024/2025 puis 2025/2026).
 TESTED_COMPETITIONS = frozenset({
