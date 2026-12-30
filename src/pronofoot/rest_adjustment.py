@@ -5,7 +5,7 @@ from datetime import datetime
 from typing import Any
 
 MIN_TOTAL_ADJUSTMENT_PCT = -12.0
-MAX_TOTAL_ADJUSTMENT_PCT = 5.0
+MAX_TOTAL_ADJUSTMENT_PCT = 0.0
 FINISHED_STATUSES = {"finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"}
 
 
@@ -55,19 +55,14 @@ def _team_rest_hours(history: list[dict[str, Any]], fixture: dict[str, Any],
 
 
 def _adjustment_for_rest(hours: float) -> float:
+    """Pénalité pour les matchs rapprochés ; un long repos ne donne aucun bonus."""
     if hours < 24.0:
         return -8.0
     if hours < 48.0:
         return -5.0
     if hours < 72.0:
         return -2.0
-    if hours < 96.0:
-        return 0.0
-    if hours < 120.0:
-        return 1.0
-    if hours <= 144.0:
-        return 2.0
-    return 3.0
+    return 0.0
 
 
 def apply_rest_adjustment(result: dict[str, Any], history: list[dict[str, Any]],
