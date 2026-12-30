@@ -136,3 +136,59 @@ def test_historical_v2_poisson_probabilities_are_complementary():
     markets = _probabilities(1.4, 1.1)
     for result in markets.values():
         assert round(result["probability_yes"] + result["probability_no"], 2) == 100.0
+
+
+def _write(tmp_path, folder, rows):
+    path = tmp_path / "data/processed" / folder
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "test.json").write_text(json.dumps(rows), encoding="utf-8")
+
+
+def _run_and_save(tmp_path, now):
+    result = build_historical_predictions(tmp_path, now)
+    output = tmp_path / "data/processed/historical-v2-predictions.json"
+    output.write_text(json.dumps(result), encoding="utf-8")
+    return result
+
+
+def test_historical_v2_recalculates_until_kickoff_then_freezes(tmp_path):
+    history = [
+        _row("h1", 1, "home", "x1", 2, 1),
+        _row("a1", 2, "x2", "away", 1, 2),
+    ]
+    fixture = _row("future-1", 10, "home", "away", None, None)
+    fixture["status"] = "not_started"
+    _write(tmp_path, "matches", history)
+    _write(tmp_path, "matches_future", [fixture])
+
+    first = _run_and_save(tmp_path, datetime(2026, 8, 3, tzinfo=UTC))
+
+    history.append(_row("h2", 4, "home", "x3", 5, 0))
+    _write(tmp_path, "matches", history)
+    second = _run_and_save(tmp_path, datetime(2026, 8, 5, tzinfo=UTC))
+
+    expected = calculate_base_lambdas(history, fixture)
+    item = second["matches"]["future-1"]
+    assert item["lambda_home"] != first["matches"]["future-1"]["lambda_home"]
+    assert item["lambda_home"] == expected["lambda_home"]
+    assert item["lambda_away"] == expected["lambda_away"]
+    assert item["markets"] == _probabilities(
+        expected["lambda_home"], expected["lambda_away"]
+    )
+    assert second["quality"]["previous_future_snapshots_retained"] == 0
+
+    # Kickoff has passed: later data must not change the forecast.
+    history.append(_row("h3", 8, "home", "x4", 0, 6))
+    _write(tmp_path, "matches", history)
+    after = _run_and_save(tmp_path, datetime(2026, 8, 11, tzinfo=UTC))
+
+    assert after["matches"]["future-1"]["lambda_home"] == item["lambda_home"]
+    assert after["matches"]["future-1"]["markets"] == item["markets"]
+
+    # Once the final score is known, the frozen forecast is paired with it.
+    history.append(_row("future-1", 10, "home", "away", 3, 1))
+    _write(tmp_path, "matches", history)
+    final = _run_and_save(tmp_path, datetime(2026, 8, 12, tzinfo=UTC))
+
+    assert final["matches"]["future-1"]["markets"] == item["markets"]
+    assert final["matches"]["future-1"]["actual_score"] == {"home": 3, "away": 1}
