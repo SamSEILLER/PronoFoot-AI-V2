@@ -77,8 +77,9 @@ def test_archive_played_weather_moves_single_forecast_and_deletes_temp_file(tmp_
     assert archived == 1
     assert deleted == 1
     assert errors == []
-    assert saved[0]["weather"]["forecast"]["collection_stage"] == "J-2"
-    assert saved[1].get("weather") is None
+    kept = json.loads((tmp_path / "weather_archive/match-123.json").read_text(encoding="utf-8"))
+    assert kept["collection_stage"] == "J-2"
+    assert all("weather" not in match for match in saved)  # fichier des matchs inchangé
     assert not weather_file.exists()
 
 
@@ -92,18 +93,18 @@ def test_archive_played_weather_is_idempotent_and_keeps_unplayed_forecast(tmp_pa
     past_dir.mkdir()
     (weather_dir / "played.json").write_text(json.dumps({"collection_stage": "J-2"}), encoding="utf-8")
     (weather_dir / "not-played.json").write_text(json.dumps({"collection_stage": "J-7"}), encoding="utf-8")
+    (tmp_path / "weather_archive").mkdir()
+    (tmp_path / "weather_archive/played.json").write_text(json.dumps({"original": True}), encoding="utf-8")
     past_file = past_dir / "league.json"
-    past_file.write_text(json.dumps([
-        {"provider_match_id": "played", "weather": {"forecast": {"original": True}}},
-    ]), encoding="utf-8")
+    past_file.write_text(json.dumps([{"provider_match_id": "played"}]), encoding="utf-8")
 
     archived, deleted, errors = archive_played_weather(weather_dir, past_dir)
 
-    saved = json.loads(past_file.read_text(encoding="utf-8"))
+    saved = json.loads((tmp_path / "weather_archive/played.json").read_text(encoding="utf-8"))
     assert archived == 0
     assert deleted == 1
     assert errors == []
-    assert saved[0]["weather"]["forecast"]["original"] is True
+    assert saved["original"] is True
     assert not (weather_dir / "played.json").exists()
     assert (weather_dir / "not-played.json").exists()
 
