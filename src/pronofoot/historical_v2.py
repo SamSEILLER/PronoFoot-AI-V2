@@ -1,7 +1,7 @@
 """V2 base-lambda Poisson snapshots for the current season.
 
-Upcoming fixtures receive prospective snapshots. Finished fixtures retain only
-an original pre-kickoff snapshot, if one exists; no retrospective forecast is created.
+Upcoming fixtures are recalculated on every run until kickoff. After kickoff the
+last pre-kickoff snapshot is frozen; no retrospective forecast is created.
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def _season_key(value: str) -> tuple[int, str]:
 def build_historical_predictions(
     root: Path = ROOT, generated_at: datetime | None = None
 ) -> dict[str, Any]:
-    """Build prospective V2 predictions and retain genuine first snapshots.
+    """Build prospective V2 predictions and freeze the last pre-kickoff snapshot.
 
     Finished fixtures without a prior prospective snapshot are not backfilled.
     Existing forecasts are preserved and paired with final scores when available.
@@ -195,7 +195,7 @@ def build_historical_predictions(
         nonlocal new_fixtures, new_available
         competition = str(fixture["competition_slug"])
         match_id = str(fixture["match_id"])
-        if match_id in results:
+        if match_id in finished_by_id:
             return
         lambdas = calculate_base_lambdas(
             rows_by_competition.get(competition, []), fixture
@@ -239,6 +239,14 @@ def build_historical_predictions(
     for fixture in future_fixtures:
         add_record(fixture)
 
+    # Snapshots recalculated in this run are not counted as retained.
+    retained_snapshots -= sum(
+        1 for fixture in future_fixtures
+        if fixture["match_id"] not in finished_by_id
+        and isinstance(previous_matches.get(fixture["match_id"]), dict)
+        and previous_matches[fixture["match_id"]].get("match_category") == "future"
+    )
+
     available = sum(item.get("status") == "available" for item in results.values())
     unavailable = len(results) - available
     return {
@@ -246,7 +254,7 @@ def build_historical_predictions(
         "engine": "historical_v2",
         "model": "base_v2_lambdas_independent_poisson",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "method": "first_seen_pre_kickoff_base_v2_lambdas_then_market_specific_poisson_probability",
+        "method": "last_run_pre_kickoff_base_v2_lambdas_then_market_specific_poisson_probability",
         "selection_rules": "none",
         "adjustments": "none",
         "markets": ["o15", "o25", "btts"],
