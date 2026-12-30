@@ -9,6 +9,8 @@ on:
       - src/pronofoot/historical_v2.py
       - src/pronofoot/historical_v3.py
       - src/pronofoot/v3_adjusted.py
+      - src/pronofoot/v4_smoothed.py
+      - tests/test_v4_smoothed.py
       - src/pronofoot/v3_adjusted_history.py
       - src/pronofoot/specialized_engine_history.py
       - tests/test_historical_v3.py
@@ -143,6 +145,13 @@ jobs:
           python -m pronofoot.v3_adjusted
           test -s data/processed/v3-predictions.json
           python -m json.tool data/processed/v3-predictions.json >/dev/null
+          # V4 Lissé : moteur parallèle ; repartir des calculs publiés pour les figer au coup d'envoi.
+          if [ -s public-site/data/v4-smoothed-predictions.json ]; then
+            cp public-site/data/v4-smoothed-predictions.json data/processed/v4-smoothed-predictions.json
+          fi
+          python -m pytest -q tests/test_v4_smoothed.py
+          python -m pronofoot.v4_smoothed
+          python -m json.tool data/processed/v4-smoothed-predictions.json >/dev/null
           # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
           # Restaurer l'archive V1 dédiée avant génération pour conserver ses snapshots et compléter les scores.
           mkdir -p data/processed public-site/data
@@ -625,6 +634,7 @@ jobs:
           cp data/processed/historical-v2-predictions.json public-site/data/historical-v2-predictions.json
           cp data/processed/historical-v3-predictions.json public-site/data/historical-v3-predictions.json
           cp data/processed/v3-predictions.json public-site/data/v3-predictions.json
+          cp data/processed/v4-smoothed-predictions.json public-site/data/v4-smoothed-predictions.json
           cp data/processed/opponent-strength-predictions.json public-site/data/opponent-strength-predictions.json
           cp data/processed/corrected-lambdas-predictions.json public-site/data/corrected-lambdas-predictions.json
           cp data/processed/prediction-history.json public-site/data/prediction-history.json
