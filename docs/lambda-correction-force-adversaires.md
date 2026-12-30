@@ -35,11 +35,11 @@ L'écart est défini par :
 
 | Niveau de l'adversaire | Condition sur Δ PPM | Coefficient buts marqués | Coefficient buts encaissés |
 |---|---:|---:|---:|
-| Très faible | Δ ≤ −0,50 | × 0,80 | × 1,20 |
-| Faible | −0,50 < Δ ≤ −0,20 | × 0,90 | × 1,10 |
-| Moyenne | −0,20 < Δ < +0,20 | × 1,00 | × 1,00 |
-| Forte | +0,20 ≤ Δ < +0,50 | × 1,10 | × 0,90 |
-| Très forte | Δ ≥ +0,50 | × 1,20 | × 0,80 |
+| Très faible | Δ ≤ −0,75 | × 0,90 | × 1,10 |
+| Faible | −0,75 < Δ ≤ −0,25 | × 0,95 | × 1,05 |
+| Moyenne | −0,25 < Δ < +0,25 | × 1,00 | × 1,00 |
+| Forte | +0,25 ≤ Δ < +0,75 | × 1,05 | × 0,95 |
+| Très forte | Δ ≥ +0,75 | × 1,10 | × 0,90 |
 
 Une opposition à un adversaire plus fort augmente le poids des buts marqués et réduit celui des buts encaissés. Une opposition à un adversaire plus faible applique l'effet inverse. La zone moyenne conserve les buts sans correction.
 
