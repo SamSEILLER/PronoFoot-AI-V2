@@ -67,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ ! -d data/processed/weather ] || git add -A -- data/processed/weather
-          [ ! -d data/processed/matches ] || git add -A -- data/processed/matches
+          [ ! -d data/processed/weather_archive ] || git add -A -- data/processed/weather_archive
           [ ! -f data/reference/stadiums.json ] || git add -A -- data/reference/stadiums.json
           if git diff --cached --quiet; then
             echo "Aucune donnée météo modifiée."
@@ -125,5 +125,6 @@ jobs:
           path: |
             data/reference/stadiums.json
             data/processed/weather/
+            data/processed/weather_archive/
           if-no-files-found: warn
           retention-days: 30

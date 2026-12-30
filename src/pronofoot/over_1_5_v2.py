@@ -155,12 +155,15 @@ def predict_o15(
 
 def _read_weather_payload(base: Path, match_id: str) -> dict[str, Any] | None:
     """Charge la prévision horaire archivée pour le match."""
-    path = base / "data/processed/weather" / (str(match_id) + ".json")
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return None
-    return payload if isinstance(payload, dict) else None
+    for folder in ("weather", "weather_archive"):
+        path = base / "data/processed" / folder / (str(match_id) + ".json")
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(payload, dict):
+            return payload
+    return None
 
 
 def apply_weather_adjustment(

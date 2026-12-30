@@ -254,38 +254,40 @@ def fetch_match_forecast(
     }
 
 
-def archive_played_weather(weather_dir: Path, past_root: Path) -> tuple[int, int, list[dict[str, str]]]:
-    """Transfère la dernière prévision des matchs joués dans leur historique."""
-    past_by_id: dict[str, tuple[Path, dict[str, Any]]] = {}
-    loaded_files: dict[Path, list[dict[str, Any]]] = {}
+def archive_played_weather(
+    weather_dir: Path, past_root: Path, archive_dir: Path | None = None
+) -> tuple[int, int, list[dict[str, str]]]:
+    """Déplace la dernière prévision des matchs joués dans ``weather_archive``.
+
+    Les fichiers de matchs sont seulement lus : la synchronisation PitchAPI les
+    réécrit et effaçait la météo qui y était rangée.
+    """
+    archive_dir = archive_dir or weather_dir.parent / "weather_archive"
+    played: set[str] = set()
     errors: list[dict[str, str]] = []
     for past_path in sorted(past_root.glob("*.json")):
         try:
             records = json.loads(past_path.read_text(encoding="utf-8"))
             if not isinstance(records, list):
                 raise ValueError("L'historique doit être une liste de matchs.")
-            loaded_files[past_path] = records
-            for match in records:
-                if isinstance(match, dict) and match.get("provider_match_id") is not None:
-                    past_by_id[str(match["provider_match_id"])] = (past_path, match)
+            played.update(
+                str(match["provider_match_id"]) for match in records
+                if isinstance(match, dict) and match.get("provider_match_id") is not None
+            )
         except (OSError, ValueError) as exc:
             errors.append({"file": str(past_path), "error": str(exc)})
     archived = deleted = 0
     for weather_path in sorted(weather_dir.glob("*.json")):
-        if weather_path.name == "collection-report.json":
-            continue
-        target = past_by_id.get(weather_path.stem)
-        if target is None:
+        if weather_path.name == "collection-report.json" or weather_path.stem not in played:
             continue
         try:
             weather_record = json.loads(weather_path.read_text(encoding="utf-8"))
             if not isinstance(weather_record, dict):
                 raise ValueError("Le fichier météo doit contenir un objet JSON.")
-            past_path, past_match = target
-            if not isinstance(past_match.get("weather"), dict):
-                past_match["weather"] = {"forecast": weather_record}
+            destination = archive_dir / weather_path.name
+            if not destination.exists():
+                save_json(destination, weather_record)
                 archived += 1
-            save_json(past_path, loaded_files[past_path])
             weather_path.unlink()
             deleted += 1
         except (OSError, ValueError) as exc:
