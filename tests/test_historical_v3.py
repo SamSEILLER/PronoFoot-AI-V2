@@ -112,3 +112,40 @@ def test_historical_v3_is_unavailable_when_canonical_corrected_lambdas_are_missi
 def test_historical_v3_probabilities_are_complementary():
     for result in _probabilities(1.45, 1.10).values():
         assert round(result["probability_yes"] + result["probability_no"], 2) == 100.0
+
+
+def test_historical_v3_recalculates_until_kickoff_then_freezes(tmp_path):
+    processed = tmp_path / "data/processed"
+    (processed / "matches").mkdir(parents=True)
+    (processed / "matches_future").mkdir(parents=True)
+    fixture = _row("future", 10, "not_started")
+    (processed / "matches/test.json").write_text(json.dumps([_row("prior", 1)]), encoding="utf-8")
+    (processed / "matches_future/test.json").write_text(json.dumps([fixture]), encoding="utf-8")
+
+    def run(day, lambda_home):
+        matches = {} if lambda_home is None else {"future": {
+            "status": "estimated", "lambda_home": lambda_home,
+            "lambda_away": 1.0, "lambda_total": lambda_home + 1.0,
+        }}
+        (processed / "corrected-lambdas-predictions.json").write_text(
+            json.dumps({"matches": matches}), encoding="utf-8"
+        )
+        result = build_historical_predictions(tmp_path, datetime(2026, 8, day, tzinfo=UTC))
+        (processed / "historical-v3-predictions.json").write_text(
+            json.dumps(result), encoding="utf-8"
+        )
+        return result
+
+    assert run(3, 1.2)["matches"]["future"]["lambda_home"] == 1.2
+
+    updated = run(5, 1.8)
+    assert updated["matches"]["future"]["lambda_home"] == 1.8
+    assert updated["matches"]["future"]["markets"] == _probabilities(1.8, 1.0)
+    assert updated["quality"]["existing_snapshots_recalculated"] == 1
+    assert updated["quality"]["previous_future_snapshots_retained"] == 0
+
+    # Missing corrected lambdas must not erase an available forecast.
+    assert run(6, None)["matches"]["future"]["lambda_home"] == 1.8
+
+    # Kickoff has passed: the forecast is frozen.
+    assert run(11, 2.5)["matches"]["future"]["lambda_home"] == 1.8
