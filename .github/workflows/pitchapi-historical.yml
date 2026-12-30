@@ -125,7 +125,9 @@ jobs:
         run: python -m pronofoot.team_diagnostics
 
       - name: Recalculer V3 Hist (λ corrigés) pour les trois marchés
-        run: python -m pronofoot.historical_v3
+        run: |
+          python -m pronofoot.corrected_lambdas
+          python -m pronofoot.historical_v3
 
       - name: Actualiser les snapshots spécialisés et les scores finaux
         run: python -m pronofoot.specialized_engine_history
@@ -169,6 +171,7 @@ jobs:
 
       - name: Actualiser les scores de l'historique V3
         run: |
+          python -m pronofoot.corrected_lambdas
           python -m pronofoot.historical_v3
           python -m json.tool data/processed/historical-v3-predictions.json > /dev/null
           python - <<'PY'

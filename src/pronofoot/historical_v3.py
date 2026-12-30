@@ -1,7 +1,7 @@
 """V3 opponent-strength-corrected Poisson snapshots for the current season.
 
-Upcoming fixtures receive prospective snapshots. Finished fixtures retain only
-an original pre-kickoff snapshot, if one exists; no retrospective forecast is created.
+Upcoming fixtures are recalculated on every run until kickoff. After kickoff the
+last pre-kickoff snapshot is frozen; no retrospective forecast is created.
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def _season_key(value: str) -> tuple[int, str]:
 def build_historical_predictions(
     root: Path = ROOT, generated_at: datetime | None = None
 ) -> dict[str, Any]:
-    """Build prospective V3 predictions and retain genuine first snapshots.
+    """Build prospective V3 predictions and freeze the last pre-kickoff snapshot.
 
     Finished fixtures without a prior prospective snapshot are not backfilled;
     retained forecasts are never recalculated after kickoff.
@@ -160,8 +160,8 @@ def build_historical_predictions(
     recalculated_existing = 0
     recalculation_unavailable = 0
 
-    # Retain only the original prospective forecast. Never recalculate it
-    # after kickoff; attach the confirmed score without changing probabilities.
+    # Carry over previous forecasts. Upcoming ones are replaced below; after
+    # kickoff they are never recalculated; attach the confirmed score without changing probabilities.
     for match_id, old in previous_matches.items():
         if not isinstance(old, dict) or old.get("match_category") != "future":
             continue
@@ -214,7 +214,7 @@ def build_historical_predictions(
         nonlocal new_fixtures, new_available
         competition = str(fixture["competition_slug"])
         match_id = str(fixture["match_id"])
-        if match_id in results:
+        if match_id in finished_by_id:
             return
         history = rows_by_competition.get(competition, [])
         base_lambdas = calculate_base_lambdas(history, fixture)
@@ -236,6 +236,9 @@ def build_historical_predictions(
             "corrected_lambda_source": "corrected-lambdas-predictions.json",
         }
         if lambdas.get("status") != "estimated":
+            # Keep the last available forecast if the corrected lambdas are missing.
+            if results.get(match_id, {}).get("status") == "available":
+                return
             record["status"] = "unavailable"
             record["reason"] = lambdas.get("reason", "base_lambdas_unavailable")
             record["lambda_samples"] = lambdas.get("samples", {})
@@ -258,6 +261,10 @@ def build_historical_predictions(
                 "markets": _probabilities(lambda_home, lambda_away),
             })
             new_available += 1
+        nonlocal retained_snapshots, recalculated_existing
+        if match_id in results:
+            retained_snapshots -= 1
+            recalculated_existing += 1
         results[match_id] = record
         new_fixtures += 1
 
@@ -271,7 +278,7 @@ def build_historical_predictions(
         "engine": "historical_v3",
         "model": "opponent_strength_corrected_lambdas_independent_poisson",
         "generated_at_utc": current.isoformat().replace("+00:00", "Z"),
-        "method": "first_seen_pre_kickoff_opponent_strength_corrected_lambdas_then_market_specific_poisson_probability",
+        "method": "last_run_pre_kickoff_opponent_strength_corrected_lambdas_then_market_specific_poisson_probability",
         "selection_rules": "none",
         "adjustments": "opponent_strength_ppm_corrected_goal_rates",
         "opponent_strength_grid": "v2_moderate",
@@ -292,7 +299,7 @@ def build_historical_predictions(
             "historical_fixtures_with_actual_score": historical_with_score,
             "total_fixtures_with_actual_score": retained_with_score + historical_with_score,
             "retroactive_historical_calculations": historical_loaded,
-            "existing_snapshots_recalculated": 0,
+            "existing_snapshots_recalculated": recalculated_existing,
             "existing_snapshots_unavailable_after_recalculation": recalculation_unavailable,
         },
     }
