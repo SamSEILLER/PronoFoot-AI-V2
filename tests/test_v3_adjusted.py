@@ -162,3 +162,40 @@ def test_v3_adjusted_recalculates_until_kickoff_then_freezes(tmp_path):
     missing = run(29, status="unavailable", lambda_home=None, lambda_away=None)
     assert missing["lambda_home"] == 2.0
     assert run(31, lambda_home=3.0)["lambda_home"] == 2.0
+
+
+def _played(match_id, kickoff, home_id, away_id, season="2026/2027"):
+    return {
+        "match_id": match_id, "status": "finished", "season": season,
+        "kickoff_utc": kickoff, "home_team": home_id, "away_team": away_id,
+        "home_team_id": home_id, "away_team_id": away_id,
+        "home_score": 1, "away_score": 0,
+    }
+
+
+def test_v3_rest_counts_other_competitions_like_v2(tmp_path):
+    _root(tmp_path, _snapshot(home_team_id="h", away_team_id="a", home_team="h", away_team="a"))
+    _write(tmp_path / "data/processed/matches/test.json", [
+        _played("league-h", "2026-12-23T18:00:00Z", "h", "x"),
+        _played("league-a", "2026-12-23T18:00:00Z", "y", "a"),
+    ])
+    _write(tmp_path / "data/processed/matches/europe.json", [
+        _played("europe-h", "2026-12-27T18:00:00Z", "h", "z"),
+    ])
+    result = build_predictions(tmp_path, datetime(2026, 12, 28, tzinfo=UTC))
+    teams = result["matches"]["future-1"]["markets"]["o15"]["rest_adjustment"]["teams"]
+    assert teams["home"]["rest_hours"] == 72.0
+    assert teams["away"]["rest_hours"] == 168.0
+
+
+def test_v3_rest_ignores_previous_season_like_v2(tmp_path):
+    _root(tmp_path, _snapshot(home_team_id="h", away_team_id="a"))
+    _write(tmp_path / "data/processed/matches/test.json", [
+        _played("old", "2026-05-20T18:00:00Z", "h", "a", season="2025/2026"),
+    ])
+    _write(tmp_path / "data/processed/matches_future/test.json", [
+        {"match_id": "future-1", "season": "2026/2027", "status": "scheduled"},
+    ])
+    result = build_predictions(tmp_path, datetime(2026, 12, 28, tzinfo=UTC))
+    teams = result["matches"]["future-1"]["markets"]["o15"]["rest_adjustment"]["teams"]
+    assert teams["home"]["rest_hours"] is None

@@ -12,7 +12,7 @@ from pronofoot.lambda_reference import calculate_base_lambdas
 from pronofoot.opponent_strength import calculate_opponent_strength
 from pronofoot.over_1_5_v2 import _read_weather_payload, apply_weather_adjustment
 from pronofoot.rest_adjustment import apply_rest_adjustment
-from pronofoot.v3_adjusted import _market_result
+from pronofoot.v3_adjusted import _load_rest_history, _market_result
 
 # The workflow installs the package before running it with python -m.
 # In that case __file__ points into site-packages, not the checked-out
@@ -136,15 +136,7 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
     Rest is recomputed from strictly pre-kickoff match history. Weather is
     applied only if a historical forecast cache exists.
     """
-    match_dir = root / "data/processed/matches"
-    histories: dict[str, list[dict]] = {}
-    for path in sorted(match_dir.glob("*.json")) if match_dir.exists() else []:
-        rows = read(path, [])
-        if isinstance(rows, list):
-            histories[path.stem] = [
-                {**row, "competition_slug": row.get("competition_slug") or path.stem}
-                for row in rows if isinstance(row, dict)
-            ]
+    rest_history = _load_rest_history(root)
 
     # Use the immutable list of pre-kickoff snapshots as the reconstruction
     # index, then attach final scores by exact match ID. This avoids depending
@@ -196,7 +188,6 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
             unavailable_matches += 1
             continue
         competition = str(fixture.get("competition_slug") or "")
-        history = histories.get(competition, [])
         weather = _read_weather_payload(root, match_id)
         if weather is None:
             weather_unavailable += 1
@@ -206,7 +197,7 @@ def reconstruct_finished_matches(root: Path, indexed: dict) -> dict:
                 continue
             result = _market_result(market, float(source["lambda_home"]),
                                     float(source["lambda_away"]), THRESHOLDS[market])
-            result = apply_rest_adjustment(result, history, fixture)
+            result = apply_rest_adjustment(result, rest_history, fixture)
             result = apply_weather_adjustment(result, weather, fixture)
             probability = float(result["probability_yes"])
             selection = str(result.get("selection") or "").upper()

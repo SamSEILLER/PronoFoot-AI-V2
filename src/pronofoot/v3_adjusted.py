@@ -10,6 +10,7 @@ from typing import Any
 from pronofoot.btts_v2 import btts_probability
 from pronofoot.over_1_5_v2 import (
     _read_weather_payload,
+    _season_key,
     apply_weather_adjustment,
     over_1_5_probability,
 )
@@ -31,15 +32,34 @@ def _read_json(path: Path) -> Any:
         return None
 
 
-def _load_history(root: Path) -> dict[str, list[dict[str, Any]]]:
-    folder = root / "data/processed/matches"
-    result: dict[str, list[dict[str, Any]]] = {}
-    if folder.exists():
-        for path in sorted(folder.glob("*.json")):
-            rows = _read_json(path)
-            if isinstance(rows, list):
-                result[path.stem] = [row for row in rows if isinstance(row, dict)]
-    return result
+def _load_rest_history(root: Path) -> list[dict[str, Any]]:
+    """Historique du repos, comme en V2 : toutes les compétitions, saison en cours.
+
+    La saison retenue est la plus récente de chaque compétition (matchs joués
+    et à venir), afin qu'un match de la saison passée ne compte pas.
+    """
+    names = {
+        path.name
+        for folder in ("matches", "matches_future")
+        for path in (root / "data/processed" / folder).glob("*.json")
+    }
+    history: list[dict[str, Any]] = []
+    for name in sorted(names):
+        loaded: dict[str, list[dict[str, Any]]] = {}
+        for folder in ("matches", "matches_future"):
+            rows = _read_json(root / "data/processed" / folder / name)
+            loaded[folder] = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+        seasons = {
+            str(r.get("season")).strip()
+            for r in loaded["matches"] + loaded["matches_future"]
+            if isinstance(r.get("season"), str) and r["season"].strip()
+        }
+        if not seasons:
+            history.extend(loaded["matches"])
+            continue
+        selected = max(seasons, key=_season_key)
+        history.extend(r for r in loaded["matches"] if str(r.get("season", "")).strip() == selected)
+    return history
 
 
 def _threshold(root: Path, config_path: str, default: float) -> float:
@@ -96,7 +116,7 @@ def build_predictions(root: Path | str | None = None,
     if not isinstance(previous_matches, dict):
         previous_matches = {}
 
-    histories = _load_history(base)
+    rest_history = _load_rest_history(base)
     thresholds = {
         market: _threshold(base, config, default)
         for market, (_, config, default, _) in MARKETS.items()
@@ -108,7 +128,6 @@ def build_predictions(root: Path | str | None = None,
         if not isinstance(snapshot, dict):
             continue
         competition = str(snapshot.get("competition_slug") or "")
-        history = histories.get(competition, [])
         fixture = {
             "match_id": str(snapshot.get("match_id") or match_id),
             "competition_slug": competition,
@@ -186,7 +205,7 @@ def build_predictions(root: Path | str | None = None,
                 market, float(snapshot["lambda_home"]), float(snapshot["lambda_away"]),
                 thresholds[market],
             )
-            result = apply_rest_adjustment(result, history, fixture)
+            result = apply_rest_adjustment(result, rest_history, fixture)
             result = apply_weather_adjustment(result, weather, fixture)
             markets[market] = result
 
