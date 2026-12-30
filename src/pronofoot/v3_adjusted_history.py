@@ -275,6 +275,7 @@ def update(root: Path = ROOT) -> dict:
     if not isinstance(matches, dict):
         raise SystemExit("V3 ajusté: matches absent ou invalide.")
     generated = parse_dt(source.get("generated_at_utc"))
+    now = datetime.now(timezone.utc)
     imported = 0
     expected_pre_match: set[tuple[str, str]] = set()
     for match_id, item in matches.items():
@@ -303,8 +304,9 @@ def update(root: Path = ROOT) -> dict:
                 p = float(probability)
                 forecast = "yes" if p >= THRESHOLDS[market] else "no" if p < 40.0 else "neutral"
             key = (market, key_id)
-            if key in indexed:
-                # The first pre-kickoff snapshot is immutable.
+            existing = indexed.get(key)
+            if existing is not None and (kickoff <= now or existing.get("actual") is not None):
+                # After kickoff the last pre-kickoff snapshot is immutable.
                 continue
             indexed[key] = {
                 "market": market, "engine": "v3adj", "match_id": key_id,

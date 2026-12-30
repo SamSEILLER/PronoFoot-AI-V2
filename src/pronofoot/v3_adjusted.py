@@ -88,8 +88,8 @@ def build_predictions(root: Path | str | None = None,
     if not isinstance(source_matches, dict):
         raise ValueError("Source V3 Hist: matches absent ou invalide.")
 
-    # Keep the first adjusted forecast for each fixture. Rebuilding the feed
-    # must never replace a pre-kickoff probability with a post-match estimate.
+    # Upcoming fixtures are recalculated on every run. After kickoff the last
+    # pre-kickoff forecast is frozen and never replaced.
     previous_payload = _read_json(base / "data/processed/v3-predictions.json")
     previous_matches = previous_payload.get("matches", {}) if isinstance(previous_payload, dict) else {}
     previous_generated = previous_payload.get("generated_at_utc") if isinstance(previous_payload, dict) else None
@@ -124,16 +124,21 @@ def build_predictions(root: Path | str | None = None,
             if key in snapshot
         }
         previous_record = previous_matches.get(str(match_id))
-        previous_kickoff = _parse_kickoff(previous_record.get("kickoff_utc")) if isinstance(previous_record, dict) else None
-        source_is_canonical = snapshot.get("corrected_lambda_source") == "corrected-lambdas-predictions.json"
-        legacy_upcoming = (
-            isinstance(previous_record, dict)
-            and previous_record.get("match_category") == "future"
-            and previous_kickoff is not None
-            and previous_kickoff > now
-            and previous_record.get("corrected_lambda_source") != "corrected-lambdas-predictions.json"
+        kickoff = _parse_kickoff(snapshot.get("kickoff_utc"))
+        upcoming = (
+            kickoff is not None and kickoff > now
+            and snapshot.get("match_category") == "future"
+            and snapshot.get("actual_score") is None
         )
-        if isinstance(previous_record, dict) and not legacy_upcoming:
+        source_is_canonical = snapshot.get("corrected_lambda_source") == "corrected-lambdas-predictions.json"
+        # Do not erase an available canonical forecast if the source is now unavailable.
+        keep_on_missing = (
+            isinstance(previous_record, dict)
+            and previous_record.get("status") == "available"
+            and previous_record.get("corrected_lambda_source") == "corrected-lambdas-predictions.json"
+            and (snapshot.get("status") != "available" or not source_is_canonical)
+        )
+        if isinstance(previous_record, dict) and (not upcoming or keep_on_missing):
             preserved = dict(previous_record)
             if not preserved.get("snapshot_at_utc") and isinstance(previous_generated, str):
                 preserved["snapshot_at_utc"] = previous_generated
