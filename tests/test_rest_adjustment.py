@@ -8,10 +8,10 @@ def test_rest_bands_cover_penalties_neutral_and_bonus():
     assert _adjustment_for_rest(36) == -5.0
     assert _adjustment_for_rest(60) == -2.0
     assert _adjustment_for_rest(80) == 0.0
-    assert _adjustment_for_rest(110) == 1.0
-    assert _adjustment_for_rest(130) == 2.0
-    assert _adjustment_for_rest(144) == 2.0
-    assert _adjustment_for_rest(145) == 3.0
+    assert _adjustment_for_rest(110) == 0.0
+    assert _adjustment_for_rest(130) == 0.0
+    assert _adjustment_for_rest(144) == 0.0
+    assert _adjustment_for_rest(145) == 0.0
 
 
 def _match(team_id, kickoff):
@@ -39,11 +39,11 @@ def test_adjustment_combines_both_teams_and_updates_probability():
          "threshold_pct": 65.0, "selection": "OUI"},
         history, fixture,
     )
-    assert result["rest_adjustment"]["raw_total_adjustment_pct"] == -6.0
-    assert result["rest_adjustment"]["applied_adjustment_pct"] == -6.0
+    assert result["rest_adjustment"]["raw_total_adjustment_pct"] == -8.0
+    assert result["rest_adjustment"]["applied_adjustment_pct"] == -8.0
     assert result["probability_yes_before_rest_adjustment"] == 80.0
-    assert result["probability_yes"] == 75.2
-    assert result["probability_no"] == 24.8
+    assert result["probability_yes"] == 73.6
+    assert result["probability_no"] == 26.4
     assert result["selection"] == "OUI"
 
 
@@ -71,7 +71,7 @@ def test_combined_penalty_is_capped_at_minus_twelve_percent():
 def test_adjusted_probability_pair_sums_to_exactly_one_hundred_after_rounding():
     kickoff = datetime(2026, 12, 15, 20, tzinfo=UTC)
     history = [
-        _match("home-id", kickoff - timedelta(hours=200)),
+        _match("home-id", kickoff - timedelta(hours=60)),
         _match("away-id", kickoff - timedelta(hours=200)),
     ]
     fixture = {
@@ -84,8 +84,8 @@ def test_adjusted_probability_pair_sums_to_exactly_one_hundred_after_rounding():
          "threshold_pct": 65.0, "selection": "NON"},
         history, fixture,
     )
-    assert result["probability_yes"] == 6.62
-    assert result["probability_no"] == 93.38
+    assert result["probability_yes"] == 6.17
+    assert result["probability_no"] == 93.83
     assert round(result["probability_yes"] + result["probability_no"], 2) == 100.0
 
 
