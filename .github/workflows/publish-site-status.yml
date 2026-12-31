@@ -303,7 +303,8 @@ jobs:
               if (not isinstance(params, dict)
                       or round(params.get("minimum_frequency_pct", -1), 6) != expected_threshold
                       or params.get("no_threshold_pct") != 50
-                      or params.get("aggregation") != "simple_mean_home_venue_and_away_venue_frequencies"):
+                      or params.get("aggregation") != ("product_home_venue_and_away_venue_frequencies" if market == "btts"
+                                                        else "simple_mean_home_venue_and_away_venue_frequencies")):
                   raise SystemExit(
                       f"{market.upper()} V1 : configuration de moyenne/seuils non conforme : "
                       f"selection_parameters={params!r}"
@@ -334,7 +335,8 @@ jobs:
                   if mean is not None:
                       percentage(mean, label)
                   if all(number(value) for value in values):
-                      calculated_mean = round((values[0] + values[1]) / 2, 2)
+                      calculated_mean = round(values[0] * values[1] / 100 if market == "btts"
+                                              else (values[0] + values[1]) / 2, 2)
                       if mean != calculated_mean:
                           raise SystemExit(f"{label} : moyenne combinée différente des deux fréquences.")
                   elif mean is not None:

@@ -1,6 +1,7 @@
 """Moteur spécialisé BTTS V1 — fréquences historiques pré-match, sans Poisson.
 
-Sélection : OUI si la moyenne atteint 65 % ; NON si elle est strictement inférieure à 50 % ;
+La valeur combinée est le produit des deux fréquences : les deux équipes doivent marquer.
+Sélection : OUI si elle atteint 65 % ; NON si elle est strictement inférieure à 50 % ;
 sinon NEUTRE si l’historique est suffisant.
 """
 from __future__ import annotations
@@ -100,7 +101,7 @@ def build_btts_predictions(
         home = _side_frequency(history_matches, competition, season, str(home_id), "home", kickoff)
         away = _side_frequency(history_matches, competition, season, str(away_id), "away", kickoff)
         combined = None if home["frequency_pct"] is None or away["frequency_pct"] is None else round(
-            (home["frequency_pct"] + away["frequency_pct"]) / 2, 2
+            home["frequency_pct"] * away["frequency_pct"] / 100, 2
         )
         home_pct, away_pct = home["frequency_pct"], away["frequency_pct"]
         if min(home["matches_count"], away["matches_count"]) < minimum or combined is None:
@@ -110,19 +111,19 @@ def build_btts_predictions(
             quality["insufficient_history"] += 1
         elif combined >= threshold:
             status = "candidate"
-            reason = f"La moyenne des deux fréquences historiques atteint le seuil OUI de {threshold:g} %."
-            selection_rule = "combined_mean_gte_threshold"
+            reason = f"Le produit des deux fréquences historiques atteint le seuil OUI de {threshold:g} %."
+            selection_rule = "combined_product_gte_threshold"
             quality["selection_candidates"] += 1
         elif combined < no_threshold:
             status = "below_threshold"
-            reason = f"La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de {no_threshold:g} %."
-            selection_rule = "combined_mean_lt_no_threshold"
+            reason = f"Le produit des deux fréquences historiques est strictement inférieur au seuil NON de {no_threshold:g} %."
+            selection_rule = "combined_product_lt_no_threshold"
             quality["below_threshold"] += 1
             quality["selection_no_verdicts"] += 1
         else:
             status = "below_threshold"
-            reason = f"La moyenne est comprise entre {no_threshold:g} % inclus et {threshold:g} % exclu : NEUTRE."
-            selection_rule = "combined_mean_between_thresholds_neutral"
+            reason = f"Le produit est compris entre {no_threshold:g} % inclus et {threshold:g} % exclu : NEUTRE."
+            selection_rule = "combined_product_between_thresholds_neutral"
             quality["below_threshold"] += 1
             quality["selection_neutral_verdicts"] += 1
         selection_verdict = None
@@ -136,7 +137,7 @@ def build_btts_predictions(
             "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
             "market": "team_to_score",
             "historical_frequency": {"home_team_home": home, "away_team_away": away,
-                                     "combined_mean_pct": combined},
+                                     "combined_mean_pct": combined, "combination": "product"},
             "selection_threshold_pct": threshold, "selection_no_threshold_pct": no_threshold,
             "minimum_matches_per_side": minimum,
             "selection_status": status, "selection_verdict": selection_verdict, "selection_reason": reason,
@@ -159,10 +160,10 @@ def build_btts_predictions(
             "no_threshold_pct": no_threshold,
             "minimum_matches_per_team": minimum,
             "maximum_matches_per_team": 10,
-            "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
-            "standard_rule": "combined_mean_gte_threshold",
-            "no_rule": "combined_mean_strictly_lt_no_threshold",
-            "neutral_rule": "combined_mean_gte_no_threshold_and_lt_threshold",
+            "aggregation": "product_home_venue_and_away_venue_frequencies",
+            "standard_rule": "combined_product_gte_threshold",
+            "no_rule": "combined_product_strictly_lt_no_threshold",
+            "neutral_rule": "combined_product_gte_no_threshold_and_lt_threshold",
         },
         "metric_type": "historical_frequency_not_prediction_probability",
         "matches": output, "quality": quality,
