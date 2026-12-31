@@ -14,6 +14,7 @@ on:
       - tests/test_v4_smoothed.py
       - src/pronofoot/match_stakes.py
       - tests/test_match_stakes.py
+      - src/pronofoot/v5_absences.py
       - config/derbies.json
       - src/pronofoot/v3_adjusted_history.py
       - src/pronofoot/specialized_engine_history.py
@@ -159,6 +160,7 @@ jobs:
           # Étiquettes d'enjeu (information seulement, aucun pourcentage modifié).
           # Un problème ici ne doit pas bloquer la publication des pronostics.
           python -m pronofoot.match_stakes || echo "::warning::Étiquettes d'enjeu non générées."
+          python -m pronofoot.v5_absences || echo "::warning::V5 absences non calculé"
           # V2 Poisson est générée uniquement par le workflow historique; publication sans recalcul.
           # Restaurer l'archive V1 dédiée avant génération pour conserver ses snapshots et compléter les scores.
           mkdir -p data/processed public-site/data
@@ -641,6 +643,9 @@ jobs:
           fi
           if [ -s data/processed/absences/absences.json ]; then
             cp data/processed/absences/absences.json public-site/data/absences.json
+          fi
+          if [ -s data/processed/absences/v5-predictions.json ]; then
+            cp data/processed/absences/v5-predictions.json public-site/data/v5-predictions.json
           fi
           # Ancien système de disponibilités : retirer ses fichiers du site.
           rm -rf public-site/data/player-availability public-site/data/player-availability.json
