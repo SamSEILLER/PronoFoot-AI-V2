@@ -283,10 +283,9 @@ def update(root: Path = ROOT) -> dict:
                 diag["rejections"]["matches_not_object"] = 1
                 continue
             feed_snapshot = generated or now
-            # BTTS V1 is explicitly out of scope: do not import, refresh, or
-            # reclassify its archive records in this updater.
-            if market == "btts" and engine == "v1":
-                continue
+            # BTTS V1 : seuls les pronostics du calcul « produit » sont archivés,
+            # avant le match. Les anciennes lignes ne sont pas reclassées.
+            btts_v1 = market == "btts" and engine == "v1"
             if feed_snapshot < COLLECTION_START_UTC:
                 diag["rejections"]["before_collection_start"] = len(matches)
                 continue
@@ -296,6 +295,9 @@ def update(root: Path = ROOT) -> dict:
                     continue
                 kickoff = dt(item.get("kickoff_utc"))
                 snapshot = feed_snapshot
+                if btts_v1 and not (str(item.get("selection_rule", "")).startswith("combined_product")
+                                    and kickoff is not None and kickoff > now):
+                    continue
                 key_id = str(item.get("match_id") or match_id)
                 if kickoff is None:
                     diag["kickoff_missing_or_invalid"] += 1
@@ -347,6 +349,13 @@ def update(root: Path = ROOT) -> dict:
                                 if field in market_item:
                                     existing[field] = market_item[field]
                             existing["snapshot_refreshed_pre_kickoff"] = True
+                        if btts_v1:
+                            for field in ("historical_frequency", "selection_status",
+                                          "selection_verdict", "selection_rule", "selection_reason"):
+                                existing[field] = market_item.get(field)
+                            existing.update({"forecast": forecast, "probability_yes": probability,
+                                             "snapshot_status": state,
+                                             "snapshot_at_utc": snapshot.isoformat().replace("+00:00", "Z")})
                         if engine == "v1":
                             frequency = market_item.get("historical_frequency")
                             if (not isinstance(existing.get("historical_frequency"), dict)

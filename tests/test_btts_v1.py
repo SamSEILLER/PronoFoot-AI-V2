@@ -40,8 +40,8 @@ def test_team_scoring_counts_only_the_team_being_evaluated():
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 80
-    assert row["historical_frequency"]["combined_mean_pct"] == 80
-    assert row["selection_status"] == "candidate"
+    assert row["historical_frequency"]["combined_mean_pct"] == 64
+    assert row["selection_status"] == "below_threshold"
     assert row["historical_frequency"]["home_team_home"]["team_scored_count"] == 4
     assert row["historical_frequency"]["away_team_away"]["team_scored_count"] == 4
     assert row["metric_type"] == "historical_frequency_not_prediction_probability"
@@ -118,7 +118,7 @@ def test_btts_does_not_select_by_combined_mean_alone():
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 100
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 40
-    assert row["historical_frequency"]["combined_mean_pct"] == 70
+    assert row["historical_frequency"]["combined_mean_pct"] == 40
     assert row["selection_status"] == "below_threshold"
 
 
@@ -128,7 +128,7 @@ def test_btts_rejects_invalid_threshold():
             {"selection": {"minimum_frequency_pct": 101}})
 
 
-def test_btts_standard_rule_requires_both_sides_at_80_percent():
+def test_btts_two_frequencies_at_80_percent_give_64():
     rows = _history()
     adjusted = []
     for row in rows:
@@ -143,8 +143,9 @@ def test_btts_standard_rule_requires_both_sides_at_80_percent():
     row = result["matches"]["future"]
     assert row["historical_frequency"]["home_team_home"]["frequency_pct"] == 80
     assert row["historical_frequency"]["away_team_away"]["frequency_pct"] == 80
-    assert row["selection_status"] == "candidate"
-    assert row["selection_rule"] == "combined_mean_gte_threshold"
+    assert row["historical_frequency"]["combined_mean_pct"] == 64
+    assert row["selection_status"] == "below_threshold"
+    assert row["selection_rule"] == "combined_product_between_thresholds_neutral"
 
 
 
@@ -179,15 +180,15 @@ def test_btts_never_returns_no_when_oui_is_not_validated():
 
 
 
-def test_btts_mean_exactly_50_is_neutral():
+def test_btts_is_the_product_of_both_frequencies():
     rows = _history()
     for row in rows:
         row["home_score"], row["away_score"] = 0, 1
     result = build_btts_predictions(_fixture(), rows,
         {"selection": {"minimum_frequency_pct": 65, "no_threshold_pct": 50, "minimum_matches_per_team": 5}})
     row = result["matches"]["future"]
-    assert row["historical_frequency"]["combined_mean_pct"] == 50
-    assert row["selection_verdict"] == "neutral"
+    assert row["historical_frequency"]["combined_mean_pct"] == 0
+    assert row["selection_verdict"] == "no"
 
 
 def test_btts_mean_below_50_is_non():
