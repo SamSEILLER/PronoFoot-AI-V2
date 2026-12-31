@@ -3,21 +3,23 @@
 Aucun moteur n'utilise ces données : aucun λ ni pourcentage n'est modifié.
 
 ## Fonctionnement
-1. Une tâche programmée de Claude (chaque vendredi) cherche sur le web les blessés, suspendus
-   et incertains des matchs de Premier League des 4 jours suivants.
-2. `python -m pronofoot.absences merge recherche.json` contrôle le résultat puis met à jour
+1. Une tâche programmée de Claude, chaque matin, prend les 5 meilleurs matchs des 24 heures
+   suivantes, tous championnats confondus, classés par V4 Lissé sur « plus de 1,5 but ».
+2. Elle cherche sur le web les blessés, suspendus et incertains de ces matchs.
+3. `python -m pronofoot.absences merge recherche.json` contrôle puis met à jour
    `data/processed/absences/absences.json`.
-3. Le commit sur `main` déclenche la publication habituelle : `data/absences.json` sur le site,
-   affiché dans l'accordéon « Composition d'équipe ».
+4. Le commit sur `main` déclenche la publication du site, qui affiche « Absences vérifiées ».
 
 ## Règles
 - Chaque fait a une URL de source. Sans source, rien n'est ajouté.
+- Un match n'est vérifié qu'une fois par la tâche.
 - Une recherche vide et incomplète n'efface pas les absences déjà connues.
-- Un match est retiré 3 jours après son coup d'envoi.
+- L'historique est conservé pour tester plus tard les absences dans un moteur.
+- Le classement sert seulement à choisir les matchs : il ne garantit aucun résultat.
 
 ## Commandes
 ```
-python -m pronofoot.absences todo --competition gb-premier-league --days 4
+python -m pronofoot.absences todo --top 5 --hours 24
 python -m pronofoot.absences merge recherche.json
 ```
 

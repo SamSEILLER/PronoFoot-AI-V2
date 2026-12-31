@@ -1,6 +1,6 @@
 """Absences des joueurs (blessés, suspendus, incertains). Information seulement.
 
-``todo``  : liste les matchs à vérifier.
+``todo``  : liste les meilleurs matchs à vérifier (classement V4 Lissé, +1,5 but).
 ``merge`` : contrôle un fichier de recherche et l'ajoute à ``absences.json``,
 le seul fichier publié sur le site. Aucun fait sans source.
 """
@@ -14,13 +14,14 @@ from typing import Any
 
 from pronofoot.historical_v3 import _kickoff, _read_rows
 from pronofoot.status import ROOT
+from pronofoot.v4_smoothed import build_predictions
 
 OUTPUT_NAME = "data/processed/absences/absences.json"
 CATEGORIES = {"injury", "suspension", "coach_decision", "doubtful", "return", "other"}
 STATUSES = {"available", "unavailable", "doubtful", "unknown"}
 CONFIDENCE = {"confirmed", "probable", "uncertain"}
 COVERAGE = {"checked_no_issue", "issues_found", "partial", "not_checked"}
-KEEP_DAYS = 3
+RANKING_MARKET = "o15"
 
 
 def _future(root: Path) -> dict[str, dict[str, Any]]:
@@ -41,19 +42,26 @@ def _load(root: Path) -> dict[str, dict[str, Any]]:
     return {record["match_id"]: record for record in payload.get("records", [])}
 
 
-def todo(root: Path = ROOT, competition: str = "gb-premier-league", days: int = 4,
+def todo(root: Path = ROOT, top: int = 5, hours: int = 24,
          now: datetime | None = None) -> list[dict[str, Any]]:
+    """Les ``top`` meilleurs matchs à venir, tous championnats confondus.
+
+    Un match déjà vérifié est retiré de la liste, sans être remplacé.
+    """
     current = (now or datetime.now(UTC)).astimezone(UTC)
-    known = _load(root)
-    result = []
-    for match_id, row in _future(root).items():
-        kickoff = _kickoff(row["kickoff_utc"])
-        if row["competition_slug"] != competition or not current < kickoff <= current + timedelta(days=days):
+    end = current + timedelta(hours=hours)
+    ranked = []
+    for match_id, record in build_predictions(root, current)["matches"].items():
+        kickoff = _kickoff(record.get("kickoff_utc"))
+        if record.get("status") != "available" or kickoff is None or not current < kickoff <= end:
             continue
-        result.append({"match_id": match_id, "kickoff_utc": row["kickoff_utc"],
-                       "home_team": row.get("home_team"), "away_team": row.get("away_team"),
-                       "last_checked_at_utc": known.get(match_id, {}).get("checked_at_utc")})
-    return sorted(result, key=lambda item: (item["kickoff_utc"], item["match_id"]))
+        ranked.append((record["markets"][RANKING_MARKET]["probability_yes"], match_id, record))
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    known = _load(root)
+    return [{"match_id": match_id, "competition_slug": record["competition_slug"],
+             "kickoff_utc": record["kickoff_utc"], "home_team": record["home_team"],
+             "away_team": record["away_team"], "v4_over_1_5": probability}
+            for probability, match_id, record in ranked[:top] if match_id not in known]
 
 
 def _errors(entry: Any) -> list[str]:
@@ -116,8 +124,8 @@ def merge(entries: list[dict[str, Any]], root: Path = ROOT, now: datetime | None
             "sources": [{"url": url, "title": title} for url, title in sources.items()],
         }
 
-    limit = current - timedelta(days=KEEP_DAYS)
-    kept = [r for r in records.values() if (_kickoff(r.get("kickoff_utc")) or current) >= limit]
+    # Rien n'est effacé : l'historique servira à tester les absences dans un moteur.
+    kept = list(records.values())
     payload = {"schema_version": 1, "generated_at_utc": stamp,
                "records": sorted(kept, key=lambda r: (r.get("kickoff_utc") or "", r["match_id"]))}
     path = root / OUTPUT_NAME
@@ -130,13 +138,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Absences des joueurs")
     commands = parser.add_subparsers(dest="action", required=True)
     listing = commands.add_parser("todo")
-    listing.add_argument("--competition", default="gb-premier-league")
-    listing.add_argument("--days", type=int, default=4)
+    listing.add_argument("--top", type=int, default=5)
+    listing.add_argument("--hours", type=int, default=24)
     adding = commands.add_parser("merge")
     adding.add_argument("file", type=Path)
     args = parser.parse_args()
     if args.action == "todo":
-        print(json.dumps(todo(competition=args.competition, days=args.days), ensure_ascii=False, indent=2))
+        print(json.dumps(todo(top=args.top, hours=args.hours), ensure_ascii=False, indent=2))
     else:
         search = json.loads(args.file.read_text(encoding="utf-8"))
         payload = merge(search.get("matches", []))
