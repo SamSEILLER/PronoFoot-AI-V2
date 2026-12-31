@@ -1,7 +1,8 @@
 """V5 expérimental : V4 Lissé corrigé des buteurs absents.
 
 λ V5 = λ V4 × (1 − 0,5 × part des buts de l'équipe marqués par les absents).
-La baisse est limitée à 25 %. Seules les absences relevées avant le coup d'envoi
+La baisse est limitée à 25 %. Un absent n'est pénalisé que s'il a marqué lors des
+6 derniers matchs de son équipe : sinon, V4 tient déjà compte en partie de son absence. Seules les absences relevées avant le coup d'envoi
 comptent, et seuls les buts marqués avant le coup d'envoi sont utilisés.
 Le coefficient 0,5 est une hypothèse à tester, pas une valeur validée.
 """
@@ -16,12 +17,15 @@ from typing import Any
 
 from pronofoot.historical_v3 import _probabilities
 from pronofoot.status import ROOT
-from pronofoot.v4_smoothed import _kickoff, _read_rows, calculate_smoothed_lambdas
+from pronofoot.v4_smoothed import (
+    TESTED_COMPETITIONS, _kickoff, _read_rows, calculate_smoothed_lambdas,
+)
 
 OUTPUT_NAME = "data/processed/absences/v5-predictions.json"
 REPLACEMENT_EFFECT = 0.5
 MAX_REDUCTION = 0.25
 MIN_TEAM_GOALS = 5
+RECENT_MATCHES = 6
 
 
 def _name(value: Any) -> str:
@@ -51,14 +55,24 @@ def _goals(rows: list[dict[str, Any]], team_id: str, kickoff: datetime) -> list[
     return scorers
 
 
-def _adjust(lambda_value: float, facts: list[dict[str, Any]], scorers: list[str]):
+def _recent(rows: list[dict[str, Any]], team_id: str, kickoff: datetime) -> list[dict[str, Any]]:
+    """Les derniers matchs de l'équipe avant le coup d'envoi."""
+    played = [(when, row) for row in rows
+              if (when := _kickoff(row.get("kickoff_utc"))) is not None and when < kickoff
+              and team_id in (str(row.get("home_team_id")), str(row.get("away_team_id")))]
+    played.sort(key=lambda item: item[0], reverse=True)
+    return [row for _, row in played[:RECENT_MATCHES]]
+
+
+def _adjust(lambda_value: float, facts: list[dict[str, Any]], scorers: list[str],
+            recent_scorers: list[str]):
     if len(scorers) < MIN_TEAM_GOALS:
         return lambda_value, []
     weights = {_name(f["player_name"]): (_weight(f), f["player_name"]) for f in facts}
     absent, share = [], 0.0
     for key, (weight, player) in sorted(weights.items()):
         goals = scorers.count(key)
-        if weight and goals:
+        if weight and goals and key in recent_scorers:
             share += weight * goals / len(scorers)
             absent.append({"player_name": player, "goals": goals, "weight": weight})
     reduction = min(REPLACEMENT_EFFECT * share, MAX_REDUCTION)
@@ -96,10 +110,13 @@ def build_predictions(root: Path = ROOT, generated_at: datetime | None = None) -
         for side in ("home", "away"):
             facts = [f for f in record.get("facts", []) if f.get("team_side") == side]
             scorers = _goals(shots, str(fixture.get(f"{side}_team_id")), kickoff)
-            adjusted[side], absent[side] = _adjust(base[f"lambda_{side}"], facts, scorers)
+            team_id = str(fixture.get(f"{side}_team_id"))
+            recent = _goals(_recent(shots, team_id, kickoff), team_id, kickoff)
+            adjusted[side], absent[side] = _adjust(base[f"lambda_{side}"], facts, scorers, recent)
         item = {
             "match_id": match_id, "competition_slug": slug,
-            "kickoff_utc": fixture.get("kickoff_utc"),
+            "kickoff_utc": fixture.get("kickoff_utc"), "season": fixture.get("season"),
+            "tested_competition": slug in TESTED_COMPETITIONS,
             "home_team": fixture.get("home_team"), "away_team": fixture.get("away_team"),
             "absences_checked_at_utc": record.get("checked_at_utc"),
             "coverage": record.get("coverage"),
