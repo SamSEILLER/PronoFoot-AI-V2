@@ -5,7 +5,7 @@ Enrichir la page Composition d'équipe et préparer une intégration contrôlée
 
 ## État actuel audité
 - PitchAPI fournit des snapshots de compositions et des observations LATEST, mais cela ne constitue pas encore une base complète de statistiques individuelles sur la saison.
-- Les disponibilités ChatGPT sont sourcées, historisées, importées de manière idempotente et consolidées dans chatgpt-latest.json.
+- Les absences sont sourcées et regroupées dans data/processed/absences/absences.json (voir docs/absences.md).
 - Le schéma availability contient joueur, côté, catégorie, statut, confiance, source URL, date de vérification et détails.
 - L'interface composition affiche les compositions PitchAPI; player-availability.html est un workflow de recherche/import.
 - Aucune source statistique joueur complète n'a été confirmée à ce stade. Le score d'importance ne doit donc pas être activé sans audit de couverture.
@@ -51,7 +51,7 @@ Agrégation séparée par gardien, défense, milieu et attaque. Détecter les ab
 Afficher un indice global par équipe, le détail par secteur, le nombre d'absents confirmés/incertains et un niveau de confiance. Si le poste ou l'importance manque, signaler « impact non évalué ».
 
 ### Phase 4 — Interface
-Dans Composition d'équipe, garder les tabs Compositions et Disponibilités et ajouter un résumé d'impact:
+Dans Composition d'équipe, ajouter un résumé d'impact:
 - Joueur, équipe, poste
 - Statut (confirmé/probable/incertain)
 - Importance (clé/titulaire majeur/rotation/rôle limité/non évalué)
