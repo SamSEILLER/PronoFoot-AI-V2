@@ -50,7 +50,9 @@ def _goals(rows: list[dict[str, Any]], team_id: str, kickoff: datetime) -> list[
             continue
         for period in (match.get("shots") or {}).get("periods") or []:
             for shot in period.get("shots") or []:
-                if str(shot.get("event_type")).lower() == "goal" and str(shot.get("team_id")) == team_id:
+                # Un but contre son camp ne fait pas un buteur.
+                if (str(shot.get("event_type")).lower() == "goal" and not shot.get("is_own_goal")
+                        and str(shot.get("team_id")) == team_id):
                     scorers.append(_name((shot.get("player") or {}).get("name")))
     return scorers
 
