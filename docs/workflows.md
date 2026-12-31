@@ -19,7 +19,7 @@ Ce document décrit les workflows réellement présents dans `.github/workflows/
 | Tests Python | Push, pull request ou manuel | Exécute la suite pytest complète |
 | Backtest historique | Manuel ou changements ciblés | Produit les rapports d'audit et de comparaison des moteurs |
 | Analyse rétrospective des erreurs | Après synchronisation PitchAPI/recalculs, quotidiennement ou manuel | Produit les bilans FP/FN, comparaisons appariées, diagnostics descriptifs des critères et calibration |
-| Disponibilités joueurs | Toutes les heures ou manuel | Importe et valide les disponibilités communiquées via ChatGPT |
+| Absences des joueurs | Tâche programmée Claude, le vendredi | Recherche web sourcée, publiée par le workflow du site (voir docs/absences.md) |
 
 
 | Collecte des compositions PitchAPI | Après la fin de la météo ou manuel | Collecte les compositions J-7/J-2/J-1 ; PitchAPI est l'unique fournisseur de cette collecte |
