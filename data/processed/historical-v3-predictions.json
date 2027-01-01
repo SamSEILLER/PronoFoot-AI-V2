@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "historical_v3",
   "model": "opponent_strength_corrected_lambdas_independent_poisson",
-  "generated_at_utc": "2026-12-31T09:30:21.386116Z",
+  "generated_at_utc": "2027-01-01T07:52:12.418326Z",
   "method": "last_run_pre_kickoff_opponent_strength_corrected_lambdas_then_market_specific_poisson_probability",
   "selection_rules": "none",
   "adjustments": "opponent_strength_ppm_corrected_goal_rates",
@@ -8904,24 +8904,100 @@
           "probability_no": 38.16
         }
       }
+    },
+    "m_4fqNej": {
+      "match_id": "m_4fqNej",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home_team": "Schalke 04",
+      "away_team": "Werder Bremen",
+      "lambda_status": "estimated",
+      "base_lambdas": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.3716,
+        "lambda_away": 0.8496,
+        "lambda_total": 1.2212,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.9375,
+          "away_goals_per_match": 1.4125
+        },
+        "team_rates": {
+          "home_scored_per_match": 0.4,
+          "home_conceded_per_match": 1.0,
+          "away_scored_per_match": 1.2,
+          "away_conceded_per_match": 1.8
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z"
+      },
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "status": "available",
+      "lambda_home": 0.3491,
+      "lambda_away": 0.8185,
+      "lambda_total": 1.1677,
+      "lambda_samples": {
+        "home_venue": 5,
+        "away_venue": 5,
+        "competition": 80
+      },
+      "competition_baselines": {
+        "home_goals_per_match": 1.9375,
+        "away_goals_per_match": 1.4125
+      },
+      "corrected_team_rates": {
+        "home_scored_per_match": 0.38,
+        "home_conceded_per_match": 0.94,
+        "away_scored_per_match": 1.23,
+        "away_conceded_per_match": 1.78
+      },
+      "corrected_lambda_model": "opponent_strength_corrected_lambdas_v2_moderate",
+      "team_reference_matches": null,
+      "competition_reference_matches": null,
+      "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z",
+      "markets": {
+        "o15": {
+          "probability_yes": 32.56,
+          "probability_no": 67.44
+        },
+        "o25": {
+          "probability_yes": 11.36,
+          "probability_no": 88.64
+        },
+        "btts": {
+          "probability_yes": 16.47,
+          "probability_no": 83.53
+        }
+      }
     }
   },
   "quality": {
-    "fixtures_loaded": 117,
-    "fixtures_with_probabilities": 117,
+    "fixtures_loaded": 118,
+    "fixtures_with_probabilities": 118,
     "fixtures_without_corrected_lambdas": 0,
     "historical_fixtures_loaded": 0,
     "historical_fixtures_with_probabilities": 0,
     "historical_fixtures_without_probabilities": 0,
-    "future_fixtures_loaded": 117,
-    "future_fixtures_with_probabilities": 117,
+    "future_fixtures_loaded": 118,
+    "future_fixtures_with_probabilities": 118,
     "future_fixtures_without_corrected_lambdas": 0,
     "previous_future_snapshots_retained": 0,
     "retained_snapshots_with_actual_score": 0,
     "historical_fixtures_with_actual_score": 0,
     "total_fixtures_with_actual_score": 0,
     "retroactive_historical_calculations": 0,
-    "existing_snapshots_recalculated": 117,
+    "existing_snapshots_recalculated": 118,
     "existing_snapshots_unavailable_after_recalculation": 0
   }
 }
